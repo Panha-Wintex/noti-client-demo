@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary-100: 209 224 255; /* #D1E0FF */
+    --primary-200: 21 94 239; /* #155EEF */
+    --primary-300: 0 78 235; /* #004EEB */
+
+    --secondary-100: 249 250 251; /* #F9FAFB */
+    --secondary-150: 242 244 247; /* #F2F4F7 */
+    --secondary-200: 234 236 240; /* #EAECF0 */
+    --secondary-250: 229 231 235; /* #E5E7EB */
+    --secondary-300: 223 228 234; /* #DFE4EA */
+    --secondary-350: 208 213 221; /* #D0D5DD */
+    --secondary-400: 209 213 219; /* #D1D5DB */
+    --secondary-450: 206 207 210; /* #CECFD2 */
+    --secondary-500: 156 163 175; /* #9CA3AF */
+    --secondary-550: 152 162 179; /* #98a2b3 */
+    --secondary-600: 148 150 156; /* #94969C */
+    --secondary-530: 133 136 142; /* #85888E */
+    --secondary-650: 102 112 133; /* #667085 */
+    --secondary-700: 99 115 129; /* #637381 */
+    --secondary-750: 75 85 99; /* #4B5563 */
+    --secondary-800: 71 84 103; /* #475467 */
+    --secondary-850: 52 65 85; /* #344155 */
+    --secondary-900: 52 64 84; /* #344054 */
+    --secondary-950: 51 65 85; /* #334155 */
+
+    --red-100: 199 199 199; /* #C7C7C7 */
+    --red-150: 254 243 242; /* #FEF3F2 */
+    --red-200: 254 205 202; /* #FECDCA */
+    --red-300: 253 162 155; /* #FDA29B */
+    --red-400: 181 71 8; /* #B54708 */
+    --red-450: 240 68 56; /* #f04438 */
+    --red-500: 242 48 48; /* #F23030 */
+    --red-600: 217 45 32; /* #D92D20 */
+    --red-700: 180 35 24; /* #B42318 */
+    --red-800: 147 55 13; /* #93370D */
+    --red-900: 145 32 24; /* #912018 */
+
+    --green-100: 171 239 198; /* #ABEFC6 */
+    --green-200: 236 253 243; /* #ECFDF3 */
+    --green-300: 117 224 167; /* #75E0A7 */
+    --green-400: 23 178 106; /* #17B26A */
+    --green-500: 6 118 71; /* #085D3A */
+    --green-600: 8 93 58; /* #067647 */
+    --green-700: 5 51 33; /* #053321 */
+
+    --purple-100: 244 243 255; /* #F4F3FF */
+    --purple-200: 217 214 254; /* #D9D6FE */
+    --purple-300: 217 214 254; /* #D9D6FE */
+    --purple-400: 189 180 254; /* #BDB4FE */
+    --purple-500: 74 31 184; /* #4A1FB8 */
+    --purple-600: 89 37 220; /* #5925DC */
+    --purple-700: 89 37 220; /* #5915DC */
+    --purple-800: 39 17 95; /* #27115F */
+
+    --yellow-100: 255 250 235; /* #FFFAEB */
+    --yellow-200: 254 240 199; /* #FEF0C7 */
+    --yellow-300: 254 223 137; /* #FEDF89 */
+
+    --slate-100: 51 55 65; /* #333741 */
+    --slate-200: 31 36 47; /* #1F242F */
+    --slate-300: 24 34 48; /* #182230 */
+    --slate-400: 22 27 38; /* #161B26 */
+    --slate-500: 17 25 40; /* #111928 */
+    --slate-600: 16 24 40; /* #101828 */
+    --slate-700: 12 17 29; /* #0C111D */
+
+    --black: 0 0 0; /* #000000 */
+
+    --white: 255 255 255; /* #FFFFFF */
+  }
+}
+
+/* Body Styles */
+body {
+  background-color: rgb(var(--secondary-150));
+  cursor: default !important;
+}
+
+/* Dark Mode Body Styles */
+body.dark {
+  background-color: rgb(var(--slate-700));
+}
+
+/* App Wrapper Styles */
+.__app {
+  position: relative;
+  display: flex;
+  width: 100vw;
+  height: 100%;
+}
+
+/* Header */
+header.header-wrapper {
+  @apply bg-white/75 dark:bg-slate-400/75 backdrop-blur-md fixed w-full flex items-center justify-between top-0 left-0 py-2 lg:py-3 px-4 md:px-8 border-b border-secondary-200 dark:border-slate-200 z-[100];
+}
+
+/* Sidebar */
+.sidebar-wrapper {
+  @apply max-lg:fixed max-lg:w-screen duration-[800ms] ease-in-out z-[80];
+}
+
+.sidebar-wrapper.active {
+  @apply translate-x-0 lg:min-w-[300px];
+}
+
+.sidebar-wrapper.disable {
+  @apply max-lg:-translate-x-full lg:-translate-x-[300px] lg:min-w-[0px];
+}
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+  @apply absolute lg:hidden bg-black/25 dark:bg-white w-screen h-full mt-8 z-30;
+}
+
+.sidebar-overlay.active {
+  @apply bg-black/25 dark:bg-white/25;
+}
+
+.sidebar-overlay.disable {
+  @apply hidden;
+}
+
+/* Article */
+article {
+  @apply w-full h-screen overflow-y-auto p-8 pt-16 lg:pt-20;
+}
+
+button.bg-primary-200,
+.card-shadow {
+  box-shadow: #5e5df0 0 10px 20px -10px;
+}
+
+a.button-link {
+  box-shadow: rgba(199, 199, 199, 0.3) 0 3px 5px -1px,
+    rgba(199, 199, 199, 0.3) 0 6px 10px 0,
+    rgba(199, 199, 199, 0.2) 0 1px 18px 0px !important;
+}
+
+.tab:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-top: 19px solid rgb(var(--secondary-150));
+  border-left: 30px solid #eceff2;
+  width: 0;
+}
+
+.tab .tab:before {
+  border-top: 19px solid #eceff2 !important;
+  border-left: 30px solid rgb(var(--primary-100)) !important;
+}
+
+.tab .tab.tab-last:before {
+  border-top: 19px solid rgb(var(--secondary-150)) !important;
+}
+
+@media print {
+  .print {
+    print-color-adjust: exact;
+  }
+
+  @page {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+}
