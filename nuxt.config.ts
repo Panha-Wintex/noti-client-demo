@@ -8,7 +8,7 @@ export default defineNuxtConfig({
   nitro: {
     preset: "cloudflare-pages",
   },
-  modules: ['@nuxtjs/i18n', "@element-plus/nuxt"],
+  modules: ['@nuxtjs/i18n', "@element-plus/nuxt", "@nuxt/image"],
   i18n: {
     locales: [
       {

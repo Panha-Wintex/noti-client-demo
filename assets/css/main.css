@@ -5,7 +5,7 @@
 @layer base {
   :root {
     --primary-100: 209 224 255; /* #D1E0FF */
-    --primary-200: 21 94 239; /* #155EEF */
+    --primary-200: 7, 174, 240; /* #07AEF0 */
     --primary-300: 0 78 235; /* #004EEB */
 
     --secondary-100: 249 250 251; /* #F9FAFB */
