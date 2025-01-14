@@ -2,13 +2,13 @@ import { resolve } from "path";
 // https://nuxt.com/docs/api/configuration/nuxt-config
 
 export default defineNuxtConfig({
-  compatibilityDate: '2024-11-01',
+  compatibilityDate: "2024-11-01",
   devtools: { enabled: true },
   ssr: false,
   nitro: {
     preset: "cloudflare-pages",
   },
-  modules: ['@nuxtjs/i18n', "@element-plus/nuxt", "@nuxt/image"],
+  modules: ["@nuxtjs/i18n", "@element-plus/nuxt"],
   i18n: {
     locales: [
       {
@@ -22,7 +22,7 @@ export default defineNuxtConfig({
         name: "ภาษาไทย",
       },
     ],
-    defaultLocale: 'en',
+    defaultLocale: "en",
     lazy: true,
     detectBrowserLanguage: {
       useCookie: true,
@@ -40,12 +40,14 @@ export default defineNuxtConfig({
       });
     },
   },
-  elementPlus: { /** Options */ },
-  css: ['~/assets/css/main.css'],
+  elementPlus: {
+    /** Options */
+  },
+  css: ["~/assets/css/main.css"],
   postcss: {
     plugins: {
       tailwindcss: {},
       autoprefixer: {},
     },
   },
-})
+});
