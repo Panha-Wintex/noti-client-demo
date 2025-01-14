@@ -14,7 +14,7 @@
           <shared-typography tag="h1" variant="headline-6" weight="semibold" class="text-white" :label="'SMS2FLY'" />
         </div>
         <div>
-          <NuxtImg src="/images/dashboard.png" alt="dashboard" class="w-[555px] object-contain" />
+          <img src="/images/dashboard.png" alt="dashboard" class="w-[555px] object-contain" />
         </div>
         <div>
           <shared-typography tag="h1" variant="headline-6" weight="semibold" class="text-white"
