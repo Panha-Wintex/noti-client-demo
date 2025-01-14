@@ -13,12 +13,12 @@ export default defineNuxtConfig({
     locales: [
       {
         code: "en",
-        file: "en.json",
+        file: "locales/en.json",
         name: "English",
       },
       {
         code: "th",
-        file: "th.json",
+        file: "locales/th.json",
         name: "ภาษาไทย",
       },
     ],
