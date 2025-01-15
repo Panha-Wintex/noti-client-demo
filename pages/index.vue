@@ -83,9 +83,7 @@
 <script setup lang="ts">
 import { ref, reactive } from 'vue';
 import type { FormInstance, FormRules } from 'element-plus';
-import FaceBook from '~/components/icons/FaceBook.vue';
 import Google from '~/components/icons/Google.vue';
-import Line from '~/components/icons/Line.vue';
 import Lock from '~/components/icons/Lock.vue';
 import User from '~/components/icons/User.vue';
 
