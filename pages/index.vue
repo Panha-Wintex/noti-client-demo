@@ -1,6 +1,6 @@
 <template>
-  <div class="grid grid-cols-2 min-h-screen overflow-hidden">
-    <div class="relative bg-primary flex justify-center items-center w-full">
+  <div class="grid md:grid-cols-2 min-h-screen overflow-hidden">
+    <div class="relative hidden md:flex justify-center items-center bg-primary w-full">
       <div
         class="absolute -top-[255px] z-0 right-4 w-[300px] h-[300px] rounded-full bg-transparent ring-[95px] ring-white/10" />
       <div class="absolute -top-[180px] z-10 right-[200px] bg-primary/90 w-[300px] h-[300px] rounded-full blur-2xl" />
@@ -25,7 +25,7 @@
       </div>
     </div>
     <div class="bg-white flex justify-center items-center w-full text-black">
-      <div class="w-[320px] space-y-7">
+      <div class=" w-full px-10 md:w-[320px] md:px-0 space-y-7">
         <div>
           <shared-typography tag="h1" variant="headline-6" weight="semibold" :label="'Log in to your account'" />
           <shared-typography tag="p" variant="body-small" :label="'Welcome! Please enter your details.'"
