@@ -8,9 +8,9 @@
         class="absolute -bottom-[270px] z-0 -left-[40px] w-[300px] h-[300px] rounded-full bg-transparent ring-[95px] ring-white/10" />
       <div
         class="absolute -bottom-[180px] z-10 right-[200px] bg-primary/90 w-[300px] h-[300px] rounded-full blur-2xl" />
-      <div class="flex flex-col gap-24 h-[700px] z-20">
+      <div class="flex flex-col gap-24 h-[700px] z-20 px-6 py-4">
         <div class="flex gap-2 items-center">
-          <IconsSMS2Fly />
+          <IconsSMS2Fly class=""/>
           <shared-typography tag="h1" variant="headline-6" weight="semibold" class="text-white" :label="'SMS2FLY'" />
         </div>
         <div>
@@ -26,6 +26,10 @@
     </div>
     <div class="bg-white flex justify-center items-center w-full text-black">
       <div class=" w-full px-10 md:w-[320px] md:px-0 space-y-7">
+        <div class=" flex gap-2 items-center md:hidden">
+          <IconsSMS2Fly />
+          <shared-typography tag="h1" variant="headline-6" weight="semibold"  :label="'SMS2FLY'" />
+        </div>
         <div>
           <shared-typography tag="h1" variant="headline-6" weight="semibold" :label="'Log in to your account'" />
           <shared-typography tag="p" variant="body-small" :label="'Welcome! Please enter your details.'"
