@@ -94,7 +94,7 @@ interface FormFields {
   password: string;
 }
 
-const socialIcons = [Google, FaceBook, Line];
+const socialIcons = [Google];
 const form = reactive<FormFields>({
   email: '',
   password: ''
