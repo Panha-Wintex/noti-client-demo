@@ -1,6 +1,6 @@
 <template>
-  <div class="grid grid-cols-2 min-h-screen overflow-hidden">
-    <div class="relative bg-primary flex justify-center items-center w-full">
+  <div class="grid md:grid-cols-2 min-h-screen overflow-hidden">
+    <div class="relative hidden md:flex justify-center items-center bg-primary w-full">
       <div
         class="absolute -top-[255px] z-0 right-4 w-[300px] h-[300px] rounded-full bg-transparent ring-[95px] ring-white/10" />
       <div class="absolute -top-[180px] z-10 right-[200px] bg-primary/90 w-[300px] h-[300px] rounded-full blur-2xl" />
@@ -8,9 +8,9 @@
         class="absolute -bottom-[270px] z-0 -left-[40px] w-[300px] h-[300px] rounded-full bg-transparent ring-[95px] ring-white/10" />
       <div
         class="absolute -bottom-[180px] z-10 right-[200px] bg-primary/90 w-[300px] h-[300px] rounded-full blur-2xl" />
-      <div class="flex flex-col gap-24 h-[700px] z-20">
+      <div class="flex flex-col gap-24 h-[700px] z-20 px-6 py-4">
         <div class="flex gap-2 items-center">
-          <IconsSMS2Fly />
+          <IconsSMS2Fly class=""/>
           <shared-typography tag="h1" variant="headline-6" weight="semibold" class="text-white" :label="'SMS2FLY'" />
         </div>
         <div>
@@ -25,7 +25,11 @@
       </div>
     </div>
     <div class="bg-white flex justify-center items-center w-full text-black">
-      <div class="w-[320px] space-y-7">
+      <div class=" w-full px-10 md:w-[320px] md:px-0 space-y-7">
+        <div class=" flex gap-2 items-center md:hidden">
+          <IconsSMS2Fly />
+          <shared-typography tag="h1" variant="headline-6" weight="semibold"  :label="'SMS2FLY'" />
+        </div>
         <div>
           <shared-typography tag="h1" variant="headline-6" weight="semibold" :label="'Log in to your account'" />
           <shared-typography tag="p" variant="body-small" :label="'Welcome! Please enter your details.'"
@@ -83,9 +87,7 @@
 <script setup lang="ts">
 import { ref, reactive } from 'vue';
 import type { FormInstance, FormRules } from 'element-plus';
-import FaceBook from '~/components/icons/FaceBook.vue';
 import Google from '~/components/icons/Google.vue';
-import Line from '~/components/icons/Line.vue';
 import Lock from '~/components/icons/Lock.vue';
 import User from '~/components/icons/User.vue';
 
