@@ -35,19 +35,19 @@
           <shared-typography tag="p" variant="body-small" :label="'Welcome! Please enter your details.'"
             class="text-secondary-500" />
         </div>
-        <ElForm ref="formRef" :model="form" :rules="formRules">
+        <ElForm :ref="useSignin.formRef" :model="useSignin.form" :rules="useSignin.formRules.value">
           <el-form-item prop="email">
-            <SharedInput v-model="form.email" label="Email / Phone number" placeholder="oliverjack@droitlab.com" :prefixIcon="User"/>
+            <SharedInput v-model="useSignin.form.value.email" label="Email / Phone number" placeholder="oliverjack@droitlab.com" :prefixIcon="User"/>
           </el-form-item>
           <el-form-item prop="password">
-            <SharedInput v-model="form.password" type="password" label="Password" placeholder="* * * * * *" :prefixIcon="Lock" showPassword />
+            <SharedInput v-model="useSignin.form.value.password" type="password" label="Password" placeholder="* * * * * *" :prefixIcon="Lock" showPassword />
           </el-form-item>
           <NuxtLink>
             <shared-typography tag="span" variant="body-small" :label="'Forgot Password?'"
               class="text-primary cursor-pointer hover:underline" />
           </NuxtLink>
           <el-form-item class="pt-2">
-            <ElButton type="primary" class="!bg-primary w-full" @click="onSubmit(formRef)">
+            <ElButton type="primary" class="!bg-primary w-full" @click="useSignin.signIn">
               Log in
             </ElButton>
           </el-form-item>
@@ -64,7 +64,7 @@
         </div>
         <div>
           <div class="flex space-x-2">
-            <div v-for="icon in socialIcons" :key="icon.name" class="flex-1">
+            <div v-for="icon in useSignin.socialIcons" :key="icon.name" class="flex-1">
               <ElButton class="w-full !py-4">
                 <component :is="icon" class="w-5 h-5" />
               </ElButton>
@@ -85,41 +85,12 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive } from 'vue';
-import type { FormInstance, FormRules } from 'element-plus';
-import Google from '~/components/icons/Google.vue';
 import Lock from '~/components/icons/Lock.vue';
 import User from '~/components/icons/User.vue';
+import useSigninComposable from '~/composables/auth/use.signin.composable';
 
-interface FormFields {
-  email: string;
-  password: string;
-}
+const useSignin = useSigninComposable()
 
-const socialIcons = [Google];
-const form = reactive<FormFields>({
-  email: '',
-  password: ''
-});
-const formRef = ref<FormInstance>();
-const formRules = reactive<FormRules<FormFields>>({
-  email: [
-    { required: true, min: 1, type: 'email', message: 'Please enter a valid email', trigger: 'blur' }
-  ],
-  password: [
-    { required: true, min: 8, message: 'Password must be at least 8 characters', trigger: 'blur' }
-  ]
-});
-
-const onSubmit = async (formEl: FormInstance | undefined) => {
-  if (!formEl) return;
-  
-  await formEl.validate((valid, fields) => {
-    if (valid) {
-      console.log('submit!', form);
-    }
-  });
-};
 </script>
 
 <style scoped></style>
