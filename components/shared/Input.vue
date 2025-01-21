@@ -1,9 +1,9 @@
 <template>
   <div class="w-full">
     <shared-typography tag="p" variant="body-small" :label="label" />
-    <el-input 
+    <el-input
       v-bind="$attrs"
-      class="rounded-md py-1" 
+      class="rounded-md" 
     />
   </div>
 </template>
@@ -15,8 +15,10 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  label: ''
+  label: '',
 })
+
+const select = defineModel('select', {required: false, type: String})
 
 defineOptions({
   inheritAttrs: false
