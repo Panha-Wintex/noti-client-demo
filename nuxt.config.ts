@@ -43,7 +43,11 @@ export default defineNuxtConfig({
   elementPlus: {
     /** Options */
   },
-  css: ["~/assets/css/main.css"],
+  css: [
+    "~/assets/css/main.css",
+    "~/assets/css/font.css",
+    "~/assets/css/element.css",
+  ],
   postcss: {
     plugins: {
       tailwindcss: {},

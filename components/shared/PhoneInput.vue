@@ -4,13 +4,13 @@
 
     <el-input
       v-bind="$attrs"
-      class="rounded-md" 
+      class="rounded-md el-input" 
     >
       <template #prepend>
-        <el-select v-model="select" style="width: 70px">
+        <el-select v-model="select" class="!w-[70px]">
           <template #label="{ value }">
             <div v-if="value" class="flex gap-2 items-center">
-              <img :src="value.flag" :alt="value.name" class="w-4 h-4 object-cover rounded-full" />
+              <img :src="value.flag" :alt="value.name" class="w-6 h-6 object-cover rounded-full" />
             </div>
           </template>
           <el-option
@@ -26,9 +26,6 @@
           </el-option>
         </el-select>
       </template>
-      <div>
-        hello
-      </div>
     </el-input>
   </div>
 </template>
@@ -60,3 +57,26 @@ defineOptions({
 })
 
 </script>
+
+<style scoped>
+::v-deep .el-input__wrapper {
+  border-bottom-right-radius: 10px !important;
+  border-top-right-radius: 10px !important;
+  border-bottom-left-radius: 0px !important;
+  border-top-left-radius: 0px !important;
+}
+
+::v-deep .el-select__wrapper {
+  border-bottom-right-radius: 0px !important;
+  border-top-right-radius: 0px !important;
+  border-bottom-left-radius: 10px !important;
+  border-top-left-radius: 10px !important;
+}
+ 
+ ::v-deep .el-input-group__prepend {
+  border-bottom-right-radius: 0px !important;
+  border-top-right-radius: 0px !important;
+  border-bottom-left-radius: 10px !important;
+  border-top-left-radius: 10px !important;
+ }
+</style>
