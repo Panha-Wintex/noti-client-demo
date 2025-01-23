@@ -14,7 +14,7 @@
     </NuxtLink>
     <el-form-item class="pt-2">
       <ElButton type="primary" class="!bg-primary w-full" @click="useSignin.signIn">
-        <shared-typography tag="span" weight="semibold" variant="body-small" :label="'Log in'"/>
+        <shared-typography tag="span" variant="body-small" :label="'Log in'"/>
       </ElButton>
     </el-form-item>
   </ElForm>
