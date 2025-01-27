@@ -25,3 +25,10 @@ defineOptions({
 })
 
 </script>
+
+
+<style scoped>
+::v-deep .el-input__icon {
+    width: 1.25em;
+}
+</style>

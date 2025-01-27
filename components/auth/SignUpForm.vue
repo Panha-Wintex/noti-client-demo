@@ -25,7 +25,7 @@
     </NuxtLink>
     <el-form-item class="pt-2">
       <ElButton type="primary" class="!bg-primary w-full" @click="useSignup.signUp">
-        <shared-typography tag="p" variant="body-small" :label="'Register'" />
+        <shared-typography tag="p" variant="body-medium" :label="'Register'" />
       </ElButton>
     </el-form-item>
   </ElForm>

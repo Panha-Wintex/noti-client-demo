@@ -25,7 +25,7 @@
       </div>
     </div>
     <div class="bg-white flex justify-center items-center w-full text-black">
-      <div class=" w-full px-10 md:w-[320px] md:px-0 space-y-7">
+      <div class=" w-full px-10 md:w-[406px] md:px-0 space-y-7">
         <div class=" flex gap-2 items-center md:hidden">
           <IconsSMS2Fly />
           <shared-typography tag="h1" variant="headline-6" weight="semibold" :label="'SMS2FLY'" />
