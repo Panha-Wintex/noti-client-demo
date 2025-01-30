@@ -17,11 +17,15 @@
 <script setup lang="ts">
 import { ElButton } from 'element-plus';
 
+definePageMeta({
+    layout: 'auth'
+})
 const router = useRouter()
 
 const handleReturnClick = () =>{
     router.push('/')
 }
+
 </script>
 
 <style scoped>
