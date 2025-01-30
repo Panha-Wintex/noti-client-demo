@@ -11,7 +11,7 @@
   <div>
     <div class="flex space-x-2">
       <div v-for="icon in useSignin.socialIcons" :key="icon.name" class="flex-1">
-        <ElButton class="w-full !py-4">
+        <ElButton class="w-full !h-[48px]">
           <component :is="icon" class="w-5 h-5" />
         </ElButton>
       </div>

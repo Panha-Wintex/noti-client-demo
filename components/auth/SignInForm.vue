@@ -13,8 +13,8 @@
         class="text-primary cursor-pointer hover:underline" />
     </NuxtLink>
     <el-form-item class="pt-2">
-      <ElButton type="primary" class="!bg-primary w-full" @click="useSignin.signIn">
-        <shared-typography tag="span" variant="body-medium" :label="'Log in'"/>
+      <ElButton type="primary" class="!bg-primary w-full !h-[48px]" @click="useSignin.signIn">
+        <shared-typography class="!py-10"  tag="span" variant="body-medium" :label="'Log in'"/>      
       </ElButton>
     </el-form-item>
   </ElForm>

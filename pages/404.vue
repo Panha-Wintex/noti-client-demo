@@ -1,11 +1,27 @@
 <template>
-    <div>
-        404 not found
+    <div class="flex flex-col justify-center items-center">
+        <img src="/public/images/404.png" alt="404"/>
+        <shared-typography tag="p" variant="body-extra-medium" weight="semibold" :label="`Oops!`"/>
+        <shared-typography tag="p" variant="body-small" :label="`Something went wrong, but we'll get you back on track.`"/>
+
+        <ElButton class="!bg-primary text-white mt-4" @click="handleReturnClick">
+            <div class="flex gap-2 items-center">
+                <IconsReturn class="mb-1"/>
+                <shared-typography class="py-2" tag="p" variant="body-small" :label="'Return to dashboard'" />
+            </div>
+        </ElButton>
     </div>
+        
 </template>
 
 <script setup lang="ts">
+import { ElButton } from 'element-plus';
 
+const router = useRouter()
+
+const handleReturnClick = () =>{
+    router.push('/')
+}
 </script>
 
 <style scoped>
