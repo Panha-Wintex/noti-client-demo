@@ -4,7 +4,7 @@
         <shared-typography tag="p" variant="body-extra-medium" weight="semibold" :label="`Oops!`"/>
         <shared-typography tag="p" variant="body-small" :label="`Something went wrong, but we'll get you back on track.`"/>
 
-        <ElButton class="!bg-primary text-white mt-4" @click="handleReturnClick">
+        <ElButton class="!bg-primary !text-white mt-4" @click="handleReturnClick">
             <div class="flex gap-2 items-center">
                 <IconsReturn class="mb-1"/>
                 <shared-typography class="py-2" tag="p" variant="body-small" :label="'Return to dashboard'" />
@@ -23,7 +23,7 @@ definePageMeta({
 const router = useRouter()
 
 const handleReturnClick = () =>{
-    router.push('/')
+    router.push('/dashboard')
 }
 
 </script>

@@ -38,6 +38,7 @@ export default function (){
   const socialIcons = [Google];
 
   const signIn = async () => {
+    useRouter().push('/dashboard')
     if (!state.formRef) return;
     
     await state.formRef.validate((valid, fields) => {

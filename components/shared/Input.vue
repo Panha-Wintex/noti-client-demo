@@ -29,6 +29,6 @@ defineOptions({
 
 <style scoped>
 ::v-deep .el-input__icon {
-    width: 1.25em;
+    width: 1.25em !important;
 }
 </style>
