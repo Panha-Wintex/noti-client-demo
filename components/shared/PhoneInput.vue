@@ -59,6 +59,11 @@ defineOptions({
 </script>
 
 <style scoped>
+
+::v-deep .el-select__wrapper{
+  min-height: 44px !important;
+}
+
 ::v-deep .el-input__wrapper {
   border-bottom-right-radius: 10px !important;
   border-top-right-radius: 10px !important;

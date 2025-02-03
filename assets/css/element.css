@@ -3,14 +3,6 @@
   border-radius: 10px !important;
 }
 
-.el-select__wrapper{
-  min-height: 44px !important;
-}
-
-.el-input__wrapper{
-  border-radius: 10px !important;
-}
-
 .el-menu-item  {
   border-radius: 4px;
   height: 36px !important;

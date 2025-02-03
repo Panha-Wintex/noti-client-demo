@@ -24,7 +24,7 @@
         class="text-primary cursor-pointer hover:underline" />
     </NuxtLink>
     <el-form-item class="pt-2">
-      <ElButton type="primary" class="!bg-primary w-full !h-[48px]" @click="useSignup.signUp">
+      <ElButton type="primary" class="!bg-primary-300 w-full !h-[48px]" @click="useSignup.signUp">
         <shared-typography tag="p" variant="body-medium" :label="'Register'" />
       </ElButton>
     </el-form-item>

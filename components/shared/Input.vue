@@ -31,4 +31,9 @@ defineOptions({
 ::v-deep .el-input__icon {
     width: 1.25em !important;
 }
+
+::v-deep .el-input__wrapper{
+  border-radius: 10px !important;
+}
+
 </style>

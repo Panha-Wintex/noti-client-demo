@@ -1,13 +1,9 @@
 <template>
   <div>
-    hello
+    Preference Content
   </div>
 </template>
 
 <script setup lang="ts">
 
 </script>
-
-<style scoped>
-
-</style>

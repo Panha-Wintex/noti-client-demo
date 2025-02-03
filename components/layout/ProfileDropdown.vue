@@ -4,8 +4,8 @@
       <SharedTypography tag="p" label="Lucky Flyman" variant="body-medium" class="text-white"/>
       <IconsArrowDown/>
    </div>
-    <template #dropdown>
-      <el-dropdown-menu class="w-[214px] !px-2">
+    <template #dropdown class="">
+      <el-dropdown-menu class="w-[214px]">
         <div>
           <el-dropdown-item >
             <div class="flex gap-4">
@@ -19,16 +19,22 @@
             </div>
           </el-dropdown-item>
           <el-dropdown-item divided>
-            <IconsProfile/>
-            Profile
+            <div class="flex gap-2 items-center">
+              <IconsProfile/>
+              <p>Profile</p>
+            </div>
           </el-dropdown-item>
-          <el-dropdown-item >
-            <IconsShoppingCart class="text-black"/>
-            Subscription
+          <el-dropdown-item>
+            <div class="flex gap-2 items-center">
+              <IconsShoppingCart class="text-black w-[14px] h-[14px] "/>
+              <p>Subscription</p>
+            </div>
           </el-dropdown-item>
           <el-dropdown-item divided>
-            <IconsLogout/>
-            Logout
+            <div class="flex gap-2 items-center" @click="handleLogoutClick">
+              <IconsLogout/>
+              <p>Logout</p>
+            </div>
           </el-dropdown-item>
         </div>
       </el-dropdown-menu>
@@ -37,7 +43,10 @@
 </template>
 
 <script lang="ts" setup>
-import { ArrowDown } from '@element-plus/icons-vue'
+const router = useRouter()
+const handleLogoutClick = () => {
+  router.push('/')
+}
 </script>
 <style scoped>
 .example-showcase .el-dropdown-link {

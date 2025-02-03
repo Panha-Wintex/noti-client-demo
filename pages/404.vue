@@ -1,6 +1,6 @@
 <template>
     <div class="flex flex-col justify-center items-center">
-        <img src="/public/images/404.png" alt="404"/>
+        <img src="/public/images/404.png" alt="404" class="w-[500px] h-[500px]"/>
         <shared-typography tag="p" variant="body-extra-medium" weight="semibold" :label="`Oops!`"/>
         <shared-typography tag="p" variant="body-small" :label="`Something went wrong, but we'll get you back on track.`"/>
 
@@ -23,7 +23,7 @@ definePageMeta({
 const router = useRouter()
 
 const handleReturnClick = () =>{
-    router.push('/dashboard')
+    router.push('/home')
 }
 
 </script>

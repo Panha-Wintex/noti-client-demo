@@ -9,7 +9,7 @@
         <img src="https://flagcdn.com/gb.svg" alt="English" class="w-[28px] h-[28px] object-cover rounded-full">
       </div>
       <div>
-        <IconsShoppingCart/>
+        <IconsShoppingCart class="text-white"/>
       </div>
       <div>
         <IconsSearch/>

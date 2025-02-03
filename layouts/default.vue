@@ -41,7 +41,7 @@
 
       <el-main class="mt-10 ">
         <el-scrollbar>
-          <div class="bg-white">
+          <div class="bg-white rounded-xl border border-1 outline-gray-400 p-4">
             <slot />
           </div>
         </el-scrollbar>
@@ -78,7 +78,7 @@ const menu: Menu[] = [
   {
     name: 'Home',
     icon: Home,
-    route: '/dashboard'
+    route: '/home'
   },
   {
     name: 'Subscriptions',
