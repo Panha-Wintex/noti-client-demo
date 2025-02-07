@@ -1,5 +1,8 @@
 <template>
-  <el-select v-bind="$attrs">
+  <label for="select">
+    {{ label }}
+  </label>
+  <el-select id="select" v-bind="$attrs">
     <el-option 
       v-for="item in items" 
       :key="item.value" 
@@ -12,13 +15,17 @@
 <script setup lang="ts">
 
 interface Props {
+  label: string;
   items: { label: string, value: any }[]
 }
 
 const props = defineProps<Props>()
 
-defineOptions({
-  inheritAttrs: false
-})
-
 </script>
+
+<style scoped>
+
+::v-deep .el-select__wrapper {
+  border-radius: 10px !important;
+}
+</style>

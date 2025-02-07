@@ -8,7 +8,13 @@ export default defineNuxtConfig({
   nitro: {
     preset: "cloudflare-pages",
   },
-  modules: ["@nuxtjs/i18n", "@element-plus/nuxt"],
+  modules: ["@nuxtjs/i18n", "@element-plus/nuxt", "@pinia/nuxt"],
+  runtimeConfig: {
+    public: {
+      api: process.env.NUXT_PUBLIC_API_URL,
+      domain: process.env.DOMAIN
+    },
+  },
   i18n: {
     locales: [
       {

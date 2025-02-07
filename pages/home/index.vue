@@ -25,10 +25,10 @@ import DashboardContent from '~/components/home/DashboardContent.vue';
 import PaymentHistoryContent from '~/components/home/PaymentHistoryContent.vue';
 import PackageDetailContent from '~/components/home/PackageDetailContent.vue';
 import PreferencesContent from '~/components/home/PreferencesContent.vue';
+
 type Tabs = "dashboard" | "payment-history" | "package-detail" | "preferences"
 
 const activeTab = ref<Tabs>('dashboard')
-
 const tabs = [
   { label: 'Dashboard', name: 'dashboard', content: DashboardContent },
   { label: 'Payment History', name: 'payment-history', content: PaymentHistoryContent },
@@ -36,9 +36,15 @@ const tabs = [
   { label: 'Preferences', name: 'preferences', content: PreferencesContent }
 ]
 
+const {locale} = useI18n()
+console.log(locale.value)
+
 const handleClick = (tab: TabsPaneContext, event: Event) => {
   console.log(tab, event)
 }
+
+
+
 
 </script>
 
@@ -58,9 +64,9 @@ const handleClick = (tab: TabsPaneContext, event: Event) => {
 }
 
 ::v-deep .el-tabs--card>.el-tabs__header .el-tabs__nav {
-    border: 1px solid var(--el-border-color-light);
-    border-bottom: none;
-    border-radius: 4px !important;
-    box-sizing: border-box;
+  border: 1px solid var(--el-border-color-light);
+  border-bottom: none;
+  border-radius: 4px !important;
+  box-sizing: border-box;
 }
 </style>

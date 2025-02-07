@@ -37,6 +37,26 @@
 </template>
 
 <script setup lang="ts">
+import { getConfigService } from '~/services/default/get.config.service';
+
+const { data } = await getConfigService()
+const configStore = useConfigStore()
+
+if (data) {
+  Object.assign(configStore.config, data)
+}
+
+onMounted(() => {
+  const localhost = window.location.hostname == "localhost";
+  const domain = `${localhost ? "http://" : "https://"}${
+    window.location.hostname
+  }${localhost ? ":3000" : ""}`;
+
+  const origin = useCookie("origin");
+
+  origin.value = domain;
+});
+
 </script>
 
 <style scoped></style>

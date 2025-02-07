@@ -1,5 +1,6 @@
 import Google from '~/components/icons/Google.vue';
 import type { FormInstance, FormRules } from 'element-plus';
+import useAuthGoogleComposable from './use.auth.google.composable';
 
 interface FormFields {
   email: string;
@@ -11,10 +12,10 @@ interface AuthStates {
   formRef: FormInstance | null,
   form: FormFields,
   formRules: FormRules<FormFields>
-
 }
 
 export default function (){
+  
   const state = reactive<AuthStates>({
     status: "pending",
 
@@ -35,7 +36,13 @@ export default function (){
     }
   });
 
-  const socialIcons = [Google];
+  const useAuthGoogle = useAuthGoogleComposable()
+  const socials = [
+    {
+      icon: Google,
+      handleClick: async() => { await useAuthGoogle.redirectToGoogleSignIn() }
+    }
+  ];
 
   const signIn = async () => {
     useRouter().push('/home')
@@ -50,7 +57,7 @@ export default function (){
 
   return {
     ...toRefs(state),
-    socialIcons,
+    socials,
     signIn,
   };
 }

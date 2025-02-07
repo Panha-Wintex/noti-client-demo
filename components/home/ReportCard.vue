@@ -8,7 +8,7 @@
         <SharedTypography :label="label" tag="p" variant="body-small" class="text-gray-500"/>
       </div>
       <div>
-        <SharedTypography :label="value" tag="h4" weight="semibold" variant="headline-4"/>
+        <SharedTypography :label="String(value)" tag="h4" weight="semibold" variant="headline-4"/>
       </div>
     </div>
   </div>

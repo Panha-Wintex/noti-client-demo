@@ -19,7 +19,6 @@
       </NuxtLink>
     </div>
   </div>
-  
 </template>
 
 
