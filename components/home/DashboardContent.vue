@@ -52,8 +52,6 @@ import Use from '../icons/report/Use.vue';
 const value1 = ref('')
 const { data }  = await getConfigService()
 
-console.log({data})
-
 const items = [
   {
     label: 'item1',

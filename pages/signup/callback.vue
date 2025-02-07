@@ -21,18 +21,9 @@
 </template>
 
 <script setup lang="ts">
-import useGoogleClientComposible from '~/composables/auth/use.google.client.composable';
-
 definePageMeta({ layout: "auth", middleware: ["auth"] });
 
-const route = useRoute();
 const { t } = useI18n();
 useHead({ title: t("sign_un") });
-
-// const useGoogleClient = useGoogleClientComposible(
-//   route.query.client_id as string
-// );
-// await useGoogleClient.getGoogleClient();
-
 
 </script>

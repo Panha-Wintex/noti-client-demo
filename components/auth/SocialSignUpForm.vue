@@ -44,6 +44,5 @@ const useGoogleClient = useGoogleClientComposable(route.query.client_id as strin
 useGoogleSignup.clientId.value = route.query.client_id as string;
 useGoogleSignup.brandKey.value = config.brand_key
 await useGoogleClient.getGoogleClient();
-
 </script>
 
