@@ -1,23 +1,28 @@
 import Google from '~/components/icons/Google.vue';
 import type { FormInstance, FormRules } from 'element-plus';
 import useAuthGoogleComposable from './use.auth.google.composable';
+import { signInService } from '~/services/auth/signin.service';
+import type { ISignInRequestDTO } from '~/types/dto/auth/SignInDto';
+import type { IStatus } from '~/types/common/State';
 
 interface FormFields {
   email: string;
   password: string;
 }
 
-interface AuthStates {
-  status: "pending" | "loading" | "completed",
+interface State extends IStatus {
+  brand_key: string, 
   formRef: FormInstance | null,
   form: FormFields,
   formRules: FormRules<FormFields>
 }
 
 export default function (){
-  
-  const state = reactive<AuthStates>({
+  const { t } = useI18n()
+  const state = reactive<State>({
     status: "pending",
+
+    brand_key: '' as string,
 
     formRef: null,
 
@@ -45,13 +50,35 @@ export default function (){
   ];
 
   const signIn = async () => {
-    useRouter().push('/home')
     if (!state.formRef) return;
     
-    await state.formRef.validate((valid, fields) => {
-      if (valid) {
-        console.log('submit!', state.form);
+    await state.formRef.validate(async(valid, fields) => {
+      if (!valid) {
+        return
       }
+
+      const payload: ISignInRequestDTO = {
+        username: state.form.email,
+        password: state.form.password,
+        brand_key: state.brand_key
+      }
+
+      const { data, status, message } = await signInService({ payload })
+
+      if (status === "success") {
+        const accessToken = useCookie("$auth");
+        accessToken.value = data?.access_token;
+        navigateTo(`/home`, {
+          external: true,
+        });
+      } else if (status === "error")
+        ElNotification({
+          title: t("something_wrong"),
+          message: message,
+          type: "error",
+        });
+  
+      state.status = "completed";
     });
   };
 

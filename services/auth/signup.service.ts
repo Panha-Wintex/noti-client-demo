@@ -1,4 +1,5 @@
-import type { ISignUpRequestDTO, ISignUpResponseDTO } from "~/types/dto/auth/SignupDto";
+
+import type { ISignUpRequestDTO, ISignUpResponseDTO } from "~/types/dto/auth/SignUpDto";
 import type { IRequestService, IResponseService } from "~/types/http/HttpService"
 
 export const signUpService = async(

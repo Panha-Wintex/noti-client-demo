@@ -25,5 +25,8 @@ import Lock from '~/components/icons/Lock.vue';
 import User from '~/components/icons/User.vue';
 import useSigninComposable from '~/composables/auth/use.signin.composable';
 
+const { config } = useConfigStore()
 const useSignin = useSigninComposable()
+
+useSignin.brand_key.value = config.brand_key
 </script>

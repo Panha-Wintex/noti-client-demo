@@ -1,4 +1,3 @@
-import { useConfigStore } from "@/stores/config";
 import type { IRequestService, IResponseService } from "~/types/http/HttpService";
 
 interface IGoogleSigninRequest {

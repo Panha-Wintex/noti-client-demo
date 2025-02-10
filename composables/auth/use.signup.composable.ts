@@ -1,8 +1,9 @@
 import Google from '~/components/icons/Google.vue';
 import type { FormInstance } from 'element-plus';
 import { signUpService } from '~/services/auth/signup.service';
-import type { ISignUpRequestDTO } from '~/types/dto/auth/SignupDto';
+import type { ISignUpRequestDTO } from '~/types/dto/auth/SignUpDto';
 import type { IForm } from '~/types/common/Form';
+import type { IStatus } from '~/types/common/State';
 
 interface FormFields {
   username: string;
@@ -15,8 +16,7 @@ interface FormFields {
   referralCode: string;
 }
 
-interface State {
-  status: "pending" | "loading" | "completed",
+interface State extends IStatus {
   formRef: FormInstance | null,
   form: IForm<FormFields>
 }
@@ -95,12 +95,8 @@ export default function (){
       }
       const { data, message, status } = await signUpService({payload})
 
-      console.log({token: data})
-
       if (status === "success" && data?.accessToken) {
-        const accessToken = useCookie("$auth");
-        accessToken.value = data?.accessToken;
-        navigateTo(`/home`, {
+        navigateTo(`/`, {
           external: true,
         });
       } else if (status === "error")

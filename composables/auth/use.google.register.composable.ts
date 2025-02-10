@@ -1,14 +1,14 @@
 import { ElNotification, type FormInstance } from "element-plus";
 import googleRegisterService from "~/services/auth/google.register.service";
 import type { IForm } from "~/types/common/Form";
+import type { IStatus } from "~/types/common/State";
 
 interface IGoogleSignUpFields {
   phone: string
   type: 'PEOPLE' | 'COMPANY'
 }
 
-interface State {
-  status: "pending" | "loading" | "completed",
+interface State extends IStatus {
   clientId: string
   brandKey: string
   formRef: FormInstance
@@ -58,8 +58,10 @@ export default function () {
       });
 
       if (status === "success") {
-        navigateTo(`/`, {
-           external: true,
+        const accessToken = useCookie("$auth");
+        accessToken.value = data?.accessToken;
+        navigateTo(`/home`, {
+          external: true,
         });
       } else if (status === "error")
         ElNotification({

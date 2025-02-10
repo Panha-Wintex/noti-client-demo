@@ -1,8 +1,14 @@
 import googleSignInService from "~/services/auth/google.signin.service";
+import type { IStatus } from "~/types/common/State";
+
+interface State extends IStatus {
+  clientId: string;
+  brand_key: string;
+}
 
 export default function () {
   
-  const state = reactive({
+  const state = reactive<State>({
     status: "pending" as "pending" | "loading" | "completed",
 
     clientId: "" as string,
