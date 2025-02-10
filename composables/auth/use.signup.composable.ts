@@ -1,5 +1,8 @@
 import Google from '~/components/icons/Google.vue';
-import type { FormInstance, FormRules } from 'element-plus';
+import type { FormInstance } from 'element-plus';
+import { signUpService } from '~/services/auth/signup.service';
+import type { ISignUpRequestDTO } from '~/types/dto/auth/SignupDto';
+import type { IForm } from '~/types/common/Form';
 
 interface FormFields {
   username: string;
@@ -8,72 +11,106 @@ interface FormFields {
   phone: string;
   password: string;
   confirmPassword: string;
+  type: string;
   referralCode: string;
 }
 
-interface AuthStates {
+interface State {
   status: "pending" | "loading" | "completed",
   formRef: FormInstance | null,
-  form: FormFields,
-  formRules: FormRules<FormFields>
+  form: IForm<FormFields>
 }
 
-
-
 export default function (){
-  const state = reactive<AuthStates>({
+  const socialIcons = [Google];
+  const { config } = useConfigStore()
+  const { t } = useI18n()
+
+  const state = reactive<State>({
     status: "pending",
 
     formRef: null,
 
     form: {
-      username: '',
-      email: '',
-      password: '',
-      country: null,
-      phone: '',
-      confirmPassword: '',
-      referralCode: ''
-    },
+      fields: {
+        username: '',
+        email: '',
+        password: '',
+        country: null,
+        phone: '',
+        confirmPassword: '',
+        type: '',
+        referralCode: ''
+      },
 
-    formRules: {
-      username: [
-        { required: true, message: 'Please enter a username', trigger: 'blur' }
-      ],
-      email: [
-        { required: true, type: 'email', message: 'Please enter a valid email', trigger: 'blur' }
-      ],
-      phone: [
-        { required: true, message: 'Please enter a phone number', trigger: 'blur' }
-      ],
-      confirmPassword: [
-        { validator: validateConfirmPassword, trigger: 'blur' }
-      ],
-      password: [
-        { required: true, min: 8, message: 'Password must be at least 8 characters', trigger: 'blur' }
-      ],
-    }
+      rules: {
+        username: [
+          { required: true, message: 'Please enter a username', trigger: 'blur' }
+        ],
+        email: [
+          { required: true, type: 'email', message: 'Please enter a valid email', trigger: 'blur' }
+        ],
+        phone: [
+          { required: true, message: 'Please enter a phone number', trigger: 'blur' }
+        ],
+        confirmPassword: [
+          { validator: validateConfirmPassword, trigger: 'blur' }
+        ],
+        password: [
+          { required: true, min: 8, message: 'Password must be at least 8 characters', trigger: 'blur' }
+        ],
+        type: [
+          { required: true,  message: 'Please select a type', trigger: 'blur' }
+        ]
+      }
+    },
   });
 
   function validateConfirmPassword (rule: any, value: any, callback: any) {
     if (value === '') {
       callback(new Error('Password must be at least 8 characters'))
-    } else if (value !== state.form.password) {
+    } else if (value !== state.form.fields.password) {
       callback(new Error("Password do not match!"))
     } else {
       callback()
     }
   }
 
-  const socialIcons = [Google];
-
   const signUp = async () => {
     if (!state.formRef) return;
     
-    await state.formRef.validate((valid, fields) => {
-      if (valid) {
-        console.log('submit!', state.form);
+    await state.formRef.validate(async(valid, fields) => {
+      if (!valid) {
+        console.log('submit!', state.form.fields);
+        return
       }
+      const payload: ISignUpRequestDTO = {
+        brandKey: config.brand_key,
+        email: state.form.fields.email,
+        password: state.form.fields.password,
+        confirmPassword: state.form.fields.confirmPassword,
+        fullName: state.form.fields.username,
+        phone: state.form.fields.phone,
+        type: state.form.fields.type
+      }
+      const { data, message, status } = await signUpService({payload})
+
+      console.log({token: data})
+
+      if (status === "success" && data?.accessToken) {
+        const accessToken = useCookie("$auth");
+        accessToken.value = data?.accessToken;
+        navigateTo(`/home`, {
+          external: true,
+        });
+      } else if (status === "error")
+        ElNotification({
+          title: t("something_wrong"),
+          message: message,
+          type: "error",
+        });
+  
+      state.status = "completed";
     });
   };
 

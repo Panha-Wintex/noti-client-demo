@@ -5,9 +5,9 @@ export default function () {
   const state = reactive({
     status: "pending" as "pending" | "loading" | "completed",
 
-    form: {
-      clientId: "" as string,
-    },
+    clientId: "" as string,
+
+    brand_key: "" as string
   });
 
   const signIn = async () => {
@@ -15,18 +15,19 @@ export default function () {
 
     const { data, status } = await googleSignInService({
       payload: {
-        ...state.form,
+        client_id: state.clientId,
+        brand_key: state.brand_key
       },
     });
 
     if (status === "success") {
       const accessToken = useCookie("$auth");
-      accessToken.value = data?.accessToken;
+      accessToken.value = data?.access_token;
       await navigateTo(`/home`, {
         external: true,
       });
-    } else if (status === "success" && !data?.accessToken) {
-      await navigateTo(`/signup/callback/?client_uid=${state.form.clientId}`, {
+    } else if (status === "success" && !data?.access_token) {
+      await navigateTo(`/signup/callback/?client_uid=${state.clientId}`, {
         external: true,
       });
     }

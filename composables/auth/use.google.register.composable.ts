@@ -1,8 +1,8 @@
 import { ElNotification, type FormInstance } from "element-plus";
 import googleRegisterService from "~/services/auth/google.register.service";
-import type { Form } from "~/types/common/form-rule";
+import type { IForm } from "~/types/common/Form";
 
-interface IGoolgeSignUpFields {
+interface IGoogleSignUpFields {
   phone: string
   type: 'PEOPLE' | 'COMPANY'
 }
@@ -12,7 +12,7 @@ interface State {
   clientId: string
   brandKey: string
   formRef: FormInstance
-  form: Form<IGoolgeSignUpFields>
+  form: IForm<IGoogleSignUpFields>
 }
 
 export default function () {
@@ -58,9 +58,7 @@ export default function () {
       });
 
       if (status === "success") {
-        const accessToken = useCookie("$auth");
-        accessToken.value = data?.accessToken;
-        navigateTo(`/home`, {
+        navigateTo(`/`, {
            external: true,
         });
       } else if (status === "error")

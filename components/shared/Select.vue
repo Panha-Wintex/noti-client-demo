@@ -15,7 +15,7 @@
 <script setup lang="ts">
 
 interface Props {
-  label: string;
+  label?: string;
   items: { label: string, value: any }[]
 }
 

@@ -43,10 +43,15 @@
 </template>
 
 <script lang="ts" setup>
+
 const router = useRouter()
+const $auth = useCookie('$auth')
+
 const handleLogoutClick = () => {
+  $auth.value = null
   router.push('/')
 }
+
 </script>
 <style scoped>
 .example-showcase .el-dropdown-link {

@@ -1,34 +1,28 @@
 import { useConfigStore } from "@/stores/config";
-import { queryParams } from "~/helpers/endpoint";
+import type { IRequestService, IResponseService } from "~/types/http/HttpService";
 
-interface IRegisterServiceRequest {
-  payload: { 
-    clientId: string 
-  };
+interface IGoogleSigninRequest {
+  client_id: string;
+  brand_key: string;
 }
 
-interface IRegisterServiceResponse {
+interface IGoogleSigninResponse {
   message: string,
   access_token: string | null,
   isSuccess: boolean
 }
 
 async function googleSignInService(
-  request: IRegisterServiceRequest
-) {
+  request: IRequestService<IGoogleSigninRequest>
+): Promise<IResponseService<IGoogleSigninResponse>> {
   const { $axios } = useNuxtApp()
-  const { config } = useConfigStore();
-
-  let endpoint = queryParams("/auth/google/login");
 
   try {
-    const { data } = await $axios.post<IRegisterServiceResponse>("/auth/google/login", {
-      client_id: request.payload.clientId,
-      brand_key: config.brand_key,
-    });
+    const { data } = await $axios.post<IGoogleSigninResponse>("/auth/google/login", {...request.payload});
+
     return {
       status: "success",
-      data: { accessToken: data.access_token },
+      data: data,
     };
   } catch (e: any) {
     return {

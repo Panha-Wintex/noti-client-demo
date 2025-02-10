@@ -9,7 +9,7 @@ export interface IConfig {
   favicon: string;
 }
 
-export interface ConfigDTO {
+export interface IConfigDTO {
   isSuccess: boolean;
   data: IConfig;
 }
