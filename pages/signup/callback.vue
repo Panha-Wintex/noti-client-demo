@@ -6,13 +6,13 @@
   </div>
 
   <AuthSocialSignUpForm/>
-  
+
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: "auth", middleware: ["auth"] });
+definePageMeta({ layout: "auth" });
 
 const { t } = useI18n();
-useHead({ title: t("sign_un") });
+useHead({ title: t("sign_in") });
 
 </script>

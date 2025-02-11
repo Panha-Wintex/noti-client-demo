@@ -7,7 +7,7 @@
 <script setup lang="ts">
 import useGoogleSignInComposable from "~/composables/auth/use.google.signin.composable";
 
-definePageMeta({ layout: "auth", middleware: ["auth"] });
+definePageMeta({ layout: "auth" });
 
 const route = useRoute();
 const { t } = useI18n();
