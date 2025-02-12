@@ -59,28 +59,28 @@ defineOptions({
 </script>
 
 <style scoped>
-::v-deep .el-input__wrapper {
+:deep(.el-input__wrapper) {
   border-bottom-right-radius: 10px !important;
   border-top-right-radius: 10px !important;
   border-bottom-left-radius: 0px !important;
   border-top-left-radius: 0px !important;
 }
 
-::v-deep .el-select__wrapper{
+:deep(.el-select__wrapper) {
   min-height: 44px !important;
 }
 
-::v-deep .el-select__wrapper {
+:deep(.el-select__wrapper) {
   border-bottom-right-radius: 0px !important;
   border-top-right-radius: 0px !important;
   border-bottom-left-radius: 10px !important;
   border-top-left-radius: 10px !important;
 }
  
- ::v-deep .el-input-group__prepend {
+:deep(.el-input-group__prepend) {
   border-bottom-right-radius: 0px !important;
   border-top-right-radius: 0px !important;
   border-bottom-left-radius: 10px !important;
   border-top-left-radius: 10px !important;
- }
+}
 </style>

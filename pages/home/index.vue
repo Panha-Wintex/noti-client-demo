@@ -44,8 +44,6 @@ const handleClick = (tab: TabsPaneContext, event: Event) => {
 }
 
 
-
-
 </script>
 
 <style scoped>
@@ -54,16 +52,16 @@ const handleClick = (tab: TabsPaneContext, event: Event) => {
   color: white;
 }
 
-::v-deep .el-tabs--card > .el-tabs__header .el-tabs__item.is-active {
+:deep(.el-tabs--card > .el-tabs__header .el-tabs__item.is-active) {
   background-color: rgb(var(--primary-300));
   color: white;
 }
 
-::v-deep .el-tabs__item:hover{
+:deep(.el-tabs__item:hover) {
   color: rgb(var(--primary-300));
 }
 
-::v-deep .el-tabs--card>.el-tabs__header .el-tabs__nav {
+:deep(.el-tabs--card > .el-tabs__header .el-tabs__nav) {
   border: 1px solid var(--el-border-color-light);
   border-bottom: none;
   border-radius: 4px !important;

@@ -25,7 +25,8 @@ const props = defineProps<Props>()
 
 <style scoped>
 
-::v-deep .el-select__wrapper {
+:deep(.el-select__wrapper) {
   border-radius: 10px !important;
 }
+
 </style>
