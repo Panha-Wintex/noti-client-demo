@@ -31,14 +31,8 @@
 </template>
 
 <script setup lang="ts">
+import type { Country } from '~/types/common/Country';
 import countries from '../../data/country.json';
-
-interface Country {
-  name: string,
-  flag: string,
-  countryCode: string,
-  phoneCode: string
-}
 
 interface Props {
   label?: string;

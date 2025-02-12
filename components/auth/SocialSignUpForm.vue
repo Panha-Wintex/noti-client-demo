@@ -3,20 +3,21 @@
     :ref="useGoogleSignup.formRef" 
     :model="useGoogleSignup.form.value.fields" 
     :rules="useGoogleSignup.form.value.rules"
-  >
-    <el-form-item prop="member">
+  > 
+    <el-form-item prop="member"> 
       <SharedSelect 
         v-model="useGoogleSignup.form.value.fields.type" 
         label="Member Type" 
         size="large" 
         placeholder="Member type" 
-        :items="MEMBER_TYPE"
+        :items="MEMBER_TYPE" 
       />
     </el-form-item>
     <el-form-item prop="phone">
-      <SharedPhoneInput 
-        v-model="useGoogleSignup.form.value.fields.phone" 
+      <SharedPhoneInput
         label="Phone Number"
+        v-model="useGoogleSignup.form.value.fields.phone"
+        v-model:select="useGoogleSignup.form.value.fields.country!"
       />
     </el-form-item>
 
@@ -31,6 +32,7 @@
 <script setup lang="ts">
 import useGoogleClientComposable from '~/composables/auth/use.google.client.composable';
 import useGoogleSignupComposable from '~/composables/auth/use.google.register.composable';
+import type { Country } from '~/types/common/Country';
 import { MEMBER_TYPE } from '~/utils/constants/memeber-type.constant';
 const route = useRoute()
 const useGoogleSignup = useGoogleSignupComposable()

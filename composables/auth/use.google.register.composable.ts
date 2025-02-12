@@ -1,9 +1,11 @@
 import { ElNotification, type FormInstance } from "element-plus";
 import googleRegisterService from "~/services/auth/google.register.service";
+import type { Country } from "~/types/common/Country";
 import type { IForm } from "~/types/common/Form";
 import type { IStatus } from "~/types/common/State";
 
 interface IGoogleSignUpFields {
+  country: Country | null
   phone: string
   type: 'PEOPLE' | 'COMPANY'
 }
@@ -24,10 +26,10 @@ export default function () {
     formRef: {} as FormInstance,
     form: {
       fields: {
+        country: null,
         phone: '',
         type: 'PEOPLE'
       },
-
       rules: {
         phone: [
           { required: true, message: 'Please enter a phone number', trigger: 'blur' }
@@ -52,6 +54,7 @@ export default function () {
         payload: {
           brandKey: state.brandKey,
           clientId: state.clientId,
+          country_code_uid: state.form.fields.country?.countryCode as string,
           phone: state.form.fields.phone,
           type: state.form.fields.type
         },
@@ -82,6 +85,7 @@ export default function () {
   async function resetForm() {
     state.clientId = ''
     state.form.fields = {
+      country: null,
       phone: "",
       type: "PEOPLE",
     };
