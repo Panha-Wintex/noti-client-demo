@@ -1,4 +1,4 @@
-import type { IConfigDTO } from "~/types/dto/default/ConfigDto";
+import type { IConfigDTO } from "~/types/dto/default/config.dto";
 
 export const getConfigService = async() => {
   const { $axios } = useNuxtApp()

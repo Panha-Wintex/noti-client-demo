@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import type { IConfig } from "~/types/dto/default/ConfigDto";
+import type { IConfig } from "~/types/dto/default/config.dto";
 
 export const useConfigStore = defineStore('config', () => {
   const config = ref<IConfig>({

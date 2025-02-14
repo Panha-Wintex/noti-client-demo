@@ -1,5 +1,5 @@
-import type { IGoogleRegisterRequest, IGoogleRegisterResponse } from "~/types/dto/auth/GoogleDto";
-import type { IRequestService, IResponseService } from "~/types/http/HttpService";
+import type { IGoogleRegisterRequest, IGoogleRegisterResponse } from "~/types/dto/auth/google.dto";
+import type { IRequestService, IResponseService } from "~/types/http/http-service";
 
 async function googleRegisterService(
   request: IRequestService<IGoogleRegisterRequest>

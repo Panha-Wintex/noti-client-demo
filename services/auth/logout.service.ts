@@ -1,4 +1,4 @@
-import type { ILogoutResponseDTO } from "~/types/dto/auth/LogoutDto";
+import type { ILogoutResponseDTO } from "~/types/dto/auth/logout.dto";
 
 export const logoutService = async() => {
   const { $axios } = useNuxtApp()

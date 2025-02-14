@@ -1,4 +1,4 @@
-import type { IRequestService, IResponseService } from "~/types/http/HttpService";
+import type { IRequestService, IResponseService } from "~/types/http/http-service";
 
 interface IGoogleSigninRequest {
   client_id: string;

@@ -1,5 +1,5 @@
-import type { ISignInRequestDTO, ISignInResponseDTO } from "~/types/dto/auth/SignInDto";
-import type { IRequestService, IResponseService } from "~/types/http/HttpService";
+import type { ISignInRequestDTO, ISignInResponseDTO } from "~/types/dto/auth/signin.dto";
+import type { IRequestService, IResponseService } from "~/types/http/http-service";
 
 export const signInService = async(
   request: IRequestService<ISignInRequestDTO>

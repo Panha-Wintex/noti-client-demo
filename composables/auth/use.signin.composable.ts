@@ -2,7 +2,7 @@ import Google from '~/components/icons/Google.vue';
 import type { FormInstance, FormRules } from 'element-plus';
 import useAuthGoogleComposable from './use.auth.google.composable';
 import { signInService } from '~/services/auth/signin.service';
-import type { ISignInRequestDTO } from '~/types/dto/auth/SignInDto';
+import type { ISignInRequestDTO } from '~/types/dto/auth/signin.dto';
 import type { IStatus } from '~/types/common/State';
 
 interface FormFields {

@@ -1,11 +1,11 @@
 import { ElNotification, type FormInstance } from "element-plus";
 import googleRegisterService from "~/services/auth/google.register.service";
-import type { Country } from "~/types/common/Country";
 import type { IForm } from "~/types/common/Form";
 import type { IStatus } from "~/types/common/State";
+import type { CountryDTO } from "~/types/dto/country/country.dto";
 
 interface IGoogleSignUpFields {
-  country: Country | null
+  country: CountryDTO | null
   phone: string
   type: 'PEOPLE' | 'COMPANY'
 }
@@ -54,7 +54,7 @@ export default function () {
         payload: {
           brandKey: state.brandKey,
           clientId: state.clientId,
-          country_code_uid: state.form.fields.country?.countryCode as string,
+          country_code_uid: state.form.fields.country?.uid as string,
           phone: state.form.fields.phone,
           type: state.form.fields.type
         },
