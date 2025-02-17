@@ -1,7 +1,7 @@
 import { ElNotification, type FormInstance } from "element-plus";
 import googleRegisterService from "~/services/auth/google.register.service";
-import type { IForm } from "~/types/common/Form";
-import type { IStatus } from "~/types/common/State";
+import type { IForm } from "~/types/common/form.common";
+import type { IStatus } from "~/types/common/state.common";
 import type { CountryDTO } from "~/types/dto/country/country.dto";
 
 interface IGoogleSignUpFields {
@@ -75,11 +75,6 @@ export default function () {
 
       state.status = "completed";
     });
-
-
-
-
-
   };
 
   async function resetForm() {

@@ -1,14 +1,14 @@
-import type { ISignInRequestDTO, ISignInResponseDTO } from "~/types/dto/auth/signin.dto";
-import type { IRequestService, IResponseService } from "~/types/http/http-service";
+import type { CreateSignInDTO, SignInDTO } from "~/types/dto/auth/signin.dto";
+import type { PayloadOnlyRequest, RequestService, ResponseService } from "~/types/http/service.http";
 
 export const signInService = async(
-  request: IRequestService<ISignInRequestDTO>
-): Promise<IResponseService<ISignInResponseDTO>> => {
+  request: PayloadOnlyRequest<CreateSignInDTO>
+): Promise<ResponseService<SignInDTO>> => {
   const { $axios } = useNuxtApp()
   const endpoint = '/auth/login'
 
   try {
-    const { data } = await $axios.post<ISignInResponseDTO>(endpoint, { ...request.payload });
+    const { data } = await $axios.post<SignInDTO>(endpoint, { ...request.payload });
     return {
       status: "success",
       data: data,

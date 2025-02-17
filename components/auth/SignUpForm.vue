@@ -45,7 +45,7 @@ import Lock from '~/components/icons/Lock.vue';
 import useSignupComposable from '~/composables/auth/use.signup.composable';
 import GiftBox from '../icons/GiftBox.vue';
 import Mail from '../icons/Mail.vue';
-import { MEMBER_TYPE } from '~/utils/constants/memeber-type.constant';
+import { MEMBER_TYPE } from '~/utils/constants/member-type.constant';
 
 const useSignup = useSignupComposable()
 </script>

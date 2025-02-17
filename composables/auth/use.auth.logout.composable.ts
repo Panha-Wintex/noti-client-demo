@@ -1,5 +1,5 @@
 import { logoutService } from '~/services/auth/logout.service';
-import type { IStatus } from '~/types/common/State';
+import type { IStatus } from '~/types/common/state.common';
 
 interface State extends IStatus {}
 

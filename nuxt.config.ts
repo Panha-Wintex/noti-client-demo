@@ -9,7 +9,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       api: process.env.NUXT_PUBLIC_API_URL,
-      domain: process.env.DOMAIN
+      domain: process.env.NUXT_PUBLIC_DOMAIN
     },
   },
   i18n: {

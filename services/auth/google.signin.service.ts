@@ -1,24 +1,14 @@
-import type { IRequestService, IResponseService } from "~/types/http/http-service";
-
-interface IGoogleSigninRequest {
-  client_id: string;
-  brand_key: string;
-}
-
-interface IGoogleSigninResponse {
-  message: string,
-  access_token: string | null,
-  isSuccess: boolean
-}
+import type { CreateGoogleSignIn, GoogleSignInDTO } from "~/types/dto/auth/google.dto";
+import type { PayloadOnlyRequest, ResponseService } from "~/types/http/service.http";
 
 async function googleSignInService(
-  request: IRequestService<IGoogleSigninRequest>
-): Promise<IResponseService<IGoogleSigninResponse>> {
+  request: PayloadOnlyRequest<CreateGoogleSignIn>
+): Promise<ResponseService<GoogleSignInDTO>> {
   const { $axios } = useNuxtApp()
 
   try {
-    const { data } = await $axios.post<IGoogleSigninResponse>("/auth/google/login", {...request.payload});
-
+    const { data } = await $axios.post<GoogleSignInDTO>("/auth/google/login", {...request.payload});
+    
     return {
       status: "success",
       data: data,

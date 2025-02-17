@@ -1,25 +1,11 @@
-import { queryParams } from "~/helpers/endpoint";
-
-interface IGoogleClientServiceRequest {
-  payload: {
-    client: string;
-  };
-}
-
-interface ISignUpServiceResponse {
-  status: string;
-  data?: {
-    email: string;
-    name: string;
-  };
-  message?: string;
-}
+import type { GoogleClientDTO, GoogleClientPath } from "~/types/dto/auth/google.dto";
+import type { RequestService, ResponseService } from "~/types/http/service.http";
 
 async function getGoogleClientService(
-  request: IGoogleClientServiceRequest
-): Promise<ISignUpServiceResponse> {
+  request: RequestService<GoogleClientPath>
+): Promise<ResponseService<GoogleClientDTO>> {
   const { $axios } = useNuxtApp()
-  let endpoint = queryParams(`/auth/google/user/${request.payload.client}`);
+  let endpoint = `/auth/google/user/${request.path?.googleAccessToken}`;
 
   try {
     const { data } = await $axios.get(endpoint);

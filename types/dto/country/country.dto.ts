@@ -6,6 +6,10 @@ export interface CountryDTO {
   created_at: string;
 }
 
+export interface CountryDetailPath {
+  uid: string;
+}
+
 export interface CountryDetailDTO {
   uid: string;
   name: string;

@@ -2,8 +2,8 @@ import Google from '~/components/icons/Google.vue';
 import type { FormInstance, FormRules } from 'element-plus';
 import useAuthGoogleComposable from './use.auth.google.composable';
 import { signInService } from '~/services/auth/signin.service';
-import type { ISignInRequestDTO } from '~/types/dto/auth/signin.dto';
-import type { IStatus } from '~/types/common/State';
+import type { IStatus } from '~/types/common/state.common';
+import type { CreateSignInDTO } from '~/types/dto/auth/signin.dto';
 
 interface FormFields {
   email: string;
@@ -57,7 +57,7 @@ export default function (){
         return
       }
 
-      const payload: ISignInRequestDTO = {
+      const payload: CreateSignInDTO = {
         username: state.form.email,
         password: state.form.password,
         brand_key: state.brand_key

@@ -1,14 +1,14 @@
-import type { IGoogleRegisterRequest, IGoogleRegisterResponse } from "~/types/dto/auth/google.dto";
-import type { IRequestService, IResponseService } from "~/types/http/http-service";
+import type { CreateGoogleRegisterDTO, GoogleRegisterDTO } from "~/types/dto/auth/google.dto";
+import type { PayloadOnlyRequest, ResponseService } from "~/types/http/service.http";
 
 async function googleRegisterService(
-  request: IRequestService<IGoogleRegisterRequest>
-): Promise<IResponseService<IGoogleRegisterResponse>> {
+  request: PayloadOnlyRequest<CreateGoogleRegisterDTO>
+): Promise<ResponseService<GoogleRegisterDTO>> {
   const {$axios} = useNuxtApp()
   const endpoint = "/register/google";
 
   try {
-    const { data } = await $axios.post<IGoogleRegisterResponse>(endpoint, {...request.payload});
+    const { data } = await $axios.post<GoogleRegisterDTO>(endpoint, {...request.payload});
     
     return {
       status: "success",

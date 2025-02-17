@@ -1,5 +1,5 @@
 import googleSignInService from "~/services/auth/google.signin.service";
-import type { IStatus } from "~/types/common/State";
+import type { IStatus } from "~/types/common/state.common";
 
 interface State extends IStatus {
   clientId: string;

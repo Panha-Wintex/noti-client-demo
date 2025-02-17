@@ -1,9 +1,9 @@
 import Google from '~/components/icons/Google.vue';
 import type { FormInstance } from 'element-plus';
 import { signUpService } from '~/services/auth/signup.service';
-import type { ISignUpRequestDTO } from '~/types/dto/auth/signup.dto';
-import type { IForm } from '~/types/common/Form';
-import type { IStatus } from '~/types/common/State';
+import type { IForm } from '~/types/common/form.common';
+import type { IStatus } from '~/types/common/state.common';
+import type { CreateSignUpDTO } from '~/types/dto/auth/signup.dto';
 
 interface FormFields {
   username: string;
@@ -84,7 +84,7 @@ export default function (){
         console.log('submit!', state.form.fields);
         return
       }
-      const payload: ISignUpRequestDTO = {
+      const payload: CreateSignUpDTO = {
         brandKey: config.brand_key,
         email: state.form.fields.email,
         password: state.form.fields.password,

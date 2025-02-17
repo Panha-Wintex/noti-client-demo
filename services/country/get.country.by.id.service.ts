@@ -1,10 +1,12 @@
-import type { CountryDetailDTO } from "~/types/dto/country/country.dto";
+import type { CountryDetailDTO, CountryDetailPath } from "~/types/dto/country/country.dto";
 import type { Result } from "~/types/dto/result.dto";
-import type { IResponseService } from "~/types/http/http-service";
+import type { RequestService, ResponseService } from "~/types/http/service.http";
 
-export const getCountryByIdService = async(uid: string) : Promise<IResponseService<CountryDetailDTO>> => {
+export const getCountryByIdService = async(
+  request: RequestService<CountryDetailPath>
+) : Promise<ResponseService<CountryDetailDTO>> => {
   const { $axios } = useNuxtApp()
-  const endpoint = `/country-code/${uid}`
+  const endpoint = `/country-code/${request.path?.uid}`
   try {
     const { data } = await $axios.get<Result<CountryDetailDTO>>(endpoint)
     return {

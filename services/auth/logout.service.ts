@@ -1,11 +1,11 @@
-import type { ILogoutResponseDTO } from "~/types/dto/auth/logout.dto";
+import type { Result } from "~/types/dto/result.dto";
 
 export const logoutService = async() => {
   const { $axios } = useNuxtApp()
   const endpoint = '/auth/logout'
 
   try {
-    const { data } = await $axios.get<ILogoutResponseDTO>(endpoint);
+    const { data } = await $axios.get<Result>(endpoint);
     return {
       status: "success",
       data: data,

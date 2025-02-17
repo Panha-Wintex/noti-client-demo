@@ -32,13 +32,13 @@
 <script setup lang="ts">
 import useGoogleClientComposable from '~/composables/auth/use.google.client.composable';
 import useGoogleSignupComposable from '~/composables/auth/use.google.register.composable';
-import type { Country } from '~/types/common/Country';
-import { MEMBER_TYPE } from '~/utils/constants/memeber-type.constant';
+import { MEMBER_TYPE } from '~/utils/constants/member-type.constant';
 const route = useRoute()
 const useGoogleSignup = useGoogleSignupComposable()
 const { config } = useConfigStore()
-const useGoogleClient = useGoogleClientComposable(route.query.client_id as string);
+const useGoogleClient = useGoogleClientComposable();
 
+useGoogleClient.googleAccessToken.value = route.query.client_id as string;
 useGoogleSignup.clientId.value = route.query.client_id as string;
 useGoogleSignup.brandKey.value = config.brand_key
 await useGoogleClient.getGoogleClient();

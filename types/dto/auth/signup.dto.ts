@@ -1,4 +1,4 @@
-export interface ISignUpRequestDTO {
+export interface CreateSignUpDTO {
   brandKey: string,
   email: string,
   password: string,
@@ -8,6 +8,6 @@ export interface ISignUpRequestDTO {
   type: string
 }
 
-export interface ISignUpResponseDTO {
+export interface SignUpDTO {
   accessToken: string
 }

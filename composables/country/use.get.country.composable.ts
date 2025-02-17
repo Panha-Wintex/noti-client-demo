@@ -1,6 +1,5 @@
-import { logoutService } from '~/services/auth/logout.service';
 import { getCountryService } from '~/services/country/get.country.service';
-import type { IStatus } from '~/types/common/State';
+import type { IStatus } from '~/types/common/state.common';
 import type { CountryDTO } from '~/types/dto/country/country.dto';
 import type { PaginatedQuery } from '~/types/dto/pagination.dto';
 

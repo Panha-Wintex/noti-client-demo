@@ -1,15 +1,16 @@
 import type { CountryDTO } from "~/types/dto/country/country.dto";
 import type { PaginatedResult } from "~/types/dto/pagination.dto";
-import type { IRequestService, IResponseService } from "~/types/http/http-service";
+import type { RequestService, ResponseService } from "~/types/http/service.http";
 
 export const getCountryService = async(
-  request?: IRequestService
-): Promise<IResponseService<PaginatedResult<CountryDTO>>> => {
+  request?: RequestService
+): Promise<ResponseService<PaginatedResult<CountryDTO>>> => {
   const { $axios } = useNuxtApp()
   const endpoint = '/country-code'
 
   try {
     const { data } = await $axios.get<PaginatedResult<CountryDTO>>(endpoint, { params: request?.query })
+    
     return {
       status: "success",
       data,
