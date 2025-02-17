@@ -21,13 +21,13 @@ export default function (){
     
       if (status === "success") {
         state.countries = data?.items as CountryDTO[]
-      } else if (status === "error")
+      } else if (status === "error") {
         ElNotification({
           title: t("something_wrong"),
           message: message,
           type: "error",
         });
-  
+      }
       state.status = "completed";
   };
 

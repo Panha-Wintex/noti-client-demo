@@ -9,7 +9,7 @@ interface State extends IStatus {
 export default function () {
   
   const state = reactive<State>({
-    status: "pending" as "pending" | "loading" | "completed",
+    status: "pending",
 
     clientId: "" as string,
 

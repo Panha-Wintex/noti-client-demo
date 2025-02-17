@@ -49,7 +49,6 @@ export default function () {
         return
       }
 
-      console.log('submit!', state.form);
       const { data, message, status } = await googleRegisterService({
         payload: {
           brandKey: state.brandKey,
@@ -66,13 +65,13 @@ export default function () {
         navigateTo(`/home`, {
           external: true,
         });
-      } else if (status === "error")
+      } else if (status === "error") {
         ElNotification({
           title: t("something_wrong"),
           message: message,
           type: "error",
         });
-
+      }
       state.status = "completed";
     });
   };

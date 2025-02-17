@@ -71,13 +71,13 @@ export default function (){
         navigateTo(`/home`, {
           external: true,
         });
-      } else if (status === "error")
+      } else if (status === "error") {
         ElNotification({
           title: t("something_wrong"),
           message: message,
           type: "error",
         });
-  
+      }
       state.status = "completed";
     });
   };

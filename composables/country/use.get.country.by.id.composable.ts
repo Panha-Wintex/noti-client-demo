@@ -17,12 +17,13 @@ export default function (){
     const { data, status, message } = await getCountryByIdService({path: {uid: uid}})
       if (status === "success") {
         state.countryDetail = data as CountryDetailDTO
-      } else if (status === "error")
+      } else if (status === "error") {
         ElNotification({
           title: t("something_wrong"),
           message: message,
           type: "error",
         });
+      }
       state.status = "completed";
   };
 
