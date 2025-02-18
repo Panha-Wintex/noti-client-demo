@@ -1,7 +1,7 @@
 import { ElNotification, type FormInstance } from "element-plus";
 import googleRegisterService from "~/services/auth/google.register.service";
 import type { IForm } from "~/types/common/form.common";
-import type { IStatus } from "~/types/common/state.common";
+import type { Status } from "~/types/common/state.common";
 import type { CountryDTO } from "~/types/dto/country/country.dto";
 
 interface IGoogleSignUpFields {
@@ -10,7 +10,7 @@ interface IGoogleSignUpFields {
   type: 'PEOPLE' | 'COMPANY'
 }
 
-interface State extends IStatus {
+interface State extends Status {
   clientId: string
   brandKey: string
   formRef: FormInstance

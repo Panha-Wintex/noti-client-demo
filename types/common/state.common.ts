@@ -1,3 +1,3 @@
-export interface IStatus { 
+export interface Status { 
  status: "pending" | "loading" | "completed";
 }

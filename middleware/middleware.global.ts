@@ -5,9 +5,8 @@ export default defineNuxtRouteMiddleware((to, from) => {
 
   const homeRoute = '/home';
 
-  // Home route
   if (!accessToken.value && !authRoutes.includes(to.path)) {
-    return navigateTo('/');
+    return navigateTo(authRoutes[0]);
   }
 
   if (to.matched.length === 0) {
@@ -18,5 +17,4 @@ export default defineNuxtRouteMiddleware((to, from) => {
   if (accessToken.value && authRoutes.includes(to.path)) {
     return navigateTo(homeRoute);
   }
-
 });

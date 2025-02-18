@@ -19,3 +19,7 @@
   color: black !important;
   background-color: #F2F5F8;
 }
+
+.table-header {
+  background: rgb(var(--secondary-100)) !important;
+}

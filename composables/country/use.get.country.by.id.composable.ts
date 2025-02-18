@@ -1,8 +1,8 @@
 import { getCountryByIdService } from '~/services/country/get.country.by.id.service';
-import type { IStatus } from '~/types/common/state.common';
+import type { Status } from '~/types/common/state.common';
 import type { CountryDetailDTO } from '~/types/dto/country/country.dto';
 
-interface State extends IStatus {
+interface State extends Status {
   countryDetail: CountryDetailDTO
 }
 

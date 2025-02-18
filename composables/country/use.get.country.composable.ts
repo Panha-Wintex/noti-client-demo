@@ -1,9 +1,9 @@
 import { getCountryService } from '~/services/country/get.country.service';
-import type { IStatus } from '~/types/common/state.common';
+import type { Status } from '~/types/common/state.common';
 import type { CountryDTO } from '~/types/dto/country/country.dto';
 import type { PaginatedQuery } from '~/types/dto/pagination.dto';
 
-interface State extends IStatus {
+interface State extends Status {
   query: PaginatedQuery
   countries: CountryDTO[]
 }

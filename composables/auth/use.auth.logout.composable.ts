@@ -1,7 +1,7 @@
 import { logoutService } from '~/services/auth/logout.service';
-import type { IStatus } from '~/types/common/state.common';
+import type { Status } from '~/types/common/state.common';
 
-interface State extends IStatus {}
+interface State extends Status {}
 
 export default function (){
   const { t } = useI18n()

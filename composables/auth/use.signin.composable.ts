@@ -2,7 +2,7 @@ import Google from '~/components/icons/Google.vue';
 import type { FormInstance, FormRules } from 'element-plus';
 import useAuthGoogleComposable from './use.auth.google.composable';
 import { signInService } from '~/services/auth/signin.service';
-import type { IStatus } from '~/types/common/state.common';
+import type { Status } from '~/types/common/state.common';
 import type { CreateSignInDTO } from '~/types/dto/auth/signin.dto';
 
 interface FormFields {
@@ -10,7 +10,7 @@ interface FormFields {
   password: string;
 }
 
-interface State extends IStatus {
+interface State extends Status {
   brand_key: string, 
   formRef: FormInstance | null,
   form: FormFields,
