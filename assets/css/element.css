@@ -31,3 +31,7 @@
 .el-table--enable-row-transition .el-table__body td.el-table__cell {
   height: 72px !important;
 }
+
+.el-switch {
+  --el-switch-on-color: rgb(var(--primary-300)) !important;
+}

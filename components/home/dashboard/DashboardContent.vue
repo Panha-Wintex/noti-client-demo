@@ -8,7 +8,7 @@
         <SharedSelect placeholder="Sender" :items="items" />
       </div>
       <div class="w-full">
-        <el-date-picker v-model="value1" type="date" placeholder="Date" class="!w-full" />
+        <el-date-picker v-model="value1" type="date" placeholder="Date" class="!w-full !h-[44px]" />
       </div>
       <ElButton type="primary" class="!bg-primary-300">
         Today
