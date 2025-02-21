@@ -83,7 +83,7 @@ const menu: Menu[] = [
   {
     name: 'Subscriptions',
     icon: Cart,
-    route: '/subscription'
+    route: '/subscriptions'
   },
   {
     name: 'SMS',
