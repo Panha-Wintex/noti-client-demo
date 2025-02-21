@@ -1,4 +1,4 @@
-export interface IConfig {
+export interface ConfigDTO {
   brand_key: string;
   site_country: string;
   logo: {
@@ -7,9 +7,4 @@ export interface IConfig {
   };
   name: string;
   favicon: string;
-}
-
-export interface ConfigDTO {
-  isSuccess: boolean;
-  data: IConfig;
 }

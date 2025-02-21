@@ -28,11 +28,12 @@ defineOptions({
 
 
 <style scoped>
-::v-deep .el-input__icon {
-    width: 1.25em !important;
+
+:deep(.el-input__icon) {
+  width: 1.25em !important;
 }
 
-::v-deep .el-input__wrapper{
+:deep(.el-input__wrapper) {
   border-radius: 10px !important;
 }
 

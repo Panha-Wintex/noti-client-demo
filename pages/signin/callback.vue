@@ -5,15 +5,17 @@
 </template>
 
 <script setup lang="ts">
-import useSignInComposable from "~/composables/auth/use.google.signin.composable";
+import useGoogleSignInComposable from "~/composables/auth/use.google.signin.composable";
 
-definePageMeta({ layout: "auth", middleware: ["auth"] });
+definePageMeta({ layout: "auth" });
 
 const route = useRoute();
 const { t } = useI18n();
 useHead({ title: t("sign_in") });
+const { config } = useConfigStore()
+const useGoogleSignIn = useGoogleSignInComposable();
 
-const useSignIn = useSignInComposable();
-useSignIn.form.value.clientId = route.query.client_id as string;
-await useSignIn.signIn();
+useGoogleSignIn.clientId.value = route.query.client_id as string;
+useGoogleSignIn.brand_key.value = config.brand_key as string;
+await useGoogleSignIn.signIn();
 </script>

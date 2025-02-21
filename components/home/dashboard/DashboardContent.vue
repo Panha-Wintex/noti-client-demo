@@ -8,7 +8,7 @@
         <SharedSelect placeholder="Sender" :items="items" />
       </div>
       <div class="w-full">
-        <el-date-picker v-model="value1" type="date" placeholder="Date" class="!w-full" />
+        <el-date-picker v-model="value1" type="date" placeholder="Date" class="!w-full !h-[44px]" />
       </div>
       <ElButton type="primary" class="!bg-primary-300">
         Today
@@ -21,7 +21,7 @@
       </div>
 
       <div class="grid grid-cols-4 gap-4">
-        <HomeReportCard v-for="credit in creditReports" :icon="credit.icon" :label="credit.label"
+        <HomeDashboardReportCard v-for="credit in creditReports" :icon="credit.icon" :label="credit.label"
           :value="credit.value" />
       </div>
 
@@ -30,7 +30,7 @@
       </div>
 
       <div class="grid grid-cols-4 gap-4">
-        <HomeReportCard v-for="send in sendReports" :icon="send.icon" :label="send.label" :value="send.value"
+        <HomeDashboardReportCard v-for="send in sendReports" :icon="send.icon" :label="send.label" :value="send.value"
           class="w-full" />
       </div>
     </div>
@@ -40,14 +40,14 @@
 
 <script setup lang="ts">
 import { getConfigService } from '~/services/default/get.config.service';
-import Credit from '../icons/report/Credit.vue';
-import Fail from '../icons/report/Fail.vue';
-import OpenedMail from '../icons/report/OpenedMail.vue';
-import Pending from '../icons/report/Pending.vue';
-import Send from '../icons/report/Send.vue';
-import Sending from '../icons/report/Sending.vue';
-import Success from '../icons/report/Success.vue';
-import Use from '../icons/report/Use.vue';
+import Credit from '../../icons/report/Credit.vue';
+import Fail from '../../icons/report/Fail.vue';
+import OpenedMail from '../../icons/report/OpenedMail.vue';
+import Pending from '../../icons/report/Pending.vue';
+import Send from '../../icons/report/Send.vue';
+import Sending from '../../icons/report/Sending.vue';
+import Success from '../../icons/report/Success.vue';
+import Use from '../../icons/report/Use.vue';
 
 const value1 = ref('')
 const { data }  = await getConfigService()

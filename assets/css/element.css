@@ -19,3 +19,19 @@
   color: black !important;
   background-color: #F2F5F8;
 }
+
+.table-header {
+  background: rgb(var(--secondary-100)) !important;
+}
+
+.el-table--fit .el-table__inner-wrapper:before {
+   width: 0 !important;
+}
+
+.el-table--enable-row-transition .el-table__body td.el-table__cell {
+  height: 72px !important;
+}
+
+.el-switch {
+  --el-switch-on-color: rgb(var(--primary-300)) !important;
+}

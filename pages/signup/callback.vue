@@ -7,23 +7,12 @@
 
   <AuthSocialSignUpForm/>
 
-  <div class="pb-4">
-
-    <div class="flex justify-center pt-3 items-center gap-1">
-      <shared-typography tag="p" variant="body-small" :label="`Don't you have an account ?`"
-        class="text-secondary-500" />
-      <NuxtLink to='/'>
-        <shared-typography tag="p" variant="body-small" :label="'Sign in'"
-          class="text-primary cursor-pointer hover:underline" />
-      </NuxtLink>
-    </div>
-  </div>
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: "auth", middleware: ["auth"] });
+definePageMeta({ layout: "auth" });
 
 const { t } = useI18n();
-useHead({ title: t("sign_un") });
+useHead({ title: t("sign_in") });
 
 </script>

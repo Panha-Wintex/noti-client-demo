@@ -1,18 +1,20 @@
 import { ElNotification, type FormInstance } from "element-plus";
 import googleRegisterService from "~/services/auth/google.register.service";
-import type { Form } from "~/types/common/form-rule";
+import type { IForm } from "~/types/common/form.common";
+import type { Status } from "~/types/common/state.common";
+import type { CountryDTO } from "~/types/dto/country/country.dto";
 
-interface IGoolgeSignUpFields {
+interface IGoogleSignUpFields {
+  country: CountryDTO | null
   phone: string
   type: 'PEOPLE' | 'COMPANY'
 }
 
-interface State {
-  status: "pending" | "loading" | "completed",
+interface State extends Status {
   clientId: string
   brandKey: string
   formRef: FormInstance
-  form: Form<IGoolgeSignUpFields>
+  form: IForm<IGoogleSignUpFields>
 }
 
 export default function () {
@@ -24,10 +26,10 @@ export default function () {
     formRef: {} as FormInstance,
     form: {
       fields: {
+        country: null,
         phone: '',
         type: 'PEOPLE'
       },
-
       rules: {
         phone: [
           { required: true, message: 'Please enter a phone number', trigger: 'blur' }
@@ -47,11 +49,11 @@ export default function () {
         return
       }
 
-      console.log('submit!', state.form);
       const { data, message, status } = await googleRegisterService({
         payload: {
           brandKey: state.brandKey,
           clientId: state.clientId,
+          country_code_uid: state.form.fields.country?.uid as string,
           phone: state.form.fields.phone,
           type: state.form.fields.type
         },
@@ -61,27 +63,23 @@ export default function () {
         const accessToken = useCookie("$auth");
         accessToken.value = data?.accessToken;
         navigateTo(`/home`, {
-           external: true,
+          external: true,
         });
-      } else if (status === "error")
+      } else if (status === "error") {
         ElNotification({
           title: t("something_wrong"),
           message: message,
           type: "error",
         });
-
+      }
       state.status = "completed";
     });
-
-
-
-
-
   };
 
   async function resetForm() {
     state.clientId = ''
     state.form.fields = {
+      country: null,
       phone: "",
       type: "PEOPLE",
     };

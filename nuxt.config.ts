@@ -1,6 +1,3 @@
-import { resolve } from "path";
-// https://nuxt.com/docs/api/configuration/nuxt-config
-
 export default defineNuxtConfig({
   compatibilityDate: "2024-11-01",
   devtools: { enabled: true },
@@ -12,7 +9,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       api: process.env.NUXT_PUBLIC_API_URL,
-      domain: process.env.DOMAIN
+      domain: process.env.NUXT_PUBLIC_DOMAIN
     },
   },
   i18n: {
@@ -35,15 +32,6 @@ export default defineNuxtConfig({
       cookieKey: "lang",
       alwaysRedirect: true,
       fallbackLocale: "en",
-    },
-  },
-  hooks: {
-    "pages:extend"(pages) {
-      pages.push({
-        name: "404",
-        path: "/:catchall(.*)",
-        file: resolve(__dirname, "pages/404.vue"),
-      });
     },
   },
   elementPlus: {

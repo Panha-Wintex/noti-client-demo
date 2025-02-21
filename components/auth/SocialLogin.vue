@@ -20,9 +20,7 @@
 </template>
 
 <script setup lang="ts">
-import useAuthGoogleComposable from '~/composables/auth/use.auth.google.composable';
 import useSigninComposable from '~/composables/auth/use.signin.composable';
 
 const useSignin = useSigninComposable()
-
 </script>

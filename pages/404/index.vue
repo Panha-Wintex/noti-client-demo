@@ -18,8 +18,9 @@
 import { ElButton } from 'element-plus';
 
 definePageMeta({
-    layout: 'auth'
+    layout: false,
 })
+
 const router = useRouter()
 
 const handleReturnClick = () =>{

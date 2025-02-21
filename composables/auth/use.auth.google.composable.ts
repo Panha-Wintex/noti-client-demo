@@ -1,4 +1,3 @@
-
 export default function () {
   const redirectToGoogleSignIn = async () => {
     const runtimeConfig = useRuntimeConfig()
@@ -10,6 +9,7 @@ export default function () {
       { external: true }
     );
   };
+  
   return {
     redirectToGoogleSignIn,
   };

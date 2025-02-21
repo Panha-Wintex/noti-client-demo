@@ -1,0 +1,17 @@
+import type { PaginatedQuery } from "../dto/pagination.dto";
+
+export interface RequestService<PathT = undefined, QueryT = PaginatedQuery, PayloadT = undefined> {
+  payload?: PayloadT
+  query?: QueryT
+  path?: PathT
+}
+
+export type PayloadOnlyRequest<PayloadT> = RequestService<undefined, undefined, PayloadT>;
+
+export type PathAndPayloadOnlyRequest<PathT, PayloadT> = RequestService<PathT, undefined, PayloadT>;
+
+export interface ResponseService<T> {
+  status?: string;
+  message?: string;
+  data?: T
+}

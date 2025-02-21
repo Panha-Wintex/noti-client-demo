@@ -1,18 +1,25 @@
 import getGoogleClientService from "~/services/auth/get.google.client.service";
 
-export default function (client: string) {
-  const state = reactive({
+interface State {
+  item: {
+    email: string;
+    name: string;
+  };
+  googleAccessToken: string;
+}
+
+export default function () {
+  const state = reactive<State>({
     item: {
       email: "",
       name: "",
     },
+    googleAccessToken: ""
   });
 
   const getGoogleClient = async () => {
-    const { data, status } = await getGoogleClientService({
-      payload: {
-        client,
-      },
+    const { data, status } = await getGoogleClientService({ 
+      path: { googleAccessToken: state.googleAccessToken } 
     });
     if (status === "success" && data) state.item = data;
     else if (status === "error") await navigateTo(`/`, { external: true });

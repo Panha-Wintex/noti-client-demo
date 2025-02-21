@@ -10,35 +10,35 @@
         <el-select v-model="select" class="!w-[70px]">
           <template #label="{ value }">
             <div v-if="value" class="flex gap-2 items-center">
-              <img :src="value.flag" :alt="value.name" class="w-6 h-6 object-cover rounded-full" />
+              <img 
+                :src="`https://flagcdn.com/w40/${select?.alpha2.toLocaleLowerCase()}.png`" 
+                :alt="value.name" class="w-6 h-6 object-cover rounded-full" 
+              />
             </div>
           </template>
           <el-option
-            v-for="country in countries"
+            v-for="country in useGetCountry.countries.value"
             :key="country.name"
             :label="country.name"
             :value="country"
           >
             <div class="flex gap-2 items-center">
-              <img :src="country.flag" :alt="country.name" class="w-4 h-4 object-cover rounded-full" />
+              <img :src="`https://flagcdn.com/w40/${country?.alpha2.toLocaleLowerCase()}.png`" :alt="country.alpha2" class="w-4 h-4 object-cover rounded-full" />
               <shared-typography tag="p" variant="body-small" :label="country.name" />
             </div>
           </el-option>
         </el-select>
+      </template>
+      <template #prefix>
+        <shared-typography tag="p" variant="body-small" class="pt-[2px]" :label="select?.dialing_code!" />
       </template>
     </el-input>
   </div>
 </template>
 
 <script setup lang="ts">
-import countries from '../../data/country.json';
-
-interface Country {
-  name: string,
-  flag: string,
-  countryCode: string,
-  phoneCode: string
-}
+import useGetCountryComposable from '~/composables/country/use.get.country.composable';
+import type { CountryDTO } from '~/types/dto/country/country.dto';
 
 interface Props {
   label?: string;
@@ -46,41 +46,45 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   label: '',
-})
+});
 
-const select = defineModel<Country>('select', {required: false})
+const useGetCountry = useGetCountryComposable();
+const select = defineModel<CountryDTO>('select', {
+  required: false
+});
 
-select.value = countries[0]
+useGetCountry.query.value.q = 'cambodia'
+await useGetCountry.getCountries();
+select.value = useGetCountry.countries.value[0] || null;
 
 defineOptions({
-  inheritAttrs: false
-})
-
+  inheritAttrs: false,
+});
 </script>
 
 <style scoped>
-::v-deep .el-input__wrapper {
+:deep(.el-input__wrapper) {
   border-bottom-right-radius: 10px !important;
   border-top-right-radius: 10px !important;
   border-bottom-left-radius: 0px !important;
   border-top-left-radius: 0px !important;
 }
 
-::v-deep .el-select__wrapper{
+:deep(.el-select__wrapper) {
   min-height: 44px !important;
 }
 
-::v-deep .el-select__wrapper {
+:deep(.el-select__wrapper) {
   border-bottom-right-radius: 0px !important;
   border-top-right-radius: 0px !important;
   border-bottom-left-radius: 10px !important;
   border-top-left-radius: 10px !important;
 }
  
- ::v-deep .el-input-group__prepend {
+:deep(.el-input-group__prepend) {
   border-bottom-right-radius: 0px !important;
   border-top-right-radius: 0px !important;
   border-bottom-left-radius: 10px !important;
   border-top-left-radius: 10px !important;
- }
+}
 </style>

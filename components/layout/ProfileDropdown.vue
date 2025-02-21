@@ -31,7 +31,7 @@
             </div>
           </el-dropdown-item>
           <el-dropdown-item divided>
-            <div class="flex gap-2 items-center" @click="handleLogoutClick">
+            <div class="flex gap-2 items-center" @click="useAuthLogout.logout">
               <IconsLogout/>
               <p>Logout</p>
             </div>
@@ -43,10 +43,10 @@
 </template>
 
 <script lang="ts" setup>
-const router = useRouter()
-const handleLogoutClick = () => {
-  router.push('/')
-}
+import useAuthLogoutComposable from '~/composables/auth/use.auth.logout.composable';
+
+const useAuthLogout = useAuthLogoutComposable()
+
 </script>
 <style scoped>
 .example-showcase .el-dropdown-link {
