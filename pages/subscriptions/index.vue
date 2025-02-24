@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4">
+  <div>
    <div class="flex justify-between items-center">
     <div>
     <shared-typography tag="h4" variant="headline-4" weight="medium"  :label="`Package Plan`" />

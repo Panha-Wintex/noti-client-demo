@@ -137,15 +137,15 @@ export const menuRoutes: Route[] = [
   },
 ]
 
-export const otherAccessibleMenuRoutes: Route[] = [
+export const otherAccessibleRoutes: Route[] = [
   {
     name: 'Cart',
-    path: '/subscriptions/cart',
+    path: '/cart',
   }
 ]
 
 export const menuMap = new Map(
-  [...menuRoutes, ...otherAccessibleMenuRoutes]
+  [...menuRoutes, ...otherAccessibleRoutes]
   .flatMap(item => [{ path: item.path, name: item.name }, ...(item.sub || [])])
   .map(({ path, name }) => [path, name])
 );

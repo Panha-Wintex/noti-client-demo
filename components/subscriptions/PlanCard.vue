@@ -1,10 +1,10 @@
 <template>
-  <div class="bg-secondary-150 rounded-xl p-5">
+  <div class="bg-secondary-150 rounded-xl p-5 flex flex-col">
     <SharedTypography
-      tag="h4"
-      variant="headline-4"
+      tag="h6"
+      variant="headline-6"
       weight="medium"
-      :label="plan.name"
+      :label="plan!.name"
     />
 
     <div class="space-x-2">
@@ -12,7 +12,7 @@
       tag="span"
       variant="headline-2"
       weight="semibold"
-      :label="String(plan.options.per_unit_price)"
+      :label="String(plan!.options.per_unit_price)"
     />
 
     <SharedTypography
@@ -23,15 +23,15 @@
     />
     </div>
 
-    <div class="pt-2 pb-8 space-y-3">
+    <div class="pt-2 space-y-3 flex-grow">
       <div class="flex items-start gap-3">
         <div>
           <IconsGreenCheck/>
         </div>
         <SharedTypography
           tag="p"
-          variant="body-extra-medium"
-          :label="`${formatNumberWithCommas(plan.current_price)} riel`"
+          variant="body-medium"
+          :label="`${formatNumberWithCommas(plan!.current_price)} riel`"
         />
       </div>
       <div class="flex items-start gap-3">
@@ -40,8 +40,8 @@
         </div>
         <SharedTypography
           tag="p"
-          variant="body-extra-medium"
-          :label="`Credit Balance ${formatNumberWithCommas(plan.options.sms_max)}`"
+          variant="body-medium"
+          :label="`Credit Balance ${formatNumberWithCommas(plan!.options.sms_max)}`"
         />
       </div>
       <div class="flex items-start gap-3">
@@ -50,14 +50,17 @@
         </div>
         <SharedTypography
           tag="p"
-          variant="body-extra-medium"
-          :label="`Maximum sender ${plan.options.maximum_sender}`"
+          variant="body-medium"
+          :label="`Maximum sender ${plan!.options.maximum_sender}`"
         />
       </div>
     </div>
 
-    <div>
-      <ElButton class="!w-full !h-[52px] !bg-primary-300 !text-white">
+    <div v-if="buyButtonVisible" class="mt-auto pt-6">
+      <ElButton 
+        class="!w-full !h-[52px] !bg-primary-300 !text-white"
+        @click="handleBuyPackageClick"
+      >
         <SharedTypography
           tag="p"
           variant="body-medium"
@@ -76,10 +79,20 @@ import type { PlanDTO } from '~/types/dto/plan/plan.dto';
 
 
 interface Props {
-  plan: PlanDTO
+  plan: PlanDTO | null
+  buyButtonVisible: boolean
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  plan: null,
+  buyButtonVisible: true
+});
+
+const router = useRouter()
+
+const handleBuyPackageClick = () => {
+  router.push(`/cart?plan-uid=${props?.plan?.uid}`)
+}
 
 </script>
 

@@ -10,7 +10,7 @@
                 :index="index.toString()"
                 @click="handleMenuClick(item.path!)"
               >
-              <el-icon v-if="item.icon"><component :is="item.icon" /></el-icon>
+              <el-icon v-if="item.icon"><component class="text-gray-500" :is="item.icon" /></el-icon>
               {{ item.name }}
             </el-menu-item>
             <el-sub-menu v-else :index="index.toString()" class="!transition-all">
@@ -41,7 +41,7 @@
 
       <el-main class="mt-10 ">
         <el-scrollbar>
-          <div class="bg-white rounded-xl border border-1 outline-gray-400 p-4">
+          <div class="bg-white rounded-xl border border-1 outline-gray-400 p-6">
             <slot />
           </div>
         </el-scrollbar>
