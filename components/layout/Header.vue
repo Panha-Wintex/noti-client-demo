@@ -1,7 +1,7 @@
 <template>
   <div class="bg-primary h-[80px] flex justify-between items-center mt-5 rounded-xl text-white px-6">
     <div>
-      <SharedTypography tag="h1" label="Home" variant="headline-1" weight="semibold" />
+      <SharedTypography tag="h1" :label="title" variant="headline-1" weight="semibold" />
     </div>
 
     <div class="flex gap-6 items-center">
@@ -29,5 +29,6 @@
 
 <script setup lang="ts">
 
-
+const pageStore = usePageStore()
+const { title } = storeToRefs(pageStore)
 </script>
