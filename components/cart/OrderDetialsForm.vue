@@ -30,22 +30,22 @@
       <div class="border-b-[1px] pb-4">
         <SharedTypography tag="p" variant="body-medium" weight="medium" label="Information" class="py-4"/>
         <div class="grid grid-cols-2 gap-5">
-          <SharedInput label="First name"/>
-          <SharedInput label="Last name"/>
+          <SharedInput label="First name" placeholder="your first name"/>
+          <SharedInput label="Last name" placeholder="your last name"/>
           <SharedInput label="ID Card No"/>
-          <SharedInput label="E-mail"/>
-          <SharedPhoneInput label="Phone Number (Mobile Phone)"/>
-          <SharedInput label="Phone Number (Home/Office)"/>
+          <SharedInput label="E-mail" placeholder="sample@email.com"/>
+          <SharedPhoneInput label="Phone Number (Mobile Phone)" placeholder="XXX XXX XXXX"/>
+          <SharedInput label="Phone Number (Home/Office)" placeholder="XXX XXX XXXX"/>
         </div>
       </div>
       <div class="border-b-[1px] pb-4">
         <SharedTypography tag="p" variant="body-medium" weight="medium" label="Address" class="py-4"/>
         <div class="grid grid-cols-2 gap-5">
           <div class="col-span-2">
-            <SharedInput label="Address" class="col-span-2"/>
+            <SharedInput label="Address" class="col-span-2" placeholder="Address"/>
           </div>
           <div class="col-span-2">
-            <SharedInput label="Address (continue)" class="col-span-2"/>
+            <SharedInput label="Address (continue)" class="col-span-2" placeholder="Address"/>
           </div>
           <SharedSelect :items="items" label="Province" placeholder="Select Sender"/>
           <SharedSelect :items="items" label="District" placeholder="Select Sender"/>
