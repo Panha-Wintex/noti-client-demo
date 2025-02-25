@@ -4,7 +4,7 @@
       <SharedSms2fly class="bg-white text-black pl-[31px] py-4 sticky top-0 z-50"/>
       <el-scrollbar class="bg-white">
         <el-menu>
-          <template v-for="(item, index) in menuRoutes" :key="index">
+          <template v-for="(item, index) in MENU_ROUTES" :key="index">
               <el-menu-item 
                 v-if="!item.sub" 
                 :index="index.toString()"
@@ -52,7 +52,7 @@
 
 <script lang="ts" setup>
 import { findMenuTitleByRoutePath } from '~/helpers/menu';
-import { menuRoutes } from '~/utils/constants/menu-route';
+import { MENU_ROUTES } from '~/utils/constants/menu-route';
 
 const pageStore = usePageStore();
 const { title } = storeToRefs(pageStore)

@@ -1,3 +1,3 @@
-import { menuMap } from "~/utils/constants/menu-route";
+import { ROUTES_MAP } from "~/utils/constants/menu-route";
 
-export const findMenuTitleByRoutePath = (routePath: string) => menuMap.get(routePath) || '';
+export const findMenuTitleByRoutePath = (routePath: string) => ROUTES_MAP.get(routePath) || '';

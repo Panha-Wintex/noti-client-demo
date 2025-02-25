@@ -11,7 +11,7 @@ import Money from '~/components/icons/Money.vue';
 import Bookmark from '~/components/icons/Bookmark.vue';
 import type { Route } from '~/types/common/route.common';
 
-export const menuRoutes: Route[] = [
+export const MENU_ROUTES: Route[] = [
   {
     name: 'Home',
     icon: Home,
@@ -137,15 +137,15 @@ export const menuRoutes: Route[] = [
   },
 ]
 
-export const otherAccessibleRoutes: Route[] = [
+export const OTHER_ACCESSIBLE_ROUTES: Route[] = [
   {
     name: 'Cart',
     path: '/cart',
   }
 ]
 
-export const menuMap = new Map(
-  [...menuRoutes, ...otherAccessibleRoutes]
+export const ROUTES_MAP = new Map(
+  [...MENU_ROUTES, ...OTHER_ACCESSIBLE_ROUTES]
   .flatMap(item => [{ path: item.path, name: item.name }, ...(item.sub || [])])
   .map(({ path, name }) => [path, name])
 );
