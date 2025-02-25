@@ -1,7 +1,5 @@
 <template>
-  <div>
-    order list
-  </div>
+  <OrderContent/>
 </template>
 
 <script setup lang="ts">
