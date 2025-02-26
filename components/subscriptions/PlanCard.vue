@@ -80,7 +80,7 @@ import type { PlanDTO } from '~/types/dto/plan/plan.dto';
 
 interface Props {
   plan: PlanDTO | null
-  buyButtonVisible: boolean
+  buyButtonVisible?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {

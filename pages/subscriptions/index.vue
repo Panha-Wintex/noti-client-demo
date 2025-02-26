@@ -16,7 +16,7 @@
    </div>
 
    <div class="grid grid-cols-4 gap-4 py-3">
-    <SubscriptionsPlanCard 
+    <SubscriptionsPlanCard
       v-for="plan in plans" 
       :key="plan.uid"
       :plan="plan"
@@ -28,7 +28,6 @@
 
 <script setup lang="ts">
 import usePlanComposable from '~/composables/plan/use.plan.composable';
-
 
 const { plans, getPlans } = usePlanComposable()
 await getPlans()

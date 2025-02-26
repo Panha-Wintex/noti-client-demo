@@ -15,7 +15,7 @@
             </el-menu-item>
             <el-sub-menu v-else :index="index.toString()" class="!transition-all">
               <template #title>
-                <el-icon v-if="item.icon"><component :is="item.icon" /></el-icon>
+                <el-icon v-if="item.icon"><component class="text-gray-500" :is="item.icon" /></el-icon>
                 {{ item.name }}
               </template>
               <el-menu-item 
@@ -41,8 +41,11 @@
 
       <el-main class="mt-10 ">
         <el-scrollbar>
-          <div class="bg-white rounded-xl border border-1 outline-gray-400 p-6">
-            <slot />
+          <div class="flex gap-4">
+            <div class="flex-grow bg-white rounded-xl border border-1 outline-gray-400 p-6">
+              <slot />
+            </div>
+            <div id="right-side-content" ref="rightSideContent"/>
           </div>
         </el-scrollbar>
       </el-main>
@@ -51,17 +54,48 @@
 </template>
 
 <script lang="ts" setup>
+import { useMutationObserver, useElementSize } from '@vueuse/core';
 import { findMenuTitleByRoutePath } from '~/helpers/menu';
 import { MENU_ROUTES } from '~/utils/constants/menu-route';
+import { onMounted, ref, watch, nextTick } from 'vue';
 
 const pageStore = usePageStore();
-const { title } = storeToRefs(pageStore)
-const router = useRouter()
+const { title } = storeToRefs(pageStore);
+const router = useRouter();
 const route = useRoute();
 
-const handleMenuClick = (route: string) => router.push(route)
+const handleMenuClick = (route: string) => router.push(route);
 
-watch(() => route.path, (newPath) => {
-  title.value = findMenuTitleByRoutePath(newPath); 
-}, {immediate: true});
+watch(
+  () => route.path,
+  (newPath) => {
+    title.value = findMenuTitleByRoutePath(newPath);
+  },
+  { immediate: true }
+);
+
+const rightSideContent = ref<HTMLElement | null>(null);
+
+// Function to update the width dynamically
+const updateWidth = () => {
+  nextTick(() => {
+    if (rightSideContent.value) {
+      const hasChildren = rightSideContent.value.children.length > 0;
+      rightSideContent.value.style.width = hasChildren ? '352px' : '0px';
+    }
+  });
+};
+
+// Observe mutations in the rightSideContent
+useMutationObserver(
+  rightSideContent,
+  () => updateWidth(),
+  { childList: true, subtree: true }
+);
+
+// Ensure width is set correctly after mount
+onMounted(() => {
+  updateWidth();
+});
 </script>
+

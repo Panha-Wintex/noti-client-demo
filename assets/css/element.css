@@ -35,3 +35,7 @@
 .el-switch {
   --el-switch-on-color: rgb(var(--primary-300)) !important;
 }
+
+.el-textarea__inner {
+  border-radius: 10px !important;
+}
