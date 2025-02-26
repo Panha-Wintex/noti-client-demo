@@ -71,7 +71,7 @@
       <template #default="scope">
         <div class="flex items-center gap-2">
           <div>
-            <component :is="findPaymentChannelIcon(scope.row.paymentChannel)"/>
+            <component :is="getPaymentInfo(scope.row.paymentChannel).icon"/>
           </div>
           <shared-typography
             tag="p"
@@ -169,12 +169,7 @@
 
 <script setup lang="ts">
 import usePaymentHistoryComposable from '~/composables/home/use.payment.history.composable';
-import CreditCardTag from '../icons/order/CreditCardTag.vue';
-import PaypalTag from '../icons/order/PaypalTag.vue';
-import CashTag from '../icons/order/CashTag.vue';
-import KasikornBankTag from '../icons/order/KasikornBankTag.vue';
-import TrueMoneyTag from '../icons/order/TrueMoneyTag.vue';
-
+import { getPaymentInfo } from '~/helpers/payment';
 const { selectedRow, currentPage } = usePaymentHistoryComposable();
 
 const pageRows = [
@@ -189,22 +184,6 @@ selectedRow.value = pageRows[0];
 const handleStatusChange = (value: string | number | boolean, uid: string) => {
   console.log(`Status ${uid} changed to ${value}`);
 };
-
-const paymentChannelIcon = {
-  'Credit Card' : ''
-}
-
-const paymentChannelIconMap = new Map([
-  ["Credit Card", CreditCardTag],
-  ["Paypal", PaypalTag],
-  ["Cash", CashTag],
-  ["Kasikorn Bank", KasikornBankTag],
-  ["True Money", TrueMoneyTag]
-]);
-
-const findPaymentChannelIcon = (paymentMethod: string) => {
-  return paymentChannelIconMap.get(paymentMethod)
-}
 
 const tableData = [
   {
