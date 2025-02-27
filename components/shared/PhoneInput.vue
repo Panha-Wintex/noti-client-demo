@@ -71,7 +71,7 @@ defineOptions({
 }
 
 :deep(.el-select__wrapper) {
-  min-height: 44px !important;
+  min-height: 46px !important;
 }
 
 :deep(.el-select__wrapper) {

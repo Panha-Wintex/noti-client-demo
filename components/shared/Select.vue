@@ -25,6 +25,6 @@ defineOptions({
 <style scoped>
 :deep(.el-select__wrapper) {
   border-radius: 10px !important;
-  height: 44px !important;
+  height: 46px !important;
 }
 </style>
