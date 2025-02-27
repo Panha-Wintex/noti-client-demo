@@ -4,11 +4,12 @@ import { signUpService } from '~/services/auth/signup.service';
 import type { IForm } from '~/types/common/form.common';
 import type { Status } from '~/types/common/state.common';
 import type { CreateSignUpDTO } from '~/types/dto/auth/signup.dto';
+import type { CountryDTO } from '~/types/dto/country/country.dto';
 
 interface FormFields {
   username: string;
   email: string;
-  country: any;
+  country: CountryDTO;
   phone: string;
   password: string;
   confirmPassword: string;
@@ -36,7 +37,7 @@ export default function (){
         username: '',
         email: '',
         password: '',
-        country: null,
+        country: {} as CountryDTO,
         phone: '',
         confirmPassword: '',
         type: '',
@@ -89,6 +90,7 @@ export default function (){
         email: state.form.fields.email,
         password: state.form.fields.password,
         confirmPassword: state.form.fields.confirmPassword,
+        country_code_uid: state.form.fields.country.uid,
         fullName: state.form.fields.username,
         phone: state.form.fields.phone,
         type: state.form.fields.type
