@@ -153,6 +153,7 @@ const countedInputReceiverChar = computed(() => {
 const countedMessageChar = computed(() => {
   return messageInput.value.length
 })
+
 </script>
 
 <style scoped>
