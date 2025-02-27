@@ -4,7 +4,7 @@
  * want to format with commas.
  * @returns the input number as a string with commas added for thousands separators.
  */
-export const comma = (
+export const decimal = (
     number: string | number | undefined,
     digits: number = 0
   ): string => {
@@ -57,3 +57,7 @@ export const comma = (
     return num.toFixed(2);
   };
   
+  export const formatNumberWithCommas = (number: string | number) => {
+    const num = Number(number)
+    return new Intl.NumberFormat("en-US").format(num);
+  }

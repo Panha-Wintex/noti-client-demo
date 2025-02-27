@@ -20,10 +20,6 @@ const props = withDefaults(defineProps<Props>(), {
 
 const select = defineModel('select', {required: false, type: String})
 
-defineOptions({
-  inheritAttrs: false
-})
-
 </script>
 
 
