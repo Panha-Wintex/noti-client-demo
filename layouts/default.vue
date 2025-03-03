@@ -36,9 +36,7 @@
 
           </template>
         </el-menu>
-      </el-scrollbar>
     </el-aside>
-
     <el-container>
       
       <div 
@@ -62,29 +60,23 @@
         </el-scrollbar>
       </el-main>
     </el-container>
+
   </el-container>
 </template>
 
 <script lang="ts" setup>
-import { useMutationObserver, useElementSize } from '@vueuse/core';
+import { useMutationObserver, useWindowSize } from '@vueuse/core';
 import { findMenuTitleByRoutePath } from '~/helpers/menu';
 import { MENU_ROUTES } from '~/utils/constants/menu-route';
 import { onMounted, ref, watch, nextTick } from 'vue';
 
-const pageStore = usePageStore();
-const { title } = storeToRefs(pageStore);
 const router = useRouter();
 const route = useRoute();
-
-const handleMenuClick = (route: string) => router.push(route);
-
-watch(
-  () => route.path,
-  (newPath) => {
-    title.value = findMenuTitleByRoutePath(newPath);
-  },
-  { immediate: true }
-);
+const pageStore = usePageStore();
+const sidebarStore = useSidebarStore()
+const { title } = storeToRefs(pageStore);
+const { isOpen } = storeToRefs(sidebarStore)
+const { width } = useWindowSize()
 
 const rightSideContent = ref<HTMLElement | null>(null);
 const hasChildren = ref<boolean>(false);

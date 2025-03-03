@@ -3,7 +3,7 @@
     <shared-typography tag="p" variant="body-small" :label="label" />
     <el-input
       v-bind="$attrs"
-      class="!rounded-lg !h-[44px]" 
+      class="!rounded-lg !h-[46px]" 
     />
   </div>
 </template>
