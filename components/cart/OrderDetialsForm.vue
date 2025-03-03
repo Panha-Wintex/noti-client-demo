@@ -1,11 +1,11 @@
 <template>
-  <div class="border-l-[1px] ml-6 pl-6 h-full">
-    <div class="flex justify-between">
+  <div class="border-t-[1px] mt-6 pt-6 md:border-t-0 md:border-l-[1px] md:ml-6 md:pl-6 h-full">
+    <div class="flex flex-col md:flex-row justify-between md:gap-0 gap-3 ">
       <div>
         <SharedTypography tag="p" variant="body-medium" weight="medium" label="Order Details"/>
         <SharedTypography tag="p" variant="body-small" label="Manage your personal information"/>
       </div>
-      <div class="flex items-end justify-center gap-6">
+      <div class="flex justify-start items-end md:justify-center md:gap-6 gap-3">
         <ElButton type="primary" class="!h-[40px] !bg-primary-300">
           <div class="flex gap-1 items-center">
             <IconsDocument/>
@@ -29,7 +29,7 @@
     <form>
       <div class="border-b-[1px] pb-4">
         <SharedTypography tag="p" variant="body-medium" weight="medium" label="Information" class="py-4"/>
-        <div class="grid grid-cols-2 gap-5">
+        <div class="grid md:grid-cols-2 gap-5">
           <SharedInput label="First name" placeholder="your first name"/>
           <SharedInput label="Last name" placeholder="your last name"/>
           <SharedInput label="ID Card No"/>
@@ -40,12 +40,12 @@
       </div>
       <div class="border-b-[1px] pb-4">
         <SharedTypography tag="p" variant="body-medium" weight="medium" label="Address" class="py-4"/>
-        <div class="grid grid-cols-2 gap-5">
-          <div class="col-span-2">
-            <SharedInput label="Address" class="col-span-2" placeholder="Address"/>
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="md:col-span-2">
+            <SharedInput label="Address" placeholder="Address"/>
           </div>
-          <div class="col-span-2">
-            <SharedInput label="Address (continue)" class="col-span-2" placeholder="Address"/>
+          <div class="md:col-span-2">
+            <SharedInput label="Address (continue)" placeholder="Address"/>
           </div>
           <SharedSelect :items="items" label="Province" placeholder="Select Sender"/>
           <SharedSelect :items="items" label="District" placeholder="Select Sender"/>

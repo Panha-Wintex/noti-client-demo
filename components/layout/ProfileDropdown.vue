@@ -1,6 +1,6 @@
 <template>
   <el-dropdown class="p-3">
-   <div class="flex gap-6 items-center !outline-none !border-none">
+   <div class="hidden md:flex gap-6 items-center !outline-none !border-none">
       <SharedTypography tag="p" label="Lucky Flyman" variant="body-medium" class="text-white"/>
       <IconsArrowDown/>
    </div>

@@ -58,13 +58,13 @@
         />
       </template>
     </el-table-column>
-    <el-table-column>
+    <el-table-column min-width="150px">
       <template #header>
         <shared-typography
           tag="span"
           variant="body-extra-small"
           weight="medium"
-          class="text-secondary-800 dark:text-secondary-600"
+          class="text-secondary-800 text-nowrap"
           :label="'Payment Channel'"
         />
       </template>
@@ -101,7 +101,7 @@
         />
       </template>
     </el-table-column>
-    <el-table-column min-width="60">
+    <el-table-column min-width="120px">
       <template #header>
         <shared-typography
           tag="span"
@@ -128,7 +128,7 @@
         </div>
       </template>
     </el-table-column>
-    <el-table-column min-width="80px">
+    <el-table-column min-width="140px">
       <template #header>
         <div class="flex items-center">
           <shared-typography
@@ -155,7 +155,7 @@
       </div>
     </template>
   </el-table>
-  <div v-show="tableData.length > 0" class="flex justify-between items-center pt-4">
+  <div v-show="tableData.length > 0" class="flex flex-col justify-center md:flex-row md:justify-between items-center pt-4">
     <div>
       <SharedSelect 
         v-model="selectedRow"   

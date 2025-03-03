@@ -33,6 +33,7 @@
         </div>
         <ElInput
           type="textarea"
+          :rows="5"
           v-model="messageInput"
           :maxlength="maximumMessage"
           placeholder="Enter a message..."
