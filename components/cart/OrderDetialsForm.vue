@@ -1,5 +1,5 @@
 <template>
-  <div class="border-t-[1px] mt-6 pt-6 md:border-t-0 md:border-l-[1px] md:ml-6 md:pl-6 h-full">
+  <div class="border-t-[1px] mt-6 pt-6 md:mt-0 md:pt-0 md:border-t-0 md:border-l-[1px] md:ml-6 md:pl-6 h-full">
     <div class="flex flex-col md:flex-row justify-between md:gap-0 gap-3 ">
       <div>
         <SharedTypography tag="p" variant="body-medium" weight="medium" label="Order Details"/>
