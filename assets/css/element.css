@@ -43,3 +43,8 @@
 .el-upload-dragger {
   background-color: rgb(var(--secondary-150)) !important;
 }
+
+.el-table .cell {
+  display: flex;
+  align-items: center;
+}

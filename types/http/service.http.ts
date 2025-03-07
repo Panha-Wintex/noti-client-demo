@@ -1,6 +1,7 @@
 import type { PaginatedQuery } from "../dto/pagination.dto";
+import type { DefaultRequestPath } from "../dto/path.dto";
 
-export interface RequestService<PathT = undefined, QueryT = PaginatedQuery, PayloadT = undefined> {
+export interface RequestService<PathT = DefaultRequestPath, QueryT = PaginatedQuery, PayloadT = undefined> {
   payload?: PayloadT
   query?: QueryT
   path?: PathT
@@ -14,4 +15,5 @@ export interface ResponseService<T> {
   status?: string;
   message?: string;
   data?: T
+  isSuccess?: boolean;
 }

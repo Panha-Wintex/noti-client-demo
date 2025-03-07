@@ -51,11 +51,11 @@
 
       <el-main class="mt-10 ">
         <el-scrollbar>
-          <div class="flex flex-col md:flex-row md:gap-4">
-            <div class="flex-grow bg-white rounded-xl border border-1 outline-gray-400 p-6">
+          <div class="flex flex-col md:flex-row">
+            <div class="w-full bg-white rounded-xl border border-1 outline-gray-400 p-6">
               <slot />
             </div>
-            <div id="right-side-content" ref="rightSideContent" :class="` ${hasChildren ? 'w-full pt-4 md:w-[352px] md:pt-0' : 'w-0'} `"/>
+            <div id="right-side-content" ref="rightSideContent" :class="` ${hasChildren ? 'w-full pt-4 md:w-[500px] md:pt-0 md:pl-4' : 'w-0'} `"/>
           </div>
         </el-scrollbar>
       </el-main>
@@ -67,7 +67,7 @@
 <script lang="ts" setup>
 import { useMutationObserver, useWindowSize } from '@vueuse/core';
 import { findMenuTitleByRoutePath } from '~/helpers/menu';
-import { MENU_ROUTES } from '~/utils/constants/menu-route';
+import { MENU_ROUTES } from '~/utils/constants/menu-route.constant';
 import { onMounted, ref, watch, nextTick } from 'vue';
 
 const router = useRouter();
