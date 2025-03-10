@@ -21,38 +21,39 @@ interface State extends Status {
   sender: SenderDTO
 }
 
+const state = reactive<State>({
+  status: "pending",
+
+  formRef: null,
+
+  form: {
+    sender: '',
+    company: '',
+    category: 'MKT',
+    document: [],
+    companyLink: null,
+    example: null,
+  },
+
+  sender: {} as SenderDTO,
+
+  formRules: {
+    sender: [
+      { required: true, min: 1, message: 'Sender is required', trigger: 'blur' }
+    ],
+    company: [
+      { required: true, min: 1, message: 'Company name is required', trigger: 'blur' }
+    ],
+    category: [
+      { required: true, min: 1, message: 'Category is required', trigger: 'blur' }
+    ],
+  }
+});
+
 export default function (){
   const { t } = useI18n()
   const useGetSending = useGetSendingComposable()
   const { isModalOpen } = storeToRefs(useModalStore())
-  const state = reactive<State>({
-    status: "pending",
-
-    formRef: null,
-
-    form: {
-      sender: '',
-      company: '',
-      category: 'MKT',
-      document: [],
-      companyLink: null,
-      example: null,
-    },
-
-    sender: {} as SenderDTO,
-
-    formRules: {
-      sender: [
-        { required: true, min: 1, message: 'Sender is required', trigger: 'blur' }
-      ],
-      company: [
-        { required: true, min: 1, message: 'Company name is required', trigger: 'blur' }
-      ],
-      category: [
-        { required: true, min: 1, message: 'Category is required', trigger: 'blur' }
-      ],
-    }
-  });
 
   const createSender = async () => {
     if (!state.formRef) return;
@@ -98,8 +99,18 @@ export default function (){
     });
   };
 
+  const reset = () => {
+    state.form.sender = ''
+    state.form.company = ''
+    state.form.category = 'MKT'
+    state.form.document = []
+    state.form.companyLink = null
+    state.form.example = null
+  }
+
   return {
     ...toRefs(state),
+    reset,
     createSender
   };
 }

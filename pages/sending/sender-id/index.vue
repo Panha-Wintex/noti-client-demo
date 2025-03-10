@@ -25,8 +25,8 @@
 
 <script setup lang="ts">
 import Search from '~/components/icons/Search.vue';
+import Template from '~/components/icons/Template.vue';
 import SendingModalBody from '~/components/sending/SendingModalBody.vue';
-import SendingModalHeader from '~/components/sending/SendingModalHeader.vue';
 import useGetSendingComposable from '~/composables/sending/use.get.sending.composable';
 
 const search = ref()
@@ -39,7 +39,9 @@ const {
 } = storeToRefs(modalStore)
 
 const handleAddClick = () => {
-  header.value = SendingModalHeader
+  header.value.icon = Template
+  header.value.title = 'Add New Sender'
+  header.value.color = 'success'
   body.value = SendingModalBody
   isModalOpen.value = true
 }

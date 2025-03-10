@@ -42,7 +42,7 @@ watch(
   () => state.query,
   useDebounceFn(async () => {
     await getSenders();
-  }, 500), // Adjust debounce time (500ms in this case)
+  }, 350), 
   { deep: true }
 );
 

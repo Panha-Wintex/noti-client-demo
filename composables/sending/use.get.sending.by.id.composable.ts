@@ -13,7 +13,7 @@ export default function (){
     sender: {} as SenderDTO
   });
 
-  const getSenders = async (uid: string) => {
+  const getSender = async (uid: string) => {
     const { data, status, message } = await getSenderByIdService({ path : { uid } })
     
       if (status === "success") {
@@ -30,6 +30,6 @@ export default function (){
 
   return {
     ...toRefs(state),
-    getSenders
+    getSender
   };
 }

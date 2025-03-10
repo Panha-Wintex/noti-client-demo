@@ -8,10 +8,10 @@ export const getSenderByIdService = async(
   const endpoint = `/sender/${request.path?.uid}`
 
   try {
-    const { data } = await $axios.get<SenderDTO>(endpoint);
+    const { data } = await $axios.get<ResponseService<SenderDTO>>(endpoint);
     return {
       status: "success",
-      data: data,
+      data: data.data,
     };
   } catch (e: any) {
     return {

@@ -1,23 +1,31 @@
 <template>
   <div>
     <ElForm 
-      :ref="useCreateSending.formRef" 
-      :model="useCreateSending.form" 
-      :rules="useCreateSending.formRules.value" 
+      :ref="useSending.formRef" 
+      :model="useSending.form" 
+      :rules="useSending.formRules.value" 
       class="space-y-5"
     >
       <ElFormItem prop="sender">
-        <SharedInput v-model="useCreateSending.form.value.sender" label="Sender" placeholder="Sender"/>
+        <SharedInput 
+          v-model="useSending.form.value.sender" 
+          label="Sender" 
+          placeholder="Sender"
+        />
       </ElFormItem>
 
       <ElFormItem prop="company">
-        <SharedInput v-model="useCreateSending.form.value.company" label="Company" placeholder="Company"/>
+        <SharedInput 
+          v-model="useSending.form.value.company" 
+          label="Company" 
+          placeholder="Company"
+        />
       </ElFormItem>
 
       <ElFormItem prop="category">
         <SharedSelect 
           :items="SENDER_CATEGORIES" 
-          v-model="useCreateSending.form.value.category" 
+          v-model="useSending.form.value.category" 
           label="Category" 
           placeholder="Category"
         />
@@ -33,7 +41,7 @@
             <div v-show="evidence === 'document'" class="w-full">
               <ElFormItem prop="document">
                 <SharedUpload 
-                  v-model:file-list="useCreateSending.form.value.document"
+                  v-model:file-list="useSending.form.value.document"
                   :limit="1"
                 />
               </ElFormItem>
@@ -42,7 +50,7 @@
           <el-radio value="url">Company url</el-radio>
           <div v-show="evidence === 'url'" class="w-full">
             <ElFormItem prop="companyUrl">
-              <SharedInput v-model="useCreateSending.form.value.companyLink"  placeholder="url" class="w-full"/>
+              <SharedInput v-model="useSending.form.value.companyLink"  placeholder="url" class="w-full"/>
             </ElFormItem>
           </div>
         </el-radio-group>
@@ -53,7 +61,7 @@
         <label>Text Snippet</label>
         <ElFormItem prop="snippet">
           <ElInput
-            v-model="useCreateSending.form.value.example"
+            v-model="useSending.form.value.example"
             type="textarea"
             :rows="3"
             placeholder="Enter a message..."
@@ -70,8 +78,8 @@
           </div>
           <div class="md:w-full">
             <ElFormItem>
-              <SharedButton type="primary" @click="useCreateSending.createSender()">
-                <SharedTypography tag="p" variant="body-small" type="primary" label="Create Now"/>
+              <SharedButton type="primary" @click="handleConfirmClick">
+                <SharedTypography tag="p" variant="body-small" type="primary" :label="`${isEdit ? 'Update Now' : 'Create Now'}`"/>
               </SharedButton>
             </ElFormItem>
           </div>
@@ -81,18 +89,28 @@
 </template>
 
 <script setup lang="ts">
-import useCreateSendingComposable from '~/composables/sending/use.create.sending.composable'
+import useSendingComposable from '~/composables/sending/use.sending.composable'
 import { SENDER_CATEGORIES } from '~/utils/constants/sender.constant'
 
-const useCreateSending = useCreateSendingComposable()
-const { isModalOpen } = storeToRefs(useModalStore())
+const useSending = useSendingComposable()
+const modalStore = useModalStore()
+const { isModalOpen, resetData, isEdit } = storeToRefs(modalStore)
 const evidence = ref('url')
+
+const handleConfirmClick = async() => {
+  isEdit.value 
+    ? await useSending.updateSender(useSending.sender.value.uid) 
+    : await useSending.createSender()
+
+  await useSending.getSenders()
+  isModalOpen.value = false
+  resetData.value = useSending.reset
+}
 
 const handleCancelClick = () => {
   isModalOpen.value = false
+  resetData.value = useSending.reset
 }
-
-
 
 </script>
 
