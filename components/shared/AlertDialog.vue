@@ -1,33 +1,30 @@
 <template>
   <el-dialog
-    v-model="isModalOpen"
-    :before-close="
-      (doneFn: any) => {
-        console.log('before-close'), doneFn()
-      }
-    "
-    @open="handleModalOpen"
-    @open-auto-focus="handleModalOpenAutoFocus"
-    @opened="handleModalOpened"
-    @close="handleModalClose"
-    @close-auto-focus="handleModalCloseAutoFocus"
-    @closed="handleModalClosed"
-    class="!w-full !rounded-none !mt-0 !mb-0 md:!mt-[5vh] md:!h-auto md:!w-[440px] md:!rounded-xl !px-6 !pt-6 overflow-y-auto"
+    v-model="isAlertDialogOpen"
+    :before-close="(doneFn: any) => {doneFn()}"
+    @open="handleDialogOpen"
+    @open-auto-focus="handleDialogOpenAutoFocus"
+    @opened="handleDialogOpened"
+    @close="handleDialogClose"
+    @close-auto-focus="handleDialogCloseAutoFocus"
+    @closed="handleDialogClosed"
+    class=" md:!w-[440px] !rounded-md !p-6"
   >
     <template #header>
-      <div class="flex items-center gap-4">
+      <div class="flex flex-col text-center items-center justify-center gap-4">
         <div 
-          :class="`w-[40px] h-[40px] flex justify-center items-center rounded-full
-            ${ variants === 'success' && 'bg-success/10' }
-            ${ variants === 'warning' && 'bg-pending/10' }
-            ${ variants === 'error' && 'bg-error/10' }
+          :class="`w-[48px] h-[48px] flex justify-center items-center rounded-full
+            ${ variants === 'success-view' && 'bg-success/10' }
+            ${ variants === 'unsaved-changes' && 'bg-pending/10' }
+            ${ variants === 'delete' && 'bg-error/10' }
           `">
           <component 
             :is="header.icon" 
             :class="`
-              ${ variants === 'success' && 'text-success' }
-              ${ variants === 'warning' && 'text-pending' }
-              ${ variants === 'error' && 'text-error' }
+              w-[28px] h-[28px]
+              ${ variants === 'success-view' && 'text-success' }
+              ${ variants === 'unsaved-changes' && 'text-pending' }
+              ${ variants === 'delete' && 'text-error' }
             `"
           />
         </div>
@@ -35,8 +32,23 @@
       </div>
     </template>
     <template #default>
-      <div>
-        <SharedTypography v-show="header.title" tag="p" variant="body-small" :label="description"/>
+      <div class="text-center -mt-2">
+        <SharedTypography v-show="header.title" tag="p" variant="body-small" :label="description || ''"/>
+      </div>
+      <div class="flex justify-center mt-5">
+        <ElButton 
+          @click="handleCancelClick"
+          class="w-full !h-[44px]"
+        >
+          <SharedTypography tag="p" variant="body-small" class="text-black" :label="'Close'"/>
+        </ElButton>
+        <ElButton 
+          type="primary" 
+          @click="handleConfirmClick"
+          :class="`w-full !h-[44px] ${variants === 'delete' ? '!bg-error !border-none' : '!bg-primary-300'}`"
+        >
+          {{ confirmButtonText }}
+        </ElButton>
       </div>
     </template>
   </el-dialog>
@@ -46,34 +58,51 @@
 
 const alertDialogStore = useAlertDialogStore()
 const { 
-  isModalOpen,
+  isAlertDialogOpen,
   header,
   description,
-  variants
+  variants,
+  onConfirm,
 } = storeToRefs(alertDialogStore)
 
-const handleModalClose = () => {
+const confirmButtonText = computed(() => {
+  if(variants.value === 'success-view') return 'View'
+  if(variants.value === 'unsaved-changes') return 'Save Changes'  
+  if(variants.value === 'delete') return 'Delete'
+})
+
+const handleDialogClose = () => {
 
 }
 
-const handleModalCloseAutoFocus = () => {
+const handleDialogCloseAutoFocus = () => {
 
 }
 
-const handleModalClosed = () => {
+const handleDialogClosed = () => {
   alertDialogStore.onClosed()
 }
 
-const handleModalOpen = () => {
+const handleDialogOpen = () => {
 
 }
 
-const handleModalOpenAutoFocus = () => {
+const handleDialogOpenAutoFocus = () => {
 
 }
 
-const handleModalOpened = () => {
+const handleDialogOpened = () => {
 
+}
+
+const handleConfirmClick = async() => {
+  await onConfirm.value()
+  isAlertDialogOpen.value = false
+}
+
+const handleCancelClick = () => {
+  isAlertDialogOpen.value = false
+  alertDialogStore.onClosed()
 }
 
 </script>

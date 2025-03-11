@@ -7,8 +7,8 @@ interface Header {
   color?: 'primary' | 'secondary' | 'success' | 'error' | 'pending' | null
 }
 
-export const useModalStore = defineStore('modal', () => {
-  const isModalOpen = ref<boolean>(false)
+export const useDialogStore = defineStore('dialog', () => {
+  const isDialogOpen = ref<boolean>(false)
   const isEdit = ref<boolean>(false)
   const header = reactive<Header>({
     title: null,
@@ -34,7 +34,7 @@ export const useModalStore = defineStore('modal', () => {
   const onCloseAutoFocus = async() => {}
 
   return { 
-    isModalOpen,
+    isDialogOpen,
     isEdit,
     header,
     body,

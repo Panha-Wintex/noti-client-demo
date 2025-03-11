@@ -1,17 +1,17 @@
 <template>
   <el-dialog
-    v-model="isModalOpen"
+    v-model="isDialogOpen"
     :before-close="
       (doneFn: any) => {
         console.log('before-close'), doneFn()
       }
     "
-    @open="handleModalOpen"
-    @open-auto-focus="handleModalOpenAutoFocus"
-    @opened="handleModalOpened"
-    @close="handleModalClose"
-    @close-auto-focus="handleModalCloseAutoFocus"
-    @closed="handleModalClosed"
+    @open="handleDialogOpen"
+    @open-auto-focus="handleDialogOpenAutoFocus"
+    @opened="handleDialogOpened"
+    @close="handleDialogClose"
+    @close-auto-focus="handleDialogCloseAutoFocus"
+    @closed="handleDialogClosed"
     class="!w-full h-full !rounded-none !mt-0 !mb-0 md:!mt-[5vh] md:!h-auto md:!w-[440px] md:!rounded-xl !px-6 !pt-6 overflow-y-auto"
   >
     <template #header>
@@ -33,37 +33,25 @@
 
 <script lang="ts" setup>
 
-const modalStore = useModalStore()
+const DialogStore = useDialogStore()
 const { 
-  isModalOpen,
+  isDialogOpen,
   header,
   body,
   footer,
   isEdit,
-} = storeToRefs(modalStore)
+} = storeToRefs(DialogStore)
 
-const handleModalClose = () => {
+const handleDialogClose = async() => await DialogStore.onClose()
 
-}
+const handleDialogCloseAutoFocus = async() => await DialogStore.onCloseAutoFocus()
 
-const handleModalCloseAutoFocus = () => {
+const handleDialogClosed = async() => await DialogStore.onClosed()
 
-}
+const handleDialogOpen = async() => await DialogStore.onOpen()
 
-const handleModalClosed = () => {
-  modalStore.onClosed()
-}
+const handleDialogOpenAutoFocus = async() => await DialogStore.onOpenAutoFocus()
 
-const handleModalOpen = () => {
-
-}
-
-const handleModalOpenAutoFocus = () => {
-
-}
-
-const handleModalOpened = () => {
-
-}
+const handleDialogOpened = async() => await DialogStore.onOpened()
 
 </script>

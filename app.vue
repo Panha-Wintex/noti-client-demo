@@ -1,6 +1,7 @@
 <template>
   <NuxtLayout>
-    <SharedModal/>
+    <SharedDialog/>
+    <SharedAlertDialog/>
     <NuxtPage />
   </NuxtLayout>
 </template>

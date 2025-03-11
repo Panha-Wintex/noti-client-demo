@@ -7,6 +7,7 @@ import { getSenderService } from '~/services/sending/get.sender.service';
 import { getSenderByIdService } from '~/services/sending/get.sender.by.id.service';
 import { updateSenderService } from '~/services/sending/update.sender.service';
 import { deleteSenderByIdService } from '~/services/sending/delete.sender.by.id.service';
+import { useDebounceFn } from '@vueuse/core';
 
 interface FormFields {
   sender: string;
@@ -63,9 +64,9 @@ const state = reactive<State>({
 
 });
 
+
 export default function () {
   const { t } = useI18n()
-  const { isModalOpen } = storeToRefs(useModalStore())
 
   const getSender = async (uid: string) => {
     const { data, status, message } = await getSenderByIdService({ path: { uid } })
@@ -98,6 +99,7 @@ export default function () {
   };
 
   const createSender = async () => {
+    state.status = 'pending'
     if (!state.formRef) return;
 
     await state.formRef.validate(async (valid, fields) => {
@@ -137,6 +139,7 @@ export default function () {
   };
 
   const updateSender = async (uid: string) => {
+    state.status = 'pending'
     if (!state.formRef) return;
 
     await state.formRef.validate(async (valid, fields) => {
@@ -210,6 +213,14 @@ export default function () {
     state.form.companyLink = data.url_link_text 
     state.form.example = data.text_snippet
   } 
+
+  watch(
+    () => state.query,
+    useDebounceFn(async () => {
+      await getSenders();
+    }, 350), 
+    { deep: true }
+  );
 
   return {
     ...toRefs(state),

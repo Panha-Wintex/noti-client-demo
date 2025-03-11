@@ -3,7 +3,6 @@ import { createSenderService } from '~/services/sending/create.sender.service';
 import type { Status } from '~/types/common/state.common';
 import type { CreateSenderDTO, SenderCategory, SenderDTO } from '~/types/dto/sending/sender.dto';
 import useGetSendingComposable from './use.get.sending.composable';
-import useCreateSendingComposable from '~/composables/sending/use.create.sending.composable'
 
 interface FormFields {
   sender: string;
@@ -53,7 +52,8 @@ const state = reactive<State>({
 export default function (){
   const { t } = useI18n()
   const useGetSending = useGetSendingComposable()
-  const { isModalOpen } = storeToRefs(useModalStore())
+  const dialogStore = useDialogStore()
+  const { isDialogOpen } = storeToRefs(dialogStore)
 
   const createSender = async () => {
     if (!state.formRef) return;
@@ -86,7 +86,7 @@ export default function (){
 
         await useGetSending.getSenders()
         console.log({sender: state.sender})
-        isModalOpen.value = false
+        isDialogOpen.value = false
         
       } else if (status === "error") {
         ElNotification({

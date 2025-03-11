@@ -26,24 +26,24 @@
 <script setup lang="ts">
 import Search from '~/components/icons/Search.vue';
 import Template from '~/components/icons/Template.vue';
-import SendingModalBody from '~/components/sending/SendingModalBody.vue';
-import useGetSendingComposable from '~/composables/sending/use.get.sending.composable';
+import SendingDialogBody from '~/components/sending/SendingDialogBody.vue';
+import useSendingComposable from '~/composables/sending/use.sending.composable';
 
-const search = ref()
-const { query } = useGetSendingComposable()
-const modalStore = useModalStore()
+const { query } = useSendingComposable()
+const DialogStore = useDialogStore()
+
 const { 
-  isModalOpen,
+  isDialogOpen,
   header,
   body,
-} = storeToRefs(modalStore)
+} = storeToRefs(DialogStore)
 
 const handleAddClick = () => {
   header.value.icon = Template
   header.value.title = 'Add New Sender'
   header.value.color = 'success'
-  body.value = SendingModalBody
-  isModalOpen.value = true
+  body.value = SendingDialogBody
+  isDialogOpen.value = true
 }
 
 </script>
