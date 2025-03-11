@@ -209,7 +209,7 @@ export default function () {
   const setFormData = (data: SenderDTO) => {
     state.form.sender = data.sender_id
     state.form.company = data.company_name
-    state.form.category = data.category as 'MKT' | 'OTP'
+    state.form.category = data.category as SenderCategory
     state.form.companyLink = data.url_link_text 
     state.form.example = data.text_snippet
   } 
