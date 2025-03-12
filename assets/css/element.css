@@ -39,3 +39,7 @@
 .el-textarea__inner {
   border-radius: 10px !important;
 }
+
+.el-upload-dragger {
+  background-color: rgb(var(--secondary-150)) !important;
+}
