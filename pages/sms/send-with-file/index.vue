@@ -16,12 +16,15 @@
           placeholder="Select Sender"
         />
 
-      <div class="bg-secondary-400">
+      <div>
         <SharedUpload
           v-model:file-list="fileList"
           :limit="1"
           :auto-upload="false"
           :multiple="false"
+          
+
+          remarks="File CSV, XSLS (Limit Phone No 200,000)"
         />
 
         <div class="flex flex-col md:flex-row gap-3">

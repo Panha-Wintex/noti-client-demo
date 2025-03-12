@@ -89,6 +89,9 @@ module.exports = {
           600: "rgba(var(--slate-600))",
           700: "rgba(var(--slate-700))",
         },
+        success: "rgba(var(--success))",
+        pending: "rgba(var(--pending))",
+        error: "rgba(var(--error))"
       },
       gridTemplateColumns: {
         7: "repeat(7, 1fr)",

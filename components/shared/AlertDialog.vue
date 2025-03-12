@@ -1,0 +1,108 @@
+<template>
+  <el-dialog
+    v-model="isAlertDialogOpen"
+    :before-close="(doneFn: any) => {doneFn()}"
+    @open="handleDialogOpen"
+    @open-auto-focus="handleDialogOpenAutoFocus"
+    @opened="handleDialogOpened"
+    @close="handleDialogClose"
+    @close-auto-focus="handleDialogCloseAutoFocus"
+    @closed="handleDialogClosed"
+    class=" md:!w-[440px] !rounded-md !p-6"
+  >
+    <template #header>
+      <div class="flex flex-col text-center items-center justify-center gap-4">
+        <div 
+          :class="`w-[48px] h-[48px] flex justify-center items-center rounded-full
+            ${ variants === 'success-view' && 'bg-success/10' }
+            ${ variants === 'unsaved-changes' && 'bg-pending/10' }
+            ${ variants === 'delete' && 'bg-error/10' }
+          `">
+          <component 
+            :is="header.icon" 
+            :class="`
+              w-[28px] h-[28px]
+              ${ variants === 'success-view' && 'text-success' }
+              ${ variants === 'unsaved-changes' && 'text-pending' }
+              ${ variants === 'delete' && 'text-error' }
+            `"
+          />
+        </div>
+        <SharedTypography v-show="header.title" tag="h1" variant="headline-1" weight="medium" :label="header?.title || ''"/>
+      </div>
+    </template>
+    <template #default>
+      <div class="text-center -mt-2">
+        <SharedTypography v-show="header.title" tag="p" variant="body-small" :label="description || ''"/>
+      </div>
+      <div class="flex justify-center mt-5">
+        <ElButton 
+          @click="handleCancelClick"
+          class="w-full !h-[44px]"
+        >
+          <SharedTypography tag="p" variant="body-small" class="text-black" :label="'Close'"/>
+        </ElButton>
+        <ElButton 
+          type="primary" 
+          @click="handleConfirmClick"
+          :class="`w-full !h-[44px] ${variants === 'delete' ? '!bg-error !border-none' : '!bg-primary-300'}`"
+        >
+          {{ confirmButtonText }}
+        </ElButton>
+      </div>
+    </template>
+  </el-dialog>
+</template>
+
+<script lang="ts" setup>
+
+const alertDialogStore = useAlertDialogStore()
+const { 
+  isAlertDialogOpen,
+  header,
+  description,
+  variants,
+  onConfirm,
+} = storeToRefs(alertDialogStore)
+
+const confirmButtonText = computed(() => {
+  if(variants.value === 'success-view') return 'View'
+  if(variants.value === 'unsaved-changes') return 'Save Changes'  
+  if(variants.value === 'delete') return 'Delete'
+})
+
+const handleDialogClose = () => {
+
+}
+
+const handleDialogCloseAutoFocus = () => {
+
+}
+
+const handleDialogClosed = () => {
+  alertDialogStore.onClosed()
+}
+
+const handleDialogOpen = () => {
+
+}
+
+const handleDialogOpenAutoFocus = () => {
+
+}
+
+const handleDialogOpened = () => {
+
+}
+
+const handleConfirmClick = async() => {
+  await onConfirm.value()
+  isAlertDialogOpen.value = false
+}
+
+const handleCancelClick = () => {
+  isAlertDialogOpen.value = false
+  alertDialogStore.onClosed()
+}
+
+</script>
