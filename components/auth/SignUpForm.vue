@@ -28,10 +28,6 @@
     <el-form-item prop="referralCode">
       <SharedInput v-model="useSignup.form.value.fields.referralCode" label="Referral Code (Optional)" :prefixIcon="GiftBox"/>
     </el-form-item>
-    <NuxtLink>
-      <shared-typography tag="span" variant="body-small" :label="'Forgot Password?'"
-        class="text-primary cursor-pointer hover:underline" />
-    </NuxtLink>
     <el-form-item class="pt-2">
       <ElButton type="primary" class="!bg-primary-300 w-full !h-[48px]" @click="useSignup.signUp">
         <shared-typography tag="p" variant="body-medium" :label="'Register'" />
