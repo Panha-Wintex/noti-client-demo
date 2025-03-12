@@ -1,6 +1,6 @@
 <template>
   <el-table :data="tableData" header-cell-class-name="table-header" 
-    :class="`w-100 ${ tableData.length > 0 && '!max-h-[762px] !overflow-auto' }`">
+    :class="`${ tableData.length > 0 && '!max-h-[762px] !overflow-auto' }`">
     <el-table-column width="160">
       <template #header>
         <shared-typography
@@ -77,7 +77,7 @@
         />
       </template>
     </el-table-column>
-    <el-table-column min-width="60">
+    <el-table-column min-width="120px">
       <template #header>
         <shared-typography
           tag="span"
@@ -95,16 +95,19 @@
             :inactive-value="'Inactive'"
             @change="(value) => handleStatusChange(value, scope.row.uid)"
           />
-          <shared-typography
-            tag="span"
-            variant="body-small"
-            class="text-slate-600 dark:text-white"
-            :label="scope.row.status"
-          />
+          <div>
+            <shared-typography
+              tag="span"
+              variant="body-small"
+              class="text-slate-600 dark:text-white"
+              :label="scope.row.status"
+            />
+          </div>
+          
         </div>
       </template>
     </el-table-column>
-    <el-table-column min-width="80px">
+    <el-table-column min-width="140px">
       <template #header>
         <div class="flex items-center">
           <shared-typography
@@ -118,10 +121,10 @@
       </template>
       <template #default="scope">
         <div class="flex items-center gap-5 py-2">
-          <IconsEyeOpen class="transition-all hover:scale-125 cursor-pointer"/>
-          <IconsPencil class="transition-all hover:scale-125 cursor-pointer"/>
-          <IconsCopy class="transition-all hover:scale-125 cursor-pointer"/>
-          <IconsTrash class="transition-all hover:scale-125 cursor-pointer"/>
+          <IconsEyeOpen class="flex-shrink-0 transition-all hover:scale-125 cursor-pointer"/>
+          <IconsPencil class="flex-shrink-0 transition-all hover:scale-125 cursor-pointer"/>
+          <IconsCopy class="flex-shrink-0 transition-all hover:scale-125 cursor-pointer"/>
+          <IconsTrash class="flex-shrink-0 transition-all hover:scale-125 cursor-pointer"/>
         </div>
       </template>
     </el-table-column>
@@ -131,7 +134,7 @@
       </div>
     </template>
   </el-table>
-  <div v-show="tableData.length > 0" class="flex justify-between items-center pt-4">
+  <div v-show="tableData.length > 0" class="flex flex-col justify-center md:flex-row md:justify-between items-center pt-4">
     <div>
       <SharedSelect 
         v-model="selectedRow"   

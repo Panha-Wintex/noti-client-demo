@@ -15,7 +15,7 @@
    </div>
    </div>
 
-   <div class="grid grid-cols-4 gap-4 py-3">
+   <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 py-3">
     <SubscriptionsPlanCard
       v-for="plan in plans" 
       :key="plan.uid"

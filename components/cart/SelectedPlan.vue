@@ -23,7 +23,7 @@
           <SharedTypography tag="p" variant="body-small" :label="`${calculatedVAT(VATPercentage)}`" />
         </div>
         <div
-          class="border-[1px] border-primary-300 bg-white rounded-lg flex justify-center items-center w-full !h-[52px]">
+          class="border-[1px] border-primary-300 bg-white rounded-lg flex justify-center items-center !h-[52px]">
           <SharedTypography tag="p" variant="body-medium" weight="medium" :label="`Total ${calculatedTotal()} Riels`"
             class="text-primary-300" />
         </div>

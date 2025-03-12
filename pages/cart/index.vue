@@ -1,10 +1,10 @@
 <template>
-  <div class="grid grid-cols-5">
+  <div class="grid md:grid-cols-5">
     <div>
       <CartSelectedPlan :plan="plan!"/>
     </div>
 
-    <div class="col-span-4">
+    <div class="md:col-span-4">
       <CartOrderDetialsForm/>
     </div>
   </div>

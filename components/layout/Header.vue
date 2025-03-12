@@ -25,7 +25,7 @@
       <div>
         <IconsBellActive/>
       </div>
-      <div>
+      <div class="hidden md:block">
         <img src="https://i.pinimg.com/736x/c2/10/30/c2103024d04895b3aa26a42c0284bb7d.jpg" alt="English" class="w-[48px] h-[48px] object-cover rounded-full">
       </div>
       <div>

@@ -1,5 +1,5 @@
 <template>
-  <div class="flex justify-between">
+  <div class="flex flex-col gap-3 md:flex-row md:gap-0 justify-between">
     <div>
       <shared-typography tag="h1" variant="body-extra-medium" weight="medium" :label="'My Package Description'" />
       <shared-typography tag="p" variant="body-extra-small" class="text-secondary-800 dark:text-secondary-250"
