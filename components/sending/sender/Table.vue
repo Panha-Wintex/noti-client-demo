@@ -94,7 +94,7 @@ const { variants, isAlertDialogOpen, header: AlertDialogHeader, description, onC
 const useSending = useSendingComposable()
 
 const handleEditClick = async (uid: string) => {
-  await useSending.getSender(uid)
+  await useSending.getById(uid)
   useSending.setFormData(useSending.sender.value)
   body.value = SenderDialogBody
 
@@ -104,10 +104,6 @@ const handleEditClick = async (uid: string) => {
 
   isDialogOpen.value = true
   isEdit.value = true
-
-  resetData.value = async () => {
-    useSending.reset()
-  }
 }
 
 const handleDeleteClick = async (uid: string) => {
@@ -120,11 +116,11 @@ const handleDeleteClick = async (uid: string) => {
   description.value = 'Are you sure to delete this sender? This action cannot be undone, so please confirm your decision.'
 
   onConfirm.value = async () => {
-    await useSending.deleteSender(uid)
-    await useSending.getSenders()
+    await useSending.deleteById(uid)
+    await useSending.get()
   }
 }
 
-await useSending.getSenders()
+await useSending.get()
 
 </script>

@@ -55,100 +55,138 @@ const state = reactive<State>({
 export default function () {
   const { t } = useI18n()
 
-  const getById = async (uid: string) => {
+  const getById = async (
+    uid: string,
+    onSuccess?: () => Promise<void>, 
+    onError?: () => Promise<void>
+  ) => {
     state.status = 'pending'
     const { data, status, message } = await getTemplateByIdService({ path: { uid } })
+    state.status = "completed";
+
     if(status === "error"){ 
       ErrorNotification({title: t('something_wrong'), message: message as string})
+      await onError?.()
       return
     }
     state.template = data as TemplateDTO 
-    state.status = "completed";
+    await onSuccess?.()
   };
 
-  const get = async () => {
+  const get = async (
+    onSuccess?: () => Promise<void>, 
+    onError?: () => Promise<void>
+  ) => {
     state.status = 'pending'
     const { data, status, message } = await getTemplateService({ query: state.query })
     state.status = "completed";
+
     if(status === "error"){ 
       ErrorNotification({title: t('something_wrong'), message: message as string})
+      await onError?.()
       return
     }
+
     state.templates = data as PaginatedResult<TemplateDTO> 
+    await onSuccess?.()
   };
 
   const create = async (
     onSuccess?: () => Promise<void>, 
-    onError?: () =>Promise<void>
+    onError?: () => Promise<void>
   ) => {
     if (!state.formRef) return;
+
     await state.formRef.validate(async (valid, fields) => {
       if (!valid) return;
+
       state.status = 'pending'
       const payload: CreateTemplateDTO = state.form
       const { data, status, message } = await createTemplateService({ payload })
       state.status = "completed";
+
       if(status === "error"){ 
         ErrorNotification({title: t('something_wrong'), message: message as string})
         await onError?.()
         return
       }
+
       state.template = data as TemplateDTO
       await onSuccess?.()
-      SuccessNotification({
-        title: 'Created Successfully', 
-        message: 'Template has been created!'
-      })
+      SuccessNotification({ title: 'Created Successfully', message: 'Template has been created!'})
     });
   };
 
   const update = async (
-    uid: string, 
+    uid: string,
     onSuccess?: () => Promise<void>, 
-    onError?: () =>Promise<void>
+    onError?: () => Promise<void>
   ) => {
-    state.status = 'pending'
     if (!state.formRef) return;
+
     await state.formRef.validate(async (valid, fields) => {
       if (!valid) return;
+
+      state.status = 'pending'
       const payload: CreateTemplateDTO = state.form
-      const { data, status, message } = await updateTemplateService({ path: { uid }, payload })
+      const { data, status, message } = await updateTemplateService({ 
+        path: { uid }, 
+        payload 
+      })
       state.status = "completed";
+
       if(status === "error"){ 
         ErrorNotification({title: t('something_wrong'), message:message as string})
         await onError?.()
         return
       }
+
       state.template = data as TemplateDTO
       await onSuccess?.()
-      SuccessNotification({
-        title: 'Updated Successfully', 
-        message: 'Template has been updated!'
-      })
+      SuccessNotification({ title: 'Updated Successfully', message: 'Template has been updated!'})
     });
   }
 
-  const updateStatus = async(uid: string, status: boolean) => {
+  const updateStatus = async(
+    uid: string,
+    status: boolean,
+    onSuccess?: () => Promise<void>, 
+    onError?: () => Promise<void>
+  ) => {
     state.status = 'pending'
-    await updateTemplateStatusService({query: {status}, path: {uid}})
-    SuccessNotification({
-      title: 'Status Updated Successfully!', 
+    const { status: updateError , message } = await updateTemplateStatusService({
+      query: { status }, 
+      path: { uid }
     })
-    state.status = "completed";
-  }
 
-  const deleteById = async(uid: string) => {
-    state.status = "pending";
-    const { data, status, message } = await deleteTemplateByIdService({ path: { uid } })
-    state.status = "completed";
-    if(status === "error"){ 
-      ErrorNotification({title: t('something_wrong'),message: message as string})
+    if(updateError === "error"){ 
+      ErrorNotification({title: t('something_wrong'), message:message as string})
+      await onError?.()
       return
     }
-    SuccessNotification({
-      title: 'Deleted Successfully', 
-      message:`The template has been deleted`
-    })
+
+    state.status = "completed";
+    await onSuccess?.()
+    SuccessNotification({ title: 'Status Updated Successfully!' })
+  }
+
+  const deleteById = async(
+    uid: string,
+    onSuccess?: () => Promise<void>, 
+    onError?: () => Promise<void>
+  ) => {
+    state.status = "pending";
+    const { status, message } = await deleteTemplateByIdService({ path: { uid } })
+    state.status = "completed";
+
+    if(status === "error"){ 
+      ErrorNotification({title: t('something_wrong'),message: message as string})
+      await onError?.()
+      return
+    }
+
+    await onSuccess?.()
+    SuccessNotification({ title: 'Deleted Successfully', message:`The template has been deleted`})
   }
 
   const reset = () => {

@@ -9,6 +9,7 @@ import { updateSenderService } from '~/services/sending/update.sender.service';
 import { deleteSenderByIdService } from '~/services/sending/delete.sender.by.id.service';
 import { useDebounceFn } from '@vueuse/core';
 import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
+import { ErrorNotification, SuccessNotification } from '~/helpers/notification';
 
 interface FormFields {
   sender: string;
@@ -53,54 +54,58 @@ const state = reactive<State>({
       { required: true, min: 1, message: 'Category is required', trigger: 'blur' }
     ],
   },
-
   sender: {} as SenderDTO,
-
+  senders: {} as PaginatedResult<SenderDTO>,
   query: {
     limit: 10,
     page: 1
   } as SenderQuery,
-
-  senders: {} as PaginatedResult<SenderDTO>
-
 });
-
 
 export default function () {
   const { t } = useI18n()
 
-  const getSender = async (uid: string) => {
-    const { data, status, message } = await getSenderByIdService({ path: { uid } })
-
-    if (status === "success") {
-      state.sender = data as SenderDTO
-    } else if (status === "error") {
-      ElNotification({
-        title: t("something_wrong"),
-        message: message,
-        type: "error",
-      });
-    }
-    state.status = "completed";
-  };
-
-  const getSenders = async () => {
-    const { data, status, message } = await getSenderService({ query: state.query })
-
-    if (status === "success") {
-      state.senders = data as PaginatedResult<SenderDTO>
-    } else if (status === "error") {
-      ElNotification({
-        title: t("something_wrong"),
-        message: message,
-        type: "error",
-      });
-    }
-    state.status = "completed";
-  };
-
-  const createSender = async () => {
+  const getById = async (
+    uid: string,
+    onSuccess?: () => Promise<void>, 
+    onError?: () => Promise<void>
+  ) => {
     state.status = 'pending'
+    const { data, status, message } = await getSenderByIdService({ path: { uid } })
+    state.status = "completed";
+
+    if (status === "error") {
+      ErrorNotification({title: t("something_wrong"), message: message})
+      await onError?.()
+      return
+    }
+
+    state.sender = data as SenderDTO
+    await onSuccess?.()
+  };
+
+  const get = async (
+    onSuccess?: () => Promise<void>, 
+    onError?: () => Promise<void>
+  ) => {
+    state.status = 'pending'
+    const { data, status, message } = await getSenderService({ query: state.query })
+    state.status = "completed";
+
+    if (status === "error") {
+      ErrorNotification({title: t("something_wrong"), message: message})
+      await onError?.()
+      return
+    }
+
+    state.senders = data as PaginatedResult<SenderDTO>
+    await onSuccess?.()
+  };
+
+  const create = async (
+    onSuccess?: () => Promise<void>, 
+    onError?: () => Promise<void>
+  ) => {
     if (!state.formRef) return;
 
     await state.formRef.validate(async (valid, fields) => {
@@ -108,6 +113,7 @@ export default function () {
         return
       }
 
+      state.status = 'pending'
       const payload: CreateSenderDTO = {
         sender_id: state.form.sender,
         company_name: state.form.company,
@@ -125,29 +131,32 @@ export default function () {
       }
 
       const { data, status, message } = await createSenderService({ payload })
-
-      if (status === "success") {
-        state.sender = data as SenderDTO
-      } else if (status === "error") {
-        ElNotification({
-          title: t("something_wrong"),
-          message: message,
-          type: "error",
-        });
-      }
       state.status = "completed";
-    });
-  };
 
-  const updateSender = async (uid: string) => {
-    state.status = 'pending'
-    if (!state.formRef) return;
-
-    await state.formRef.validate(async (valid, fields) => {
-      if (!valid) {
+      if (status === "error") {
+        ErrorNotification({title: t("something_wrong"), message: message})
+        await onError?.()
         return
       }
 
+      state.sender = data as SenderDTO
+      await onSuccess?.()
+      SuccessNotification({ title: 'Created Successfully', message: 'Sender has been created!'})
+    });
+  };
+
+  const update = async (
+    uid: string,
+    onSuccess?: () => Promise<void>, 
+    onError?: () => Promise<void>
+  ) => {
+    
+    if (!state.formRef) return;
+
+    await state.formRef.validate(async (valid, fields) => {
+      if (!valid) return;
+
+      state.status = 'pending'
       const payload: CreateSenderDTO = {
         sender_id: state.form.sender,
         company_name: state.form.company,
@@ -165,37 +174,37 @@ export default function () {
       }
 
       const { data, status, message } = await updateSenderService({ path: { uid }, payload })
-
-      if (status === "success") {
-        state.sender = data as SenderDTO
-      } else if (status === "error") {
-        ElNotification({
-          title: t("something_wrong"),
-          message: message,
-          type: "error",
-        });
-      }
       state.status = "completed";
+
+      if (status === "error") {
+        ErrorNotification({title: t("something_wrong"), message: message})
+        await onError?.()
+        return
+      }
+
+      state.sender = data as SenderDTO
+      await onSuccess?.()
+      SuccessNotification({ title: 'Updated Successfully', message: 'Sender has been updated!'})
     });
   }
 
-  const deleteSender = async(uid: string) => {
+  const deleteById = async(
+    uid: string,
+    onSuccess?: () => Promise<void>, 
+    onError?: () => Promise<void>
+  ) => {
+    state.status = 'pending'
     const { data, status, message } = await deleteSenderByIdService({ path: { uid } })
-
-    if (status === "success") {
-      ElNotification({
-        title: 'Deleted Successfully',
-        message: `${data?.sender_id} has been deleted`,
-        type: "success",
-      });
-    } else if (status === "error") {
-      ElNotification({
-        title: t("something_wrong"),
-        message: message,
-        type: "error",
-      });
-    }
     state.status = "completed";
+
+    if (status === "error") {
+      ErrorNotification({title: t("something_wrong"), message: message})
+      await onError?.()
+      return
+    }
+
+    await onSuccess?.()
+    SuccessNotification({ title: 'Deleted Successfully', message:`${data?.sender_id} has been deleted`})
   }
 
   const reset = () => {
@@ -217,20 +226,18 @@ export default function () {
 
   watch(
     () => state.query,
-    useDebounceFn(async () => {
-      await getSenders();
-    }, DEFAULT_DEBOUNCE_MS), 
+    useDebounceFn(async () => await get(), DEFAULT_DEBOUNCE_MS), 
     { deep: true }
   );
 
   return {
     ...toRefs(state),
     reset,
-    createSender,
-    updateSender,
-    getSender,
-    getSenders,
-    deleteSender,
+    create,
+    update,
+    getById,
+    get,
+    deleteById,
     setFormData
   };
 }

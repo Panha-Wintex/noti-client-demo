@@ -45,9 +45,12 @@
         <ElButton 
           type="primary" 
           @click="handleConfirmClick"
+          :disabled="loading"
           :class="`w-full !h-[44px] ${variants === 'delete' ? '!bg-error !border-none' : '!bg-primary-300'}`"
         >
-          {{ confirmButtonText }}
+          <SharedTypography v-show="!loading" tag="p" variant="body-small" type="primary"
+            :label="confirmButtonText as string" />
+          <IconsLoader v-show="loading" class="text-white"/>
         </ElButton>
       </div>
     </template>
@@ -66,6 +69,7 @@ const {
   variants,
   onConfirm,
 } = storeToRefs(alertDialogStore)
+const loading = ref<boolean>(false)
 
 const confirmButtonText = computed(() => {
   if(variants.value === 'success-view') return 'View'
@@ -98,7 +102,9 @@ const handleDialogOpened = () => {
 }
 
 const handleConfirmClick = useDebounceFn(async() => {
+  loading.value = true
   await onConfirm.value()
+  loading.value = false
   isAlertDialogOpen.value = false
 }, DEFAULT_DEBOUNCE_MS)
 

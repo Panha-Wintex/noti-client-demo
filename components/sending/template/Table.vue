@@ -109,10 +109,6 @@ const handleEditClick = async (uid: string) => {
 
   isDialogOpen.value = true
   isEdit.value = true
-
-  resetData.value = async () => {
-    useTemplate.reset()
-  }
 }
 
 const handleStatusChange = useDebounceFn(async(uid: string, status: boolean) => {
