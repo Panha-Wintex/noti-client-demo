@@ -82,7 +82,6 @@ export default function (){
     
     await state.formRef.validate(async(valid, fields) => {
       if (!valid) {
-        console.log('submit!', state.form.fields);
         return
       }
       const payload: CreateSignUpDTO = {

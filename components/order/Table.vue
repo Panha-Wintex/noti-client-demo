@@ -117,7 +117,7 @@
             v-model="scope.row.status" 
             :active-value="'Active'" 
             :inactive-value="'Inactive'"
-            @change="(value) => handleStatusChange(value, scope.row.uid)"
+            @change="(value) => {}"
           />
           <shared-typography
             tag="span"
@@ -180,10 +180,6 @@ const pageRows = [
 ];
 
 selectedRow.value = pageRows[0];
-
-const handleStatusChange = (value: string | number | boolean, uid: string) => {
-  console.log(`Status ${uid} changed to ${value}`);
-};
 
 const tableData = [
   {

@@ -55,6 +55,8 @@
 </template>
 
 <script lang="ts" setup>
+import { useDebounceFn } from '@vueuse/core';
+import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
 
 const alertDialogStore = useAlertDialogStore()
 const { 
@@ -95,14 +97,14 @@ const handleDialogOpened = () => {
 
 }
 
-const handleConfirmClick = async() => {
+const handleConfirmClick = useDebounceFn(async() => {
   await onConfirm.value()
   isAlertDialogOpen.value = false
-}
+}, DEFAULT_DEBOUNCE_MS)
 
-const handleCancelClick = () => {
+const handleCancelClick = async() => {
+  await alertDialogStore.onClosed()
   isAlertDialogOpen.value = false
-  alertDialogStore.onClosed()
 }
 
 </script>

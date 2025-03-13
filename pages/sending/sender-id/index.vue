@@ -19,14 +19,14 @@
       
     </div>
   </div>
-  <SendingTable/>
+  <SendingSenderTable/>
   </div>
 </template>
 
 <script setup lang="ts">
 import Search from '~/components/icons/Search.vue';
 import Template from '~/components/icons/Template.vue';
-import SendingDialogBody from '~/components/sending/SendingDialogBody.vue';
+import SendingDialogBody from '~/components/sending/sender/SenderDialogBody.vue';
 import useSendingComposable from '~/composables/sending/use.sending.composable';
 
 const { query } = useSendingComposable()
