@@ -117,7 +117,7 @@
             v-model="scope.row.status" 
             :active-value="'Active'" 
             :inactive-value="'Inactive'"
-            @change="(value) => handleStatusChange(value, scope.row.uid)"
+            @change="(value) => {}"
           />
           <shared-typography
             tag="span"
