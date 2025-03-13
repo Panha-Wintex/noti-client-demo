@@ -181,10 +181,6 @@ const pageRows = [
 
 selectedRow.value = pageRows[0];
 
-const handleStatusChange = (value: string | number | boolean, uid: string) => {
-  console.log(`Status ${uid} changed to ${value}`);
-};
-
 const tableData = [
   {
     uid: "1",

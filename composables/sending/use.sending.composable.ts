@@ -8,6 +8,7 @@ import { getSenderByIdService } from '~/services/sending/get.sender.by.id.servic
 import { updateSenderService } from '~/services/sending/update.sender.service';
 import { deleteSenderByIdService } from '~/services/sending/delete.sender.by.id.service';
 import { useDebounceFn } from '@vueuse/core';
+import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
 
 interface FormFields {
   sender: string;
@@ -218,7 +219,7 @@ export default function () {
     () => state.query,
     useDebounceFn(async () => {
       await getSenders();
-    }, 350), 
+    }, DEFAULT_DEBOUNCE_MS), 
     { deep: true }
   );
 

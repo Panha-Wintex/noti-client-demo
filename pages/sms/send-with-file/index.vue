@@ -161,10 +161,6 @@ const time = ref()
 
 const fileList = ref<UploadUserFile[]>([])
 
-watch(fileList, () => {
-  console.log({fileList: fileList.value})
-})
-
 const countedInputReceiverChar = computed(() => {
   return receiverInput.value.length
 })

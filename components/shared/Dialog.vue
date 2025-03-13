@@ -1,11 +1,6 @@
 <template>
   <el-dialog
     v-model="isDialogOpen"
-    :before-close="
-      (doneFn: any) => {
-        console.log('before-close'), doneFn()
-      }
-    "
     @open="handleDialogOpen"
     @open-auto-focus="handleDialogOpenAutoFocus"
     @opened="handleDialogOpened"
