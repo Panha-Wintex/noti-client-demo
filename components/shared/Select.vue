@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <shared-typography v-if="label" tag="p" variant="body-small" :label="label" />
-    <el-select id="select" v-bind="$attrs">
+    <el-select id="select" v-bind="$attrs" >
       <el-option v-for="item in items" :key="item.value" :label="item.label" :value="item.value" />
     </el-select>
   </div>
