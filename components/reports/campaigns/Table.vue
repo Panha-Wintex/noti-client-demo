@@ -21,7 +21,7 @@
           :label="scope.row.contact" />
       </template>
     </el-table-column>
-    <el-table-column>
+    <el-table-column min-width="130">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
           class="text-secondary-800 text-nowrap" :label="'Upload type'" />
@@ -31,10 +31,10 @@
           :label="scope.row.upload_type" />
       </template>
     </el-table-column>
-    <el-table-column>
+    <el-table-column min-width="130">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600" :label="'Status'" />
+          class="text-secondary-800" :label="'Status'" />
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"

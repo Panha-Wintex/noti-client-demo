@@ -1,37 +1,37 @@
 <template>
   <el-calendar v-model="selectedDate" ref="calendar">
     <template #header="{ date }">
-      <div class="flex items-center justify-between w-full">
-        <div class="flex gap-2">
-          <ElButton type="primary" class="!bg-primary-300 !h-[40px]" size="small" @click="handleDateChange('today')">
-            <SharedTypography tag="p" variant="body-small" :label="'Today'" />
-          </ElButton>
-          <div class="flex items-center gap-2">
-            <ElButton size="small" class="!h-[40px]" @click="handleDateChange('prev-month')">
+      <div class="flex flex-col md:flex-row md:items-center justify-between w-full gap-2">
+        <div class="flex flex-col md:flex-row items-center gap-2">
+          <div class="w-full">
+            <SharedButton class="!bg-primary-300 !h-[40px]" size="small" @click="handleDateChange('today')">
+              <SharedTypography tag="p" variant="body-small" :label="'Today'" />
+            </SharedButton>
+          </div>
+          <div class="w-full">
+            <SharedButton class="!h-[40px] md:!w-auto !bg-primary-300" @click="handleResetClick()">
+              <SharedTypography tag="p" variant="body-small" class="text-white" :label="'Reset'" />
+            </SharedButton>
+          </div>
+          <div class="w-full flex flex-col md:flex-row justify-between items-center gap-3">
+            <SharedButton variants="outline" class="!border-secondary-400" @click="handleDateChange('prev-month')">
               <IconsRightArrow class="rotate-180" />
-            </ElButton>
-            <div v-show="selectedRange.from || selectedRange.to" class="space-x-2">
-              <SharedTypography tag="span" variant="headline-1" weight="medium"
-              :label="selectedRange.from ? format(selectedRange.from, 'dd MMMM yyyy') : 'Not Selected'" />
-              <SharedTypography tag="span" variant="headline-1" weight="medium"
-              label="to" />
-              <SharedTypography tag="span" variant="headline-1" weight="medium"
-              :label="selectedRange.to ? format(selectedRange.to, 'dd MMMM yyyy') : 'Not Selected'" />
+            </SharedButton>
+            <div v-show="selectedRange.from || selectedRange.to" class="space-x-2 flex flex-col sm:flex-row items-center text-sm md:text-lg font-medium md:font-semibold">
+              <p class="md:text-nowrap">{{ selectedRange.from ? format(selectedRange.from, 'dd MMMM yyyy') : 'Not Selected' }}</p>
+              <p class="md:text-nowrap">to</p>
+              <p class="md:text-nowrap">{{ selectedRange.to ? format(selectedRange.to, 'dd MMMM yyyy') : 'Not Selected' }}</p>
             </div>
             <div v-show="!selectedRange.from && !selectedRange.to">
-              <SharedTypography tag="span" variant="headline-1" weight="medium"
-              :label="format(selectedDate, 'MMMM yyyy')" />
+              <p class="text-nowrap text-sm md:text-lg font-medium md:font-semibold">{{ format(selectedDate, 'MMMM yyyy') }}</p>
             </div>
-            <ElButton size="small" class="!h-[40px]" @click="handleDateChange('next-month')">
+            <SharedButton variants="outline" class="!border-secondary-400" @click="handleDateChange('next-month')">
               <IconsRightArrow />
-            </ElButton>
-            <ElButton size="small" class="!h-[40px] !w-auto !bg-primary-300" @click="handleResetClick()">
-              <SharedTypography tag="p" variant="body-small" class="text-white" :label="'Reset'" />
-            </ElButton>
+            </SharedButton>
           </div>
         </div>
-        <div>
-          <SharedSelect class="!w-[120px]" v-model="selectedMonth" :items="MONTHS" />
+        <div class="w-full text-end">
+          <SharedSelect class="md:!w-[120px]" v-model="selectedMonth" :items="MONTHS" />
         </div>
       </div>
     </template>
@@ -97,8 +97,10 @@ const selectDate = (date: string) => {
 
 const isInRange = (date: string) => {
   const startAndEndExist = selectedRange.value.from && selectedRange.value.to
-  const selectedDateIsBetweenStartAndEnd = date > selectedRange.value.from && date < selectedRange.value.to
-  return startAndEndExist && selectedDateIsBetweenStartAndEnd 
+  if(!startAndEndExist) return false 
+
+  const selectedDateIsBetweenStartAndEnd = date > selectedRange.value.from! && date < selectedRange.value.to!
+  return selectedDateIsBetweenStartAndEnd 
 };
 
 const handleResetClick = () => {
@@ -108,27 +110,20 @@ const handleResetClick = () => {
 
 watch(selectedMonth, () => {
   const newSelectedDate = new Date(selectedDate.value.setMonth(selectedMonth.value))
-  newSelectedDate.setDate(1)
   const today = new Date()
-
   const formatSelectedDate = format(newSelectedDate, 'MM-yyyy')
   const formatToday = format(today, 'MM-yyyy')
   const isToday = formatSelectedDate === formatToday
-
+  newSelectedDate.setDate(isToday ? today.getDate() : 1)
   selectedDate.value = newSelectedDate
-
-  //selectedRange.value = { from: newSelectedDate, to: null }
 })
 
 
-watch(selectedDate, () => {
-  selectedMonth.value = selectedDate.value.getMonth()
-})
+watch(selectedDate, () => selectedMonth.value = selectedDate.value.getMonth())
 
 watch(selectedRange, () => {
   if (selectedRange.value.from && selectedRange.value.to) {
     const fromDate = new Date(selectedRange.value.from)
-
     selectedDate.value = fromDate
     selectedMonth.value = fromDate.getMonth()
   }
