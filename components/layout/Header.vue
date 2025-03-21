@@ -12,14 +12,14 @@
       <SharedTypography tag="h1" :label="title" variant="headline-1" weight="semibold" />
     </div>
 
-    <div class="flex gap-6 items-center">
+    <div class="flex gap-4 md:gap-6 items-center">
       <div>
         <img src="https://flagcdn.com/gb.svg" alt="English" class="w-[28px] h-[28px] object-cover rounded-full">
       </div>
-      <div>
+      <div class="hidden md:block">
         <IconsShoppingCart class="text-white"/>
       </div>
-      <div>
+      <div class="hidden md:block">
         <IconsSearch/>
       </div>
       <div>

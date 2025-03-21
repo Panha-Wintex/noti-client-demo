@@ -93,10 +93,6 @@ const handleConfirmClick = async () => {
   isEdit.value
     ? await useSending.update(useSending.sender.value.uid, onSuccess)
     : await useSending.create(onSuccess)
-
-  if(useSending.status.value !== 'completed'){
-    return
-  }
 }
 
 const handleCancelClick = () => {

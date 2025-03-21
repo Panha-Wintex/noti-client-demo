@@ -1,0 +1,125 @@
+<template>
+  <div>
+    <ElForm :ref="useUserAddress.formRef" :model="useUserAddress.form" :rules="useUserAddress.formRules.value" class="grid grid-cols-2 gap-y-1 gap-x-3">
+      <ElFormItem prop="fullname">
+        <SharedInput v-model="useUserAddress.form.value.company" label="Company" placeholder="Company" />
+      </ElFormItem>
+
+      <ElFormItem prop="website">
+        <SharedInput 
+          v-model="useUserAddress.form.value.website"
+          label="Website"
+        />
+      </ElFormItem>
+
+      <ElFormItem prop="taxNumber">
+        <SharedInput 
+          v-model="useUserAddress.form.value.taxNumber" 
+          label="Tax Number"
+          placeholder="Tax Number" 
+        />
+      </ElFormItem>
+
+      <ElFormItem prop="businessType">
+        <SharedInput
+          v-model="useUserAddress.form.value.businessType" 
+          label="Business Type"
+          placeholder="Business Type" 
+        />
+      </ElFormItem>
+
+      <ElFormItem prop="address" class="col-span-2">
+        <SharedInput 
+          v-model="useUserAddress.form.value.address" 
+          label="Address"
+          placeholder="Address"
+        />
+      </ElFormItem>
+
+      <ElFormItem prop="district">
+        <SharedInput 
+          v-model="useUserAddress.form.value.district" 
+          label="District" 
+          placeholder="District" 
+        />
+      </ElFormItem>
+
+      <ElFormItem prop="province">
+        <SharedInput 
+          v-model="useUserAddress.form.value.province"
+          label="Province"
+          placeholder="Province" 
+        />
+      </ElFormItem>
+
+      <ElFormItem prop="postalCode">
+        <SharedInput 
+          v-model="useUserAddress.form.value.postalCode" 
+          label="Postcode"
+          placeholder="Postcode" 
+        />
+      </ElFormItem>
+
+      <ElFormItem prop="country">
+        <SharedInput
+          v-model="useUserAddress.form.value.country" 
+          label="Country"
+          placeholder="Country" 
+        />
+      </ElFormItem>
+
+      <div class="flex flex-col-reverse md:flex-row gap-2 col-span-2">
+        <div class="md:w-full">
+          <SharedButton @click="handleCancelClick" variants="outline" class="!text-secondary-600 !border-secondary-600">
+            <SharedTypography  tag="p" variant="body-small" label="Cancel" />
+
+          </SharedButton>
+        </div>
+        <div class="md:w-full">
+          <ElFormItem>
+            <SharedButton :disabled="confirmButtonDisabled" type="primary" @click="handleConfirmClick">
+              <SharedTypography v-show="!confirmButtonDisabled" tag="p" variant="body-small" type="primary"
+                label="Update Now" />
+              <IconsLoader v-show="confirmButtonDisabled" class="text-white"/>
+            </SharedButton>
+          </ElFormItem>
+        </div>
+      </div>
+    </ElForm>
+  </div>
+</template>
+
+<script setup lang="ts">
+import useUserAddressComposable from '~/composables/user/use.user.address.composable';
+import useUserComposable from '~/composables/user/use.user.composable';
+
+const dialogStore = useDialogStore() 
+const { isDialogOpen } = storeToRefs(dialogStore)
+const useUserAddress = useUserAddressComposable()
+const useUser = useUserComposable()
+
+const confirmButtonDisabled = computed(() => {
+  const disabled = useUserAddress.status.value === 'pending' ? true : false
+  return disabled
+})
+
+const handleConfirmClick = async () => {
+  const onSuccess = async() => {
+    await useUser.get()
+    isDialogOpen.value = false
+  }
+
+  await useUserAddress.update(onSuccess)
+}
+
+const handleCancelClick = () => {
+  isDialogOpen.value = false
+}
+
+await useUserAddress.get()
+
+</script>
+
+<style scoped>
+
+</style>

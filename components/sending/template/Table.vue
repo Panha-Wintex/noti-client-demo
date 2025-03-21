@@ -105,7 +105,7 @@ const handleEditClick = async (uid: string) => {
 
   header.value.title = 'Edit Template'
   header.value.icon = Template
-  header.value.color = 'pending'
+  header.value.color = 'warning'
 
   isDialogOpen.value = true
   isEdit.value = true

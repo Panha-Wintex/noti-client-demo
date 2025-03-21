@@ -1,8 +1,11 @@
 <template>
-  <el-dropdown class="p-3">
-   <div class="hidden md:flex gap-6 items-center !outline-none !border-none">
-      <SharedTypography tag="p" variant="body-medium" class="text-white" :label="user.fullname"/>
-      <IconsArrowDown/>
+  <el-dropdown>
+   <div class="flex gap-6 items-center !outline-none !border-none">
+      <div class="w-[48px] h-[48px] rounded-full">
+        <img src="/images/user.png" alt="user">
+      </div>
+      <SharedTypography tag="p" variant="body-medium" class="hidden md:block text-white" :label="user.fullname"/>
+      <IconsArrowDown class="hidden md:block"/>
    </div>
     <template #dropdown class="">
       <el-dropdown-menu class="w-[214px]">

@@ -1,13 +1,138 @@
 <template>
-  <div>
-    Profile
+  <div class="space-y-8">
+    <div class="flex items-center justify-between">
+      <SharedTypography tag="h1" variant="headline-1" weight="medium" label="Profile" />
+      <SharedButton variants="outline" class="!border-secondary-300 !w-auto" @click="handleEditClick">
+        <div class="flex items-center gap-2">
+          <div class="pb-1">
+            <IconsPencil class="text-secondary-700" />
+          </div>
+          <SharedTypography tag="p" variant="body-small" class="text-secondary-700" label="Edit" />
+        </div>
+      </SharedButton>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="flex gap-3">
+        <div class="w-[64px] h-[64px] rounded-full">
+          <img src="/images/user.png" alt="">
+        </div>
+        <div class="space-y-2">
+          <SharedTypography tag="p" weight="medium" variant="body-medium" :label="user.fullname" />
+          <SharedButton variants="outline" class="!border-secondary-300 !w-auto !h-[36px]">
+            <div class="flex items-center gap-1">
+              <IconsLock />
+              <SharedTypography tag="p" variant="body-small" weight="medium" class="text-secondary-700"
+                label="Change Password" />
+            </div>
+          </SharedButton>
+          <SharedTypography tag="p" variant="body-small" class="text-secondary-700" label="Credit Balance" />
+          <div class="flex items-center gap-3">
+            <IconsCoin />
+            <SharedTypography tag="p" weight="medium" variant="body-medium" class="text-primary-300"
+              :label="String(user.credit)" />
+          </div>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
+          :label="`E-mail: ${user?.email || '--'}`" />
+        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
+          :label="`Mobile No: ${user?.phone || '--'}`" />
+          <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
+          :label="`Member Type: ${user.type || '--'}`" />
+      </div>
+    </div>
+
+    <hr>
+
+    <div>
+      <div class="flex justify-between items-center">
+        <SharedTypography tag="h1" variant="headline-1" weight="medium" label="Address" />
+        <SharedButton variants="outline" class="!border-secondary-300 !w-auto" @click="handleAddressEditClick">
+          <div class="flex items-center gap-2">
+            <div class="pb-1">
+              <IconsPencil class="text-secondary-700" />
+            </div>
+            <SharedTypography tag="p" variant="body-small" class="text-secondary-700" label="Edit" />
+          </div>
+        </SharedButton>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
+          :label="`Company: ${user?.address?.fullname || '--'}`" />
+        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
+          :label="`Website: ${user?.address?.website || '--'}`" />
+        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
+          :label="`Tax Number: ${user?.address?.tax_id || '--'}`" />
+        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
+          :label="`Business: ${user?.address?.business_type || '--'}`" />
+        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700 col-span-2"
+          :label="`Address: ${user?.address?.line_1 || '--'}`" />
+        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
+          :label="`District: ${user?.address?.district || '--'}`" />
+          <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
+          :label="`Province: ${user?.address?.province || '--'}`" />
+        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
+          :label="`Post Code: ${user?.address?.postal_code || '--'}`" />
+        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
+          :label="`Country: ${user?.address?.country || '--'}`" />
+      </div>
+    </div>
+
+    <Teleport v-if="mounted" defer to="#bottom-side-content">
+      <div class="bg-white rounded-lg py-6 space-y-8 px-5">
+        <SharedTypography tag="h1" variant="headline-1" weight="medium" label="Login with Social" />
+        <SharedButton variants="outline" class="!border-secondary-300">
+          <div class="flex gap-2 items-center">
+            <IconsGoogle />
+            <SharedTypography tag="p" weight="medium" variant="body-small" class="text-secondary-800"
+              :label="`Connect with Google`" />
+          </div>
+        </SharedButton>
+      </div>
+    </Teleport>
   </div>
 </template>
 
 <script setup lang="ts">
+import Profile from '~/components/icons/Profile.vue';
+import ProfileAddressDialogBody from '~/components/profile/ProfileAddressDialogBody.vue';
+import ProfileDialogBody from '~/components/profile/ProfileDialogBody.vue';
+import useUserComposable from '~/composables/user/use.user.composable';
+
+const { user } = useUserComposable()
+const dialogStore = useDialogStore()
+const { isDialogOpen, header, isEdit, body } = storeToRefs(dialogStore)
+const mounted = ref(false);
+
+const handleEditClick = () => {
+  isDialogOpen.value = true
+  isEdit.value = true
+
+  header.value.title = 'Edit Profile'
+  header.value.icon = Profile
+  header.value.color = 'warning'
+
+  body.value = ProfileDialogBody
+}
+
+const handleAddressEditClick = () => {
+  isDialogOpen.value = true
+  isEdit.value = true 
+
+  header.value.title = 'Edit Address'
+  header.value.icon = Profile
+  header.value.color = 'warning'
+
+  body.value = ProfileAddressDialogBody
+}
+
+onMounted(() => {
+  mounted.value = true;
+});
 
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>
