@@ -117,7 +117,7 @@
                 :label="'We will send notification upon subscription expiration'" />
             </div>
             <ElButton class="!bg-warning w-full col-span-2 md:col-span-1 md:w-[300px]">
-              <SharedTypography tag="p" variant="body-medium" class="text-white" :label="'VERIFY'" />
+              <SharedTypography tag="p" variant="body-medium" class="text-white" :label="'VERIFY PAYMENT'" />
             </ElButton>
           </div>
         </div>
