@@ -67,7 +67,9 @@ export default function () {
       await onError?.()
       return
     }
+    
     state.user = data as UserDTO
+
     if(data){
       state.form.email = data.email
       state.form.fullname = data.fullname

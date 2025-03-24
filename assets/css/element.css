@@ -85,3 +85,8 @@
   justify-content: center !important;
   align-items: center;
 }
+
+/* Progress Bar */
+.el-progress-bar__inner {
+  background-color: rgb(var(--primary-200)) !important;
+}
