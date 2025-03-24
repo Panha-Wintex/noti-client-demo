@@ -115,7 +115,7 @@ export default function () {
   
         state.user = data as UserDTO
         await onSuccess?.()
-        SuccessNotification({ title: 'Updated Successfully', message: 'Sender has been updated!'})
+        SuccessNotification({ title: 'Updated Successfully', message: 'Profile has been updated!'})
       });
     }
 
