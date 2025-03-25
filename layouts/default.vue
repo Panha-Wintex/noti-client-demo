@@ -66,6 +66,7 @@ import { useMutationObserver, useWindowSize } from '@vueuse/core';
 import { findMenuTitleByRoutePath } from '~/helpers/menu';
 import { MENU_ROUTES } from '~/utils/constants/menu-route.constant';
 import { onMounted, ref, watch, nextTick } from 'vue';
+import { BREAKPOINT } from '~/utils/constants/screen';
 
 const router = useRouter();
 const route = useRoute();
@@ -101,7 +102,7 @@ const handleSidebarToggle = () => {
 const handleMenuClick = (route: string) => router.push(route);
 
 watch(width, () => {
-  isOpen.value = width.value < 1024 ? false : true
+  isOpen.value = width.value < BREAKPOINT.MD ? false : true
 }, { immediate: true })
 
 watch(

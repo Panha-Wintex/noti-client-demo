@@ -155,7 +155,7 @@
       </div>
     </template>
   </el-table>
-  <div v-show="tableData.length > 0" class="flex flex-col justify-center md:flex-row md:justify-between items-center pt-4">
+  <div v-show="tableData.length > 0" class="flex flex-row justify-between items-center pt-4">
     <div>
       <SharedSelect 
         v-model="selectedRow"   
@@ -163,14 +163,17 @@
         class="!w-[75px]"
       /> 
     </div>
-    <div> <el-pagination v-model:current-page="currentPage" layout="prev, pager, next" :total="1000" /> </div>
+    <div> <el-pagination v-model:current-page="currentPage" :pager-count="pagerCount" layout="prev, pager, next" :total="10000" /> </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import usePaymentHistoryComposable from '~/composables/home/use.payment.history.composable';
+import usePagerCountComposable from '~/composables/table/use.pager.count.composable';
 import { getPaymentInfo } from '~/helpers/payment';
+
 const { selectedRow, currentPage } = usePaymentHistoryComposable();
+const { pagerCount } = usePagerCountComposable()
 
 const pageRows = [
   { value: 10, label: '10' },
@@ -273,6 +276,5 @@ const tableData = [
     status: "Active",
   },
 ];
-
 
 </script>
