@@ -12,7 +12,7 @@ export type PayloadOnlyRequest<PayloadT> = RequestService<undefined, undefined, 
 export type PathAndPayloadOnlyRequest<PathT, PayloadT> = RequestService<PathT, undefined, PayloadT>;
 
 export interface ResponseService<T> {
-  status?: string;
+  status?: 'success' | 'error';
   message?: string;
   data?: T
   isSuccess?: boolean;

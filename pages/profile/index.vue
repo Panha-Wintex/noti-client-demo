@@ -23,7 +23,7 @@
           <SharedButton variants="outline" class="!border-secondary-300 !w-auto !h-[36px]"
             @click="handlePasswordChangeClick">
             <div class="flex items-center gap-1">
-              <IconsLock />
+              <IconsLock class="text-secondary-700"/>
               <SharedTypography tag="p" variant="body-small" weight="medium" class="text-secondary-700"
                 label="Change Password" />
             </div>

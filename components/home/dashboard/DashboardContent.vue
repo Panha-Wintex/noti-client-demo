@@ -39,7 +39,6 @@
 </template>
 
 <script setup lang="ts">
-import { getConfigService } from '~/services/default/get.config.service';
 import Credit from '../../icons/report/Credit.vue';
 import Fail from '../../icons/report/Fail.vue';
 import OpenedMail from '../../icons/report/OpenedMail.vue';
@@ -50,7 +49,6 @@ import Success from '../../icons/report/Success.vue';
 import Use from '../../icons/report/Use.vue';
 
 const value1 = ref('')
-const { data }  = await getConfigService()
 
 const items = [
   {

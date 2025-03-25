@@ -9,6 +9,7 @@
         <SharedInput 
           v-model="useUserAddress.form.value.website"
           label="Website"
+          placeholder="Website"
         />
       </ElFormItem>
 

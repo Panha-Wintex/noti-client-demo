@@ -26,22 +26,28 @@ export default function () {
       },
     });
 
-    if (status === "success") {
-      const accessToken = useCookie("$auth");
-      accessToken.value = data?.access_token;
-      await navigateTo(`/home`, {
-        external: true,
-      });
-    } else if (status === "success" && !data?.access_token) {
-      await navigateTo(`/signup/callback/?client_uid=${state.clientId}`, {
-        external: true,
-      });
-    }
-    else {
+    state.status = "completed";
+
+    if (status !== "success") {
       await navigateTo(`/`, {
         external: true,
       });
+      return;
     }
+
+    if (!data?.access_token) {
+      await navigateTo(`/signup/callback/?client_uid=${state.clientId}`, {
+        external: true,
+      });
+      return;
+    }
+
+    const accessToken = useCookie("$auth");
+    accessToken.value = data.access_token;
+    await navigateTo(`/home`, {
+      external: true,
+    });
+
     state.status = "completed";
   };
 
