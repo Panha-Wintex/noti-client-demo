@@ -34,7 +34,7 @@
             :limit="1" 
             remarks='For successful import of supported files: .jpg, .png, .jpeg'
             class="w-full" 
-            :before-upload="beforeUpload"
+            :before-upload="beforeUploadImage"
             accept=".jpg,.png,.jpeg"
             list-type="picture"
           />
@@ -63,9 +63,8 @@
 </template>
 
 <script setup lang="ts">
-import type { UploadRawFile } from 'element-plus';
 import useUserComposable from '~/composables/user/use.user.composable';
-import { ErrorNotification } from '~/helpers/notification';
+import { beforeUploadImage } from '~/helpers/upload';
 import type { DocumentUploadType } from '~/types/common/document.common';
 import { MEMBER_TYPE } from '~/utils/constants/member-type.constant';
 
@@ -81,18 +80,6 @@ const confirmButtonDisabled = computed(() => {
   const disabled = useUser.status.value === 'pending' ? true : false
   return disabled
 })
-
-const beforeUpload = (file: UploadRawFile) => {
-  const isJPGorPNG = file.type === 'image/jpeg' || file.type === 'image/png' || file.type === 'image/jpg'
-  if (!isJPGorPNG) {
-    ErrorNotification({
-      title: 'Upload Failed', 
-      message: 'You can only upload JPG, JPEG, or PNG files!'
-    })
-    return false
-  }
-  return true
-}
 
 const handleConfirmClick = async () => {
   const onSuccess = async() => {

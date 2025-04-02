@@ -11,6 +11,11 @@ export const useConfigStore = defineStore('config', () => {
     },
     name: "",
     favicon: "",
+    vat: {
+      tax_number: "",
+      display: "",
+      value: 0
+    }
   })
 
   return { config }

@@ -1,10 +1,12 @@
 export interface PlanOptionsDTO {
-  api_access: boolean;
+  api_access?: boolean;
   maximum_sender: number;
-  send_spam_message: number | string | null;
+  send_spam_message?: number | string | null;
   per_unit_price: number;
   sms_max: number;
-  create_sub_account: boolean;
+  create_sub_account?: boolean;
+  expired_in: number,
+  expired_in_unit: string,
 }
 
 export interface PlanDTO {
@@ -13,6 +15,6 @@ export interface PlanDTO {
   current_price: number;
   name: string;
   description: string;
-  is_popular: boolean;
+  is_popular?: boolean;
   options: PlanOptionsDTO;
 }

@@ -7,4 +7,9 @@ export interface ConfigDTO {
   };
   name: string;
   favicon: string;
+  vat: {
+    tax_number: string,
+    display: string,
+    value: number
+  }
 }

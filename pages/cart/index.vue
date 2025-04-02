@@ -1,7 +1,9 @@
 <template>
   <div class="grid lg:grid-cols-5">
     <div>
-      <CartSelectedPlan :plan="plan!"/>
+      <CartSelectedPlan 
+        :plan="plan!"
+      />
     </div>
 
     <div class="lg:col-span-4">

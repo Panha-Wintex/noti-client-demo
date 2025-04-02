@@ -2,12 +2,9 @@
   <div class="space-y-3">
       <div class="flex items-center justify-between">
         <div>
-          <SharedTypography tag="p" variant="body-extra-medium" weight="medium" label="Select Plan" />
+          <SharedTypography tag="p" variant="body-extra-medium" weight="medium" label="Selected Plan" />
           <SharedTypography tag="p" variant="body-small" label="Manage your personal information"
             class="line-clamp-1" />
-        </div>
-        <div @click="handleDeleteClick" class="cursor-pointer">
-          <IconsTrash class="w-[22px] h-[22px]" />
         </div>
       </div>
 
@@ -16,15 +13,15 @@
       <div class="bg-secondary-150 rounded-lg p-5 space-y-2">
         <div class="flex justify-between">
           <SharedTypography tag="p" variant="body-small" label="Sub Total" />
-          <SharedTypography tag="p" variant="body-small" :label="`${plan?.current_price || 0}`" />
+          <SharedTypography tag="p" variant="body-small" :label="`${subTotal || 0}`" />
         </div>
         <div class="flex justify-between">
-          <SharedTypography tag="p" variant="body-small" :label="`VAT ${VATPercentage}%`" />
-          <SharedTypography tag="p" variant="body-small" :label="`${calculatedVAT(VATPercentage)}`" />
+          <SharedTypography tag="p" variant="body-small" :label="`VAT ${config.vat.display}`" />
+          <SharedTypography tag="p" variant="body-small" :label="`${vat}`" />
         </div>
         <div
           class="border-[1px] border-primary-300 bg-white rounded-lg flex justify-center items-center !h-[52px]">
-          <SharedTypography tag="p" variant="body-medium" weight="medium" :label="`Total ${calculatedTotal()} Riels`"
+          <SharedTypography tag="p" variant="body-medium" weight="medium" :label="`Total ${grandTotal} ${runTimeConfig.public.currencyUnit}`"
             class="text-primary-300" />
         </div>
       </div>
@@ -48,28 +45,18 @@
 </template>
 
 <script setup lang="ts">
-import { decimal } from '~/helpers/number';
 import type { PlanDTO } from '~/types/dto/plan/plan.dto';
 
 interface Props {
   plan: PlanDTO
+  subTotal: number | string
+  vat: number | string
+  grandTotal: number | string
 }
+
+const runTimeConfig = useRuntimeConfig()
 const { plan } = defineProps<Props>()
 const router = useRouter()
+const { config } = useConfigStore()
 
-const VATPercentage = 7
-const handleDeleteClick = () => {
-  router.push('/subscriptions')
-}
-
-const calculatedVAT = (percentage: number) => {
-  if (!plan) { return 0 }
-  return Number(((percentage / 100) * plan.current_price).toFixed(2))
-}
-
-const calculatedTotal = () => {
-  if (!plan) { return 0 }
-  const total = plan.current_price + calculatedVAT(7)
-  return total
-}
 </script>
