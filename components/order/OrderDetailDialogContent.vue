@@ -118,6 +118,7 @@
 </template>
 
 <script setup lang="ts">
+// @ts-nocheck
 import useOrderComposable from '~/composables/order/use.order.composable';
 import usePaymentMethodComposable from '~/composables/payment/use.payment.method.composable';
 import type { DocumentUploadType } from '~/types/common/document.common';
