@@ -44,6 +44,16 @@
           :label="`Credit Balance ${formatNumberWithCommas(plan!.options.sms_max)}`"
         />
       </div>
+      <div v-if="plan!.options.expired_in && plan?.options.expired_in_unit" class="flex items-start gap-3">
+        <div>
+          <IconsGreenCheck/>
+        </div>
+        <SharedTypography
+          tag="p"
+          variant="body-medium"
+          :label="`Expired in ${plan!.options.expired_in} ${plan?.options.expired_in_unit}`"
+        />
+      </div>
       <div class="flex items-start gap-3">
         <div>
           <IconsGreenCheck/>

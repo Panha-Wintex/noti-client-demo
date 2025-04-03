@@ -56,7 +56,6 @@ interface Props {
 
 const runTimeConfig = useRuntimeConfig()
 const { plan } = defineProps<Props>()
-const router = useRouter()
 const { config } = useConfigStore()
 
 </script>
