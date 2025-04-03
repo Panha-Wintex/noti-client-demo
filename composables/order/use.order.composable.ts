@@ -9,6 +9,7 @@ import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
 import { getOrderByIdService } from "~/services/order/get.order.by.id.service";
 import type { UploadUserFile } from "element-plus";
 import { updateOrderSlipService } from "~/services/order/update.order.slip.service";
+import { cancelOrderService } from "~/services/order/cancel.order.service";
 
 interface State extends Status {
   uid: string
@@ -86,20 +87,12 @@ export default function () {
     onError?: () => Promise<void>
   ) => {
 
-    console.log('update')
-
     const slipUploaded = state.document && state.document.length > 0
-    const slipImage = state.order.slip_image
 
     if(!slipUploaded){
       ErrorNotification({ title: t('something_wrong'), message: 'Slip not found. Please upload an invoice slip to update'})
       return
     }
-
-    // if(!slipImage){
-    //   ErrorNotification({ title: t('something_wrong'), message: 'Slip image not found. Please upload an invoice slip to update'})
-    //   return
-    // }
 
     state.status = 'pending'
     const payload: UpdateSlipDTO = {
@@ -112,14 +105,33 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      // ErrorNotification({ title: t('something_wrong'), message: message as string })
-      //await onError?.()
+      //ErrorNotification({ title: t('something_wrong'), message: message as string })
+      await onError?.()
       return
     }
     
     await onSuccess?.()
-    // reset()
     SuccessNotification({ title: 'Updated Successfully', message: 'Invoice Slip has been updated! ' })
+  }
+
+  const cancel = async (
+    uid: string,
+    onSuccess?: () => Promise<void>,
+    onError?: () => Promise<void>
+  ) => {
+
+    state.status = 'pending'
+    const { status, message } = await cancelOrderService({ path: { uid }})
+    state.status = "completed";
+
+    if (status === "error") {
+      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      await onError?.()
+      return
+    }
+    
+    await onSuccess?.()
+    SuccessNotification({ title: 'Canceled Successfully', message: 'Order has been canceled! ' })
   }
 
   watch(
@@ -133,6 +145,7 @@ export default function () {
     get,
     getById,
     updateOrderSlip,
+    cancel,
     reset
   };
 }

@@ -3,11 +3,14 @@
     <div>
       <CartSelectedPlan 
         :plan="plan!"
+        :subTotal="plan?.current_price || 0"
+        :vat="calculatedVAT.toFixed(2)"
+        :grandTotal="calculatedTotal.toFixed(2)"
       />
     </div>
 
     <div class="lg:col-span-4">
-      <CartOrderDetialsForm/>
+      <OrderDetialsForm/>
     </div>
   </div>
 </template>
@@ -17,22 +20,31 @@ import usePlanComposable from '~/composables/plan/use.plan.composable';
 import type { PlanDTO } from '~/types/dto/plan/plan.dto';
 
 const route = useRoute()
+const router = useRouter()
 const { plans, getPlans } = usePlanComposable()
+const { config } = useConfigStore()
 
 await getPlans()
 
-const VATPercentage = 7
 const planUid = route.query['plan-uid'];
 const plan: PlanDTO | undefined = plans.value.find((plan) => plan.uid === planUid);
 
-const calculatedVAT = (percentage: number) => {
+const calculatedVAT = computed(() => {
   if (!plan) { return 0 }
-  return (percentage / 100) * plan.current_price
-}
+  const vat = config.vat.value * plan.current_price
+  return vat
+})
 
-const calculatedTotal = () => {
+const calculatedTotal = computed(() => {
   if (!plan) { return 0 }
-  return plan.current_price + calculatedVAT(VATPercentage)
-}
+  const total = calculatedVAT.value + Number(plan.current_price)
+  return  total
+})
+
+watch(() => route, () => {
+  if(!planUid) {
+    router.push('/subscriptions')
+  }
+}, {deep: true, immediate: true})
 
 </script>

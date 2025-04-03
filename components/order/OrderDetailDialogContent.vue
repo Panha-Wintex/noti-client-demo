@@ -59,6 +59,11 @@
             </div>
           </div>
           <div v-else class="relative flex flex-col justify-center items-center">
+
+            <div class="w-full text-left">
+              <SharedTypography tag="p" variant="body-small" class="" :label="`Payment via: ${paymentMethod}`"/>
+            </div>
+
             <img 
               :src="order.slip_image || '/images/no-data.png'" 
               alt="no_data"
@@ -145,6 +150,13 @@ const allowReupload = computed(() => {
   return allow
 })
 
+const paymentMethod = computed<string>(() => {
+  const { paymentMethods } = usePaymentMethod
+  const { items } = paymentMethods.value
+  const method = items.find((item) => item.uid === order.value.payment_method_uid)?.name
+  return method ? method : ''
+})
+
 reset()
 const onSuccess = async() => await getById()
 await usePaymentMethod.get()
@@ -184,13 +196,13 @@ const handlePrintClick = () => {
 }
 
 watch(
-  [() => document, () => paymentMethodUid], () => {
-    if(props.print === true){
+  [() => document, () => paymentMethodUid, () => router.currentRoute.value.path, () => props.print], 
+  useDebounceFn(async() => {
+    if (router.currentRoute.value.path.includes('/print') || props.print === true) {
       return
     }
-
-    useDebounceFn(async () => await updateOrderSlip(uid.value, onSuccess), DEFAULT_DEBOUNCE_MS)
-  },
+    await updateOrderSlip(uid.value, onSuccess)
+  }, DEFAULT_DEBOUNCE_MS),
   { deep: true }
 )
 

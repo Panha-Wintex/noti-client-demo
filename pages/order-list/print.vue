@@ -13,7 +13,7 @@ definePageMeta({
 onMounted(async() => {
   useHead({ title: 'Order Detail' })
   //wait for image to be fully loaded before printing
-  setTimeout(()=> {window.print()}, 500)
+  setTimeout(()=> { window.print() }, 500)
 });
 
 </script>

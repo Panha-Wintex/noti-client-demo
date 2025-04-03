@@ -96,7 +96,7 @@
         <shared-typography
           tag="span"
           variant="body-small"
-          class="text-slate-600 dark:text-white"
+          class="text-slate-600"
           :label="scope.row.status"
         />
       </template>
@@ -116,7 +116,7 @@
       <template #default="scope">
         <div class="flex items-center justify-end gap-4 py-2">
           <IconsEyeOpen @click="() => handleViewClick(scope.row.uid)" class="transition-all hover:scale-125 cursor-pointer"/>
-          <IconsNo v-if="scope.row.status.toLocaleLowerCase() === 'pending'" @click="handleCancelClick" class="w-[18px] h-[18px] transition-all hover:scale-125 cursor-pointer text-error"/>
+          <IconsNo v-if="scope.row.status.toLocaleLowerCase() === 'pending'" @click="handleCancelClick(scope.row.uid)" class="w-[18px] h-[18px] transition-all hover:scale-125 cursor-pointer text-error"/>
         </div>
       </template>
     </el-table-column>
@@ -152,29 +152,37 @@ import { getPaymentIcon } from '~/helpers/payment';
 import { PAGE_ROWS } from '~/utils/constants/page.constant';
 import Document from '../icons/Document.vue';
 import OrderDetailDialogContent from './OrderDetailDialogContent.vue';
+import No from '../icons/No.vue';
 
 const { pagerCount } = usePagerCountComposable()
 const useOrder = useOrderComposable()
 const useDialog = useDialogStore()
+const useAlertDialog = useAlertDialogStore()
+const {variants, header: alertDialogHeader, onConfirm, isAlertDialogOpen, confirmBtnLabel} = storeToRefs(useAlertDialog)
 const {isDialogOpen, header, body, width} = storeToRefs(useDialog)
-const route = useRoute()
-const router = useRouter()
 
 await useOrder.get()
 
 const handleViewClick = (uid: string) => {
-  width.value = '800px'
-  header.value.title = 'Order'
-  header.value.color = 'primary'
-  header.value.icon = Document
+  nextTick(() => {
+    width.value = '800px'
+    header.value.title = 'Order'
+    header.value.color = 'info'
+    header.value.icon = Document
 
-  body.value = OrderDetailDialogContent
-  isDialogOpen.value = true
-  useOrder.uid.value = uid
+    body.value = OrderDetailDialogContent
+    useOrder.uid.value = uid
+    isDialogOpen.value = true
+  })
 }
 
-const handleCancelClick = () => {
-  alert('cancel')
+const handleCancelClick = (uid: string) => {
+  variants.value = 'delete'
+  alertDialogHeader.value.title = 'Are you sure you want to cancel this order?'
+  alertDialogHeader.value.icon = No
+  onConfirm.value = async() => await useOrder.cancel(uid, async() => await useOrder.get())
+  confirmBtnLabel.value = 'Cancel'
+  isAlertDialogOpen.value = true
 }
 
 </script>

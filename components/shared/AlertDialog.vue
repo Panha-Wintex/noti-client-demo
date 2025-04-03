@@ -68,10 +68,16 @@ const {
   description,
   variants,
   onConfirm,
+  confirmBtnLabel,
+  cancelBtnLabel
 } = storeToRefs(alertDialogStore)
 const loading = ref<boolean>(false)
 
 const confirmButtonText = computed(() => {
+  if(confirmBtnLabel.value){
+    return confirmBtnLabel.value
+  }
+  
   if(variants.value === 'success-view') return 'View'
   if(variants.value === 'unsaved-changes') return 'Save Changes'  
   if(variants.value === 'delete') return 'Delete'

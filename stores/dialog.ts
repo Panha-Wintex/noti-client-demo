@@ -1,11 +1,10 @@
 import { defineStore } from "pinia";
-import { useWindowSize } from '@vueuse/core';
 import { ref } from "vue";
 
 interface Header {
   title: string | null
   icon: Component |  null
-  color?: 'primary' | 'secondary' | 'success' | 'error' | 'warning' | null
+  color?: 'info' | 'success' | 'error' | 'warning' | null
 }
 
 export const useDialogStore = defineStore('dialog', () => {
