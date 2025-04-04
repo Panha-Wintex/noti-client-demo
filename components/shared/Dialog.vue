@@ -12,8 +12,10 @@
   >
     <template #header>
       <div class="flex items-center gap-4">
-        <div :class="`bg-${header.color}/10 w-[40px] h-[40px] flex justify-center items-center rounded-full`">
-          <component :is="header.icon" :class="`text-${header.color}`"/>
+        <div 
+          :class="`!bg-${header?.color}/10 w-[40px] h-[40px] flex justify-center items-center rounded-full`"
+        >
+          <component :is="header.icon" :class="`!text-${header?.color}`"/>
         </div>
         <SharedTypography v-show="header.title" tag="h1" variant="headline-1" weight="medium" :label="header?.title || ''"/>
       </div>

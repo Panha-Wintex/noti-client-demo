@@ -42,11 +42,14 @@
           <div v-else class="relative flex flex-col justify-center items-center">
 
             <div class="w-full text-left">
-              <SharedTypography tag="p" variant="body-small" class="" :label="`Payment via: ${paymentMethod}`" />
+              <SharedTypography v-if="paymentMethod" tag="p" variant="body-small" class="" :label="`Payment via: ${paymentMethod}`" />
             </div>
 
             <img :src="order.slip_image || '/images/no-data.png'" alt="no_data"
               class="w-[250px] h-[360px] object-contain">
+            
+            <SharedTypography v-show="!order.slip_image" tag="p" variant="body-small"
+              :label="`You don't have invoice slip yet.`" class="text-gray-400 pb-2" />
 
             <div v-show="allowReupload && !order.slip_image" class="flex flex-col items-center">
               <SharedTypography v-show="!document[0]?.response?.data[0]?.signedUrl" tag="p" variant="body-small"

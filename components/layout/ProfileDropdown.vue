@@ -2,7 +2,7 @@
   <el-dropdown>
    <div class="flex gap-6 items-center !outline-none !border-none">
       <div class="w-[48px] h-[48px] rounded-full overflow-hidden">
-        <img :src="cacheBustedUrl(user.image.signed_utl as string) || '/images/user.png'" alt="user">
+        <img :src="cacheBustedUrl(user.image?.signed_utl as string) || '/images/user.png'" alt="user">
       </div>
       <SharedTypography tag="p" variant="body-medium" class="hidden md:block text-white" :label="user.fullname"/>
       <IconsArrowDown class="hidden md:block"/>
@@ -17,7 +17,7 @@
               </div>
               <div>
                 <SharedTypography tag="p" variant="body-small" :label="'Balance Credit'"/>
-                <SharedTypography tag="p" variant="body-small" :label="user.credit.toString()"/>
+                <SharedTypography tag="p" variant="body-small" :label="user?.credit?.toString()"/>
               </div>
             </div>
           </el-dropdown-item>

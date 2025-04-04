@@ -70,14 +70,14 @@
       </template>
       <template #default="scope">
         <div class="flex items-center gap-2">
-          <div>
-            <component :is="getPaymentIcon(scope.row.payment_method.type)"/>
+          <div v-if="scope.row?.payment_method?.type">
+            <component :is="getPaymentIcon(scope.row?.payment_method?.type)"/>
           </div>
           <shared-typography
             tag="p"
             variant="body-small"
             class="text-slate-600 dark:text-white text-nowrap"
-            :label="scope.row.payment_method.type"
+            :label="scope.row.payment_method?.type ?? 'Free'"
         />
         </div>
       </template>
@@ -165,14 +165,16 @@ await useOrder.get()
 
 const handleViewClick = (uid: string) => {
   nextTick(() => {
-    width.value = '800px'
-    header.value.title = 'Order'
-    header.value.color = 'info'
-    header.value.icon = Document
+    setTimeout(() => {
+      width.value = '800px'
+      header.value.title = 'Order'
+      header.value.icon = Document
+      header.value.color = 'info'
 
-    body.value = OrderDetailDialogContent
-    useOrder.uid.value = uid
-    isDialogOpen.value = true
+      body.value = OrderDetailDialogContent
+      useOrder.uid.value = uid
+      isDialogOpen.value = true
+    }, 300)
   })
 }
 
