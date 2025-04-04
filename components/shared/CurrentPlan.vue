@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="bg-white rounded-lg py-6 space-y-8 px-5">
+    <div class="bg-white rounded-lg py-6 space-y-8">
         <SharedTypography tag="h1" variant="headline-1" weight="medium" label="Current Plan" />
         <hr />
         <div v-if="currentPlan?.uid">

@@ -7,6 +7,9 @@ export interface PlanOptionsDTO {
   create_sub_account?: boolean;
   expired_in: number,
   expired_in_unit: string,
+  maximum_contact?: string,
+  maximum_contact_group?: string,
+  create_sending_server?: string
 }
 
 export interface PlanDTO {
