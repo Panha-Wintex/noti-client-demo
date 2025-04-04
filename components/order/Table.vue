@@ -164,18 +164,14 @@ const {isDialogOpen, header, body, width} = storeToRefs(useDialog)
 await useOrder.get()
 
 const handleViewClick = (uid: string) => {
-  nextTick(() => {
-    setTimeout(() => {
-      width.value = '800px'
-      header.value.title = 'Order'
-      header.value.icon = Document
-      header.value.color = 'info'
+  width.value = '800px'
+  header.value.title = 'Order'
+  header.value.icon = Document
+  header.value.color = 'info'
 
-      body.value = OrderDetailDialogContent
-      useOrder.uid.value = uid
-      isDialogOpen.value = true
-    }, 300)
-  })
+  body.value = OrderDetailDialogContent
+  useOrder.uid.value = uid
+  isDialogOpen.value = true
 }
 
 const handleCancelClick = (uid: string) => {
