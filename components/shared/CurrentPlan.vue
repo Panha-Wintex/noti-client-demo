@@ -36,7 +36,7 @@
               <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
                 :label="'We will send notification upon subscription expiration'" />
             </div>
-            <ElButton class="!bg-warning w-full col-span-2 md:col-span-1 md:w-[300px]">
+            <ElButton @click="handlePaymentVerify" class="!bg-warning w-full col-span-2 md:col-span-1 md:w-[300px]">
               <SharedTypography tag="p" variant="body-medium" class="text-white" :label="'VERIFY PAYMENT'" />
             </ElButton>
           </div>
@@ -54,9 +54,32 @@
 import { format } from 'date-fns';
 import usePlanRedeemComposable from '~/composables/plan-redeem/use.plan-redeem.composable';
 import { formatNumberWithCommas } from '~/helpers/number';
+import OrderDetailDialogContent from '../order/OrderDetailDialogContent.vue';
+import useOrderComposable from '~/composables/order/use.order.composable';
 
+const router = useRouter()
 const { getCurrentPlanRedeem, currentPlan } = usePlanRedeemComposable()
 await getCurrentPlanRedeem()
+const useDialog = useDialogStore()
+const useAlertDialog = useAlertDialogStore()
+const useOrder = useOrderComposable()
+const {isDialogOpen, header, body, width} = storeToRefs(useDialog)
+
+const handlePaymentVerify = async () => {
+  if(currentPlan.value?.status.toLocaleLowerCase() !== 'pending'){
+    width.value = '800px'
+    header.value.title = 'Order'
+    header.value.color = 'info'
+    header.value.icon = Document
+
+    body.value = OrderDetailDialogContent
+    useOrder.uid.value = currentPlan.value?.invoice_uid as string
+    isDialogOpen.value = true
+    return
+  }
+
+  router.push(`/subscriptions`)
+}
 
 </script>
 
