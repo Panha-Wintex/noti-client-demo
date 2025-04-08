@@ -44,16 +44,7 @@
 
       <el-main class="mt-10 ">
         <el-scrollbar>
-          <div class="space-y-4">
-            <div class="flex flex-col md:flex-row">
-              <div class="w-full bg-white rounded-xl border border-1 outline-gray-400 p-6">
-                <slot />
-              </div>
-              <div id="right-side-content" ref="rightSideContent"
-                :class="` ${hasChildren ? 'w-full pt-4 md:w-[500px] md:pt-0 md:pl-4' : 'w-0'} `" />
-            </div>
-            <div id="bottom-side-content" />
-          </div>
+          <slot />
         </el-scrollbar>
       </el-main>
     </el-container>

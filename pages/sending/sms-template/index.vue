@@ -1,5 +1,5 @@
 <template>
-  <div class="overflow-hidden">
+  <SharedPanel class="overflow-hidden">
     <div class="flex flex-col md:flex-row md:justify-between md:items-center pb-4">
       <SharedTypography weight="medium" tag="h1" variant="body-extra-medium" label="Template"/>
       <div class="flex flex-col gap-4 justify-start md:flex-row md:justify-end">
@@ -19,7 +19,7 @@
       </div>
     </div>
     <SendingTemplateTable />
-  </div>
+  </SharedPanel>
 </template>
 
 <script setup lang="ts">

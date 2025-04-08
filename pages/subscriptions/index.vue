@@ -1,29 +1,28 @@
 <template>
-  <div>
-   <div class="flex justify-between items-center">
+  <SharedPanel>
     <div>
-    <shared-typography tag="h4" variant="headline-4" weight="medium"  :label="`Package Plan`" />
-    <shared-typography tag="p" variant="body-small" :label="`Find the plan that fits your needs.`" />
-   </div>
-   <div>
-    <ElButton class="!h-[52px] !border-primary-300 !border-2">
-      <div class="flex items-center text-primary-300 gap-2">
-        <IconsHeadphones class="text-primary-300"/>
-        <shared-typography tag="p" variant="body-small" weight="medium" :label="`Sale Contact`" />
+      <div class="flex justify-between items-center">
+        <div>
+          <shared-typography tag="h4" variant="headline-4" weight="medium" :label="`Package Plan`" />
+          <shared-typography tag="p" variant="body-small" :label="`Find the plan that fits your needs.`" />
+        </div>
+        <div>
+          <ElButton class="!h-[52px] !border-primary-300 !border-2">
+            <div class="flex items-center text-primary-300 gap-2">
+              <IconsHeadphones class="text-primary-300" />
+              <shared-typography tag="p" variant="body-small" weight="medium" :label="`Sale Contact`" />
+            </div>
+          </ElButton>
+        </div>
       </div>
-    </ElButton>
-   </div>
-   </div>
 
-   <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 py-3">
-    <SubscriptionsPlanCard
-      v-for="plan in plans" 
-      :key="plan.uid"
-      :plan="plan"
-    />
-    <SubscriptionsCouponCard/>
-   </div>
-  </div>
+      <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 py-3">
+        <SubscriptionsPlanCard v-for="plan in plans" :key="plan.uid" :plan="plan" />
+        <SubscriptionsCouponCard />
+      </div>
+    </div>
+  </SharedPanel>
+
 </template>
 
 <script setup lang="ts">
@@ -34,6 +33,4 @@ await getPlans()
 
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

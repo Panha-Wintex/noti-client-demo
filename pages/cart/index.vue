@@ -1,18 +1,16 @@
 <template>
-  <div class="grid lg:grid-cols-5">
-    <div>
-      <CartSelectedPlan 
-        :plan="plan!"
-        :subTotal="plan?.current_price || 0"
-        :vat="calculatedVAT.toFixed(2)"
-        :grandTotal="calculatedTotal.toFixed(2)"
-      />
-    </div>
+  <SharedPanel>
+    <div class="grid lg:grid-cols-5">
+      <div>
+        <CartSelectedPlan :plan="plan!" :subTotal="plan?.current_price || 0" :vat="calculatedVAT.toFixed(2)"
+          :grandTotal="calculatedTotal.toFixed(2)" />
+      </div>
 
-    <div class="lg:col-span-4">
-      <OrderDetialsForm/>
+      <div class="lg:col-span-4">
+        <OrderDetialsForm />
+      </div>
     </div>
-  </div>
+  </SharedPanel>
 </template>
 
 <script setup lang="ts">
@@ -38,13 +36,13 @@ const calculatedVAT = computed(() => {
 const calculatedTotal = computed(() => {
   if (!plan) { return 0 }
   const total = calculatedVAT.value + Number(plan.current_price)
-  return  total
+  return total
 })
 
 watch(() => route, () => {
-  if(!planUid) {
+  if (!planUid) {
     router.push('/subscriptions')
   }
-}, {deep: true, immediate: true})
+}, { deep: true, immediate: true })
 
 </script>

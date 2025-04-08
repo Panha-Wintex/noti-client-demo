@@ -1,6 +1,7 @@
 <template>
   <div class="space-y-8">
-    <div class="flex items-center justify-between">
+    <SharedPanel>
+      <div class="flex items-center justify-between">
       <SharedTypography tag="h1" variant="headline-1" weight="medium" label="Profile" />
       <SharedButton variants="outline" class="!border-secondary-300 !w-auto" @click="handleEditClick">
         <div class="flex items-center gap-2">
@@ -46,7 +47,7 @@
       </div>
     </div>
 
-    <hr>
+    <hr class="my-6">
 
     <div>
       <div class="flex justify-between items-center">
@@ -82,10 +83,11 @@
           :label="`Country: ${user?.address?.country || '--'}`" />
       </div>
     </div>
+    </SharedPanel>
 
-    <Teleport v-if="mounted" defer to="#bottom-side-content">
+    <SharedPanel>
       <SharedCurrentPlan/>
-    </Teleport>
+    </SharedPanel>
   </div>
 </template>
 

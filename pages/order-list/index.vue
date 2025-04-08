@@ -1,5 +1,7 @@
 <template>
-  <OrderContent/>
+  <SharedPanel>
+    <OrderContent/>
+  </SharedPanel>
 </template>
 
 <script setup lang="ts">
