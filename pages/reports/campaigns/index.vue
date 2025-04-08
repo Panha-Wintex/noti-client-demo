@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-4">
+  <SharedPanel class="space-y-4">
     <div>
       <SharedCalender v-model:selected-range="selectedRange" v-model:selected-date="selectedDate" />
     </div>
@@ -25,7 +25,7 @@
 
       <ReportsCampaignsTable />
     </div>
-  </div>
+  </SharedPanel>
 </template>
 
 <script setup lang="ts">

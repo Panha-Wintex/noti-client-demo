@@ -1,22 +1,13 @@
 <template>
-  <div class="bg-white py-4">
-    <el-tabs
-      v-model="activeTab"
-      type="card"
-      @tab-click="handleClick"
-      stretch
-    >
-      <el-tab-pane
-        v-for="tab in tabs"
-        :key="tab.name"
-        :label="tab.label"
-        :name="tab.name"
-        class="pt-2"
-      >
-        <component :is="tab.content" />
-      </el-tab-pane>
-    </el-tabs>
-  </div>
+  <shared-panel>
+    <div class="bg-white py-4">
+      <el-tabs v-model="activeTab" type="card" @tab-click="handleClick" stretch>
+        <el-tab-pane v-for="tab in tabs" :key="tab.name" :label="tab.label" :name="tab.name" class="pt-2">
+          <component :is="tab.content" />
+        </el-tab-pane>
+      </el-tabs>
+    </div>
+  </shared-panel>
 </template>
 
 <script setup lang="ts">
