@@ -8,7 +8,7 @@
         <SharedTypography weight="medium" tag="h1" variant="body-extra-medium" label="Campaigns" />
         <div class="flex flex-col gap-4 justify-start md:flex-row md:justify-end">
           <div class="w-full">
-            <SharedInput :prefixIcon="Search" v-model="query.q"/>
+            <SharedInput :prefixIcon="Search" v-model="query.q" />
           </div>
           <div>
             <SharedButton variants="outline" @click="handleExportClick">
@@ -21,10 +21,10 @@
             </SharedButton>
           </div>
         </div>
-    </div>
+      </div>
 
-    <ReportsCampaignsTable />
-  </div>
+      <ReportsCampaignsTable />
+    </div>
   </div>
 </template>
 
@@ -42,13 +42,13 @@ const selectedRange = ref<SelectedRange>({
 })
 
 
-const handleExportClick = async() => {
-  
+const handleExportClick = async () => {
+
 }
 
 
-watch([selectedRange, selectedDate], async() => {
-  if(!selectedRange.value.from && !selectedRange.value.to){
+watch([selectedRange, selectedDate], async () => {
+  if (!selectedRange.value.from && !selectedRange.value.to) {
     query.value.from = selectedDate.value?.toISOString()
     query.value.to = null
     return
