@@ -18,7 +18,7 @@
     <SharedTypography
       tag="span"
       variant="body-extra-medium"
-      label="Riel / SMS"
+      :label="`${runTimeConfig.public.currencyUnit} / SMS`"
       class="text-secondary-600"
     />
     </div>
@@ -31,7 +31,7 @@
         <SharedTypography
           tag="p"
           variant="body-medium"
-          :label="`${formatNumberWithCommas(plan!.current_price)} riel`"
+          :label="`${formatNumberWithCommas(plan!.current_price)} ${runTimeConfig.public.currencyUnit}`"
         />
       </div>
       <div class="flex items-start gap-3">
@@ -42,6 +42,16 @@
           tag="p"
           variant="body-medium"
           :label="`Credit Balance ${formatNumberWithCommas(plan!.options.sms_max)}`"
+        />
+      </div>
+      <div v-if="plan!.options.expired_in && plan?.options.expired_in_unit" class="flex items-start gap-3">
+        <div>
+          <IconsGreenCheck/>
+        </div>
+        <SharedTypography
+          tag="p"
+          variant="body-medium"
+          :label="`Expired in ${plan!.options.expired_in} ${plan?.options.expired_in_unit}`"
         />
       </div>
       <div class="flex items-start gap-3">
@@ -77,12 +87,12 @@
 import { formatNumberWithCommas } from '~/helpers/number';
 import type { PlanDTO } from '~/types/dto/plan/plan.dto';
 
-
 interface Props {
   plan: PlanDTO | null
   buyButtonVisible?: boolean
+  
 }
-
+const runTimeConfig = useRuntimeConfig()
 const props = withDefaults(defineProps<Props>(), {
   plan: null,
   buyButtonVisible: true

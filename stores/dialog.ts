@@ -4,7 +4,7 @@ import { ref } from "vue";
 interface Header {
   title: string | null
   icon: Component |  null
-  color?: 'primary' | 'secondary' | 'success' | 'error' | 'warning' | null
+  color?: 'info' | 'success' | 'error' | 'warning' | null
 }
 
 export const useDialogStore = defineStore('dialog', () => {
@@ -18,15 +18,20 @@ export const useDialogStore = defineStore('dialog', () => {
   const body = ref<Component | null>(null)
   const footer = ref<Component | null>(null)
   const resetData = ref< () => void | Promise<void> >(() => {})
+  const width = ref<string>('440px')
+
 
   const onClosed = async() => {
     await resetData.value()
     isEdit.value = false
     header.title = null
     header.icon = null
+    header.color = null
     body.value = null
     footer.value = null
+    width.value = '440px'
   }
+
   const onOpen = async() => {}
   const onOpenAutoFocus = async() => {}
   const onOpened = async() => {}
@@ -38,6 +43,7 @@ export const useDialogStore = defineStore('dialog', () => {
     isEdit,
     header,
     body,
+    width,
     footer,
     resetData,
     onClosed,

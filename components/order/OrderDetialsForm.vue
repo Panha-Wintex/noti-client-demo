@@ -30,27 +30,26 @@
       <div class="border-b-[1px] pb-4">
         <SharedTypography tag="p" variant="body-medium" weight="medium" label="Information" class="py-4"/>
         <div class="grid lg:grid-cols-2 gap-5">
-          <SharedInput label="First name" placeholder="your first name"/>
-          <SharedInput label="Last name" placeholder="your last name"/>
-          <SharedInput label="ID Card No"/>
-          <SharedInput label="E-mail" placeholder="sample@email.com"/>
-          <SharedPhoneInput label="Phone Number (Mobile Phone)" placeholder="XXX XXX XXXX"/>
-          <SharedInput label="Phone Number (Home/Office)" placeholder="XXX XXX XXXX"/>
+          <SharedInput readonly v-model="user.fullname" class="col-span-2" label="First name" placeholder="your first name"/>
+          <SharedInput readonly v-model="userAddress.taxNumber" label="ID Card No"/>
+          <SharedInput readonly v-model="user.email" label="E-mail" placeholder="sample@email.com"/>
+          <SharedPhoneInput readonly v-model="user.phone" label="Phone Number (Mobile Phone)" placeholder="XXX XXX XXXX"/>
+          <SharedInput readonly label="Phone Number (Home/Office)" placeholder="XXX XXX XXXX"/>
         </div>
       </div>
       <div class="border-b-[1px] pb-4">
         <SharedTypography tag="p" variant="body-medium" weight="medium" label="Address" class="py-4"/>
         <div class="grid lg:grid-cols-2 gap-5">
           <div class="lg:col-span-2">
-            <SharedInput label="Address" placeholder="Address"/>
+            <SharedInput readonly v-model="userAddress.address" label="Address" placeholder="Address"/>
           </div>
           <div class="lg:col-span-2">
-            <SharedInput label="Address (continue)" placeholder="Address"/>
+            <SharedInput readonly label="Address (continue)" placeholder="Address"/>
           </div>
-          <SharedSelect :items="items" label="Province" placeholder="Select Sender"/>
-          <SharedSelect :items="items" label="District" placeholder="Select Sender"/>
-          <SharedSelect :items="items" label="City" placeholder="Select Sender"/>
-          <SharedSelect :items="items" label="Postal Code" placeholder="Select Sender"/>
+          <SharedInput readonly v-model="userAddress.province" label="Province" placeholder="Select Sender"/>
+          <SharedInput readonly v-model="userAddress.district" label="District" placeholder="Select Sender"/>
+          <SharedInput readonly v-model="userAddress.province" label="City" placeholder="Select Sender"/>
+          <SharedInput readonly v-model="userAddress.postalCode" label="Postal Code" placeholder="Select Sender"/>
         </div>
       </div>
       <div class="flex justify-between pt-4">
@@ -69,13 +68,14 @@
 </template>
 
 <script setup lang="ts">
+import useUserAddressComposable from '~/composables/user/use.user.address.composable';
+import useUserComposable from '~/composables/user/use.user.composable';
 
-const items = [
-  {
-    label: 'Name',
-    value: 'name'
-  }
-]
+const { user, get: getUser} = useUserComposable()
+const { get, form: userAddress } = useUserAddressComposable()
+
+await getUser()
+await get()
 
 </script>
 

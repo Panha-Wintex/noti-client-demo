@@ -16,6 +16,8 @@ export const useAlertDialogStore = defineStore('alert-dialog', () => {
     icon: null,
   })
   const description = ref<string |  null>(null)
+  const confirmBtnLabel = ref<string>('')
+  const cancelBtnLabel = ref<string>('')
   const onConfirm = ref<() => Promise<void>>(async () => {})
   const onCancel = ref<() => Promise<void>>(async () => {})
 
@@ -25,6 +27,8 @@ export const useAlertDialogStore = defineStore('alert-dialog', () => {
     description.value = null
     onConfirm.value = async() => {}
     onCancel.value = async() => {}
+    confirmBtnLabel.value = ''
+    cancelBtnLabel.value = ''
   }
   const onOpen = async() => {}
   const onOpenAutoFocus = async() => {}
@@ -39,6 +43,8 @@ export const useAlertDialogStore = defineStore('alert-dialog', () => {
     description,
     onConfirm,
     onCancel,
+    confirmBtnLabel,
+    cancelBtnLabel,
     onClosed,
     onOpen,
     onOpenAutoFocus,

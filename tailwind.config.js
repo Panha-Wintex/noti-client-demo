@@ -91,7 +91,8 @@ module.exports = {
         },
         success: "rgba(var(--success))",
         warning: "rgba(var(--warning))",
-        error: "rgba(var(--error))"
+        error: "rgba(var(--error))",
+        info: "rgba(var(--info))"
       },
       gridTemplateColumns: {
         7: "repeat(7, 1fr)",

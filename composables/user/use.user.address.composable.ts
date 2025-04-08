@@ -96,7 +96,7 @@ export default function () {
           fullname: state.form.company,
         }
 
-        const { data, status, message } = await updateUserAddressService({ payload })
+        const { status, message } = await updateUserAddressService({ payload })
         state.status = "completed";
   
         if (status === "error") {

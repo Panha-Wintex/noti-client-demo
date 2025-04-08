@@ -67,6 +67,7 @@ import { findMenuTitleByRoutePath } from '~/helpers/menu';
 import { MENU_ROUTES } from '~/utils/constants/menu-route.constant';
 import { onMounted, ref, watch, nextTick } from 'vue';
 import { BREAKPOINT } from '~/utils/constants/screen';
+import { getConfigService } from '~/services/default/get.config.service';
 
 const router = useRouter();
 const route = useRoute();
@@ -75,9 +76,16 @@ const sidebarStore = useSidebarStore()
 const { title } = storeToRefs(pageStore);
 const { isOpen } = storeToRefs(sidebarStore)
 const { width } = useWindowSize()
+const { data } = await getConfigService()
+const configStore = useConfigStore()
+
+if (data) {
+  Object.assign(configStore.config, data)
+}
 
 const rightSideContent = ref<HTMLElement | null>(null);
 const hasChildren = ref<boolean>(false);
+
 // Observe mutations in the rightSideContent
 useMutationObserver(
   rightSideContent,

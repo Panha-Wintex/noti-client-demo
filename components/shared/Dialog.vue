@@ -7,12 +7,15 @@
     @close="handleDialogClose"
     @close-auto-focus="handleDialogCloseAutoFocus"
     @closed="handleDialogClosed"
-    class="!w-full h-full !rounded-none !mt-0 !mb-0 md:!mt-[5vh] md:!h-auto md:!w-[440px] md:!rounded-xl !px-6 !pt-6 overflow-y-auto"
+    :class="`h-full !rounded-none !mt-0 !mb-0 md:!mt-[5vh] md:!h-auto md:!rounded-xl !px-6 !pt-6 overflow-y-auto`"
+    :style="{ width: windowSize <= BREAKPOINT.MD ? '100%' : width }"
   >
     <template #header>
       <div class="flex items-center gap-4">
-        <div :class="`bg-${header.color}/10 w-[40px] h-[40px] flex justify-center items-center rounded-full`">
-          <component :is="header.icon" :class="`text-${header.color}`"/>
+        <div 
+          :class="`!bg-${header?.color}/10 w-[40px] h-[40px] flex justify-center items-center rounded-full`"
+        >
+          <component :is="header.icon" :class="`!text-${header?.color}`"/>
         </div>
         <SharedTypography v-show="header.title" tag="h1" variant="headline-1" weight="medium" :label="header?.title || ''"/>
       </div>
@@ -27,13 +30,17 @@
 </template>
 
 <script lang="ts" setup>
+import { useWindowSize } from '@vueuse/core';
+import { BREAKPOINT } from '~/utils/constants/screen';
 
 const DialogStore = useDialogStore()
-const { 
+const { width: windowSize } = useWindowSize()
+const {
   isDialogOpen,
   header,
   body,
   footer,
+  width
 } = storeToRefs(DialogStore)
 
 const handleDialogClose = async() => await DialogStore.onClose()

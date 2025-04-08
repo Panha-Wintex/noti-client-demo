@@ -1,7 +1,7 @@
 <template>
-  <el-table :data="tableData" header-cell-class-name="table-header" 
-    :class="`w-100 ${ tableData.length > 0 && '!max-h-[762px] !overflow-auto' }`">
-    <el-table-column width="160">
+  <el-table :data="useOrder.orders.value.items" header-cell-class-name="table-header" 
+    :class="`w-100 ${ useOrder.orders.value.items.length > 0 && '!max-h-[762px] !overflow-auto' }`">
+    <el-table-column width="220">
       <template #header>
         <shared-typography
           tag="span"
@@ -16,18 +16,18 @@
           tag="span"
           variant="body-small"
           class="text-slate-600 dark:text-white"
-          :label="scope.row.date"
+          :label="format(scope.row.created_at, 'dd/MM/yy HH:mm:ss')"
         />
       </template>
     </el-table-column>
-    <el-table-column label="Name" width="230">
+    <el-table-column label="Name" width="240">
       <template #header>
         <shared-typography
           tag="span"
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800 dark:text-secondary-600 text-nowrap"
-          :label="'Package'"
+          :label="'Invoice Key'"
         />
       </template>
       <template #default="scope">
@@ -35,54 +35,11 @@
           tag="span"
           variant="body-small"
           class="text-slate-600 dark:text-white"
-          :label="scope.row.package"
+          :label="scope.row.invoice_key"
         />
       </template>
     </el-table-column>
-    <el-table-column>
-      <template #header>
-        <shared-typography
-          tag="span"
-          variant="body-extra-small"
-          weight="medium"
-          class="text-secondary-800 dark:text-secondary-600"
-          :label="'Credit'"
-        />
-      </template>
-      <template #default="scope">
-        <shared-typography
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="scope.row.credit"
-        />
-      </template>
-    </el-table-column>
-    <el-table-column min-width="150px">
-      <template #header>
-        <shared-typography
-          tag="span"
-          variant="body-extra-small"
-          weight="medium"
-          class="text-secondary-800 text-nowrap"
-          :label="'Payment Channel'"
-        />
-      </template>
-      <template #default="scope">
-        <div class="flex items-center gap-2">
-          <div>
-            <component :is="getPaymentInfo(scope.row.paymentChannel).icon"/>
-          </div>
-          <shared-typography
-            tag="p"
-            variant="body-small"
-            class="text-slate-600 dark:text-white text-nowrap"
-            :label="scope.row.paymentChannel"
-        />
-        </div>
-      </template>
-    </el-table-column>
-    <el-table-column>
+    <el-table-column min-width="80">
       <template #header>
         <shared-typography
           tag="span"
@@ -97,11 +54,35 @@
           tag="span"
           variant="body-small"
           class="text-slate-600 dark:text-white"
-          :label="scope.row.amount"
+          :label="scope.row.actual_price"
         />
       </template>
     </el-table-column>
-    <el-table-column min-width="120px">
+    <el-table-column min-width="130px">
+      <template #header>
+        <shared-typography
+          tag="span"
+          variant="body-extra-small"
+          weight="medium"
+          class="text-secondary-800 text-nowrap"
+          :label="'Payment Method'"
+        />
+      </template>
+      <template #default="scope">
+        <div class="flex items-center gap-2">
+          <div v-if="scope.row?.payment_method?.type">
+            <component :is="getPaymentIcon(scope.row?.payment_method?.type)"/>
+          </div>
+          <shared-typography
+            tag="p"
+            variant="body-small"
+            class="text-slate-600 dark:text-white text-nowrap"
+            :label="scope.row.payment_method?.type ?? 'Free'"
+        />
+        </div>
+      </template>
+    </el-table-column>
+    <el-table-column min-width="100px">
       <template #header>
         <shared-typography
           tag="span"
@@ -112,25 +93,17 @@
         />
       </template>
       <template #default="scope">
-        <div class="flex gap-2 items-center">
-          <el-switch 
-            v-model="scope.row.status" 
-            :active-value="'Active'" 
-            :inactive-value="'Inactive'"
-            @change="(value) => {}"
-          />
-          <shared-typography
-            tag="span"
-            variant="body-small"
-            class="text-slate-600 dark:text-white"
-            :label="scope.row.status"
-          />
-        </div>
+        <shared-typography
+          tag="span"
+          variant="body-small"
+          class="text-slate-600"
+          :label="scope.row.status"
+        />
       </template>
     </el-table-column>
-    <el-table-column min-width="140px">
+    <el-table-column >
       <template #header>
-        <div class="flex items-center">
+        <div class="flex items-center justify-end">
           <shared-typography
             tag="span"
             variant="body-extra-small"
@@ -141,11 +114,9 @@
         </div>
       </template>
       <template #default="scope">
-        <div class="flex items-center gap-5 py-2">
-          <IconsEyeOpen class="transition-all hover:scale-125 cursor-pointer"/>
-          <IconsPencil class="transition-all hover:scale-125 cursor-pointer"/>
-          <IconsCopy class="transition-all hover:scale-125 cursor-pointer"/>
-          <IconsTrash class="transition-all hover:scale-125 cursor-pointer"/>
+        <div class="flex items-center justify-end gap-4 py-2">
+          <IconsEyeOpen @click="() => handleViewClick(scope.row.uid)" class="transition-all hover:scale-125 cursor-pointer"/>
+          <IconsNo v-if="scope.row.status.toLocaleLowerCase() === 'pending'" @click="handleCancelClick(scope.row.uid)" class="w-[18px] h-[18px] transition-all hover:scale-125 cursor-pointer text-error"/>
         </div>
       </template>
     </el-table-column>
@@ -155,126 +126,61 @@
       </div>
     </template>
   </el-table>
-  <div v-show="tableData.length > 0" class="flex flex-row justify-between items-center pt-4">
+  <div v-show="useOrder.orders.value.items.length > 0" class="flex flex-row justify-between items-center pt-4">
     <div>
       <SharedSelect 
-        v-model="selectedRow"   
-        :items="pageRows" 
+        v-model="useOrder.query.value.limit"   
+        :items="PAGE_ROWS" 
         class="!w-[75px]"
       /> 
     </div>
-    <div> <el-pagination v-model:current-page="currentPage" :pager-count="pagerCount" layout="prev, pager, next" :total="10000" /> </div>
+    <div> 
+      <el-pagination 
+        v-model:current-page="useOrder.query.value.page" 
+        :pager-count="pagerCount" 
+        layout="prev, pager, next" 
+        :total="useOrder.orders.value.total" /> 
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import usePaymentHistoryComposable from '~/composables/home/use.payment.history.composable';
+import { format } from 'date-fns';
+import useOrderComposable from '~/composables/order/use.order.composable';
 import usePagerCountComposable from '~/composables/table/use.pager.count.composable';
-import { getPaymentInfo } from '~/helpers/payment';
+import { getPaymentIcon } from '~/helpers/payment';
+import { PAGE_ROWS } from '~/utils/constants/page.constant';
+import Document from '../icons/Document.vue';
+import OrderDetailDialogContent from './OrderDetailDialogContent.vue';
+import No from '../icons/No.vue';
 
-const { selectedRow, currentPage } = usePaymentHistoryComposable();
 const { pagerCount } = usePagerCountComposable()
+const useOrder = useOrderComposable()
+const useDialog = useDialogStore()
+const useAlertDialog = useAlertDialogStore()
+const {variants, header: alertDialogHeader, onConfirm, isAlertDialogOpen, confirmBtnLabel} = storeToRefs(useAlertDialog)
+const {isDialogOpen, header, body, width} = storeToRefs(useDialog)
 
-const pageRows = [
-  { value: 10, label: '10' },
-  { value: 25, label: '25' },
-  { value: 50, label: '50' },
-  { value: 100, label: '100' },
-];
+await useOrder.get()
 
-selectedRow.value = pageRows[0];
+const handleViewClick = (uid: string) => {
+  width.value = '800px'
+  header.value.title = 'Order'
+  header.value.icon = Document
+  header.value.color = 'info'
 
-const tableData = [
-  {
-    uid: "1",
-    date: "09/07/24 11:57:54",
-    package: "STARTER",
-    credit: 500,
-    paymentChannel: "Credit Card",
-    amount: 500,
-    status: "Active",
-  },
-  {
-    uid: "2",
-    date: "09/07/24 11:57:54",
-    package: "SME PACKAGE A",
-    credit: 2727,
-    paymentChannel: "Paypal",
-    amount: 1500,
-    status: "Active",
-  },
-  {
-    uid: "3",
-    date: "09/07/24 11:57:54",
-    package: "SME PACKAGE B",
-    credit: 6667,
-    paymentChannel: "Cash",
-    amount: 3000,
-    status: "Active",
-  },
-  {
-    uid: "4",
-    date: "09/07/24 11:57:54",
-    package: "SME PACKAGE C",
-    credit: 25000,
-    paymentChannel: "Kasikorn Bank",
-    amount: 10000,
-    status: "Active",
-  },
-  {
-    uid: "5",
-    date: "09/07/24 11:57:54",
-    package: "SME PACKAGE D",
-    credit: 85714,
-    paymentChannel: "True Money",
-    amount: 30000,
-    status: "Active",
-  },
-  {
-    uid: "6",
-    date: "09/07/24 11:57:54",
-    package: "SME PACKAGE E",
-    credit: 151515,
-    paymentChannel: "Credit Card",
-    amount: 50000,
-    status: "Active",
-  },
-  {
-    uid: "7",
-    date: "09/07/24 11:57:54",
-    package: "SME PACKAGE F",
-    credit: 333333,
-    paymentChannel: "Paypal",
-    amount: 100000,
-    status: "Active",
-  },
-  {
-    uid: "8",
-    date: "09/07/24 11:57:54",
-    package: "Enterprise A",
-    credit: 85714,
-    paymentChannel: "Cash",
-    amount: 30000,
-    status: "Active",
-  },
-  {
-    uid: "9",
-    date: "09/07/24 11:57:54",
-    package: "Enterprise B",
-    credit: 151515,
-    paymentChannel: "Kasikorn Bank",
-    amount: 50000,
-    status: "Active",
-  },
-  {
-    uid: "10",
-    date: "09/07/24 11:57:54",
-    package: "Enterprise C",
-    credit: 500000,
-    paymentChannel: "True Money",
-    amount: 140000,
-    status: "Active",
-  },
-];
+  body.value = OrderDetailDialogContent
+  useOrder.uid.value = uid
+  isDialogOpen.value = true
+}
+
+const handleCancelClick = (uid: string) => {
+  variants.value = 'delete'
+  alertDialogHeader.value.title = 'Are you sure you want to cancel this order?'
+  alertDialogHeader.value.icon = No
+  onConfirm.value = async() => await useOrder.cancel(uid, async() => await useOrder.get())
+  confirmBtnLabel.value = 'Cancel'
+  isAlertDialogOpen.value = true
+}
 
 </script>

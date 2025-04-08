@@ -2,30 +2,25 @@ import CashTag from "~/components/icons/order/CashTag.vue";
 import CreditCardTag from "~/components/icons/order/CreditCardTag.vue";
 import KasikornBankTag from "~/components/icons/order/KasikornBankTag.vue";
 import PaypalTag from "~/components/icons/order/PaypalTag.vue";
-import TrueMoneyTag from "~/components/icons/order/TrueMoneyTag.vue";
 
 export enum PaymentEnum {
-  "Credit Card" = "Credit Card",
-  "Paypal" = "Paypal",
-  "Cash" = "Cash",
-  "True Money" = "True Money",
-  "Kasikorn Bank" = "Kasikorn Bank"
+  "CARD" = "CARD",
+  "CASH" = "CASH",
+  "PAYPAL" = "PAYPAL",
+  "PROMPTPAY" = "PROMPTPAY",
 }
 
 export const PaymentData = {
-  [PaymentEnum["Credit Card"]]: {
+  [PaymentEnum["CARD"]]: {
     icon: CreditCardTag,
   },
-  [PaymentEnum["Paypal"]]: {
+  [PaymentEnum["PAYPAL"]]: {
     icon: PaypalTag,
   },
-  [PaymentEnum["Cash"]]: {
+  [PaymentEnum["CASH"]]: {
     icon: CashTag,
   },
-  [PaymentEnum["True Money"]]: {
-    icon: TrueMoneyTag,
-  },
-  [PaymentEnum["Kasikorn Bank"]]: {
+  [PaymentEnum["PROMPTPAY"]]: {
     icon: KasikornBankTag,
   },
 };
