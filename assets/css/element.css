@@ -48,3 +48,7 @@
   display: flex;
   align-items: center;
 }
+
+.el-overlay {
+  backdrop-filter: blur(5px);
+}

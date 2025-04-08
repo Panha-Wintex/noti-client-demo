@@ -95,5 +95,3 @@ const handleCancelClick = () => {
 }
 
 </script>
-
-<style scoped></style>

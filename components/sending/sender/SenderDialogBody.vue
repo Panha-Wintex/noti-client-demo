@@ -50,14 +50,16 @@
       <div class="flex flex-col-reverse md:flex-row gap-2">
         <div class="md:w-full">
           <SharedButton @click="handleCancelClick" variants="outline" class="!text-secondary-600 !border-secondary-600">
-            <SharedTypography tag="p" variant="body-small" label="Cancel" />
+            <SharedTypography  tag="p" variant="body-small" label="Cancel" />
+
           </SharedButton>
         </div>
         <div class="md:w-full">
           <ElFormItem>
-            <SharedButton type="primary" @click="handleConfirmClick">
-              <SharedTypography tag="p" variant="body-small" type="primary"
+            <SharedButton :disabled="confirmButtonDisabled" type="primary" @click="handleConfirmClick">
+              <SharedTypography v-show="!confirmButtonDisabled" tag="p" variant="body-small" type="primary"
                 :label="`${isEdit ? 'Update Now' : 'Create Now'}`" />
+              <IconsLoader v-show="confirmButtonDisabled" class="text-white"/>
             </SharedButton>
           </ElFormItem>
         </div>
@@ -75,25 +77,30 @@ const dialogStore = useDialogStore()
 const { isDialogOpen, resetData, isEdit } = storeToRefs(dialogStore)
 const evidence = ref('url')
 
+resetData.value = useSending.reset
+
+const confirmButtonDisabled = computed(() => {
+  const disabled = useSending.status.value === 'pending' ? true : false
+  return disabled
+})
+
 const handleConfirmClick = async () => {
+  const onSuccess = async() => {
+    await useSending.get()
+    isDialogOpen.value = false
+  }
+
   isEdit.value
-    ? await useSending.updateSender(useSending.sender.value.uid)
-    : await useSending.createSender()
+    ? await useSending.update(useSending.sender.value.uid, onSuccess)
+    : await useSending.create(onSuccess)
 
   if(useSending.status.value !== 'completed'){
     return
   }
-  
-  isDialogOpen.value = false
-  await useSending.getSenders()
-  resetData.value = useSending.reset
 }
 
 const handleCancelClick = () => {
   isDialogOpen.value = false
-  resetData.value = useSending.reset
 }
 
 </script>
-
-<style scoped></style>
