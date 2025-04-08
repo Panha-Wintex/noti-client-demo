@@ -6,7 +6,6 @@ export const getConfigService = async() => {
 
   try {
     const response = await $axios.get<Result<ConfigDTO>>('/config')  
-    console.log(response)
     return { data: response.data.data };
   } catch (e: any) {
     console.error(e.message)

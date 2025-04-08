@@ -82,10 +82,10 @@
 
 <script setup lang="ts">
 import { PAGE_ROWS } from '~/utils/constants/page.constant';
-import Template from '../icons/Template.vue';
-import Trash from '../icons/Trash.vue';
 import useSendingComposable from '~/composables/sending/use.sending.composable';
-import SendingDialogBody from './SendingDialogBody.vue';
+import Template from '~/components/icons/Template.vue';
+import Trash from '~/components/icons/Trash.vue';
+import SenderDialogBody from './SenderDialogBody.vue';
 
 const DialogStore = useDialogStore()
 const { isDialogOpen, isEdit, body, header, resetData } = storeToRefs(DialogStore)
@@ -96,7 +96,7 @@ const useSending = useSendingComposable()
 const handleEditClick = async (uid: string) => {
   await useSending.getSender(uid)
   useSending.setFormData(useSending.sender.value)
-  body.value = SendingDialogBody
+  body.value = SenderDialogBody
 
   header.value.title = 'Edit Sender'
   header.value.icon = Template
