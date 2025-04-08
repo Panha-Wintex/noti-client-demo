@@ -1,29 +1,101 @@
 <template>
-  <div class="flex flex-col gap-3 md:flex-row md:gap-0 justify-between">
+  <div class="space-y-2"> 
+    <ElButton type="primary" class="!bg-primary-300 !h-10">
+          <div class="flex gap-1 items-center">
+            <ShoppingCart class="w-5 h-5" />
+            <shared-typography tag="p" weight="medium" variant="body-small" class="text-white"
+              :label="'Upgrade Package'" />
+          </div>
+        </ElButton>
+
     <div>
-      <shared-typography tag="h1" variant="body-extra-medium" weight="medium" :label="'My Package Description'" />
-      <shared-typography tag="p" variant="body-extra-small" class="text-secondary-800 dark:text-secondary-250"
-        :label="'SME PACKAGE A : 31/12/2030'" />
+      <SharedCurrentPlan/>
     </div>
+
     <div>
-      <ElButton class="!h-9">
-        <div class="text-secondary-800 flex items-center gap-1">
-          <IconsDocument />
-          <shared-typography tag="p" weight="medium" variant="body-small" :label="'Detail'" />
+      <SharedTypography tag="h1" variant="headline-1" weight="medium" label="Details" />
+      <hr class="my-8"/>
+      <div class="grid grid-cols-2 border border-secondary-200 rounded-lg">
+        <div class="bg-secondary-150 text-center py-4 border-r border-b">
+          Plan
         </div>
-      </ElButton>
-      <ElButton type="primary" class="!bg-primary-300 !h-10">
-        <div class="flex gap-1 items-center">
-          <ShoppingCart class="w-5 h-5" />
-          <shared-typography tag="p" weight="medium" variant="body-small" class="text-white"
-            :label="'Upgrade Package'" />
+        <div class="text-center py-4 border-b">
+          {{ currentPlan?.plan_name }}
         </div>
-      </ElButton>
+        <div class="bg-secondary-150 text-center py-4 border-r border-b">
+          Amount
+        </div>
+        <div class="text-center py-4 border-b">
+          {{ formatNumberWithCommas(currentPlan?.credit_current as number) }}
+        </div>
+        <div class="bg-secondary-150 text-center py-4 border-r border-b">
+          Unit SMS
+        </div>
+        <div class="text-center py-4 border-b">
+          {{ formatNumberWithCommas(currentPlan?.plan?.options?.sms_max || 0)  }}
+        </div>
+        <div class="bg-secondary-150 text-center py-4 border-r border-b">
+          Create your own sending server
+        </div>
+        <div class="text-center py-4 border-b flex justify-center">
+          <IconsGreenCheck v-if="currentPlan?.plan?.options?.create_sending_server"/>
+          <IconsNo v-else class="text-error"/>
+        </div>
+        <div class="bg-secondary-150 text-center py-4 border-r border-b">
+          Create subordinate account
+        </div>
+        <div class="text-center py-4 border-b flex justify-center">
+          <IconsGreenCheck v-if="currentPlan?.plan?.options?.create_sub_account"/>
+          <IconsNo v-else class="text-error"/>
+        </div>
+        <div class="bg-secondary-150 text-center py-4 border-r border-b">
+          Confirming the sender name account
+        </div>
+        <div class="text-center flex justify-center py-4 border-b">
+          <IconsGreenCheck/>
+        </div>
+        <div class="bg-secondary-150 text-center py-4 border-r border-b">
+          API Access
+        </div>
+        <div class="text-center py-4 border-b flex justify-center">
+          <IconsGreenCheck v-if="currentPlan?.plan?.options?.create_sub_account"/>
+          <IconsNo v-else class="text-error"/>
+        </div>
+        <div class="bg-secondary-150 text-center py-4 border-r border-b">
+          Maximum activate sender
+        </div>
+        <div class="text-center py-4 border-b">
+          {{ formatNumberWithCommas(currentPlan?.plan?.options?.maximum_sender || 0) }}
+        </div>
+        <div class="bg-secondary-150 text-center py-4 border-r border-b">
+          Maximum contact groups
+        </div>
+        <div class="text-center py-4 border-b">
+          {{ currentPlan?.plan?.options?.maximum_contact_group || 'Unlimited' }}
+        </div>
+        <div class="bg-secondary-150 text-center py-4 border-r border-b">
+          Maximum contacts
+        </div>
+        <div class="text-center py-4 border-b">
+          {{ currentPlan?.plan?.options?.maximum_contact || 'Unlimited' }}
+        </div>
+        <div class="bg-secondary-150 text-center py-4 border-r border-b">
+          Price per SMS
+        </div>
+        <div class="text-center py-4 ">
+          {{ formatNumberWithCommas(currentPlan?.plan?.options.per_unit_price as number) }}
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import ShoppingCart from '~/components/icons/ShoppingCart.vue';
+import usePlanRedeemComposable from '~/composables/plan-redeem/use.plan-redeem.composable';
+import { formatNumberWithCommas } from '~/helpers/number';
+
+const {getCurrentPlanRedeem, currentPlan} = usePlanRedeemComposable()
+await getCurrentPlanRedeem()
 
 </script>

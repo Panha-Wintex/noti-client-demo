@@ -1,6 +1,9 @@
+import type { PlanDTO } from "../plan/plan.dto";
+
 export interface CurrentPlanRedeemDTO {
   uid: string;
   status: string;
+  plan: PlanDTO
   invoice_uid: string;
   created_at: string;
   updated_at: string;
