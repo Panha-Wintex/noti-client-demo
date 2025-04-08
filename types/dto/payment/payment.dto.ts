@@ -22,3 +22,25 @@ export interface PaymentMethodDTO {
 export interface PaymentMethodQuery extends PaginatedQuery, DateTimeQuery {
   type?: PaymentMethodType
 }
+
+export interface CreditLogDTO {
+  uid: string;
+  customer: {
+    uid: string;
+    fullname: string;
+    email: string;
+  };
+  before: string;
+  amount: string;
+  after: string;
+  type: string;
+  description: string;
+  reference: {
+    time: number;
+    after: number;
+    amount: number;
+    before: number;
+    description: string;
+  };
+  created_at: string;
+}
