@@ -1,7 +1,7 @@
 <template>
   <el-dropdown class="p-3">
    <div class="hidden md:flex gap-6 items-center !outline-none !border-none">
-      <SharedTypography tag="p" label="Lucky Flyman" variant="body-medium" class="text-white"/>
+      <SharedTypography tag="p" variant="body-medium" class="text-white" :label="user.fullname"/>
       <IconsArrowDown/>
    </div>
     <template #dropdown class="">
@@ -13,13 +13,13 @@
                 <IconsStackCoin/>
               </div>
               <div>
-                <div>Balance Credit</div>
-                <div>99,999</div>
+                <SharedTypography tag="p" variant="body-small" :label="'Balance Credit'"/>
+                <SharedTypography tag="p" variant="body-small" :label="user.credit.toString()"/>
               </div>
             </div>
           </el-dropdown-item>
           <el-dropdown-item divided>
-            <div class="flex gap-2 items-center">
+            <div @click="handleProfileClick" class="flex gap-2 items-center">
               <IconsProfile/>
               <p>Profile</p>
             </div>
@@ -44,10 +44,20 @@
 
 <script lang="ts" setup>
 import useAuthLogoutComposable from '~/composables/auth/use.auth.logout.composable';
+import useUserComposable from '~/composables/user/use.user.composable';
 
+const router = useRouter()
 const useAuthLogout = useAuthLogoutComposable()
+const { get, user } = useUserComposable()
+
+await get()
+
+const handleProfileClick = () => {
+  router.push('/profile')
+}
 
 </script>
+
 <style scoped>
 .example-showcase .el-dropdown-link {
   cursor: pointer;

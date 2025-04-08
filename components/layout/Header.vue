@@ -25,9 +25,6 @@
       <div>
         <IconsBellActive/>
       </div>
-      <div class="hidden md:block">
-        <img src="https://i.pinimg.com/736x/c2/10/30/c2103024d04895b3aa26a42c0284bb7d.jpg" alt="English" class="w-[48px] h-[48px] object-cover rounded-full">
-      </div>
       <div>
         <LayoutProfileDropdown/>
       </div>
@@ -36,11 +33,11 @@
 </template>
 
 <script setup lang="ts">
-
 const pageStore = usePageStore()
 const { title } = storeToRefs(pageStore)
 const sidebarStore = useSidebarStore()
 const { isOpen } = storeToRefs(sidebarStore)
+
 
 const handleSidebarToggle = () => {
   isOpen.value = !isOpen.value

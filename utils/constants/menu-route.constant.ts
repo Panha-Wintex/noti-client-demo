@@ -141,6 +141,10 @@ export const OTHER_ACCESSIBLE_ROUTES: Route[] = [
   {
     name: 'Cart',
     path: '/cart',
+  },
+  {
+    name: 'Profile',
+    path: '/profile'
   }
 ]
 

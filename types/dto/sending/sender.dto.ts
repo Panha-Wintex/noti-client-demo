@@ -1,4 +1,4 @@
-import type { PaginatedQuery } from "../pagination.dto";
+import type { DateTimeQuery, PaginatedQuery } from "../pagination.dto";
 
 export type SenderCategory = 'MKT' | 'OTP'
 
@@ -11,10 +11,7 @@ export interface CreateSenderDTO {
   text_snippet: string | null;
 }
 
-export interface SenderQuery extends PaginatedQuery {
-  from?: string;
-  to?: string;
-  range?: '1H' | '6H' | '12H' | '1D' | '1W' | '1M' | '1Y';
+export interface SenderQuery extends PaginatedQuery, DateTimeQuery {
   status?: Array<'PENDING' | 'ACTIVE' | 'BLOCK' | 'PAYMENT_REQUIRED' | 'EXPIRED'>;
   category?: Array<'OTP' | 'MKT'>;
 }
