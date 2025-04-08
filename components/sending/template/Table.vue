@@ -71,12 +71,12 @@
         </div>
       </template>
     </el-table>
-    <div class="flex flex-col justify-center md:flex-row md:justify-between items-center pt-4">
+    <div class="flex flex-row justify-between items-center pt-4">
       <div>
         <SharedSelect v-model="useTemplate.query.value.limit" :items="PAGE_ROWS" class="!w-[75px]" />
       </div>
       <div>
-        <el-pagination v-model:current-page="useTemplate.query.value.page" layout="prev, pager, next"
+        <el-pagination v-model:current-page="useTemplate.query.value.page" :pager-count="pagerCount" layout="prev, pager, next"
           :total="useTemplate.templates.value.total" />
       </div>
     </div>
@@ -91,12 +91,15 @@ import useTemplateComposable from '~/composables/template/use.template.composabl
 import TemplateDialogBody from './TemplateDialogBody.vue';
 import { useDebounceFn } from '@vueuse/core';
 import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
+import usePagerCountComposable from '~/composables/table/use.pager.count.composable';
 
 const DialogStore = useDialogStore()
-const { isDialogOpen, isEdit, body, header, resetData } = storeToRefs(DialogStore)
+const { isDialogOpen, isEdit, body, header } = storeToRefs(DialogStore)
 const alertDialogStore = useAlertDialogStore()
 const { variants, isAlertDialogOpen, header: AlertDialogHeader, description, onConfirm } = storeToRefs(alertDialogStore)
 const useTemplate = useTemplateComposable()
+
+const { pagerCount } = usePagerCountComposable()
 
 const handleEditClick = async (uid: string) => {
   await useTemplate.getById(uid)

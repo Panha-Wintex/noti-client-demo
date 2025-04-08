@@ -69,12 +69,12 @@
       </div>
     </template>
   </el-table>
-  <div class="flex flex-col justify-center md:flex-row md:justify-between items-center pt-4">
+  <div class="flex flex-row justify-between items-center pt-4">
     <div>
       <SharedSelect v-model="useSending.query.value.limit" :items="PAGE_ROWS" class="!w-[75px]" />
     </div>
     <div>
-      <el-pagination v-model:current-page="useSending.query.value.page" layout="prev, pager, next"
+      <el-pagination v-model:current-page="useSending.query.value.page" :pager-count="pagerCount" layout="prev, pager, next"
         :total="useSending.senders.value.total" />
     </div>
   </div>
@@ -86,12 +86,14 @@ import useSendingComposable from '~/composables/sending/use.sending.composable';
 import Template from '~/components/icons/Template.vue';
 import Trash from '~/components/icons/Trash.vue';
 import SenderDialogBody from './SenderDialogBody.vue';
+import usePagerCountComposable from '~/composables/table/use.pager.count.composable';
 
 const DialogStore = useDialogStore()
-const { isDialogOpen, isEdit, body, header, resetData } = storeToRefs(DialogStore)
+const { isDialogOpen, isEdit, body, header } = storeToRefs(DialogStore)
 const alertDialogStore = useAlertDialogStore()
 const { variants, isAlertDialogOpen, header: AlertDialogHeader, description, onConfirm } = storeToRefs(alertDialogStore)
 const useSending = useSendingComposable()
+const { pagerCount } = usePagerCountComposable()
 
 const handleEditClick = async (uid: string) => {
   await useSending.getById(uid)
