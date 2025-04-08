@@ -1,0 +1,1 @@
+export type DocumentUploadType = 'avatar' | 'contact' | 'campaign' | 'people-certified' | 'company-certified' | 'invoice' | 'sender-document' | 'export'

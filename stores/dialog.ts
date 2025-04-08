@@ -4,7 +4,7 @@ import { ref } from "vue";
 interface Header {
   title: string | null
   icon: Component |  null
-  color?: 'primary' | 'secondary' | 'success' | 'error' | 'pending' | null
+  color?: 'primary' | 'secondary' | 'success' | 'error' | 'warning' | null
 }
 
 export const useDialogStore = defineStore('dialog', () => {

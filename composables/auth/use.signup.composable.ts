@@ -5,6 +5,7 @@ import type { IForm } from '~/types/common/form.common';
 import type { Status } from '~/types/common/state.common';
 import type { CreateSignUpDTO } from '~/types/dto/auth/signup.dto';
 import type { CountryDTO } from '~/types/dto/country/country.dto';
+import { signInService } from '~/services/auth/signin.service';
 
 interface FormFields {
   username: string;
@@ -84,6 +85,9 @@ export default function (){
       if (!valid) {
         return
       }
+
+      state.status = "pending";
+      
       const payload: CreateSignUpDTO = {
         brandKey: config.brand_key,
         email: state.form.fields.email,
@@ -94,22 +98,43 @@ export default function (){
         phone: state.form.fields.phone,
         type: state.form.fields.type
       }
-      const { data, message, status } = await signUpService({payload})
 
-      if (status === "success" && data?.accessToken) {
-        navigateTo(`/`, {
-          external: true,
-        });
-      } else if (status === "error"){
+      const { message: SignUpMessage, status: SignUpStatus } = await signUpService({payload})
+
+      if(SignUpStatus === 'error'){
         ElNotification({
           title: t("something_wrong"),
-          message: message,
+          message: SignUpMessage,
           type: "error",
         });
+        return
       }
-        
-  
+
+      const signInPayload = {
+        brand_key: config.brand_key,
+        username: state.form.fields.email,
+        password: state.form.fields.password
+      }
+
+      const { data: SignInData, message: SignInMessage, status: SignInStatus } = await signInService({payload: signInPayload})
       state.status = "completed";
+
+      if(SignInStatus === 'error'){
+        ElNotification({
+          title: t("something_wrong"),
+          message: SignInMessage,
+          type: "error",
+        });
+        return
+      }
+
+      if (SignInStatus === "success" && SignInData?.access_token) {
+        const accessToken = useCookie("$auth");
+        accessToken.value = SignInData?.access_token;
+        await navigateTo(`/home`, {
+          external: true,
+        });
+      } 
     });
   };
 

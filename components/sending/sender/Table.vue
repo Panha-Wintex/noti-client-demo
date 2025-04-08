@@ -21,7 +21,7 @@
           <div :class="`
               w-1.5 h-1.5 rounded-full
               ${scope.row.status.toLocaleLowerCase() === 'active' && 'bg-success'}
-              ${scope.row.status.toLocaleLowerCase() === 'pending' && 'bg-pending'}
+              ${scope.row.status.toLocaleLowerCase() === 'pending' && 'bg-warning'}
               ${scope.row.status.toLocaleLowerCase() === 'block' && 'bg-error'}
               ${scope.row.status.toLocaleLowerCase().includes('payment') && 'bg-primary'}
               ${scope.row.status.toLocaleLowerCase() === 'expired' && 'bg-secondary-500'}
@@ -29,7 +29,7 @@
           <shared-typography tag="span" variant="body-small" :class="`
             capitalize
               ${scope.row.status.toLocaleLowerCase() === 'active' && 'text-success'}
-              ${scope.row.status.toLocaleLowerCase() === 'pending' && 'text-pending'}
+              ${scope.row.status.toLocaleLowerCase() === 'pending' && 'text-warning'}
               ${scope.row.status.toLocaleLowerCase() === 'block' && 'text-error'}
               ${scope.row.status.toLocaleLowerCase().includes('payment') && 'text-primary'}
               ${scope.row.status.toLocaleLowerCase() === 'expired' && 'text-secondary-500'}
@@ -100,7 +100,7 @@ const handleEditClick = async (uid: string) => {
 
   header.value.title = 'Edit Sender'
   header.value.icon = Template
-  header.value.color = 'pending'
+  header.value.color = 'warning'
 
   isDialogOpen.value = true
   isEdit.value = true

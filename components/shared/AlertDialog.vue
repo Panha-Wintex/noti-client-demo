@@ -15,7 +15,7 @@
         <div 
           :class="`w-[48px] h-[48px] flex justify-center items-center rounded-full
             ${ variants === 'success-view' && 'bg-success/10' }
-            ${ variants === 'unsaved-changes' && 'bg-pending/10' }
+            ${ variants === 'unsaved-changes' && 'bg-warning/10' }
             ${ variants === 'delete' && 'bg-error/10' }
           `">
           <component 
@@ -23,7 +23,7 @@
             :class="`
               w-[28px] h-[28px]
               ${ variants === 'success-view' && 'text-success' }
-              ${ variants === 'unsaved-changes' && 'text-pending' }
+              ${ variants === 'unsaved-changes' && 'text-warning' }
               ${ variants === 'delete' && 'text-error' }
             `"
           />

@@ -27,12 +27,13 @@
 <script setup lang="ts">
 import { type UploadInstance, type UploadProps, type UploadRawFile } from 'element-plus'
 import { genFileId } from 'element-plus'
+import { ErrorNotification } from '~/helpers/notification'
+import type { DocumentUploadType } from '~/types/common/document.common'
 
 interface Props {
   remarks?: string
-  type?: 'avatar' | 'contact' | 'campaign' | 'people-certified' | 'company-certified' | 'invoice' | 'sender-document' | 'export',
   requestData?: {
-    type?: 'avatar' | 'contact' | 'campaign' | 'people-certified' | 'company-certified' | 'invoice' | 'sender-document' | 'export',
+    type?: DocumentUploadType,
     imgWidth?: string
     imgHeight?: string
   }

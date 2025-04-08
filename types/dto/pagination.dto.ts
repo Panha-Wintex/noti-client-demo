@@ -16,7 +16,7 @@ export interface PaginatedQuery {
 }
 
 export interface DateTimeQuery {
-  from?: string,
-  to?: string,
+  from?: string | null,
+  to?: string | null,
   range?: '1H' | '6H' | '12H' | '1D' | '1W' | '1M' | '1Y';
 }

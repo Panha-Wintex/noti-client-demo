@@ -1,8 +1,11 @@
 <template>
-  <el-dropdown class="p-3">
-   <div class="hidden md:flex gap-6 items-center !outline-none !border-none">
-      <SharedTypography tag="p" variant="body-medium" class="text-white" :label="user.fullname"/>
-      <IconsArrowDown/>
+  <el-dropdown>
+   <div class="flex gap-6 items-center !outline-none !border-none">
+      <div class="w-[48px] h-[48px] rounded-full overflow-hidden">
+        <img :src="cacheBustedUrl(user.image.signed_utl as string) || '/images/user.png'" alt="user">
+      </div>
+      <SharedTypography tag="p" variant="body-medium" class="hidden md:block text-white" :label="user.fullname"/>
+      <IconsArrowDown class="hidden md:block"/>
    </div>
     <template #dropdown class="">
       <el-dropdown-menu class="w-[214px]">
@@ -45,6 +48,7 @@
 <script lang="ts" setup>
 import useAuthLogoutComposable from '~/composables/auth/use.auth.logout.composable';
 import useUserComposable from '~/composables/user/use.user.composable';
+import { cacheBustedUrl } from '~/helpers/image';
 
 const router = useRouter()
 const useAuthLogout = useAuthLogoutComposable()

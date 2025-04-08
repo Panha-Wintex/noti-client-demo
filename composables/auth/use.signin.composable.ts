@@ -68,7 +68,7 @@ export default function (){
       if (status === "success") {
         const accessToken = useCookie("$auth");
         accessToken.value = data?.access_token;
-        navigateTo(`/home`, {
+        await navigateTo(`/home`, {
           external: true,
         });
       } else if (status === "error") {
