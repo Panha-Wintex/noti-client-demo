@@ -1,4 +1,4 @@
-import type { FormInstance, FormRules } from 'element-plus';
+import type { FormInstance, FormRules, UploadUserFile } from 'element-plus';
 import type { Status } from '~/types/common/state.common';
 import type { PaginatedResult } from '~/types/dto/pagination.dto';
 import { useDebounceFn } from '@vueuse/core';
@@ -11,6 +11,10 @@ import { createContactGroupService } from '~/services/contact-group/create.conta
 import { updateContactGroupService } from '~/services/contact-group/update.contact.group.service';
 import { updateContactGroupStatusService } from '~/services/contact-group/update.contact.group.status.service';
 import { deleteContactGroupByIdService } from '~/services/contact-group/delete.contact.group.service';
+import { verifyUploadFileService } from '~/services/upload/verify.upload.file.service';
+import type { UploadContactDTO, VerifyFileDTO } from '~/types/dto/contact/contact.dto';
+import { uploadContactFileService } from '~/services/contact/upload.contact.file.service';
+import type { VerifyContactDTO } from '~/types/dto/upload/verify.dto';
 
 interface FormFields {
   name: string
@@ -25,12 +29,18 @@ interface State extends Status {
   contactGroup: ContactGroupDTO
   query: ContactGroupQuery
   contactGroups: PaginatedResult<ContactGroupDTO>
+  document?: UploadUserFile[] | null;
+  verifiedResult: VerifyContactDTO;
 }
 
 const state = reactive<State>({
   status: "pending",
 
   formRef: null,
+
+  document: [] as UploadUserFile[],
+
+  verifiedResult: {} as VerifyContactDTO,
 
   form: {
     name: '',
@@ -95,6 +105,30 @@ export default function () {
     await onSuccess?.()
   };
 
+  const uploadFile = async (
+    onSuccess?: () => Promise<void>, 
+    onError?: () => Promise<void>
+  ) => {
+
+    const payload: UploadContactDTO = {
+      //@ts-ignore 
+      filePath: state.document[0].response.data[0].filePath as string,
+    }
+    state.status = 'pending'
+    const { data, message, status } = await uploadContactFileService({payload, path: {
+      group_uid: state.contactGroup.uid
+    }})
+    state.status = "completed";
+
+    if(status === "error"){ 
+      ErrorNotification({title: t('something_wrong'), message:message as string})
+      await onError?.()
+      return
+    }
+
+    await onSuccess?.()
+  }
+
   const create = async (
       onSuccess?: () => Promise<void>, 
       onError?: () => Promise<void>
@@ -120,8 +154,49 @@ export default function () {
         }
   
         state.contactGroup = data as ContactGroupDTO
+        
+        if(state.document && state.document.length > 0) {
+          await uploadFile()
+        }
+
         await onSuccess?.()
         SuccessNotification({ title: 'Created Successfully', message: 'A new contact group has been created!'})
+      });
+    };
+
+    const verifyUploadFile = async (
+      onSuccess?: () => Promise<void>, 
+      onError?: () => Promise<void>
+    ) => {
+      if (!state.formRef) return;
+  
+      await state.formRef.validate(async (valid, fields) => {
+        if (!valid) return;
+
+        if (!state.document || state.document.length <= 0) {
+          ErrorNotification({ title: t('something_wrong'), message: 'File not found!' })
+          await onError?.()
+          return
+        }
+
+        const payload: VerifyFileDTO = {
+          //@ts-ignore
+          filePath: state.document[0].response.data[0].filePath as string,
+          type: 'contact'
+        }
+
+        state.status = 'pending'
+        const { data, message, status } = await verifyUploadFileService({payload})
+        state.status = "completed";
+
+        if(status === "error"){ 
+          ErrorNotification({title: t('something_wrong'), message:message as string})
+          await onError?.()
+          return
+        }
+
+        state.verifiedResult = data as VerifyContactDTO
+        await onSuccess?.()
       });
     };
   
@@ -228,6 +303,7 @@ export default function () {
     create,
     update,
     updateStatus,
-    deleteById
+    deleteById,
+    verifyUploadFile
   };
 }

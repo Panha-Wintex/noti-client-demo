@@ -26,7 +26,7 @@
       </div>
     </template>
     <template #default>
-      <component :is="body" />
+      <component :is="body"/>
     </template>
     <template #footer>
       <component :is="footer"/>

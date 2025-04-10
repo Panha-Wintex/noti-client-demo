@@ -17,6 +17,11 @@ export interface UploadContactDTO {
   filePath: string;
 }
 
+export interface VerifyFileDTO {
+  filePath: string;
+  type: string
+}
+
 export interface ContactPath extends DefaultRequestPath {
   group_uid: string
 }
