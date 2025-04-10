@@ -12,7 +12,10 @@ export default function (){
   const { t } = useI18n()
   const state = reactive<State>({
     status: "pending",
-    query: {} as PaginatedQuery,
+    query: {
+      q: 'cambodia',
+      limit: 0
+    } as PaginatedQuery,
     countries: [] as CountryDTO[]
   });
 

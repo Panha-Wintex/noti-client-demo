@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-4">
-    <SharedReportCard :icon="Group" label="Number of all contact" value="10" class="bg-white w-full md:w-[352px]" />
+    <SharedReportCard :icon="Group" label="Number of all contact" :value="contactGroups.items?.length || 0" class="bg-white w-full md:w-[352px]" />
     <SharedPanel class="overflow-hidden">
       <div class="flex flex-col md:flex-row md:justify-between md:items-center pb-4">
         <SharedTypography weight="medium" tag="h1" variant="body-extra-medium" label="Group Contact" />
@@ -9,7 +9,7 @@
             <SharedInput :prefixIcon="Search" v-model="query.q" />
           </div>
           <div class="flex">
-            <SharedButton variants="outline" @click="handleAddClick">
+            <SharedButton variants="outline" @click="handleImportClick">
               <div class="flex gap-2 items-center">
                 <div>
                   <IconsUploadFileNoBg />
@@ -28,19 +28,21 @@
           </div>
         </div>
       </div>
-      <ContactTable />
+      <ContactGroupTable />
     </SharedPanel>
   </div>
 </template>
 
 <script setup lang="ts">
-import Group from '~/components/icons/Group.vue';
+import ContactGroupDialogContent from '~/components/contact/group/ContactGroupDialogContent.vue';
+import ContactGroupUploadDialogContent from '~/components/contact/group/ContactGroupUploadDialogContent.vue';
+import FIleUpload from '~/components/icons/FIleUpload.vue';
+import Group3 from '~/components/icons/Group3.vue';
+import Group from '~/components/icons/Group4.vue';
 import Search from '~/components/icons/Search.vue';
-import Template from '~/components/icons/Template.vue';
-import SendingDialogBody from '~/components/sending/sender/SenderDialogBody.vue';
-import useSendingComposable from '~/composables/sending/use.sending.composable';
+import useContactGroupComposable from '~/composables/contact/use.contact.group.composable';
 
-const { query } = useSendingComposable()
+const { query, contactGroups } = useContactGroupComposable()
 const DialogStore = useDialogStore()
 
 const {
@@ -50,10 +52,18 @@ const {
 } = storeToRefs(DialogStore)
 
 const handleAddClick = () => {
-  header.value.icon = Template
-  header.value.title = 'Add New Sender'
+  header.value.icon = Group3
+  header.value.title = 'Add New Contact Group'
   header.value.color = 'success'
-  body.value = SendingDialogBody
+  body.value = ContactGroupDialogContent
+  isDialogOpen.value = true
+}
+
+const handleImportClick = () => {
+  header.value.icon = FIleUpload
+  header.value.title = 'Import Contact Group'
+  header.value.color = 'info'
+  body.value = ContactGroupUploadDialogContent
   isDialogOpen.value = true
 }
 

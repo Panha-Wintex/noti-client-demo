@@ -55,7 +55,7 @@ export const MENU_ROUTES: Route[] = [
     sub: [
       {
         name: 'Group Contact',
-        path: '/contact/group-contact'
+        path: '/contact/group'
       },
       {
         name: 'Blacklist',
@@ -145,11 +145,11 @@ export const OTHER_ACCESSIBLE_ROUTES: Route[] = [
   {
     name: 'Profile',
     path: '/profile'
+  },
+  {
+    name: 'Contact',
+    path: '/contact/group/:slug'
   }
 ]
 
-export const ROUTES_MAP = new Map(
-  [...MENU_ROUTES, ...OTHER_ACCESSIBLE_ROUTES]
-  .flatMap(item => [{ path: item.path, name: item.name }, ...(item.sub || [])])
-  .map(({ path, name }) => [path, name])
-);
+

@@ -1,5 +1,5 @@
 import type { ContactGroupDTO, ContactGroupQuery } from "~/types/dto/contact/contact.group.dto";
-import type { DateTimeQuery, PaginatedQuery, PaginatedResult } from "~/types/dto/pagination.dto";
+import type { PaginatedResult } from "~/types/dto/pagination.dto";
 import type { RequestService, ResponseService } from "~/types/http/service.http";
 
 export const getContactGroupService = async(

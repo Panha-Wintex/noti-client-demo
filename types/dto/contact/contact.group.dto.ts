@@ -11,5 +11,12 @@ export interface ContactGroupDTO {
 
 export interface ContactGroupQuery extends DateTimeQuery, PaginatedQuery {
   isEnabled?: boolean
+  status: boolean
+}
+
+export interface CreateContactGroupDTO {
+  name: string,
+  country_code_uid: string,
+  is_enabled: boolean
 }
 

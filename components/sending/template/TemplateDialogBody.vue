@@ -30,7 +30,7 @@
             <shared-typography
               tag="span"
               variant="body-small"
-              class="text-slate-600 dark:text-white"
+              class="text-slate-600"
               :label="useTemplate.form.value.status === true ? 'Active' : 'Inactive'"
             />
           </div>
@@ -61,7 +61,7 @@
 <script setup lang="ts">
 import useTemplateComposable from '~/composables/template/use.template.composable'
 import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
+x
 
 const useTemplate = useTemplateComposable()
 const dialogStore = useDialogStore()

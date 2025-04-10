@@ -1,3 +1,3 @@
 export interface DefaultRequestPath {
-  uid: string;
+  uid?: string;
 }

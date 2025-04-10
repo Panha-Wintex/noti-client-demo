@@ -7,3 +7,8 @@ export interface Route  {
     path: string;
   }[]
 }
+
+export type FlatRoute = {
+  name: string
+  path: string
+}
