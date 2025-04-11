@@ -94,9 +94,9 @@
 <script setup lang="ts">
 import Lock from '~/components/icons/Lock.vue';
 import Profile from '~/components/icons/Profile.vue';
-import ProfileAddressDialogBody from '~/components/profile/ProfileAddressDialogBody.vue';
-import ProfileDialogBody from '~/components/profile/ProfileDialogBody.vue';
-import ProfilePasswordDialogBody from '~/components/profile/ProfilePasswordDialogBody.vue';
+import ProfileAddressDialogContent from '~/components/profile/ProfileAddressDialogContent.vue';
+import ProfileDialogContent from '~/components/profile/ProfileDialogContent.vue';
+import ProfilePasswordDialogContent from '~/components/profile/ProfilePasswordDialogContent.vue';
 import useUserComposable from '~/composables/user/use.user.composable';
 import { cacheBustedUrl } from '~/helpers/image';
 
@@ -113,7 +113,7 @@ const handlePasswordChangeClick = () => {
   header.value.icon = Lock
   header.value.color = 'warning'
 
-  body.value = ProfilePasswordDialogBody
+  body.value = ProfilePasswordDialogContent
 }
 
 const handleEditClick = () => {
@@ -124,7 +124,7 @@ const handleEditClick = () => {
   header.value.icon = Profile
   header.value.color = 'warning'
 
-  body.value = ProfileDialogBody
+  body.value = ProfileDialogContent
 }
 
 const handleAddressEditClick = () => {
@@ -135,7 +135,7 @@ const handleAddressEditClick = () => {
   header.value.icon = Profile
   header.value.color = 'warning'
 
-  body.value = ProfileAddressDialogBody
+  body.value = ProfileAddressDialogContent
 }
 
 onMounted(async() => {

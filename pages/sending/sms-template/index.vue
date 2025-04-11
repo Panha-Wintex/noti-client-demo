@@ -25,7 +25,7 @@
 <script setup lang="ts">
 import Search from '~/components/icons/Search.vue';
 import Template from '~/components/icons/Template.vue';
-import TemplateDialogBody from '~/components/sending/template/TemplateDialogBody.vue';
+import TemplateDialogContent from '~/components/sending/template/TemplateDialogContent.vue';
 import useTemplateComposable from '~/composables/template/use.template.composable';
 
 const { query } = useTemplateComposable()
@@ -41,7 +41,7 @@ const handleAddClick = () => {
   header.value.icon = Template
   header.value.title = 'Add New Template'
   header.value.color = 'success'
-  body.value = TemplateDialogBody
+  body.value = TemplateDialogContent
   isDialogOpen.value = true
 }
 </script>

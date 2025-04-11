@@ -26,7 +26,7 @@
 <script setup lang="ts">
 import Search from '~/components/icons/Search.vue';
 import Template from '~/components/icons/Template.vue';
-import SendingDialogBody from '~/components/sending/sender/SenderDialogBody.vue';
+import SenderDialogContent from '~/components/sending/sender/SenderDialogContent.vue';
 import useSendingComposable from '~/composables/sending/use.sending.composable';
 
 const { query } = useSendingComposable()
@@ -42,7 +42,7 @@ const handleAddClick = () => {
   header.value.icon = Template
   header.value.title = 'Add New Sender'
   header.value.color = 'success'
-  body.value = SendingDialogBody
+  body.value = SenderDialogContent
   isDialogOpen.value = true
 }
 
