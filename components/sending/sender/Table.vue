@@ -85,8 +85,8 @@ import { PAGE_ROWS } from '~/utils/constants/page.constant';
 import useSendingComposable from '~/composables/sending/use.sending.composable';
 import Template from '~/components/icons/Template.vue';
 import Trash from '~/components/icons/Trash.vue';
-import SenderDialogBody from './SenderDialogBody.vue';
 import usePagerCountComposable from '~/composables/table/use.pager.count.composable';
+import SenderDialogContent from './SenderDialogContent.vue';
 
 const DialogStore = useDialogStore()
 const { isDialogOpen, isEdit, body, header } = storeToRefs(DialogStore)
@@ -98,7 +98,7 @@ const { pagerCount } = usePagerCountComposable()
 const handleEditClick = async (uid: string) => {
   await useSending.getById(uid)
   useSending.setFormData(useSending.sender.value)
-  body.value = SenderDialogBody
+  body.value = SenderDialogContent
 
   header.value.title = 'Edit Sender'
   header.value.icon = Template

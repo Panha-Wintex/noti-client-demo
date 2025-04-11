@@ -36,7 +36,7 @@
         <div class="flex gap-2 items-center">
           <el-switch 
             v-model="scope.row.status" 
-            @change="(value) => handleStatusChange(scope.row.uid, value as boolean)"
+            @change="(value: boolean) => handleStatusChange(scope.row.uid, value as boolean)"
           />
           <div>
             <shared-typography  
@@ -88,10 +88,10 @@ import { PAGE_ROWS } from '~/utils/constants/page.constant';
 import Template from '~/components/icons/Template.vue';
 import Trash from '~/components/icons/Trash.vue';
 import useTemplateComposable from '~/composables/template/use.template.composable';
-import TemplateDialogBody from './TemplateDialogBody.vue';
 import { useDebounceFn } from '@vueuse/core';
 import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
 import usePagerCountComposable from '~/composables/table/use.pager.count.composable';
+import TemplateDialogContent from './TemplateDialogContent.vue';
 
 const DialogStore = useDialogStore()
 const { isDialogOpen, isEdit, body, header } = storeToRefs(DialogStore)
@@ -104,7 +104,7 @@ const { pagerCount } = usePagerCountComposable()
 const handleEditClick = async (uid: string) => {
   await useTemplate.getById(uid)
   useTemplate.setFormData(useTemplate.template.value)
-  body.value = TemplateDialogBody
+  body.value = TemplateDialogContent
 
   header.value.title = 'Edit Template'
   header.value.icon = Template
