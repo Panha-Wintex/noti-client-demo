@@ -39,7 +39,7 @@
             @change="(value) => handleStatusChange(scope.row.uid, value as boolean)"
           />
           <div>
-            <shared-typography
+            <shared-typography  
               tag="span"
               variant="body-small"
               class="text-slate-600 dark:text-white"

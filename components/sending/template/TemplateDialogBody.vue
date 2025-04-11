@@ -30,7 +30,7 @@
             <shared-typography
               tag="span"
               variant="body-small"
-              class="text-slate-600 dark:text-white"
+              class="text-slate-600"
               :label="useTemplate.form.value.status === true ? 'Active' : 'Inactive'"
             />
           </div>

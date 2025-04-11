@@ -36,7 +36,8 @@
     <el-container>
 
       <div v-show="isOpen" @click="() => { isOpen = false }"
-        :class="`lg:hidden absolute top-0 bottom-0 left-0 right-0 bg-black/40 z-40 `" />
+        :class="`lg:hidden absolute top-0 bottom-0 left-0 right-0 bg-black/40 z-40 backdrop-blur-[5px]`" 
+      />
 
       <el-header>
         <LayoutHeader />
@@ -54,11 +55,11 @@
 
 <script lang="ts" setup>
 import { useMutationObserver, useWindowSize } from '@vueuse/core';
-import { findMenuTitleByRoutePath } from '~/helpers/menu';
-import { MENU_ROUTES } from '~/utils/constants/menu-route.constant';
 import { onMounted, ref, watch, nextTick } from 'vue';
 import { BREAKPOINT } from '~/utils/constants/screen';
 import { getConfigService } from '~/services/default/get.config.service';
+import { getRouteNameFromPath } from '~/helpers/menu';
+import { MENU_ROUTES } from '~/utils/constants/menu-route.constant';
 
 const router = useRouter();
 const route = useRoute();
@@ -107,7 +108,7 @@ watch(width, () => {
 watch(
   () => route.path,
   (newPath) => {
-    title.value = findMenuTitleByRoutePath(newPath);
+    title.value = getRouteNameFromPath(newPath) ?? '';
   },
   { immediate: true }
 );

@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col md:flex-row gap-4">
-   <SharedPanel>
+   <SharedPanel class="w-full">
     <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="'Make Campaign'" />
     <form action="" class="space-y-4 pt-4">
       <SharedInput label="Name Campaign" placeholder="Name" />

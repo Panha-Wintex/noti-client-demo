@@ -13,15 +13,20 @@
     <template #header>
       <div class="flex items-center gap-4">
         <div 
-          :class="`!bg-${header?.color}/10 w-[40px] h-[40px] flex justify-center items-center rounded-full`"
+          :class="`w-[40px] h-[40px] flex justify-center items-center rounded-full`"
+          :style="{ 
+            backgroundColor: `rgba(var(--${header.color}), 0.1)`, 
+            color: `rgba(var(--${header.color})` 
+          }"
         >
-          <component :is="header.icon" :class="`!text-${header?.color}`"/>
+          <component 
+            :is="header.icon" />
         </div>
         <SharedTypography v-show="header.title" tag="h1" variant="headline-1" weight="medium" :label="header?.title || ''"/>
       </div>
     </template>
     <template #default>
-      <component :is="body" />
+      <component :is="body"/>
     </template>
     <template #footer>
       <component :is="footer"/>
