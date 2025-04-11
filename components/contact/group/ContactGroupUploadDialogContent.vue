@@ -5,14 +5,13 @@
       <swiper-slide>
         <ElForm :ref="useContactGroup.formRef" :model="useContactGroup.form" :rules="useContactGroup.formRules.value"
           class="space-y-5">
-          <ElFormItem prop="sender">
+          <ElFormItem prop="name">
             <SharedInput v-model="useContactGroup.form.value.name" label="Group Contact Name"
               placeholder="Enter your group contact name" />
           </ElFormItem>
 
-          <ElFormItem prop="category">
-            <SharedSelect :items="countryCodes" v-model="useContactGroup.form.value.countryCodeUid" label="Country Code"
-              placeholder="Category" />
+          <ElFormItem prop="countryCodeUid">
+            <SharedSelect :items="countryCodes" v-model="useContactGroup.form.value.countryCodeUid" label="Country Code"/>
           </ElFormItem>
 
           <ElFormItem prop="status">
@@ -25,13 +24,9 @@
             </div>
           </ElFormItem>
 
-          <SharedButton @click="handleDownloadExampleClick">
-            <SharedTypography tag="p" variant="body-small" label="Download example" />
-          </SharedButton>
-
           <ElFormItem prop="document">
             <SharedUpload 
-              v-model:file-list="useContactGroup.document" 
+              v-model:file-list="document" 
               :request-data="requestData"
               :limit="1" 
               remarks='For successful import of supported files: .xlsx, .csv, .txt'
@@ -62,21 +57,21 @@
 
       <!-- Step 2 -->
       <swiper-slide>
-        <div v-show="useContactGroup.verifiedResult" class="h-full">
+        <div v-show="verifiedResults" class="h-full">
           <div class="bg-secondary-150 rounded-md p-4 space-y-4 flex-grow">
-            <div v-for="(value, key) in useContactGroup.verifiedResult.value" :key="key" class="flex justify-between">
-              <SharedTypography tag="p" variant="body-small" :label="String(key)" />
-              <SharedTypography tag="p" variant="body-small" :label="String(value)" />
+            <div v-for="(result, index) in verifiedResults" :key="index" class="flex justify-between">
+              <SharedTypography tag="p" variant="body-small" :label="result.label" />
+              <SharedTypography tag="p" variant="body-small" :label="String(result.value)" />
             </div>
           </div>
-          <div class="flex flex-col-reverse md:flex-row gap-2 p-4 items-end">
-            <div class="md:w-full">
+          <div class="flex flex-col-reverse sm:flex-row gap-2 py-4">
+            <div class="w-full">
               <SharedButton @click="handleBackClick" variants="outline"
                 class="!text-secondary-600 !border-secondary-600">
                 <SharedTypography tag="p" variant="body-small" label="Back" />
               </SharedButton>
             </div>
-            <div class="md:w-full">
+            <div class="w-full">
               <SharedButton :disabled="confirmButtonDisabled" type="primary" @click="handleConfirmClick">
                 <SharedTypography v-show="!confirmButtonDisabled" tag="p" variant="body-small" type="primary"
                   label="Confirm" />
@@ -100,9 +95,11 @@ import { useDebounceFn } from '@vueuse/core';
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce";
 import type { SwiperClass } from 'swiper/react';
 import type { DocumentUploadType } from '~/types/common/document.common';
+import useContactUploadComposable from '~/composables/contact/use.contact.upload.composable';
 
 const { getCountries, countries } = useGetCountryComposable()
 const useContactGroup = useContactGroupComposable()
+const { document, verifiedResults, verifyUploadFile, reset:UploadReset, uploadFile } = useContactUploadComposable()
 const dialogStore = useDialogStore()
 const { isDialogOpen, resetData } = storeToRefs(dialogStore)
 
@@ -112,7 +109,10 @@ const requestData = {
 
 const swiperRef = ref<SwiperClass>()
 
-resetData.value = useContactGroup.reset
+resetData.value = () => {
+  useContactGroup.reset()
+  UploadReset()
+}
 
 const onSwiper = (swiperInstance: SwiperClass) => {
   swiperRef.value = swiperInstance
@@ -135,16 +135,20 @@ const onSuccess = async () => {
   isDialogOpen.value = false
 }
 
-const handleDownloadExampleClick = () => {
-  console.log('download')
-}
-
 const handleNextClick = useDebounceFn(async () => {
-  useContactGroup.verifyUploadFile(async () => { swiperRef.value?.slideNext() })
+  if (!useContactGroup.formRef.value) return
+  
+  await useContactGroup.formRef.value.validate(async (valid, fields) => {
+    if (!valid) return;
+
+    verifyUploadFile(async () => { swiperRef.value?.slideNext() })
+  });
+  
 }, DEFAULT_DEBOUNCE_MS)
 
 const handleConfirmClick = async () => {
   await useContactGroup.create(onSuccess)
+  await uploadFile(useContactGroup.contactGroup.value.uid)
 }
 
 const handleBackClick = useDebounceFn(async () => {

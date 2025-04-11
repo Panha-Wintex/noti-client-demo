@@ -8,10 +8,10 @@ export const createContactGroupService = async(
   const endpoint = '/contact-group'
 
   try {
-    const { data } = await $axios.post<ContactGroupDTO>(endpoint, { ...request.payload });
+    const { data } = await $axios.post<ResponseService<ContactGroupDTO>>(endpoint, { ...request.payload });
     return {
       status: "success",
-      data: data,
+      data: data.data,
     };
   } catch (e: any) {
     return {

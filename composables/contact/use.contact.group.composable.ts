@@ -11,10 +11,7 @@ import { createContactGroupService } from '~/services/contact-group/create.conta
 import { updateContactGroupService } from '~/services/contact-group/update.contact.group.service';
 import { updateContactGroupStatusService } from '~/services/contact-group/update.contact.group.status.service';
 import { deleteContactGroupByIdService } from '~/services/contact-group/delete.contact.group.service';
-import { verifyUploadFileService } from '~/services/upload/verify.upload.file.service';
-import type { UploadContactDTO, VerifyFileDTO } from '~/types/dto/contact/contact.dto';
-import { uploadContactFileService } from '~/services/contact/upload.contact.file.service';
-import type { VerifyContactDTO } from '~/types/dto/upload/verify.dto';
+import useContactUploadComposable from './use.contact.upload.composable';
 
 interface FormFields {
   name: string
@@ -29,18 +26,12 @@ interface State extends Status {
   contactGroup: ContactGroupDTO
   query: ContactGroupQuery
   contactGroups: PaginatedResult<ContactGroupDTO>
-  document?: UploadUserFile[] | null;
-  verifiedResult: VerifyContactDTO;
 }
 
 const state = reactive<State>({
   status: "pending",
 
   formRef: null,
-
-  document: [] as UploadUserFile[],
-
-  verifiedResult: {} as VerifyContactDTO,
 
   form: {
     name: '',
@@ -67,9 +58,10 @@ const state = reactive<State>({
 
 export default function () {
   const { t } = useI18n()
+  const { uploadFile } = useContactUploadComposable()
 
   const get = async (
-    onSuccess?: () => Promise<void>, 
+    onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
     state.status = 'pending'
@@ -77,7 +69,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({title: t("something_wrong"), message: message})
+      ErrorNotification({ title: t("something_wrong"), message: message })
       await onError?.()
       return
     }
@@ -88,7 +80,7 @@ export default function () {
 
   const getById = async (
     uid: string,
-    onSuccess?: () => Promise<void>, 
+    onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
     state.status = 'pending'
@@ -96,7 +88,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({title: t("something_wrong"), message: message})
+      ErrorNotification({ title: t("something_wrong"), message: message })
       await onError?.()
       return
     }
@@ -105,176 +97,112 @@ export default function () {
     await onSuccess?.()
   };
 
-  const uploadFile = async (
-    onSuccess?: () => Promise<void>, 
+  const create = async (
+    onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
+    if (!state.formRef) return;
 
-    const payload: UploadContactDTO = {
-      //@ts-ignore 
-      filePath: state.document[0].response.data[0].filePath as string,
-    }
+    await state.formRef.validate(async (valid, fields) => {
+      if (!valid) return;
+
+      state.status = 'pending'
+      const payload: CreateContactGroupDTO = {
+        name: state.form.name,
+        country_code_uid: state.form.countryCodeUid,
+        is_enabled: state.form.isActive
+      }
+      const { data, status, message } = await createContactGroupService({ payload })
+      state.status = "completed";
+
+      if (status === "error") {
+        ErrorNotification({ title: t('something_wrong'), message: message as string })
+        await onError?.()
+        return
+      }
+
+      state.contactGroup = data as ContactGroupDTO
+
+      await onSuccess?.()
+      SuccessNotification({ title: 'Created Successfully', message: 'A new contact group has been created!' })
+    });
+  };
+
+  const update = async (
+    uid: string,
+    onSuccess?: () => Promise<void>,
+    onError?: () => Promise<void>
+  ) => {
+    if (!state.formRef) return;
+
+    await state.formRef.validate(async (valid, fields) => {
+      if (!valid) return;
+
+      state.status = 'pending'
+      const payload: CreateContactGroupDTO = {
+        name: state.form.name,
+        country_code_uid: state.form.countryCodeUid,
+        is_enabled: state.form.isActive
+      }
+      const { data, status, message } = await updateContactGroupService({
+        path: { uid },
+        payload
+      })
+      state.status = "completed";
+
+      if (status === "error") {
+        ErrorNotification({ title: t('something_wrong'), message: message as string })
+        await onError?.()
+        return
+      }
+
+      state.contactGroup = data as ContactGroupDTO
+      await onSuccess?.()
+      SuccessNotification({ title: 'Updated Successfully', message: 'Contact group has been updated!' })
+    });
+  }
+
+  const updateStatus = async (
+    uid: string,
+    status: boolean,
+    onSuccess?: () => Promise<void>,
+    onError?: () => Promise<void>
+  ) => {
     state.status = 'pending'
-    const { data, message, status } = await uploadContactFileService({payload, path: {
-      group_uid: state.contactGroup.uid
-    }})
+    const { status: updateError, message } = await updateContactGroupStatusService({
+      query: { status },
+      path: { uid }
+    })
+
+    if (updateError === "error") {
+      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      await onError?.()
+      return
+    }
+
+    state.status = "completed";
+    await onSuccess?.()
+    SuccessNotification({ title: 'Status Updated Successfully!' })
+  }
+
+  const deleteById = async (
+    uid: string,
+    onSuccess?: () => Promise<void>,
+    onError?: () => Promise<void>
+  ) => {
+    state.status = "pending";
+    const { status, message } = await deleteContactGroupByIdService({ path: { uid } })
     state.status = "completed";
 
-    if(status === "error"){ 
-      ErrorNotification({title: t('something_wrong'), message:message as string})
+    if (status === "error") {
+      ErrorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
 
     await onSuccess?.()
+    SuccessNotification({ title: 'Deleted Successfully', message: `The contact group has been deleted` })
   }
-
-  const create = async (
-      onSuccess?: () => Promise<void>, 
-      onError?: () => Promise<void>
-    ) => {
-      if (!state.formRef) return;
-  
-      await state.formRef.validate(async (valid, fields) => {
-        if (!valid) return;
-  
-        state.status = 'pending'
-        const payload: CreateContactGroupDTO = {
-          name: state.form.name,
-          country_code_uid: state.form.countryCodeUid,
-          is_enabled: state.form.isActive
-        }
-        const { data, status, message } = await createContactGroupService({ payload })
-        state.status = "completed";
-  
-        if(status === "error"){ 
-          ErrorNotification({title: t('something_wrong'), message: message as string})
-          await onError?.()
-          return
-        }
-  
-        state.contactGroup = data as ContactGroupDTO
-        
-        if(state.document && state.document.length > 0) {
-          await uploadFile()
-        }
-
-        await onSuccess?.()
-        SuccessNotification({ title: 'Created Successfully', message: 'A new contact group has been created!'})
-      });
-    };
-
-    const verifyUploadFile = async (
-      onSuccess?: () => Promise<void>, 
-      onError?: () => Promise<void>
-    ) => {
-      if (!state.formRef) return;
-  
-      await state.formRef.validate(async (valid, fields) => {
-        if (!valid) return;
-
-        if (!state.document || state.document.length <= 0) {
-          ErrorNotification({ title: t('something_wrong'), message: 'File not found!' })
-          await onError?.()
-          return
-        }
-
-        const payload: VerifyFileDTO = {
-          //@ts-ignore
-          filePath: state.document[0].response.data[0].filePath as string,
-          type: 'contact'
-        }
-
-        state.status = 'pending'
-        const { data, message, status } = await verifyUploadFileService({payload})
-        state.status = "completed";
-
-        if(status === "error"){ 
-          ErrorNotification({title: t('something_wrong'), message:message as string})
-          await onError?.()
-          return
-        }
-
-        state.verifiedResult = data as VerifyContactDTO
-        await onSuccess?.()
-      });
-    };
-  
-    const update = async (
-      uid: string,
-      onSuccess?: () => Promise<void>, 
-      onError?: () => Promise<void>
-    ) => {
-      if (!state.formRef) return;
-  
-      await state.formRef.validate(async (valid, fields) => {
-        if (!valid) return;
-  
-        state.status = 'pending'
-        const payload: CreateContactGroupDTO = {
-          name: state.form.name,
-          country_code_uid: state.form.countryCodeUid,
-          is_enabled: state.form.isActive
-        }
-        const { data, status, message } = await updateContactGroupService({ 
-          path: { uid }, 
-          payload 
-        })
-        state.status = "completed";
-  
-        if(status === "error"){ 
-          ErrorNotification({title: t('something_wrong'), message:message as string})
-          await onError?.()
-          return
-        }
-  
-        state.contactGroup = data as ContactGroupDTO
-        await onSuccess?.()
-        SuccessNotification({ title: 'Updated Successfully', message: 'Contact group has been updated!'})
-      });
-    }
-  
-    const updateStatus = async(
-      uid: string,
-      status: boolean,
-      onSuccess?: () => Promise<void>, 
-      onError?: () => Promise<void>
-    ) => {
-      state.status = 'pending'
-      const { status: updateError , message } = await updateContactGroupStatusService({
-        query: { status }, 
-        path: { uid }
-      })
-  
-      if(updateError === "error"){ 
-        ErrorNotification({title: t('something_wrong'), message:message as string})
-        await onError?.()
-        return
-      }
-  
-      state.status = "completed";
-      await onSuccess?.()
-      SuccessNotification({ title: 'Status Updated Successfully!' })
-    }
-  
-    const deleteById = async(
-      uid: string,
-      onSuccess?: () => Promise<void>, 
-      onError?: () => Promise<void>
-    ) => {
-      state.status = "pending";
-      const { status, message } = await deleteContactGroupByIdService({ path: { uid } })
-      state.status = "completed";
-  
-      if(status === "error"){ 
-        ErrorNotification({title: t('something_wrong'),message: message as string})
-        await onError?.()
-        return
-      }
-  
-      await onSuccess?.()
-      SuccessNotification({ title: 'Deleted Successfully', message:`The contact group has been deleted`})
-    }
 
   const reset = () => {
     state.form.name = ''
@@ -286,11 +214,11 @@ export default function () {
     state.form.name = data.name
     state.form.countryCodeUid = data.country_code_uid
     state.form.isActive = data.is_enabled
-  } 
+  }
 
   watch(
     () => state.query,
-    useDebounceFn(async () => await get(), DEFAULT_DEBOUNCE_MS), 
+    useDebounceFn(async () => await get(), DEFAULT_DEBOUNCE_MS),
     { deep: true }
   );
 
@@ -304,6 +232,5 @@ export default function () {
     update,
     updateStatus,
     deleteById,
-    verifyUploadFile
   };
 }

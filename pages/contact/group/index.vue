@@ -1,8 +1,8 @@
 <template>
   <div class="space-y-4">
-    <SharedReportCard :icon="Group" label="Number of all contact" :value="contactGroups.items?.length || 0" class="bg-white w-full md:w-[352px]" />
+    <SharedReportCard :icon="Group" label="Number of all contact" :value="contactGroups.total || 0" class="bg-white w-full md:w-[352px]" />
     <SharedPanel class="overflow-hidden">
-      <div class="flex flex-col md:flex-row md:justify-between md:items-center pb-4">
+      <div class="flex flex-col md:flex-row md:justify-between md:items-center pb-4 gap-4">
         <SharedTypography weight="medium" tag="h1" variant="body-extra-medium" label="Group Contact" />
         <div class="flex flex-col gap-4 justify-start md:flex-row md:justify-end">
           <div class="w-full">
@@ -36,7 +36,7 @@
 <script setup lang="ts">
 import ContactGroupDialogContent from '~/components/contact/group/ContactGroupDialogContent.vue';
 import ContactGroupUploadDialogContent from '~/components/contact/group/ContactGroupUploadDialogContent.vue';
-import FIleUpload from '~/components/icons/FIleUpload.vue';
+import FIleUpload from '~/components/icons/FileUpload.vue';
 import Group3 from '~/components/icons/Group3.vue';
 import Group from '~/components/icons/Group4.vue';
 import Search from '~/components/icons/Search.vue';

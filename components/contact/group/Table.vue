@@ -110,7 +110,6 @@ const handleContactGroupClick = (uid: string) => {
 }
 
 const handleEditClick = async (uid: string) => {
-  console.log({uid})
   await useContactGroup.getById(uid)
   useContactGroup.setFormData(useContactGroup.contactGroup.value)
 
