@@ -110,8 +110,8 @@
         <shared-typography
           tag="span"
           variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="scope.row.type"
+          class="text-slate-600"
+          :label="CREDIT_LOG_TYPES[scope.row.type as CreditLogType]"
         />
       </template>
     </el-table-column>
@@ -155,10 +155,10 @@
 <script setup lang="ts">
 import useCreditLogComposable from '~/composables/payment/use.credit.log.composable';
 import usePagerCountComposable from '~/composables/table/use.pager.count.composable';
+import { CREDIT_LOG_TYPES, type CreditLogType } from '~/utils/constants/creditlog';
 import { PAGE_ROWS } from '~/utils/constants/page.constant';
 
 const { pagerCount } = usePagerCountComposable()
 const { creditLogs, query,  get } = useCreditLogComposable()
 await get()
-
 </script>
