@@ -90,14 +90,14 @@ import { Swiper, SwiperSlide } from 'swiper/vue';
 import 'swiper/swiper-bundle.css';
 
 import useContactGroupComposable from '~/composables/contact/use.contact.group.composable'
-import useGetCountryComposable from '~/composables/country/use.get.country.composable'
 import { useDebounceFn } from '@vueuse/core';
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce";
 import type { SwiperClass } from 'swiper/react';
 import type { DocumentUploadType } from '~/types/common/document.common';
 import useContactUploadComposable from '~/composables/contact/use.contact.upload.composable';
+import { useCountryComposable } from '~/composables/country/use.country.composable';
 
-const { getCountries, countries } = useGetCountryComposable()
+const countries = await useCountryComposable()
 const useContactGroup = useContactGroupComposable()
 const { document, verifiedResults, verifyUploadFile, reset:UploadReset, uploadFile } = useContactUploadComposable()
 const dialogStore = useDialogStore()
@@ -118,11 +118,8 @@ const onSwiper = (swiperInstance: SwiperClass) => {
   swiperRef.value = swiperInstance
 }
 
-const countryCodes = computed(() => {
-  const codes = countries.value.map((country) => {
-    return { label: `${country.name} (${country.dialing_code})`, value: country.uid }
-  })
-  return codes
+const countryCodes = (countries ?? []).map((country) => {
+  return { label: `${country.name} (${country.dialing_code})`, value: country.uid }
 })
 
 const confirmButtonDisabled = computed(() => {
@@ -159,5 +156,4 @@ const handleCancelClick = () => {
   isDialogOpen.value = false
 }
 
-await getCountries()
 </script>

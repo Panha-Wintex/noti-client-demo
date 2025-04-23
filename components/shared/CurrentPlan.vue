@@ -30,7 +30,7 @@
             </div>
             <div class="col-span-2">
               <SharedTypography tag="p" variant="body-medium" weight="medium"
-                :label="`Active Since ${format(currentPlan.created_at, 'MMM do, yyyy h:mm a')}`" />
+                :label="`Active Since ${dayjs(currentPlan.created_at).format('MMM D, YYYY h:mm A')}`" />
             </div>
             <div class="col-span-2">
               <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
@@ -51,11 +51,11 @@
 </template>
 
 <script setup lang="ts">
-import { format } from 'date-fns';
 import usePlanRedeemComposable from '~/composables/plan-redeem/use.plan-redeem.composable';
 import { formatNumberWithCommas } from '~/helpers/number';
 import OrderDetailDialogContent from '../order/OrderDetailDialogContent.vue';
 import useOrderComposable from '~/composables/order/use.order.composable';
+import dayjs from "dayjs";
 
 const router = useRouter()
 const { getCurrentPlanRedeem, currentPlan } = usePlanRedeemComposable()
@@ -64,6 +64,7 @@ const useDialog = useDialogStore()
 const useAlertDialog = useAlertDialogStore()
 const useOrder = useOrderComposable()
 const {isDialogOpen, header, body, width} = storeToRefs(useDialog)
+
 
 const handlePaymentVerify = async () => {
   if(currentPlan.value?.status.toLocaleLowerCase() !== 'pending'){

@@ -60,6 +60,7 @@ import { BREAKPOINT } from '~/utils/constants/screen';
 import { getConfigService } from '~/services/default/get.config.service';
 import { getRouteNameFromPath } from '~/helpers/menu';
 import { MENU_ROUTES } from '~/utils/constants/menu-route.constant';
+import useUserComposable from '~/composables/user/use.user.composable';
 
 const router = useRouter();
 const route = useRoute();
@@ -70,6 +71,12 @@ const { isOpen } = storeToRefs(sidebarStore)
 const { width } = useWindowSize()
 const { data } = await getConfigService()
 const configStore = useConfigStore()
+const profileStore = useProfileStore()
+const { profile } = storeToRefs(profileStore)
+const { get:getUser, user } = await useUserComposable()
+
+await getUser()
+profile.value = user.value
 
 if (data) {
   Object.assign(configStore.config, data)

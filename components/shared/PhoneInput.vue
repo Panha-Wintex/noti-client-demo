@@ -17,14 +17,14 @@
             </div>
           </template>
           <el-option
-            v-for="country in useGetCountry.countries.value"
+            v-for="country in countries"
             :key="country.name"
             :label="country.name"
             :value="country"
           >
             <div class="flex gap-2 items-center">
-              <img :src="`https://flagcdn.com/w40/${country?.alpha2.toLocaleLowerCase()}.png`" :alt="country.alpha2" class="w-4 h-4 object-cover rounded-full" />
-              <shared-typography tag="p" variant="body-small" :label="country.name" />
+              <img :src="`https://flagcdn.com/w40/${country?.alpha2.toLocaleLowerCase()}.png`" :alt="country.alpha2" class="w-6 h-6 object-cover rounded-full" />
+              <shared-typography tag="p" variant="body-small" class="text-secondary-800" :label="country.name" />
             </div>
           </el-option>
         </el-select>
@@ -37,7 +37,7 @@
 </template>
 
 <script setup lang="ts">
-import useGetCountryComposable from '~/composables/country/use.get.country.composable';
+import { useCountryComposable } from '~/composables/country/use.country.composable';
 import type { CountryDTO } from '~/types/dto/country/country.dto';
 
 interface Props {
@@ -48,18 +48,21 @@ const props = withDefaults(defineProps<Props>(), {
   label: '',
 });
 
-const useGetCountry = useGetCountryComposable();
+const countries = await useCountryComposable()
+
 const select = defineModel<CountryDTO>('select', {
   required: false
 });
 
-useGetCountry.query.value.q = 'cambodia'
-await useGetCountry.getCountries();
-select.value = useGetCountry.countries.value[0] || null;
+if(!select.value?.uid){
+  select.value = countries?.find(country => country.name.toLowerCase() === 'cambodia') || undefined;
+}
+
 
 defineOptions({
   inheritAttrs: false,
 });
+
 </script>
 
 <style scoped>

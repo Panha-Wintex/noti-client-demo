@@ -6,6 +6,7 @@ import type { Member } from "~/types/common/member.common";
 import type { Status } from "~/types/common/state.common";
 import type { CountryDTO } from "~/types/dto/country/country.dto";
 import type { UpdateUserDTO, UserDTO } from "~/types/dto/user/user.dto";
+import { useCountryComposable } from "../country/use.country.composable";
 
 interface FormFields {
   email: string;
@@ -23,36 +24,37 @@ interface State extends Status {
   user: UserDTO
 }
 
-const state = reactive<State>({
-  status: "pending",
-  formRef: null,
-  form: {
-    email: '',
-    fullname: '',
-    country: {} as CountryDTO,
-    phone: '',
-    type: 'PEOPLE',
-    document: []
-  },
-  formRules: {
-    email: [
-      { required: true, min: 1, message: 'Email is required', trigger: 'blur' }
-    ],
-    fullname: [
-      { required: true, min: 1, message: 'Fullname is required', trigger: 'blur' }
-    ],
-    phone: [
-      { required: true, min: 1, message: 'Phone is required', trigger: 'blur' }
-    ],
-    type: [
-      { required: true, min: 1, message: 'Member type is required', trigger: 'blur' }
-    ],
-  },
-  user: {} as UserDTO,
-});
-
-export default function () {
+export default async function () {
   const { t } = useI18n()
+  const countries = await useCountryComposable()
+
+  const state = reactive<State>({
+    status: "pending",
+    formRef: null,
+    form: {
+      email: '',
+      fullname: '',
+      country: {} as CountryDTO,
+      phone: '',
+      type: 'PEOPLE',
+      document: []
+    },
+    formRules: {
+      email: [
+        { required: true, min: 1, message: 'Email is required', trigger: 'blur' }
+      ],
+      fullname: [
+        { required: true, min: 1, message: 'Fullname is required', trigger: 'blur' }
+      ],
+      phone: [
+        { required: true, min: 1, message: 'Phone is required', trigger: 'blur' }
+      ],
+      type: [
+        { required: true, min: 1, message: 'Member type is required', trigger: 'blur' }
+      ],
+    },
+    user: {} as UserDTO,
+  });
 
   const get = async (
     onSuccess?: () => Promise<void>,
@@ -69,15 +71,16 @@ export default function () {
     }
     
     state.user = data as UserDTO
-
-    if(data){
-      state.form.email = data.email
-      state.form.fullname = data.fullname
-      state.form.phone = data.phone
-      state.form.type = data.type as Member
-    }
     
     await onSuccess?.()
+  }
+
+  const setForm = (data: UserDTO) => {
+    state.form.fullname = data.fullname
+    state.form.email = data.email
+    state.form.phone = data.phone
+    state.form.type = data.type as Member
+    state.form.country = countries?.find(country => country.uid === data.country_code_uid) || {} as CountryDTO;
   }
 
   const update = async (
@@ -121,6 +124,7 @@ export default function () {
 
   return {
     ...toRefs(state),
+    setForm,
     get,
     update
   };

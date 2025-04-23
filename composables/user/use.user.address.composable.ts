@@ -3,7 +3,7 @@ import { ErrorNotification, SuccessNotification } from "~/helpers/notification";
 import { getUserService } from "~/services/user/get.user.service";
 import { updateUserAddressService } from "~/services/user/update.user.address.service";
 import type { Status } from "~/types/common/state.common";
-import type { UserAddressDTO } from "~/types/dto/user/user.dto";
+import type { UserAddressDTO, UserDTO } from "~/types/dto/user/user.dto";
 
 interface FormFields {
   address: string,
@@ -23,53 +23,35 @@ interface State extends Status {
   formRules: FormRules<FormFields>
 }
 
-const state = reactive<State>({
-  status: "pending",
-  formRef: null,
-  form: {
-    address: "",
-    district: "",
-    province: "",
-    postalCode: "",
-    country: "",
-    website: "",
-    taxNumber: "",
-    businessType: "",
-    company: ""
-  },
-  formRules: {}
-});
-
 export default function () {
   const { t } = useI18n()
+  const state = reactive<State>({
+    status: "pending",
+    formRef: null,
+    form: {
+      address: "",
+      district: "",
+      province: "",
+      postalCode: "",
+      country: "",
+      website: "",
+      taxNumber: "",
+      businessType: "",
+      company: ""
+    },
+    formRules: {}
+  });
 
-  const get = async (
-    onSuccess?: () => Promise<void>,
-    onError?: () => Promise<void>
-  ) => {
-    state.status = 'pending'
-    const { data, status, message } = await getUserService()
-    state.status = "completed";
-
-    if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
-      await onError?.()
-      return
-    }
-    
-    if(data){
-      state.form.address = data.address.line_1,
-      state.form.district = data.address.district,
-      state.form.province = data.address.province,
-      state.form.postalCode = data.address.postal_code,
-      state.form.country = data.address.country,
-      state.form.website = data.address.website,
-      state.form.taxNumber = data.address.tax_id,
-      state.form.businessType = data.address.business_type,
-      state.form.company = data.address.fullname
-    }
-    
-    await onSuccess?.()
+  const setForm = (data: UserDTO) => {
+    state.form.address = data.address.line_1,
+    state.form.district = data.address.district,
+    state.form.province = data.address.province,
+    state.form.postalCode = data.address.postal_code,
+    state.form.country = data.address.country,
+    state.form.website = data.address.website,
+    state.form.taxNumber = data.address.tax_id,
+    state.form.businessType = data.address.business_type,
+    state.form.company = data.address.fullname
   }
 
   const update = async (
@@ -114,7 +96,7 @@ export default function () {
 
   return {
     ...toRefs(state),
-    get,
+    setForm,
     update
   };
 }

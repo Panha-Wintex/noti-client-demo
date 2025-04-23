@@ -2,7 +2,6 @@ import dayjs from "dayjs";
 import "dayjs/locale/th"; // Thai
 import "dayjs/locale/en";
 import "dayjs/locale/km"; // Cambodia
-import { format } from "date-fns";
 
 /**
  * The `timeAgoHelper` function takes an ISO 8601 string representing a date and returns a
@@ -131,5 +130,5 @@ export function convertUCT(isoTime: string) {
 }
 
 export const dateTimeAsFormat = (date: string) => {
-  return format(date, 'dd/MM/yy HH:mm:ss')
+  return dayjs(date).format('DD/MM/YY HH:mm:ss');
 }

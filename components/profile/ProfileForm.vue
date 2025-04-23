@@ -1,6 +1,10 @@
 <template>
   <div>
     <ElForm :ref="useUser.formRef" :model="useUser.form" :rules="useUser.formRules.value" class="space-y-5">
+      <ElFormItem prop="fullname">
+        <SharedInput v-model="useUser.form.value.fullname" label="Full name" placeholder="Full name" />
+      </ElFormItem>
+      
       <ElFormItem prop="email">
         <SharedInput v-model="useUser.form.value.email" label="Email" placeholder="Email" />
       </ElFormItem>
@@ -50,10 +54,12 @@
         </div>
         <div class="md:w-full">
           <ElFormItem>
-            <SharedButton :disabled="confirmButtonDisabled" type="primary" @click="handleConfirmClick">
-              <SharedTypography v-show="!confirmButtonDisabled" tag="p" variant="body-small" type="primary"
-                label="Update Now" />
-              <IconsLoader v-show="confirmButtonDisabled" class="text-white"/>
+            <SharedButton :disabled="loading" type="primary" @click="handleConfirmClick">
+              <div class="flex gap-3 items-center justify-center">
+                <IconsLoader v-show="loading" class="text-white"/>
+                <SharedTypography tag="p" variant="body-small" type="primary"
+                  label="Update Now" />
+              </div>
             </SharedButton>
           </ElFormItem>
         </div>
@@ -66,36 +72,35 @@
 import useUserComposable from '~/composables/user/use.user.composable';
 import { beforeUploadImage } from '~/helpers/upload';
 import type { DocumentUploadType } from '~/types/common/document.common';
+import type { UserDTO } from '~/types/dto/user/user.dto';
 import { MEMBER_TYPE } from '~/utils/constants/member-type.constant';
 
+interface Props {
+  data: UserDTO
+  onSuccess: () => Promise<void> | void
+}
+
+const useUser = await useUserComposable()
+const props = defineProps<Props>()
 const dialogStore = useDialogStore() 
 const { isDialogOpen } = storeToRefs(dialogStore)
-const useUser = useUserComposable()
+const loading = ref<boolean>(false)
 
 const requestData = {
   type: 'avatar' as DocumentUploadType
 }
 
-const confirmButtonDisabled = computed(() => {
-  const disabled = useUser.status.value === 'pending' ? true : false
-  return disabled
-})
+useUser.setForm(props.data)
 
 const handleConfirmClick = async () => {
-  const onSuccess = async() => {
-    await useUser.get()
-    useUser.form.value.document = []
-    isDialogOpen.value = false
-  }
-
-  await useUser.update(onSuccess)
+  loading.value = true
+  await useUser.update(async() => { await props.onSuccess() })
+  loading.value = false
 }
 
 const handleCancelClick = () => {
   isDialogOpen.value = false
 }
-
-await useUser.get()
 
 </script>
 

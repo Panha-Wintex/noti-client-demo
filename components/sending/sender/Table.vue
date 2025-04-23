@@ -19,7 +19,7 @@
       <template #default="scope">
         <div class="flex items-center gap-2">
           <div :class="`
-              w-1.5 h-1.5 rounded-full
+              w-1.5 h-1.5 rounded-full mb-0.5
               ${scope.row.status.toLocaleLowerCase() === 'active' && 'bg-success'}
               ${scope.row.status.toLocaleLowerCase() === 'pending' && 'bg-warning'}
               ${scope.row.status.toLocaleLowerCase() === 'block' && 'bg-error'}

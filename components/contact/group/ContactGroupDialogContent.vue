@@ -2,14 +2,14 @@
   <div>
     <ElForm :ref="useContactGroup.formRef" :model="useContactGroup.form" :rules="useContactGroup.formRules.value"
       class="space-y-5">
-      <ElFormItem prop="sender">
+      <ElFormItem prop="name">
         <SharedInput v-model="useContactGroup.form.value.name" label="Group Contact Name"
           placeholder="Enter your group contact name" />
       </ElFormItem>
 
-      <ElFormItem prop="category">
+      <ElFormItem prop="countryCodeUid">
         <SharedSelect :items="countryCodes" v-model="useContactGroup.form.value.countryCodeUid" label="Country Code"
-          placeholder="Category" />
+          placeholder="Code" />
       </ElFormItem>
 
       <ElFormItem prop="status">
@@ -45,22 +45,21 @@
 
 <script setup lang="ts">
 import useContactGroupComposable from '~/composables/contact/use.contact.group.composable'
-import useGetCountryComposable from '~/composables/country/use.get.country.composable'
+import { useCountryComposable } from '~/composables/country/use.country.composable'
 
-const { getCountries, countries } = useGetCountryComposable()
 const useContactGroup = useContactGroupComposable()
+const counties = await useCountryComposable()
 const dialogStore = useDialogStore()
 const { isDialogOpen, resetData, isEdit } = storeToRefs(dialogStore)
 
 resetData.value = useContactGroup.reset
 
-const countryCodes = computed(() => {
-  const codes = countries.value.map((country) => {
-    return { label: `${country.name} (${country.dialing_code})`, value: country.uid }
-  })
 
-  return codes
+const countryCodes = (counties ?? []).map((country) => {
+  return { label: `${country.name} (${country.dialing_code})`, value: country.uid }
 })
+
+useContactGroup.form.value.countryCodeUid =  counties?.find((country) => country.name.toLowerCase() === 'cambodia')?.uid || ''
 
 const confirmButtonDisabled = computed(() => {
   const disabled = useContactGroup.status.value === 'pending' ? true : false
@@ -81,7 +80,5 @@ const handleConfirmClick = async () => {
 const handleCancelClick = () => {
   isDialogOpen.value = false
 }
-
-await getCountries()
 
 </script>
