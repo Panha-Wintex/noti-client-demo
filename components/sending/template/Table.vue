@@ -89,7 +89,7 @@ import Template from '~/components/icons/Template.vue';
 import Trash from '~/components/icons/Trash.vue';
 import useTemplateComposable from '~/composables/template/use.template.composable';
 import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
+import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 import usePagerCountComposable from '~/composables/table/use.pager.count.composable';
 import TemplateDialogContent from './TemplateDialogContent.vue';
 

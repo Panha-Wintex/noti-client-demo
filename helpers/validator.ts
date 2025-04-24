@@ -92,3 +92,23 @@ export function isExist(text: string): boolean {
     return true;
   }
   
+  export function receiverValidator(rule: any, value: any, callback: any) {
+    const numbers = value
+      .split(/[,|. ]+/)
+      .map((num: string) => num.trim())
+      .filter((num: string) => num.length > 0);
+  
+    if (numbers.length > 3) {
+      callback(new Error('You can only enter up to 3 phone numbers.'));
+      return;
+    }
+  
+    // Check if the user is continuously pressing delimiters
+    const lastChar = value.trim().slice(-1);
+    if ([',', '|', '.', ' '].includes(lastChar) && numbers.length === 3) {
+      callback(new Error('You have reached the maximum number of phone numbers.'));
+      return;
+    }
+  
+    callback();
+  }

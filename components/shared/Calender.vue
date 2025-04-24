@@ -54,7 +54,7 @@ import { ref, watch } from 'vue'
 import type { CalendarDateType, CalendarInstance } from 'element-plus'
 import { nextTick } from 'vue'
 import dayjs from 'dayjs'
-import { MONTHS } from '~/utils/constants/month'
+import { MONTHS } from '~/utils/constants/month.constant'
 
 export interface SelectedRange { 
   from: string | Date | null, 

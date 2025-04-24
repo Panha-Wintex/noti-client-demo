@@ -2,7 +2,7 @@ import type { FormInstance, FormRules, UploadUserFile } from 'element-plus';
 import type { Status } from '~/types/common/state.common';
 import type { PaginatedResult } from '~/types/dto/pagination.dto';
 import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
+import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 import { ErrorNotification, SuccessNotification } from '~/helpers/notification';
 import type { ContactGroupDTO, ContactGroupQuery, CreateContactGroupDTO } from '~/types/dto/contact/contact.group.dto';
 import { getContactGroupService } from '~/services/contact-group/get.contact.group.service';
@@ -28,37 +28,36 @@ interface State extends Status {
   contactGroups: PaginatedResult<ContactGroupDTO>
 }
 
-const state = reactive<State>({
-  status: "pending",
-
-  formRef: null,
-
-  form: {
-    name: '',
-    countryCodeUid: '',
-    isActive: true
-  },
-
-  formRules: {
-    name: [
-      { required: true, min: 1, message: 'Contact group name is required', trigger: 'blur' }
-    ],
-    countryCodeUid: [
-      { required: true, min: 1, message: 'Code is required', trigger: 'blur' }
-    ]
-  },
-
-  contactGroup: {} as ContactGroupDTO,
-  contactGroups: {} as PaginatedResult<ContactGroupDTO>,
-  query: {
-    limit: 10,
-    page: 1
-  } as ContactGroupQuery,
-});
-
 export default function () {
   const { t } = useI18n()
-  const { uploadFile } = useContactUploadComposable()
+
+  const state = reactive<State>({
+    status: "pending",
+  
+    formRef: null,
+  
+    form: {
+      name: '',
+      countryCodeUid: '',
+      isActive: true
+    },
+  
+    formRules: {
+      name: [
+        { required: true, min: 1, message: 'Contact group name is required', trigger: 'blur' }
+      ],
+      countryCodeUid: [
+        { required: true, min: 1, message: 'Code is required', trigger: 'blur' }
+      ]
+    },
+  
+    contactGroup: {} as ContactGroupDTO,
+    contactGroups: {} as PaginatedResult<ContactGroupDTO>,
+    query: {
+      limit: 10,
+      page: 1,
+    } as ContactGroupQuery,
+  });
 
   const get = async (
     onSuccess?: () => Promise<void>,
@@ -98,8 +97,8 @@ export default function () {
   };
 
   const create = async (
-    onSuccess?: () => Promise<void>,
-    onError?: () => Promise<void>
+    onSuccess?: () => Promise<void> | void,
+    onError?: () => Promise<void> | void
   ) => {
     if (!state.formRef) return;
 
@@ -130,8 +129,8 @@ export default function () {
 
   const update = async (
     uid: string,
-    onSuccess?: () => Promise<void>,
-    onError?: () => Promise<void>
+    onSuccess?: () => Promise<void> | void,
+    onError?: () => Promise<void> | void
   ) => {
     if (!state.formRef) return;
 
@@ -210,24 +209,18 @@ export default function () {
     state.form.isActive = true
   }
 
-  const setFormData = (data: ContactGroupDTO) => {
+  const setForm = (data: ContactGroupDTO) => {
     state.form.name = data.name
     state.form.countryCodeUid = data.country_code_uid
     state.form.isActive = data.is_enabled
   }
-
-  watch(
-    () => state.query,
-    useDebounceFn(async () => await get(), DEFAULT_DEBOUNCE_MS),
-    { deep: true }
-  );
 
   return {
     ...toRefs(state),
     reset,
     get,
     getById,
-    setFormData,
+    setForm,
     create,
     update,
     updateStatus,

@@ -11,7 +11,7 @@
           <template #label="{ value }">
             <div v-if="value" class="flex gap-2 items-center">
               <img 
-                :src="`https://flagcdn.com/w40/${select?.alpha2.toLocaleLowerCase()}.png`" 
+                :src="`https://flagcdn.com/w40/${select?.alpha2.toLowerCase()}.png`" 
                 :alt="value.name" class="w-6 h-6 object-cover rounded-full" 
               />
             </div>
@@ -23,7 +23,7 @@
             :value="country"
           >
             <div class="flex gap-2 items-center">
-              <img :src="`https://flagcdn.com/w40/${country?.alpha2.toLocaleLowerCase()}.png`" :alt="country.alpha2" class="w-6 h-6 object-cover rounded-full" />
+              <img :src="`https://flagcdn.com/w40/${country?.alpha2.toLowerCase()}.png`" :alt="country.alpha2" class="w-6 h-6 object-cover rounded-full" />
               <shared-typography tag="p" variant="body-small" class="text-secondary-800" :label="country.name" />
             </div>
           </el-option>
@@ -48,7 +48,7 @@ const props = withDefaults(defineProps<Props>(), {
   label: '',
 });
 
-const countries = await useCountryComposable()
+const { countries } = await useCountryComposable()
 
 const select = defineModel<CountryDTO>('select', {
   required: false

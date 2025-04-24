@@ -84,8 +84,8 @@ export default async function () {
   }
 
   const update = async (
-      onSuccess?: () => Promise<void>, 
-      onError?: () => Promise<void>
+      onSuccess?: () => Promise<void> | void, 
+      onError?: () => Promise<void> | void
     ) => {
       
       if (!state.formRef) return;

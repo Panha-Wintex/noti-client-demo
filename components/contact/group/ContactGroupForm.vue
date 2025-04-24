@@ -1,14 +1,18 @@
 <template>
   <div>
-    <ElForm :ref="useContactGroup.formRef" :model="useContactGroup.form" :rules="useContactGroup.formRules.value"
-      class="space-y-5">
+    <ElForm 
+      :ref="useContactGroup.formRef" 
+      :model="useContactGroup.form" 
+      :rules="useContactGroup.formRules.value"
+      class="space-y-5"
+    >
       <ElFormItem prop="name">
         <SharedInput v-model="useContactGroup.form.value.name" label="Group Contact Name"
           placeholder="Enter your group contact name" />
       </ElFormItem>
 
       <ElFormItem prop="countryCodeUid">
-        <SharedSelect :items="countryCodes" v-model="useContactGroup.form.value.countryCodeUid" label="Country Code"
+        <SharedSelect :items="countryCodeOptions" v-model="useContactGroup.form.value.countryCodeUid" label="Country Code"
           placeholder="Code" />
       </ElFormItem>
 
@@ -31,10 +35,8 @@
         </div>
         <div class="md:w-full">
           <ElFormItem>
-            <SharedButton :disabled="confirmButtonDisabled" type="primary" @click="handleConfirmClick">
-              <SharedTypography v-show="!confirmButtonDisabled" tag="p" variant="body-small" type="primary"
-                :label="`${isEdit ? 'Update Now' : 'Create Now'}`" />
-              <IconsLoader v-show="confirmButtonDisabled" class="text-white" />
+            <SharedButton :disabled="loading" :loading="loading" type="primary" @click="handleConfirmClick">
+              <SharedTypography tag="p" variant="body-small" type="primary" :label="`${data?.uid ? 'Update Now' : 'Create Now'}`" />
             </SharedButton>
           </ElFormItem>
         </div>
@@ -46,35 +48,39 @@
 <script setup lang="ts">
 import useContactGroupComposable from '~/composables/contact/use.contact.group.composable'
 import { useCountryComposable } from '~/composables/country/use.country.composable'
+import type { ContactGroupDTO } from '~/types/dto/contact/contact.group.dto'
 
+interface Props {
+  data?: ContactGroupDTO
+}
+
+interface EmitEvents {
+  (e: 'success'): void
+}
+
+const emit = defineEmits<EmitEvents>()
+
+const { data } = defineProps<Props>()
 const useContactGroup = useContactGroupComposable()
-const counties = await useCountryComposable()
+const { countryCodeOptions, countries } = await useCountryComposable()
 const dialogStore = useDialogStore()
-const { isDialogOpen, resetData, isEdit } = storeToRefs(dialogStore)
+const { isDialogOpen } = storeToRefs(dialogStore)
+const loading = ref<boolean>(false)
 
-resetData.value = useContactGroup.reset
+if(data){
+  useContactGroup.setForm(data)
+}
 
-
-const countryCodes = (counties ?? []).map((country) => {
-  return { label: `${country.name} (${country.dialing_code})`, value: country.uid }
-})
-
-useContactGroup.form.value.countryCodeUid =  counties?.find((country) => country.name.toLowerCase() === 'cambodia')?.uid || ''
-
-const confirmButtonDisabled = computed(() => {
-  const disabled = useContactGroup.status.value === 'pending' ? true : false
-  return disabled
-})
-
-const onSuccess = async () => {
-  await useContactGroup.get()
-  isDialogOpen.value = false
+if(!useContactGroup.form.value.countryCodeUid){
+  useContactGroup.form.value.countryCodeUid = countries?.find((country) => country.name.toLowerCase() === 'cambodia')?.uid || ''
 }
 
 const handleConfirmClick = async () => {
-  isEdit.value
-    ? await useContactGroup.update(useContactGroup.contactGroup.value.uid, onSuccess)
-    : await useContactGroup.create(onSuccess)
+  loading.value = true
+  data?.uid
+    ? await useContactGroup.update(data.uid, () => emit('success')) 
+    : await useContactGroup.create(() => emit('success'))
+  loading.value = false
 }
 
 const handleCancelClick = () => {

@@ -98,8 +98,13 @@ import type { UserDTO } from '~/types/dto/user/user.dto';
 
 interface Props {
   data: UserDTO
-  onSuccess: () => Promise<void> | void
 }
+
+interface EmitEvents {
+  (e: 'success'): void
+}
+
+const emit = defineEmits<EmitEvents>()
 
 const props = defineProps<Props>()
 const dialogStore = useDialogStore() 
@@ -111,7 +116,7 @@ useUserAddress.setForm(props.data)
 
 const handleConfirmClick = async () => {
   loading.value = true
-  await useUserAddress.update(async() => { await props.onSuccess() })
+  await useUserAddress.update(() => emit('success'))
   loading.value = false
 }
 

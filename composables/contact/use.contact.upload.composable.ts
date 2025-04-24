@@ -10,19 +10,20 @@ interface State extends Status {
   verifiedResults: { label: string, value: number }[];
 }
 
-const state = reactive<State>({
-  status: "pending",
-  document: [] as UploadUserFile[],
-  verifiedResults: [],
-});
-
 export default function () {
   const { t } = useI18n()
 
+  const state = reactive<State>({
+    status: "pending",
+    document: [] as UploadUserFile[],
+    verifiedResults: [],
+  });
+  
+
   const uploadFile = async (
     groupUid: string,
-    onSuccess?: () => Promise<void>,
-    onError?: () => Promise<void>
+    onSuccess?: () => Promise<void> | void,
+    onError?: () => Promise<void> | void
   ) => {
 
     if (!state.document || state.document.length <= 0) {

@@ -10,7 +10,7 @@ export interface ContactGroupDTO {
 }
 
 export interface ContactGroupQuery extends DateTimeQuery, PaginatedQuery {
-  isEnabled?: boolean
+  isEnable?: boolean
   status: boolean
 }
 

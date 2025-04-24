@@ -1,25 +1,104 @@
-import { ErrorNotification } from "~/helpers/notification";
+import { ErrorNotification, SuccessNotification } from "~/helpers/notification";
 import { getCampaignService } from "~/services/campaign/get.campaign.service";
 import type { Status } from "~/types/common/state.common";
-import type { CampaignDTO } from "~/types/dto/campaign/campaign.dto";
+import type { CampaignDTO, CreateCampaignDTO } from "~/types/dto/campaign/campaign.dto";
 import type { DateTimeQuery, PaginatedQuery, PaginatedResult } from "~/types/dto/pagination.dto";
 import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce";
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
+import type { FormInstance, FormRules } from "element-plus";
+import { createCampaignService } from "~/services/campaign/create.campaign.service";
 
-interface CampaignQuery extends PaginatedQuery, DateTimeQuery {}
+interface FormFields {
+  name: string
+  senderId: string
+  contactGroup: string[]
+  message: string
+  schedule: boolean
+  scheduleDate: string
+  scheduleTime: string
+  timezone: string
+}
+
+interface CampaignQuery extends PaginatedQuery, DateTimeQuery { }
 
 interface State extends Status {
+  formRef: FormInstance | null,
+  form: FormFields,
+  formRules: FormRules<FormFields>
   campaigns: PaginatedResult<CampaignDTO>
   query: CampaignQuery
 }
 
 const state = reactive<State>({
   status: "pending",
+
+  formRef: null,
+
+  form: {
+    name: '',
+    senderId: "",
+    contactGroup: [],
+    message: "",
+    schedule: false,
+    scheduleDate: "",
+    scheduleTime: "",
+    timezone: ""
+  },
+
+  formRules: {
+    name: [
+      { required: true, min: 1, message: 'Name is required', trigger: 'blur' }
+    ],
+    senderId: [
+      { required: true, min: 1, message: 'Sender Id is required', trigger: 'blur' }
+    ],
+    contactGroup: [
+      {
+        validator: (rule, value, callback) => {
+          Array.isArray(value) && value.length === 0
+            ? callback(new Error('Contact Group is required'))
+            : callback();
+        },
+        trigger: 'blur'
+      }
+    ],
+    message: [
+      { required: true, min: 1, message: 'Message is required', trigger: 'blur' }
+    ],
+    scheduleDate: [
+      {
+        validator: (rule, value, callback) => {
+          state.form.schedule && !value
+            ? callback(new Error('Schedule Date is required'))
+            : callback();
+        },
+        trigger: 'blur'
+      }
+    ],
+    scheduleTime: [
+      {
+        validator: (rule, value, callback) => {
+          state.form.schedule && !value
+            ? callback(new Error('Schedule Time is required'))
+            : callback();
+        },
+        trigger: 'blur'
+      }
+    ],
+    timezone: [
+      {
+        validator: (rule, value, callback) => {
+          state.form.schedule && !value
+            ? callback(new Error('Timezone is required'))
+            : callback();
+        },
+        trigger: 'blur'
+      }
+    ]
+  },
+
   campaigns: {} as PaginatedResult<CampaignDTO>,
-  query: {
-    limit: 10,
-    page: 1
-  }
+  query: {}
 });
 
 export default function () {
@@ -30,7 +109,7 @@ export default function () {
     onError?: () => Promise<void>
   ) => {
     state.status = 'pending'
-    const { data, status, message } = await getCampaignService({query: state.query})
+    const { data, status, message } = await getCampaignService({ query: state.query })
     state.status = "completed";
 
     if (status === "error") {
@@ -39,20 +118,57 @@ export default function () {
       return
     }
 
-    if(data){
-      state.campaigns = data 
+    if (data) {
+      state.campaigns = data
       await onSuccess?.()
     }
   }
 
+  const create = async (
+    onSuccess?: () => Promise<void>,
+    onError?: () => Promise<void>
+  ) => {
+    if (!state.formRef) return;
+
+    await state.formRef.validate(async (valid, fields) => {
+      if (!valid) return;
+
+      state.status = 'pending'
+      const payload: CreateCampaignDTO = {
+        campaign_name: state.form.name,
+        sender_id: state.form.senderId,
+        contact_groups: state.form.contactGroup,
+        message: state.form.message,
+        schedule: state.form.schedule,
+        schedule_date: state.form.scheduleDate,
+        schedule_time: state.form.scheduleTime,
+        timezone: state.form.timezone
+      }
+
+      const { status, message } = await createCampaignService({ payload })
+
+      state.status = "completed";
+
+      if (status === "error") {
+        ErrorNotification({ title: t('something_wrong'), message: message as string })
+        await onError?.()
+        return
+      }
+
+      await onSuccess?.()
+      SuccessNotification({ title: 'Created Successfully', message: 'A new contact has been created!' })
+    });
+  };
+
   watch(
-    () => state.query, 
-    useDebounceFn(async () => await get(), DEFAULT_DEBOUNCE_MS), 
+    () => state.query,
+    useDebounceFn(async () => await get(), DEFAULT_DEBOUNCE_MS),
     { deep: true }
   );
 
   return {
     ...toRefs(state),
-    get
+    get,
+    create
   };
 }

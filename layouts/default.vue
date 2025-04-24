@@ -56,7 +56,7 @@
 <script lang="ts" setup>
 import { useMutationObserver, useWindowSize } from '@vueuse/core';
 import { onMounted, ref, watch, nextTick } from 'vue';
-import { BREAKPOINT } from '~/utils/constants/screen';
+import { BREAKPOINT } from '~/utils/constants/screen.constant';
 import { getConfigService } from '~/services/default/get.config.service';
 import { getRouteNameFromPath } from '~/helpers/menu';
 import { MENU_ROUTES } from '~/utils/constants/menu-route.constant';

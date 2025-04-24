@@ -54,12 +54,8 @@
         </div>
         <div class="md:w-full">
           <ElFormItem>
-            <SharedButton :disabled="loading" type="primary" @click="handleConfirmClick">
-              <div class="flex gap-3 items-center justify-center">
-                <IconsLoader v-show="loading" class="text-white"/>
-                <SharedTypography tag="p" variant="body-small" type="primary"
-                  label="Update Now" />
-              </div>
+            <SharedButton :disabled="loading" :loading="loading" type="primary" @click="handleConfirmClick">
+              <SharedTypography tag="p" variant="body-small" type="primary" label="Update Now" />
             </SharedButton>
           </ElFormItem>
         </div>
@@ -77,8 +73,13 @@ import { MEMBER_TYPE } from '~/utils/constants/member-type.constant';
 
 interface Props {
   data: UserDTO
-  onSuccess: () => Promise<void> | void
 }
+
+interface EmitEvents {
+  (e: 'success'): void
+}
+
+const emit = defineEmits<EmitEvents>()
 
 const useUser = await useUserComposable()
 const props = defineProps<Props>()
@@ -94,7 +95,7 @@ useUser.setForm(props.data)
 
 const handleConfirmClick = async () => {
   loading.value = true
-  await useUser.update(async() => { await props.onSuccess() })
+  await useUser.update(() => emit('success'))
   loading.value = false
 }
 

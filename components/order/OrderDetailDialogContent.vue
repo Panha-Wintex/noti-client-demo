@@ -89,7 +89,7 @@ import useOrderComposable from '~/composables/order/use.order.composable';
 import usePaymentMethodComposable from '~/composables/payment/use.payment.method.composable';
 import type { DocumentUploadType } from '~/types/common/document.common';
 import type { PlanDTO } from '~/types/dto/plan/plan.dto';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
+import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 import { useDebounceFn } from '@vueuse/core';
 import { beforeUploadImage } from '~/helpers/upload';
 

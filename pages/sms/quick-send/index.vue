@@ -79,6 +79,7 @@
 import PaperAirplane from '~/components/icons/PaperAirplane.vue'
 import useQuickSendComposable from '~/composables/quick-send/use.quick.send.composable'
 import useSendingComposable from '~/composables/sending/use.sending.composable'
+import { MAXIMUM_RECEIVER } from '~/utils/constants/sms.constant'
 
 const delimiterPattern = /[,|. ]/
 const useQuickSend = useQuickSendComposable()
@@ -95,13 +96,14 @@ const receiverCount = computed(() => {
   return validPhones.length
 })
 
+//prevent user to input more delimiter if exceeded maximum receiver
 const handlePhoneKeydown = (e: KeyboardEvent) => {
   const value = useQuickSend.form.value.receiver || ''
   const parts = value.split(/[,|. ]+/).filter(p => p.trim().length > 0)
 
   const isDelimiter = delimiterPattern.test(e.key)
 
-  if (parts.length >= useQuickSend.maximumReceiver.value && isDelimiter) {
+  if (parts.length >= MAXIMUM_RECEIVER && isDelimiter) {
     e.preventDefault()
   }
 }

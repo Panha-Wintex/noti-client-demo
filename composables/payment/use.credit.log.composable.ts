@@ -3,7 +3,7 @@ import { ErrorNotification } from "~/helpers/notification";
 import type { Status } from "~/types/common/state.common";
 import type { PaginatedQuery, PaginatedResult } from "~/types/dto/pagination.dto";
 import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
+import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 import type { CreditLogDTO } from "~/types/dto/payment/payment.dto";
 import { getCreditLogService } from "~/services/payment/get.credit.log.service";
 

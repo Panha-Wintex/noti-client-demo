@@ -51,7 +51,7 @@ import { PAGE_ROWS } from '~/utils/constants/page.constant';
 import usePagerCountComposable from '~/composables/table/use.pager.count.composable';
 import useBlacklistComposable from '~/composables/blacklist/use.blacklist.composable';
 import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
+import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 import Search from '../icons/Search.vue';
 
 const useBlacklist = useBlacklistComposable()

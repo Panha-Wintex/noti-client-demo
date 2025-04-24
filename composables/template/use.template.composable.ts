@@ -10,7 +10,7 @@ import { updateTemplateService } from '~/services/template/update.template.servi
 import { deleteTemplateByIdService } from '~/services/template/delete.template.by.id.service';
 import { useDebounceFn } from '@vueuse/core';
 import { updateTemplateStatusService } from '~/services/template/update.template.status.service';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
+import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 
 interface FormFields {
   name: string;

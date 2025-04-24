@@ -4,6 +4,7 @@ import { ErrorNotification, SuccessNotification } from '~/helpers/notification';
 import type { CreateQuickSendDTO } from '~/types/dto/quick-send/quick.send.dto';
 import { createQuickSendService } from '~/services/quick-send/create.quick.send.service';
 import type { CountryDTO } from '~/types/dto/country/country.dto';
+import { receiverValidator } from '~/helpers/validator';
 
 interface FormFields {
   receiver: string
@@ -51,27 +52,6 @@ const state = reactive<State>({
   maximumReceiver: 10000,
   maximumMessage: 160
 });
-
-function receiverValidator(rule: any, value: any, callback: any) {
-  const numbers = value
-    .split(/[,|. ]+/)
-    .map((num: string) => num.trim())
-    .filter((num: string) => num.length > 0);
-
-  if (numbers.length > 3) {
-    callback(new Error('You can only enter up to 3 phone numbers.'));
-    return;
-  }
-
-  // Check if the user is continuously pressing delimiters
-  const lastChar = value.trim().slice(-1);
-  if ([',', '|', '.', ' '].includes(lastChar) && numbers.length === 3) {
-    callback(new Error('You have reached the maximum number of phone numbers.'));
-    return;
-  }
-
-  callback();
-}
 
 export default function () {
   const { t } = useI18n()

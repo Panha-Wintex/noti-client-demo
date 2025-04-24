@@ -2,7 +2,7 @@ import type { FormInstance, FormRules } from 'element-plus';
 import type { Status } from '~/types/common/state.common';
 import type { PaginatedResult } from '~/types/dto/pagination.dto';
 import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
+import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 import { ErrorNotification, SuccessNotification } from '~/helpers/notification';
 import type { ContactDTO, ContactQuery, CreateContactDTO } from '~/types/dto/contact/contact.dto';
 import { getContactService } from '~/services/contact/get.contact.service';
@@ -26,34 +26,34 @@ interface State extends Status {
   contacts: PaginatedResult<ContactDTO>
 }
 
-const state = reactive<State>({
-  status: "pending",
-
-  groupUid: '',
-
-  formRef: null,
-
-  form: {
-    phone: '',
-    isActive: true
-  },
-
-  formRules: {
-    phone: [
-      { required: true, min: 8, message: 'Invalid phone number', trigger: 'blur' }
-    ]
-  },
-
-  contact: {} as ContactDTO,
-  contacts: {} as PaginatedResult<ContactDTO>,
-  query: {
-    limit: 10,
-    page: 1
-  } as ContactQuery,
-});
-
 export default function () {
   const { t } = useI18n()
+
+  const state = reactive<State>({
+    status: "pending",
+  
+    groupUid: '',
+  
+    formRef: null,
+  
+    form: {
+      phone: '',
+      isActive: true
+    },
+  
+    formRules: {
+      phone: [
+        { required: true, min: 8, message: 'Invalid phone number', trigger: 'blur' }
+      ]
+    },
+  
+    contact: {} as ContactDTO,
+    contacts: {} as PaginatedResult<ContactDTO>,
+    query: {
+      limit: 10,
+      page: 1
+    } as ContactQuery,
+  });
 
   const get = async (
     onSuccess?: () => Promise<void>,
@@ -83,11 +83,12 @@ export default function () {
   };
 
   const create = async (
-    onSuccess?: () => Promise<void>,
-    onError?: () => Promise<void>
+    groupUid: string,
+    onSuccess?: () => Promise<void> | void,
+    onError?: () => Promise<void> | void
   ) => {
 
-    if (!state.groupUid) {
+    if (!groupUid) {
       ErrorNotification({ title: t("something_wrong"), message: 'Group uid not found!' })
       return
     }
@@ -103,7 +104,7 @@ export default function () {
         is_enabled: state.form.isActive
       }
       const { data, status, message } = await createContactService({ 
-        path: { group_uid: state.groupUid },
+        path: { group_uid: groupUid },
         payload 
       })
 
@@ -123,11 +124,12 @@ export default function () {
 
   const update = async (
     uid: string,
-    onSuccess?: () => Promise<void>,
-    onError?: () => Promise<void>
+    groupUid: string,
+    onSuccess?: () => Promise<void> | void,
+    onError?: () => Promise<void> | void
   ) => {
 
-    if (!state.groupUid) {
+    if (!groupUid) {
       ErrorNotification({ title: t("something_wrong"), message: 'Group uid not found!' })
       return
     }
@@ -144,7 +146,7 @@ export default function () {
       }
       const { data, status, message } = await updateContactService({
         path: { 
-          group_uid: state.groupUid, 
+          group_uid: groupUid, 
           uid
         },
         payload
@@ -214,7 +216,7 @@ export default function () {
     state.form.isActive = true
   }
 
-  const setFormData = (data: ContactDTO) => {
+  const setForm = (data: ContactDTO) => {
     state.contact = data
     state.form.phone = data.phone
     state.form.isActive = data.is_enabled
@@ -230,7 +232,7 @@ export default function () {
     ...toRefs(state),
     reset,
     get,
-    setFormData,
+    setForm,
     create,
     update,
     updateStatus,

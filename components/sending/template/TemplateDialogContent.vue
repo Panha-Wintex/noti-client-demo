@@ -61,7 +61,7 @@
 <script setup lang="ts">
 import useTemplateComposable from '~/composables/template/use.template.composable'
 import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
+import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 
 const useTemplate = useTemplateComposable()
 const dialogStore = useDialogStore()

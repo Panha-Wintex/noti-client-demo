@@ -30,38 +30,91 @@
           </div>
         </div>
       </div>
-      <ContactTable />
+      <ContactTable 
+        :data="useContact.contacts.value.items" 
+        @edit="handleEditClick" 
+        @delete="handleDeleteClick"
+        @statusChange="handleStatusChange"
+        @sortChange="handleSortChange"
+      />
     </SharedPanel>
   </div>
 </template>
 
 <script setup lang="ts">
-import ContactDialogContent from '~/components/contact/ContactDialogContent.vue';
-import ContactDialogUploadContent from '~/components/contact/ContactDialogUploadContent.vue';
 import FileUpload from '~/components/icons/FileUpload.vue';
 import Phone from '~/components/icons/Phone.vue';
 import Search from '~/components/icons/Search.vue';
 import useContactComposable from '~/composables/contact/use.contact.composable';
+import { useDebounceFn } from '@vueuse/core';
+import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
+import type { SortValue } from '~/types/common/table.common';
+import type { ContactDTO } from '~/types/dto/contact/contact.dto';
+import Trash from '~/components/icons/Trash.vue';
+
+const ContactForm = defineAsyncComponent(() => import('~/components/contact/ContactForm.vue'))
+const ContactUploadForm = defineAsyncComponent(() => import('~/components/contact/ContactUploadForm.vue'))
 
 const route = useRoute()
 const router = useRouter()
 const useContact = useContactComposable()
-const DialogStore = useDialogStore()
-
-const groupUid = route.params.slug;
-useContact.groupUid.value = groupUid as string
+const dialogStore = useDialogStore()
+const alertDialogStore = useAlertDialogStore()
 
 const {
   isDialogOpen,
   header,
   body,
-} = storeToRefs(DialogStore)
+} = storeToRefs(dialogStore)
+
+const { variants, isAlertDialogOpen, header: AlertDialogHeader, description, onConfirm } = storeToRefs(alertDialogStore)
+const groupUid = route.params.slug
+useContact.groupUid.value = groupUid as string
+
+const handleSubmitSuccess = async () => {
+  await useContact.get()
+  isDialogOpen.value = false
+}
+
+const handleEditClick = async (data: ContactDTO) => {
+  body.value = h(ContactForm, { data, groupUid: groupUid as string, onSuccess: handleSubmitSuccess})
+
+  header.value.title = 'Edit Contact'
+  header.value.icon = Phone
+  header.value.color = 'warning'
+
+  isDialogOpen.value = true
+}
+
+const handleDeleteClick = async (uid: string) => {
+  isAlertDialogOpen.value = true
+  variants.value = 'delete'
+
+  AlertDialogHeader.value.title = 'Delete this contact forever?'
+  AlertDialogHeader.value.icon = Trash
+
+  description.value = 'Are you sure to delete this contact? This action cannot be undone, so please confirm your decision.'
+
+  onConfirm.value = async () => {
+    await useContact.deleteById(uid)
+    await useContact.get()
+  }
+}
+
+const handleStatusChange = useDebounceFn((uid: string, status: boolean) => {
+  useContact.updateStatus(uid, status)
+}, DEFAULT_DEBOUNCE_MS)
+
+const handleSortChange = (value: SortValue) => {
+  useContact.query.value.order = value.prop
+  useContact.query.value.sort = value.order === 'descending' ? 'desc' : 'asc'
+}
 
 const handleAddClick = () => {
   header.value.icon = Phone
   header.value.title = 'Add New Contact'
   header.value.color = 'success'
-  body.value = ContactDialogContent
+  body.value = h(ContactForm, {groupUid: groupUid as string, onSuccess: handleSubmitSuccess})
   isDialogOpen.value = true
 }
 
@@ -69,12 +122,14 @@ const handleImportFile = () => {
   header.value.icon = FileUpload
   header.value.title = 'Import Contact'
   header.value.color = 'info'
-  body.value = ContactDialogUploadContent
+  body.value = h(ContactUploadForm, {groupUid: groupUid as string, onSuccess: handleSubmitSuccess})
   isDialogOpen.value = true
 }
 
 const handleBackClick = () => {
   router.push('/contact/group')
 }
+
+await useContact.get()
 
 </script>
