@@ -24,7 +24,7 @@
           :label="scope.row.contact_amount" />
       </template>
     </el-table-column>
-    <el-table-column prop="created_at" min-width="150px" sortable>
+    <el-table-column prop="created_at" min-width="150px">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800 text-nowrap"
           :label="'Created At'" />
@@ -36,7 +36,7 @@
         </div>
       </template>
     </el-table-column>
-    <el-table-column prop="is_enabled" min-width="150px" sortable>
+    <el-table-column prop="is_enabled" min-width="150px">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800 text-nowrap"
           :label="'Status'" />

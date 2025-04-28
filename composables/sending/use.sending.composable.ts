@@ -29,41 +29,41 @@ interface State extends Status {
   senders: PaginatedResult<SenderDTO>
 }
 
-const state = reactive<State>({
-  status: "pending",
-
-  formRef: null,
-
-  form: {
-    sender: '',
-    company: '',
-    category: 'MKT',
-    document: [],
-    companyLink: null,
-    example: null,
-  },
-
-  formRules: {
-    sender: [
-      { required: true, min: 1, message: 'Sender is required', trigger: 'blur' }
-    ],
-    company: [
-      { required: true, min: 1, message: 'Company name is required', trigger: 'blur' }
-    ],
-    category: [
-      { required: true, min: 1, message: 'Category is required', trigger: 'blur' }
-    ],
-  },
-  sender: {} as SenderDTO,
-  senders: {} as PaginatedResult<SenderDTO>,
-  query: {
-    limit: 10,
-    page: 1
-  } as SenderQuery,
-});
-
 export default function () {
   const { t } = useI18n()
+
+  const state = reactive<State>({
+    status: "pending",
+  
+    formRef: null,
+  
+    form: {
+      sender: '',
+      company: '',
+      category: 'MKT',
+      document: [],
+      companyLink: null,
+      example: null,
+    },
+  
+    formRules: {
+      sender: [
+        { required: true, min: 1, message: 'Sender is required', trigger: 'blur' }
+      ],
+      company: [
+        { required: true, min: 1, message: 'Company name is required', trigger: 'blur' }
+      ],
+      category: [
+        { required: true, min: 1, message: 'Category is required', trigger: 'blur' }
+      ],
+    },
+    sender: {} as SenderDTO,
+    senders: {} as PaginatedResult<SenderDTO>,
+    query: {
+      limit: 10,
+      page: 1
+    } as SenderQuery,
+  });
 
   const getById = async (
     uid: string,
@@ -103,8 +103,8 @@ export default function () {
   };
 
   const create = async (
-    onSuccess?: () => Promise<void>, 
-    onError?: () => Promise<void>
+    onSuccess?: () => Promise<void> | void, 
+    onError?: () => Promise<void> | void
   ) => {
     if (!state.formRef) return;
 
@@ -147,8 +147,8 @@ export default function () {
 
   const update = async (
     uid: string,
-    onSuccess?: () => Promise<void>, 
-    onError?: () => Promise<void>
+    onSuccess?: () => Promise<void> | void, 
+    onError?: () => Promise<void> | void
   ) => {
     
     if (!state.formRef) return;
@@ -223,12 +223,6 @@ export default function () {
     state.form.companyLink = data.url_link_text 
     state.form.example = data.text_snippet
   } 
-
-  watch(
-    () => state.query,
-    useDebounceFn(async () => await get(), DEFAULT_DEBOUNCE_MS), 
-    { deep: true }
-  );
 
   return {
     ...toRefs(state),

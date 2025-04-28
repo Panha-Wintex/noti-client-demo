@@ -9,14 +9,14 @@
         <div class="w-full flex justify-between">
           <div><SharedTypography tag="p" variant="body-small" label="Message" /></div>
           <div>
-            <SharedTypography tag="p" variant="body-small" :label="`${useTemplate.form.value.message.length}/${useTemplate.maxMessageLength.value}`" />
+            <SharedTypography tag="p" variant="body-small" :label="`${useTemplate.form.value.message.length}/${MAXIMUM_MESSAGE}`" />
           </div>
         </div>
         <ElInput 
           v-model="useTemplate.form.value.message" 
           type="textarea"
           :rows="4"
-          :maxlength="useTemplate.maxMessageLength.value"
+          :maxlength="MAXIMUM_MESSAGE"
           placeholder="Message..." 
         />
       </ElFormItem>
@@ -46,10 +46,9 @@
         </div>
         <div class="md:w-full">
           <ElFormItem>
-            <SharedButton type="primary" :disabled="confirmButtonDisabled" @click="handleConfirmClick">
-              <SharedTypography v-show="!confirmButtonDisabled" tag="p" variant="body-small" type="primary"
-                :label="`${isEdit ? 'Update Now' : 'Create Now'}`" />
-              <IconsLoader v-show="confirmButtonDisabled" class="text-white"/>
+            <SharedButton type="primary" :loading="loading" :disabled="loading" @click="handleConfirmClick">
+              <SharedTypography tag="p" variant="body-small" type="primary"
+                :label="`${data?.uid ? 'Update Now' : 'Create Now'}`" />
             </SharedButton>
           </ElFormItem>
         </div>
@@ -62,32 +61,35 @@
 import useTemplateComposable from '~/composables/template/use.template.composable'
 import { useDebounceFn } from '@vueuse/core';
 import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
+import { MAXIMUM_MESSAGE } from '~/utils/constants/sms.constant'
+import type { TemplateDTO } from '~/types/dto/template/template.dto';
+
+interface Props {
+  data?: TemplateDTO
+}
+
+interface EmitEvents {
+  (e: 'success'): void
+}
+
+const emit = defineEmits<EmitEvents>()
+const { data } = defineProps<Props>()
 
 const useTemplate = useTemplateComposable()
 const dialogStore = useDialogStore()
-const { isDialogOpen, resetData, isEdit } = storeToRefs(dialogStore)
+const { isDialogOpen } = storeToRefs(dialogStore)
+const loading = ref<boolean>(false)
 
-//assign to store resetDate to allow the store to reset data globally
-resetData.value = useTemplate.reset
-
-const confirmButtonDisabled = computed(() => {
-  const disabled = useTemplate.status.value === 'pending' ? true : false
-  return disabled
-})
+if(data?.uid){
+  useTemplate.setForm(data)
+}
 
 const handleConfirmClick = useDebounceFn(async () => {
-  const onSuccess = async() => {
-    await useTemplate.get()
-    isDialogOpen.value = false
-  }
-
-  isEdit.value
-    ? await useTemplate.update(useTemplate.template.value.uid, onSuccess)
-    : await useTemplate.create(onSuccess)
-
-  if(useTemplate.status.value !== 'completed'){
-    return
-  }
+  loading.value = true
+  data?.uid
+    ? await useTemplate.update(data.uid, () => emit('success'))
+    : await useTemplate.create(() => emit('success'))
+  loading.value = false
 }, DEFAULT_DEBOUNCE_MS)
 
 const handleCancelClick = () => {

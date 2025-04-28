@@ -88,7 +88,7 @@ export default function () {
         }
   
         await onSuccess?.()
-        SuccessNotification({ title: 'Updated Successfully', message: 'Sender has been updated!'})
+        SuccessNotification({ title: 'Updated Successfully', message: 'Address has been updated!'})
       });
     }
 

@@ -56,10 +56,8 @@
         </div>
         <div class="md:w-full">
           <ElFormItem>
-            <SharedButton :disabled="confirmButtonDisabled" type="primary" @click="handleConfirmClick">
-              <SharedTypography v-show="!confirmButtonDisabled" tag="p" variant="body-small" type="primary"
-                :label="`${isEdit ? 'Update Now' : 'Create Now'}`" />
-              <IconsLoader v-show="confirmButtonDisabled" class="text-white"/>
+            <SharedButton :disabled="loading" :loading="loading" type="primary" @click="handleConfirmClick">
+              <SharedTypography tag="p" variant="body-small" type="primary" :label="`${data?.uid ? 'Update Now' : 'Create Now'}`" />
             </SharedButton>
           </ElFormItem>
         </div>
@@ -70,29 +68,32 @@
 
 <script setup lang="ts">
 import useSendingComposable from '~/composables/sending/use.sending.composable'
+import type { SenderDTO } from '~/types/dto/sending/sender.dto';
 import { SENDER_CATEGORIES } from '~/utils/constants/sender.constant'
+
+interface Props {
+  data?: SenderDTO
+}
+
+interface EmitEvents {
+  (e: 'success'): void
+}
+
+const emit = defineEmits<EmitEvents>()
+const { data } = defineProps<Props>()
 
 const useSending = useSendingComposable()
 const dialogStore = useDialogStore()
-const { isDialogOpen, resetData, isEdit } = storeToRefs(dialogStore)
+const { isDialogOpen } = storeToRefs(dialogStore)
 const evidence = ref('url')
-
-resetData.value = useSending.reset
-
-const confirmButtonDisabled = computed(() => {
-  const disabled = useSending.status.value === 'pending' ? true : false
-  return disabled
-})
+const loading = ref<boolean>(false)
 
 const handleConfirmClick = async () => {
-  const onSuccess = async() => {
-    await useSending.get()
-    isDialogOpen.value = false
-  }
-
-  isEdit.value
-    ? await useSending.update(useSending.sender.value.uid, onSuccess)
-    : await useSending.create(onSuccess)
+  loading.value = true
+  data?.uid
+    ? await useSending.update(data?.uid, () => emit('success'))
+    : await useSending.create(() => emit('success'))
+  loading.value = false
 }
 
 const handleCancelClick = () => {

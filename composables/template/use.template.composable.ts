@@ -25,35 +25,33 @@ interface State extends Status {
   template: TemplateDTO
   templates: PaginatedResult<TemplateDTO>
   query: PaginatedQuery
-  maxMessageLength: number
 }
-
-const state = reactive<State>({
-  status: "pending",
-  formRef: null,
-  form: {
-    name: '',
-    message: '',
-    status: true
-  },
-  formRules: {
-    name: [{ required: true, min: 1, message: 'Name is required', trigger: 'blur' }],
-    message: [
-      { required: true, message: 'Message is required', trigger: 'blur' },
-      { min: 1, max:160, message: 'Message should be between 1 and 160 characters', trigger: 'blur' }
-    ]
-  },
-  maxMessageLength: 160,
-  template: {} as TemplateDTO,
-  templates: {} as PaginatedResult<TemplateDTO>,
-  query: {
-    limit: 10,
-    page: 1
-  } 
-});
 
 export default function () {
   const { t } = useI18n()
+
+  const state = reactive<State>({
+    status: "pending",
+    formRef: null,
+    form: {
+      name: '',
+      message: '',
+      status: true
+    },
+    formRules: {
+      name: [{ required: true, min: 1, message: 'Name is required', trigger: 'blur' }],
+      message: [
+        { required: true, message: 'Message is required', trigger: 'blur' },
+        { min: 1, max:160, message: 'Message should be between 1 and 160 characters', trigger: 'blur' }
+      ]
+    },
+    template: {} as TemplateDTO,
+    templates: {} as PaginatedResult<TemplateDTO>,
+    query: {
+      limit: 10,
+      page: 1
+    } 
+  });
 
   const getById = async (
     uid: string,
@@ -92,8 +90,8 @@ export default function () {
   };
 
   const create = async (
-    onSuccess?: () => Promise<void>, 
-    onError?: () => Promise<void>
+    onSuccess?: () => Promise<void> | void, 
+    onError?: () => Promise<void> | void
   ) => {
     if (!state.formRef) return;
 
@@ -119,8 +117,8 @@ export default function () {
 
   const update = async (
     uid: string,
-    onSuccess?: () => Promise<void>, 
-    onError?: () => Promise<void>
+    onSuccess?: () => Promise<void> | void, 
+    onError?: () => Promise<void> | void
   ) => {
     if (!state.formRef) return;
 
@@ -195,17 +193,11 @@ export default function () {
     state.form.status = true
   }
 
-  const setFormData = (data: TemplateDTO) => {
+  const setForm = (data: TemplateDTO) => {
     state.form.name = data.name
     state.form.message = data.message
     state.form.status = data.status
   } 
-
-  watch(
-    () => state.query, 
-    useDebounceFn(async () => await get(), DEFAULT_DEBOUNCE_MS), 
-    { deep: true }
-  );
 
   return {
     ...toRefs(state),
@@ -216,6 +208,6 @@ export default function () {
     get,
     getById,
     deleteById,
-    setFormData
+    setForm
   };
 }

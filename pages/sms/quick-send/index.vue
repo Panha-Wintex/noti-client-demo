@@ -33,7 +33,7 @@
         <ElFormItem prop="senderId">
           <SharedSelect
           v-model="useQuickSend.form.value.senderId"
-          :items="senders.items.map((sender) => { return { label: sender.sender_id, value: sender.sender_id } })"
+          :items="senderOptions"
           label="Send ID" placeholder="Select Sender" />
         </ElFormItem>
         
@@ -42,20 +42,19 @@
           <div class="flex justify-between">
             <SharedTypography tag="p" variant="body-small" :label="'Message'" />
             <SharedTypography tag="p" variant="body-small"
-              :label="`${useQuickSend.form.value.message.length}/${useQuickSend.maximumMessage.value}`" />
+              :label="`${messageCount.remaining}/${useQuickSend.maximumMessage.value}`" />
           </div>
           <ElFormItem prop="message">
-            <ElInput type="textarea" :rows="5" v-model="useQuickSend.form.value.message"
-            :maxlength="useQuickSend.maximumMessage.value" placeholder="Enter a message..." />
+            <ElInput type="textarea" :rows="5" v-model="useQuickSend.form.value.message" placeholder="Enter a message..." />
           </ElFormItem>
           
         </div>
 
         <SharedSMSSummary 
-          :characters="useQuickSend.form.value.message.length"
-          :total="useQuickSend.form.value.message.length"
+          :characters="messageCount.length"
+          :total="messageCount.messages"
           :recipients="receiverCount"
-          :creditUse="useQuickSend.form.value.message.length"
+          :creditUse="messageCount.messages"
         />
 
         <div class="flex justify-end">
@@ -79,12 +78,24 @@
 import PaperAirplane from '~/components/icons/PaperAirplane.vue'
 import useQuickSendComposable from '~/composables/quick-send/use.quick.send.composable'
 import useSendingComposable from '~/composables/sending/use.sending.composable'
-import { MAXIMUM_RECEIVER } from '~/utils/constants/sms.constant'
+import { SmsCounter } from '~/helpers/sms'
+import { MAXIMUM_MESSAGE, MAXIMUM_RECEIVER } from '~/utils/constants/sms.constant'
 
 const delimiterPattern = /[,|. ]/
 const useQuickSend = useQuickSendComposable()
-const { senders, get: getSenders } = useSendingComposable()
+const useSenderId = useSendingComposable()
 const alertDialogStore = useAlertDialogStore()
+const { count } = SmsCounter
+
+const messageCount = computed(() => count(useQuickSend.form.value.message))
+
+useSenderId.query.value.limit = 0
+useSenderId.query.value.status = ["ACTIVE"]
+await useSenderId.get()
+
+const senderOptions = computed(() => 
+  useSenderId.senders.value.items.map((sender) => ({ label: sender.sender_id, value: sender.sender_id }))
+);
 
 const receiverCount = computed(() => {
   // Split by delimiters: comma, dot, pipe, space
@@ -125,8 +136,6 @@ const handleSendClick = async () => {
   });
 
 }
-
-await getSenders()
 
 watch(() => useQuickSend.form.value.receiver, (newVal) => {
   const numbers = newVal

@@ -7,6 +7,12 @@ import { useDebounceFn } from '@vueuse/core';
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import type { FormInstance, FormRules } from "element-plus";
 import { createCampaignService } from "~/services/campaign/create.campaign.service";
+import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+import timezone from 'dayjs/plugin/timezone';
+dayjs.extend(utc);
+dayjs.extend(timezone);
+dayjs.extend(utc);
 
 interface FormFields {
   name: string
@@ -140,7 +146,7 @@ export default function () {
         contact_groups: state.form.contactGroup,
         message: state.form.message,
         schedule: state.form.schedule,
-        schedule_date: state.form.scheduleDate,
+        schedule_date: dayjs.tz(state.form.scheduleDate, 'UTC').format(),
         schedule_time: state.form.scheduleTime,
         timezone: state.form.timezone
       }

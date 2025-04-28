@@ -37,6 +37,11 @@
         @statusChange="handleStatusChange"
         @sortChange="handleSortChange"
       />
+      <SharedPagination 
+        v-model:current-page="useContact.query.value.page" 
+        v-model:rows="useContact.query.value.limit"
+        :total="useContact.contacts.value.total"
+      />
     </SharedPanel>
   </div>
 </template>
@@ -70,6 +75,8 @@ const {
 const { variants, isAlertDialogOpen, header: AlertDialogHeader, description, onConfirm } = storeToRefs(alertDialogStore)
 const groupUid = route.params.slug
 useContact.groupUid.value = groupUid as string
+
+await useContact.get()
 
 const handleSubmitSuccess = async () => {
   await useContact.get()
@@ -129,7 +136,5 @@ const handleImportFile = () => {
 const handleBackClick = () => {
   router.push('/contact/group')
 }
-
-await useContact.get()
 
 </script>

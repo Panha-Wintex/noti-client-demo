@@ -26,7 +26,7 @@ interface State extends Status {
 
 export default async function () {
   const { t } = useI18n()
-  const countries = await useCountryComposable()
+  const { countries } = await useCountryComposable()
 
   const state = reactive<State>({
     status: "pending",

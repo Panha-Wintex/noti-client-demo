@@ -4,7 +4,7 @@
       <SharedTypography tag="p" variant="body-extra-medium" weight="medium" class="text-white"
         :label="'Example Message'" />
     </div>
-    <div class="px-4 py-6 bg-white h-[410px] rounded-b-xl">
+    <div class="px-4 py-6 bg-white min-h-[410px] h-auto rounded-b-xl">
       <div class="space-y-2">
       <SharedSms2fly size="medium" />
       <div class="!border-none !bg-primary-200/10 inline-block p-3 ml-8 rounded-md">

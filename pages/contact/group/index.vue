@@ -80,6 +80,8 @@ const alertDialogStore = useAlertDialogStore()
 const { variants, isAlertDialogOpen, header: AlertDialogHeader, description, onConfirm } = storeToRefs(alertDialogStore)
 const router = useRouter()
 
+await useContactGroup.get()
+
 const handleSubmitSuccess = async () => {
   await useContactGroup.get()
   isDialogOpen.value = false
@@ -139,8 +141,6 @@ const handleImportClick = () => {
   body.value = h(ContactGroupUploadForm, { onSuccess: handleSubmitSuccess })
   isDialogOpen.value = true
 }
-
-await useContactGroup.get()
 
 watch(
   () => useContactGroup.query,
