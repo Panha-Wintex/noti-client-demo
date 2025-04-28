@@ -25,7 +25,7 @@
             </div>
             <div>
               <SharedTypography tag="p" variant="body-small" class="text-secondary-600"
-                :label="`${receiverCount}/${useQuickSend.maximumReceiver.value}`" />
+                :label="`${receiverCount}/${MAXIMUM_RECEIVER}`" />
             </div>
           </div>
         </div>
@@ -42,7 +42,7 @@
           <div class="flex justify-between">
             <SharedTypography tag="p" variant="body-small" :label="'Message'" />
             <SharedTypography tag="p" variant="body-small"
-              :label="`${messageCount.remaining}/${useQuickSend.maximumMessage.value}`" />
+              :label="`${messageCount.remaining}/${MAXIMUM_MESSAGE}`" />
           </div>
           <ElFormItem prop="message">
             <ElInput type="textarea" :rows="5" v-model="useQuickSend.form.value.message" placeholder="Enter a message..." />
@@ -143,9 +143,9 @@ watch(() => useQuickSend.form.value.receiver, (newVal) => {
     .map(n => n.trim())
     .filter(n => n.length > 0)
 
-  if (numbers.length > useQuickSend.maximumReceiver.value) {
+  if (numbers.length > MAXIMUM_RECEIVER) {
     // Trim to maximum allowed and update the input
-    useQuickSend.form.value.receiver = numbers.slice(0, useQuickSend.maximumReceiver.value).join(', ')
+    useQuickSend.form.value.receiver = numbers.slice(0, MAXIMUM_RECEIVER).join(', ')
   }
 })
 

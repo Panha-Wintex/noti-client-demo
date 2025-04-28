@@ -35,80 +35,80 @@ interface State extends Status {
   query: CampaignQuery
 }
 
-const state = reactive<State>({
-  status: "pending",
-
-  formRef: null,
-
-  form: {
-    name: '',
-    senderId: "",
-    contactGroup: [],
-    message: "",
-    schedule: false,
-    scheduleDate: "",
-    scheduleTime: "",
-    timezone: ""
-  },
-
-  formRules: {
-    name: [
-      { required: true, min: 1, message: 'Name is required', trigger: 'blur' }
-    ],
-    senderId: [
-      { required: true, min: 1, message: 'Sender Id is required', trigger: 'blur' }
-    ],
-    contactGroup: [
-      {
-        validator: (rule, value, callback) => {
-          Array.isArray(value) && value.length === 0
-            ? callback(new Error('Contact Group is required'))
-            : callback();
-        },
-        trigger: 'blur'
-      }
-    ],
-    message: [
-      { required: true, min: 1, message: 'Message is required', trigger: 'blur' }
-    ],
-    scheduleDate: [
-      {
-        validator: (rule, value, callback) => {
-          state.form.schedule && !value
-            ? callback(new Error('Schedule Date is required'))
-            : callback();
-        },
-        trigger: 'blur'
-      }
-    ],
-    scheduleTime: [
-      {
-        validator: (rule, value, callback) => {
-          state.form.schedule && !value
-            ? callback(new Error('Schedule Time is required'))
-            : callback();
-        },
-        trigger: 'blur'
-      }
-    ],
-    timezone: [
-      {
-        validator: (rule, value, callback) => {
-          state.form.schedule && !value
-            ? callback(new Error('Timezone is required'))
-            : callback();
-        },
-        trigger: 'blur'
-      }
-    ]
-  },
-
-  campaigns: {} as PaginatedResult<CampaignDTO>,
-  query: {}
-});
-
 export default function () {
   const { t } = useI18n()
+
+  const state = reactive<State>({
+    status: "pending",
+  
+    formRef: null,
+  
+    form: {
+      name: '',
+      senderId: "",
+      contactGroup: [],
+      message: "",
+      schedule: false,
+      scheduleDate: "",
+      scheduleTime: "",
+      timezone: ""
+    },
+  
+    formRules: {
+      name: [
+        { required: true, min: 1, message: 'Name is required', trigger: 'blur' }
+      ],
+      senderId: [
+        { required: true, min: 1, message: 'Sender Id is required', trigger: 'blur' }
+      ],
+      contactGroup: [
+        {
+          validator: (rule, value, callback) => {
+            Array.isArray(value) && value.length === 0
+              ? callback(new Error('Contact Group is required'))
+              : callback();
+          },
+          trigger: 'blur'
+        }
+      ],
+      message: [
+        { required: true, min: 1, message: 'Message is required', trigger: 'blur' }
+      ],
+      scheduleDate: [
+        {
+          validator: (rule, value, callback) => {
+            state.form.schedule && !value
+              ? callback(new Error('Schedule Date is required'))
+              : callback();
+          },
+          trigger: 'blur'
+        }
+      ],
+      scheduleTime: [
+        {
+          validator: (rule, value, callback) => {
+            state.form.schedule && !value
+              ? callback(new Error('Schedule Time is required'))
+              : callback();
+          },
+          trigger: 'blur'
+        }
+      ],
+      timezone: [
+        {
+          validator: (rule, value, callback) => {
+            state.form.schedule && !value
+              ? callback(new Error('Timezone is required'))
+              : callback();
+          },
+          trigger: 'blur'
+        }
+      ]
+    },
+  
+    campaigns: {} as PaginatedResult<CampaignDTO>,
+    query: {}
+  });
 
   const get = async (
     onSuccess?: () => Promise<void>,
@@ -162,7 +162,7 @@ export default function () {
       }
 
       await onSuccess?.()
-      SuccessNotification({ title: 'Created Successfully', message: 'A new contact has been created!' })
+      SuccessNotification({ title: 'Created Successfully', message: 'Campaign has been created!' })
     });
   };
 

@@ -17,8 +17,6 @@ interface State extends Status {
   formRef: FormInstance | null,
   form: FormFields,
   formRules: FormRules<FormFields>
-  maximumReceiver: number
-  maximumMessage: number
 }
 
 const state = reactive<State>({
@@ -47,10 +45,7 @@ const state = reactive<State>({
     countryCode: [
       { required: true, min: 1, message: 'Country code is required', trigger: 'blur' }
     ],
-  },
-
-  maximumReceiver: 10000,
-  maximumMessage: 160
+  }
 });
 
 export default function () {
