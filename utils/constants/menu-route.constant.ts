@@ -44,7 +44,7 @@ export const MENU_ROUTES: Route[] = [
         path: '/sms/send-with-file'
       },
       {
-        name: 'OTP',
+        name: 'Make Project OTP',
         path: '/sms/otp'
       }
     ]

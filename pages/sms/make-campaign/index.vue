@@ -12,7 +12,14 @@
       </ElFormItem>
 
       <ElFormItem prop="contactGroup">
-        <SharedSelect v-model="useCampaign.form.value.contactGroup" :items="contactGroupOptions" label="Contact Group" multiple placeholder="Select contact group" />
+        <SharedSelect 
+          v-model="useCampaign.form.value.contactGroup" 
+          :items="contactGroupOptions" 
+          label="Contact Group" 
+          multiple 
+          placeholder="Select contact group" 
+          clearable
+        />
       </ElFormItem>
 
       <div>
@@ -91,7 +98,6 @@ const alertDialogStore = useAlertDialogStore()
 const useCampaign = useCampaignComposable()
 const useSenderId = useSendingComposable()
 const useContactGroup = useContactGroupComposable()
-const useTemplate = useTemplateComposable()
 const { count } = SmsCounter
 
 useSenderId.query.value.limit = 0
@@ -132,14 +138,7 @@ const handleSendClick = async () => {
     alertDialogStore.header.icon = PaperAirplane
     alertDialogStore.description = 'Are you sure to make this campaign?'
     alertDialogStore.onConfirm = async () => {
-      if(true){
-        useTemplate.form.value.name = useCampaign.form.value.name
-        useTemplate.form.value.message = useCampaign.form.value.message
-        useTemplate.form.value.status = true
-        await useTemplate.create()
-      }
       await useCampaign.create()
-      
     }
   });
 
