@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col md:flex-row gap-4">
     <SharedPanel class="w-full">
-      <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="'Make Campaign'" />
+      <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="'Make Project OTP'" />
       <ElForm :ref="useOTPProject.formRef" :model="useOTPProject.form" :rules="useOTPProject.formRules.value">
         <ElFormItem prop="name">
           <SharedInput v-model="useOTPProject.form.value.name" label="Name" placeholder="Name" />
