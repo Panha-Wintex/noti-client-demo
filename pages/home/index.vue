@@ -16,7 +16,6 @@ import { useRouter, useRoute } from 'vue-router';
 import type { TabsPaneContext } from 'element-plus';
 import PaymentHistoryContent from '~/components/home/payment-history/PaymentHistoryContent.vue';
 import PackageDetailContent from '~/components/home/package-detail/PackageDetailContent.vue';
-import PreferencesContent from '~/components/home/preferences/PreferencesContent.vue';
 import DashboardContent from '~/components/home/dashboard/DashboardContent.vue';
 
 type Tabs = "dashboard" | "payment-history" | "package-detail" | "preferences"
@@ -29,7 +28,6 @@ const tabs = [
   { label: 'Dashboard', name: 'dashboard', content: DashboardContent },
   { label: 'Payment History', name: 'payment-history', content: PaymentHistoryContent },
   { label: 'Package Detail', name: 'package-detail', content: PackageDetailContent },
-  { label: 'Preferences', name: 'preferences', content: PreferencesContent }
 ]
 
 const { locale } = useI18n()

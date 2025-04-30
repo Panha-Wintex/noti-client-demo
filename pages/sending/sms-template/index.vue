@@ -28,6 +28,7 @@
     <SharedPagination
       v-model:currentPage="useTemplate.query.value.page"
       v-model:rows="useTemplate.query.value.limit"
+      :page-size="useTemplate.query.value.limit"
       :total="useTemplate.templates.value.total"
     />
   </SharedPanel>

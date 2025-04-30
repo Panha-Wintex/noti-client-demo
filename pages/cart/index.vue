@@ -7,13 +7,14 @@
       </div>
 
       <div class="lg:col-span-4">
-        <OrderDetialsForm />
+        <OrderDetailForm/>
       </div>
     </div>
   </SharedPanel>
 </template>
 
 <script setup lang="ts">
+import OrderDetailForm from '~/components/order/OrderDetailForm.vue';
 import usePlanComposable from '~/composables/plan/use.plan.composable';
 import type { PlanDTO } from '~/types/dto/plan/plan.dto';
 

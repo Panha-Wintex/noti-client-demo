@@ -18,18 +18,18 @@
         <label>
           <SharedTypography tag="p" variant="body-small" label="Evidence of requesting the sender" />
         </label>
-        <el-radio-group class="flex flex-col !items-start !w-full" v-model="evidence">
+        <el-radio-group class="flex flex-col !items-start !w-full" v-model="useSending.form.value.enabledUrl">
           <!-- works when >=2.6.0, recommended ✔️ not work when <2.6.0 ❌ -->
-          <el-radio value="document">Company documents</el-radio>
-          <div v-show="evidence === 'document'" class="w-full">
+          <el-radio :value='false'>Company documents</el-radio>
+          <div v-show="!useSending.form.value.enabledUrl" class="w-full">
             <ElFormItem prop="document">
               <SharedUpload v-model:file-list="useSending.form.value.document" :limit="1" class="w-full" />
             </ElFormItem>
           </div>
           <!-- works when <2.6.0, deprecated act as value when >=3.0.0 -->
-          <el-radio value="url">Company url</el-radio>
-          <div v-show="evidence === 'url'" class="w-full">
-            <ElFormItem prop="companyUrl">
+          <el-radio :value="true">Company url</el-radio>
+          <div v-show="useSending.form.value.enabledUrl" class="w-full">
+            <ElFormItem prop="companyLink">
               <SharedInput v-model="useSending.form.value.companyLink" placeholder="url" class="w-full" />
             </ElFormItem>
           </div>
@@ -85,8 +85,12 @@ const { data } = defineProps<Props>()
 const useSending = useSendingComposable()
 const dialogStore = useDialogStore()
 const { isDialogOpen } = storeToRefs(dialogStore)
-const evidence = ref('url')
 const loading = ref<boolean>(false)
+
+if(data){
+  useSending.setForm(data)
+  useSending.form.value.enabledUrl = data?.document ? false : true
+}
 
 const handleConfirmClick = async () => {
   loading.value = true

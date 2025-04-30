@@ -6,7 +6,9 @@
         <SharedInput :prefixIcon="Search" v-model="query.q" class="!w-[280px]"/>
       </div>
     </div>
-    <PaymentHistoryTable/>
+    <PaymentHistoryTable :data="creditLogs.items"/>
+    <SharedPagination v-show="creditLogs.items.length > 0" v-model:current-page="query.page" v-model:rows="query.limit"
+      :page-size="creditLogs.limit" :total="creditLogs.total" />
   </div>
 </template>
 
@@ -14,7 +16,16 @@
 import Search from '~/components/icons/Search.vue';
 import PaymentHistoryTable from './PaymentHistoryTable.vue';
 import useCreditLogComposable from '~/composables/payment/use.credit.log.composable';
+import { useDebounceFn } from '@vueuse/core';
+import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 
-const { query } = useCreditLogComposable()
+const { creditLogs, query, get } = useCreditLogComposable()
+await get()
+
+watch(
+  () => query,
+  useDebounceFn(async () => await get(), DEFAULT_DEBOUNCE_MS),
+  { deep: true }
+);
 
 </script>

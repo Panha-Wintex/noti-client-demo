@@ -43,6 +43,7 @@
       />
       <SharedPagination 
         v-model:rows="useContactGroup.query.value.limit" 
+        :page-size="useContactGroup.query.value.limit"
         v-model:currentPage="useContactGroup.query.value.page"
         :total="useContactGroup.contactGroups.value.total"
       />
@@ -52,7 +53,6 @@
 </template>
 
 <script setup lang="ts">
-import FileUpload from '~/components/icons/FileUpload.vue';
 import Group3 from '~/components/icons/Group3.vue';
 import Group from '~/components/icons/Group4.vue';
 import Search from '~/components/icons/Search.vue';
@@ -62,6 +62,7 @@ import type { ContactGroupDTO } from '~/types/dto/contact/contact.group.dto';
 import { useDebounceFn } from '@vueuse/core';
 import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 import type { SortValue } from '~/types/common/table.common';
+import FIleUpload from '~/components/icons/FIleUpload.vue';
 
 const ContactGroupForm = defineAsyncComponent(() => import('~/components/contact/group/ContactGroupForm.vue'))
 const ContactGroupUploadForm = defineAsyncComponent(() => import('~/components/contact/group/ContactGroupUploadForm.vue'))
@@ -135,7 +136,7 @@ const handleAddClick = () => {
 }
 
 const handleImportClick = () => {
-  header.value.icon = FileUpload
+  header.value.icon = FIleUpload
   header.value.title = 'Import Contact Group'
   header.value.color = 'info'
   body.value = h(ContactGroupUploadForm, { onSuccess: handleSubmitSuccess })

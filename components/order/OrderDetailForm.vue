@@ -5,25 +5,6 @@
         <SharedTypography tag="p" variant="body-medium" weight="medium" label="Order Details"/>
         <SharedTypography tag="p" variant="body-small" label="Manage your personal information"/>
       </div>
-      <div class="flex justify-start items-end lg:justify-center lg:gap-6 gap-3">
-        <ElButton type="primary" class="!h-[40px] !bg-primary-300">
-          <div class="flex gap-1 items-center">
-            <IconsDocument/>
-            <SharedTypography tag="p" variant="body-small" label="Information"/>
-          </div>
-        </ElButton>
-
-        <div class="pb-3">
-          <IconsRightArrow/>
-        </div>
-        
-        <ElButton class="!border-primary-300 !h-[40px]">
-          <div class="flex items-center gap-1 ">
-            <IconsMoney class="text-primary-300"/>
-            <SharedTypography tag="p" variant="body-small" label="Payment" class="text-primary-300"/>
-          </div>
-        </ElButton>
-      </div>
     </div>
 
     <form>
@@ -58,7 +39,7 @@
         </ElButton>
         <ElButton type="primary" class="!bg-primary-300 !h-[44px]">
           <div class="flex gap-1 items-center">
-            <SharedTypography tag="p" variant="body-small" label="Next"/>
+            <SharedTypography tag="p" variant="body-small" label="Purchase"/>
             <IconsLongRightArrow/>
           </div>
         </ElButton>

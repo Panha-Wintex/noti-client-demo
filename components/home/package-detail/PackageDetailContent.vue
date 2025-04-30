@@ -8,10 +8,10 @@
     </ElButton>
 
     <div>
-      <SharedCurrentPlan/>
+      <SharedCurrentPlan :current-plan="currentPlan"/>
     </div>
 
-    <div>
+    <div v-if="currentPlan">
       <SharedTypography tag="h1" variant="headline-1" weight="medium" label="Details" />
       <hr class="my-8"/>
       <div class="grid grid-cols-2 border border-secondary-200 rounded-lg">

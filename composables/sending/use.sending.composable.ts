@@ -7,8 +7,6 @@ import { getSenderService } from '~/services/sending/get.sender.service';
 import { getSenderByIdService } from '~/services/sending/get.sender.by.id.service';
 import { updateSenderService } from '~/services/sending/update.sender.service';
 import { deleteSenderByIdService } from '~/services/sending/delete.sender.by.id.service';
-import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 import { ErrorNotification, SuccessNotification } from '~/helpers/notification';
 
 interface FormFields {
@@ -18,6 +16,7 @@ interface FormFields {
   document?: UploadUserFile[] | null;
   companyLink?: string | null;
   example: string | null;
+  enabledUrl: boolean
 }
 
 interface State extends Status {
@@ -44,6 +43,7 @@ export default function () {
       document: [],
       companyLink: null,
       example: null,
+      enabledUrl: false
     },
   
     formRules: {
@@ -56,6 +56,22 @@ export default function () {
       category: [
         { required: true, min: 1, message: 'Category is required', trigger: 'blur' }
       ],
+      document: [
+        {
+          validator: (rule, value, callback) => {
+            !state.form.enabledUrl && value.length === 0 ? callback(new Error('Document is required')) : callback();
+          },
+          trigger: 'blur'
+        }
+      ],
+      companyLink: [
+        {
+          validator: (rule, value, callback) => {
+            state.form.enabledUrl && !value ? callback(new Error('Company link is required')) : callback();
+          },
+          trigger: 'blur'
+        }
+      ]
     },
     sender: {} as SenderDTO,
     senders: {} as PaginatedResult<SenderDTO>,
@@ -216,7 +232,7 @@ export default function () {
     state.form.example = null
   }
 
-  const setFormData = (data: SenderDTO) => {
+  const setForm = (data: SenderDTO) => {
     state.form.sender = data.sender_id
     state.form.company = data.company_name
     state.form.category = data.category as SenderCategory
@@ -232,6 +248,6 @@ export default function () {
     getById,
     get,
     deleteById,
-    setFormData
+    setForm
   };
 }
