@@ -153,15 +153,10 @@ const handleAutoFillClick = (value: string) => {
   useOTPProject.form.value.message = useOTPProject.form.value.message.concat(' ', value)
 }
 
-function generateOptions(start: number, end: number){
-  return  Array.from({ length: end - start + 1 }, (_, i) => ({ label: (i + start).toString(), value: (i + start).toString() }));
-}
-
 const handleSaveClick = async () => {
   if (!useOTPProject.formRef.value) return;
 
   await useOTPProject.formRef.value.validate(async (valid, fields) => {
-    console.log({fields})
     if (!valid) {
       return
     }
@@ -175,6 +170,10 @@ const handleSaveClick = async () => {
       await useOTPProject.create()
     }
   });
+}
+
+function generateOptions(start: number, end: number){
+  return  Array.from({ length: end - start + 1 }, (_, i) => ({ label: (i + start).toString(), value: (i + start).toString() }));
 }
 
 await useSenderId.get()
