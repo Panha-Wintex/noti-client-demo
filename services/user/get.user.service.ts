@@ -14,7 +14,7 @@ export const getUserService = async(): Promise<ResponseService<UserDTO>> => {
   } catch (e: any) {
     return {
       status: "error",
-      message: e.response.data.message,
+      message: e.response.data.message
     };
   }
 }

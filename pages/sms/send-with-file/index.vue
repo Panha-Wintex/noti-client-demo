@@ -16,7 +16,7 @@
         <div>
           <ElFormItem prop="document">
             <SharedUpload v-model:file-list="useSendWithFile.form.value.document" :request-data="requestData" :limit="1"
-              remarks="File CSV, XSLS (Limit Phone No 200,000)" class="w-full" accept=".xlsx,.csv,.txt" />
+              remarks="File CSV, XLSX (Limit Phone No 200,000)" class="w-full" accept=".xlsx,.csv,.txt" />
           </ElFormItem>
           <div class="flex flex-col md:flex-row gap-3">
             <div>
@@ -111,11 +111,11 @@ const verified = ref<boolean>(false)
 
 const exampleMessages = [
   {
-    "Phone number": 85566999999999,
+    "Phone Number": 85566999999999,
     "Message": 'Hello John'
   },
   {
-    "Phone number": 85566999999998,
+    "Phone Number": 85566999999998,
     "Message": 'Hello Jane'
   }
 ];
