@@ -3,7 +3,8 @@
     :data="data"
     v-on:sort-change="(value: SortValue) => emit('sortChange', value)" 
     header-cell-class-name="table-header"
-    :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`">
+    :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`"
+  >
     <el-table-column prop="sender_id" min-width="150" sortable>
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
