@@ -1,6 +1,10 @@
 <template>
-  <el-table :data="useOrder.orders.value.items" header-cell-class-name="table-header" 
-    :class="`w-100 ${ useOrder.orders.value.items.length > 0 && '!max-h-[762px] !overflow-auto' }`">
+  <el-table 
+    :data="data" 
+    v-on:sort-change="(value: SortValue) => emit('sortChange', value)"
+    header-cell-class-name="table-header" 
+    :class="`w-100 ${ data.length > 0 && '!max-h-[762px] !overflow-auto' }`"
+  >
     <el-table-column width="220">
       <template #header>
         <shared-typography
@@ -115,8 +119,8 @@
       </template>
       <template #default="scope">
         <div class="flex items-center justify-end gap-4 py-2">
-          <IconsEyeOpen @click="() => handleViewClick(scope.row.uid)" class="transition-all hover:scale-125 cursor-pointer"/>
-          <IconsNo v-if="scope.row.status.toLocaleLowerCase() === 'pending'" @click="handleCancelClick(scope.row.uid)" class="w-[18px] h-[18px] transition-all hover:scale-125 cursor-pointer text-error"/>
+          <IconsEyeOpen @click="emit('view', scope.row.uid)" class="transition-all hover:scale-125 cursor-pointer"/>
+          <IconsNo v-if="scope.row.status.toLocaleLowerCase() === 'pending'" @click="emit('cancel', scope.row.uid)" class="w-[18px] h-[18px] transition-all hover:scale-125 cursor-pointer text-error"/>
         </div>
       </template>
     </el-table-column>
@@ -126,61 +130,26 @@
       </div>
     </template>
   </el-table>
-  <div v-show="useOrder.orders.value.items.length > 0" class="flex flex-row justify-between items-center pt-4">
-    <div>
-      <SharedSelect 
-        v-model="useOrder.query.value.limit"   
-        :items="PAGE_ROWS" 
-        class="!w-[75px]"
-      /> 
-    </div>
-    <div> 
-      <el-pagination 
-        v-model:current-page="useOrder.query.value.page" 
-        :pager-count="pagerCount" 
-        layout="prev, pager, next" 
-        :total="useOrder.orders.value.total" /> 
-    </div>
-  </div>
 </template>
 
 <script setup lang="ts">
-import useOrderComposable from '~/composables/order/use.order.composable';
-import usePagerCountComposable from '~/composables/table/use.pager.count.composable';
 import { getPaymentIcon } from '~/helpers/payment';
-import { PAGE_ROWS } from '~/utils/constants/page.constant';
-import Document from '../icons/Document.vue';
-import OrderDetailDialogContent from './OrderDetailDialogContent.vue';
-import No from '../icons/No.vue';
 import { dateTimeAsFormat } from '~/helpers/time';
+import type { OrderDTO } from '~/types/dto/order/order.dto';
+import type { SortValue } from '~/types/common/table.common';
 
-const { pagerCount } = usePagerCountComposable()
-const useOrder = useOrderComposable()
-const useDialog = useDialogStore()
-const useAlertDialog = useAlertDialogStore()
-const {variants, header: alertDialogHeader, onConfirm, isAlertDialogOpen, confirmBtnLabel} = storeToRefs(useAlertDialog)
-const {isDialogOpen, header, body, width} = storeToRefs(useDialog)
-
-await useOrder.get()
-
-const handleViewClick = (uid: string) => {
-  width.value = '800px'
-  header.value.title = 'Order'
-  header.value.icon = Document
-  header.value.color = 'info'
-
-  body.value = OrderDetailDialogContent
-  useOrder.uid.value = uid
-  isDialogOpen.value = true
+interface Props {
+  data: OrderDTO[]
 }
 
-const handleCancelClick = (uid: string) => {
-  variants.value = 'delete'
-  alertDialogHeader.value.title = 'Are you sure you want to cancel this order?'
-  alertDialogHeader.value.icon = No
-  onConfirm.value = async() => await useOrder.cancel(uid, async() => await useOrder.get())
-  confirmBtnLabel.value = 'Cancel'
-  isAlertDialogOpen.value = true
+interface EmitEvents {
+  (e: 'view', uid: string): void
+  (e: 'cancel', uid: string): void
+  (e: 'sortChange', value: SortValue): void
 }
+
+const emit = defineEmits<EmitEvents>()
+
+const props = defineProps<Props>()
 
 </script>

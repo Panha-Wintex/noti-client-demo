@@ -62,6 +62,6 @@ export interface OrderDetailDTO {
 }
 
 export interface UpdateSlipDTO {
-  slip_image: string;
-  payment_method_uid: string;
+  slip_image?: string;
+  payment_method_uid?: string;
 }

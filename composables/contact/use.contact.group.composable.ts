@@ -1,8 +1,6 @@
-import type { FormInstance, FormRules, UploadUserFile } from 'element-plus';
+import type { FormInstance, FormRules } from 'element-plus';
 import type { Status } from '~/types/common/state.common';
 import type { PaginatedResult } from '~/types/dto/pagination.dto';
-import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 import { ErrorNotification, SuccessNotification } from '~/helpers/notification';
 import type { ContactGroupDTO, ContactGroupQuery, CreateContactGroupDTO } from '~/types/dto/contact/contact.group.dto';
 import { getContactGroupService } from '~/services/contact-group/get.contact.group.service';
@@ -11,8 +9,6 @@ import { createContactGroupService } from '~/services/contact-group/create.conta
 import { updateContactGroupService } from '~/services/contact-group/update.contact.group.service';
 import { updateContactGroupStatusService } from '~/services/contact-group/update.contact.group.status.service';
 import { deleteContactGroupByIdService } from '~/services/contact-group/delete.contact.group.service';
-import useContactUploadComposable from './use.contact.upload.composable';
-
 interface FormFields {
   name: string
   countryCodeUid: string

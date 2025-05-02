@@ -4,8 +4,6 @@ import { getOrderService } from "~/services/order/get.order.service";
 import type { Status } from "~/types/common/state.common";
 import type { OrderDetailDTO, OrderDTO, UpdateSlipDTO } from "~/types/dto/order/order.dto";
 import type { PaginatedQuery, PaginatedResult } from "~/types/dto/pagination.dto";
-import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 import { getOrderByIdService } from "~/services/order/get.order.by.id.service";
 import type { UploadUserFile } from "element-plus";
 import { updateOrderSlipService } from "~/services/order/update.order.slip.service";
@@ -20,21 +18,21 @@ interface State extends Status {
   paymentMethodUid: string 
 }
 
-const state = reactive<State>({
-  uid: '',
-  status: "pending",
-  orders: {} as PaginatedResult<OrderDTO>,
-  order: {} as OrderDetailDTO,
-  query: {
-    limit: 10,
-    page: 1
-  },
-  document: [],
-  paymentMethodUid: ''
-}); 
-
 export default function () {
   const { t } = useI18n()
+
+  const state = reactive<State>({
+    uid: '',
+    status: "pending",
+    orders: {} as PaginatedResult<OrderDTO>,
+    order: {} as OrderDetailDTO,
+    query: {
+      limit: 10,
+      page: 1
+    },
+    document: [],
+    paymentMethodUid: ''
+  }); 
 
   const reset = () => {
     state.document = []
@@ -133,12 +131,6 @@ export default function () {
     await onSuccess?.()
     SuccessNotification({ title: 'Canceled Successfully', message: 'Order has been canceled! ' })
   }
-
-  watch(
-    () => state.query,
-    useDebounceFn(async () => await get(), DEFAULT_DEBOUNCE_MS), 
-    { deep: true }
-  );
 
   return {
     ...toRefs(state),
