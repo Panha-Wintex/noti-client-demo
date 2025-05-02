@@ -25,10 +25,8 @@
         </div>
         <div class="md:w-full">
           <ElFormItem>
-            <SharedButton :disabled="confirmButtonDisabled" type="primary" @click="handleConfirmClick">
-              <SharedTypography v-show="!confirmButtonDisabled" tag="p" variant="body-small" type="primary"
-                :label="`${isEdit ? 'Update Now' : 'Create Now'}`" />
-              <IconsLoader v-show="confirmButtonDisabled" class="text-white" />
+            <SharedButton :disabled="loading" :loading="loading" type="primary" @click="handleConfirmClick">
+              <SharedTypography tag="p" variant="body-small" type="primary" :label="`${data?.uid ? 'Update Now' : 'Create Now'}`" />
             </SharedButton>
           </ElFormItem>
         </div>
@@ -39,27 +37,35 @@
 
 <script setup lang="ts">
 import useContactComposable from '~/composables/contact/use.contact.composable'
+import type { ContactDTO } from '~/types/dto/contact/contact.dto';
+
+interface Props {
+  data?: ContactDTO
+  groupUid: string
+}
+
+interface EmitEvents {
+  (e: 'success'): void
+}
+
+const emit = defineEmits<EmitEvents>()
+const { data, groupUid } = defineProps<Props>()
 
 const useContact = useContactComposable()
 const dialogStore = useDialogStore()
-const { isDialogOpen, resetData, isEdit } = storeToRefs(dialogStore)
+const { isDialogOpen } = storeToRefs(dialogStore)
+const loading = ref<boolean>(false)
 
-resetData.value = useContact.reset
-
-const confirmButtonDisabled = computed(() => {
-  const disabled = useContact.status.value === 'pending' ? true : false
-  return disabled
-})
-
-const onSuccess = async () => {
-  await useContact.get()
-  isDialogOpen.value = false
+if(data?.uid){
+  useContact.setForm(data)
 }
 
 const handleConfirmClick = async () => {
-  isEdit.value
-    ? await useContact.update(useContact.contact.value.uid, onSuccess)
-    : await useContact.create(onSuccess)
+  loading.value = false
+  data?.uid
+    ? await useContact.update(data.uid, groupUid, () => emit('success'))
+    : await useContact.create(groupUid, () => emit('success'))
+  loading.value = true
 }
 
 const handleCancelClick = () => {

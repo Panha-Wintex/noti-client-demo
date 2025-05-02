@@ -86,7 +86,7 @@
     </SharedPanel>
 
     <SharedPanel>
-      <SharedCurrentPlan/>
+      <SharedCurrentPlan :currentPlan="currentPlan"/>
     </SharedPanel>
   </div>
 </template>
@@ -94,26 +94,48 @@
 <script setup lang="ts">
 import Lock from '~/components/icons/Lock.vue';
 import Profile from '~/components/icons/Profile.vue';
-import ProfileAddressDialogContent from '~/components/profile/ProfileAddressDialogContent.vue';
-import ProfileDialogContent from '~/components/profile/ProfileDialogContent.vue';
-import ProfilePasswordDialogContent from '~/components/profile/ProfilePasswordDialogContent.vue';
+import usePlanRedeemComposable from '~/composables/plan-redeem/use.plan-redeem.composable';
 import useUserComposable from '~/composables/user/use.user.composable';
 import { cacheBustedUrl } from '~/helpers/image';
+import { ErrorNotification } from '~/helpers/notification';
 
-const { user } = useUserComposable()
+const ProfilePasswordForm = defineAsyncComponent(() => import('~/components/profile/ProfilePasswordForm.vue'))
+const ProfileAddressForm = defineAsyncComponent(() => import('~/components/profile/ProfileAddressForm.vue'))
+const ProfileForm = defineAsyncComponent(() => import('~/components/profile/ProfileForm.vue'))
+
+
+const profileStore = useProfileStore()
+const { profile } = storeToRefs(profileStore)
+const { user, get } = await useUserComposable()
+const { getCurrentPlanRedeem, currentPlan } = usePlanRedeemComposable()
 const dialogStore = useDialogStore()
-const { isDialogOpen, header, isEdit, body } = storeToRefs(dialogStore)
+const { isDialogOpen, header, isEdit, body, width } = storeToRefs(dialogStore)
 const mounted = ref(false);
 
+if(profile.value){
+  user.value = profile.value
+} else {
+  ErrorNotification({title: 'Error', message: 'Profile not found!'})
+}
+
+await getCurrentPlanRedeem()
+
+const onUpdateSuccess = async() => {
+  await get()
+  profile.value = user.value
+  isDialogOpen.value = false
+}
+
 const handlePasswordChangeClick = () => {
-  isDialogOpen.value = true
-  isEdit.value = true
+  width.value = '650px'
 
   header.value.title = 'Change Password'
   header.value.icon = Lock
   header.value.color = 'warning'
 
-  body.value = ProfilePasswordDialogContent
+  body.value = ProfilePasswordForm
+  isDialogOpen.value = true
+  isEdit.value = true
 }
 
 const handleEditClick = () => {
@@ -124,7 +146,7 @@ const handleEditClick = () => {
   header.value.icon = Profile
   header.value.color = 'warning'
 
-  body.value = ProfileDialogContent
+  body.value = h(ProfileForm, { data: user.value, onSuccess: onUpdateSuccess })
 }
 
 const handleAddressEditClick = () => {
@@ -135,7 +157,7 @@ const handleAddressEditClick = () => {
   header.value.icon = Profile
   header.value.color = 'warning'
 
-  body.value = ProfileAddressDialogContent
+  body.value = h(ProfileAddressForm, { data: user.value, onSuccess: onUpdateSuccess })
 }
 
 onMounted(async() => {

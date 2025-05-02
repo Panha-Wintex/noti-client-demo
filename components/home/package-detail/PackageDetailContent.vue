@@ -1,18 +1,17 @@
 <template>
   <div class="space-y-2"> 
-    <ElButton type="primary" class="!bg-primary-300 !h-10">
-          <div class="flex gap-1 items-center">
-            <ShoppingCart class="w-5 h-5" />
-            <shared-typography tag="p" weight="medium" variant="body-small" class="text-white"
-              :label="'Upgrade Package'" />
-          </div>
-        </ElButton>
+    <ElButton type="primary" class="!bg-primary-300 !h-10" @click="handleUpgradeClick">
+      <div class="flex gap-1 items-center">
+        <ShoppingCart class="w-5 h-5" />
+        <shared-typography tag="p" weight="medium" variant="body-small" class="text-white" :label="'Upgrade Package'" />
+      </div>  
+    </ElButton>
 
     <div>
-      <SharedCurrentPlan/>
+      <SharedCurrentPlan :current-plan="currentPlan"/>
     </div>
 
-    <div>
+    <div v-if="currentPlan">
       <SharedTypography tag="h1" variant="headline-1" weight="medium" label="Details" />
       <hr class="my-8"/>
       <div class="grid grid-cols-2 border border-secondary-200 rounded-lg">
@@ -95,7 +94,14 @@ import ShoppingCart from '~/components/icons/ShoppingCart.vue';
 import usePlanRedeemComposable from '~/composables/plan-redeem/use.plan-redeem.composable';
 import { formatNumberWithCommas } from '~/helpers/number';
 
+const router = useRouter()
 const {getCurrentPlanRedeem, currentPlan} = usePlanRedeemComposable()
+
+
+const handleUpgradeClick = () => {
+  router.push('/subscriptions')
+}
+
 await getCurrentPlanRedeem()
 
 </script>

@@ -78,10 +78,12 @@
         </div>
         <div class="md:w-full">
           <ElFormItem>
-            <SharedButton :disabled="confirmButtonDisabled" type="primary" @click="handleConfirmClick">
-              <SharedTypography v-show="!confirmButtonDisabled" tag="p" variant="body-small" type="primary"
-                label="Update Now" />
-              <IconsLoader v-show="confirmButtonDisabled" class="text-white"/>
+            <SharedButton :disabled="loading" type="primary" @click="handleConfirmClick">
+              <div class="flex gap-3 items-center justify-center">
+                <IconsLoader v-show="loading" class="text-white"/>
+                <SharedTypography tag="p" variant="body-small" type="primary"
+                  label="Update Now" />
+              </div>
             </SharedButton>
           </ElFormItem>
         </div>
@@ -92,32 +94,36 @@
 
 <script setup lang="ts">
 import useUserAddressComposable from '~/composables/user/use.user.address.composable';
-import useUserComposable from '~/composables/user/use.user.composable';
+import type { UserDTO } from '~/types/dto/user/user.dto';
 
+interface Props {
+  data: UserDTO
+}
+
+interface EmitEvents {
+  (e: 'success'): void
+}
+
+const emit = defineEmits<EmitEvents>()
+
+const props = defineProps<Props>()
 const dialogStore = useDialogStore() 
 const { isDialogOpen } = storeToRefs(dialogStore)
 const useUserAddress = useUserAddressComposable()
-const useUser = useUserComposable()
+const loading = ref<boolean>(false)
 
-const confirmButtonDisabled = computed(() => {
-  const disabled = useUserAddress.status.value === 'pending' ? true : false
-  return disabled
-})
+useUserAddress.setForm(props.data)
 
 const handleConfirmClick = async () => {
-  const onSuccess = async() => {
-    await useUser.get()
-    isDialogOpen.value = false
-  }
-
-  await useUserAddress.update(onSuccess)
+  loading.value = true
+  await useUserAddress.update(() => emit('success'))
+  loading.value = false
 }
 
 const handleCancelClick = () => {
   isDialogOpen.value = false
 }
 
-await useUserAddress.get()
 
 </script>
 

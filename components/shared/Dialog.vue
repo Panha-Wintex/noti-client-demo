@@ -36,7 +36,7 @@
 
 <script lang="ts" setup>
 import { useWindowSize } from '@vueuse/core';
-import { BREAKPOINT } from '~/utils/constants/screen';
+import { BREAKPOINT } from '~/utils/constants/screen.constant';
 
 const DialogStore = useDialogStore()
 const { width: windowSize } = useWindowSize()

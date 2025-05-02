@@ -1,142 +1,154 @@
 <template>
   <div class="flex flex-col md:flex-row gap-4">
     <SharedPanel class="w-full">
-      <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="'Quick Send'"/>
-    <form action="" class="space-y-4 pt-4">
-      <div class="space-y-1">
-        <SharedInput 
-          v-model="receiverInput" 
-          :maxlength="maximumReceiver"
-          label="Receiver" 
-          placeholder="0XXXXXXXXXX,66XXXXXXXX"
-        />
-        <div class="flex justify-between items-center text-gray-600">
-          <div class="flex items-center gap-2">
-            <div><IconsInfo class="w-[15px] h-[15px]"/></div>
-            <SharedTypography tag="p" variant="body-small" class="text-secondary-600" :label="'**Add Phone Number choose delimiter (, . | )'"/>
+      <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="'Quick Send'" />
+      <ElForm :ref="useQuickSend.formRef" :model="useQuickSend.form" :rules="useQuickSend.formRules.value"
+        class="space-y-5">
+        <div class="space-y-1">
+          <ElFormItem prop="receiver">
+            <SharedPhoneInput 
+              v-model:select="useQuickSend.form.value.countryCode"
+              v-model="useQuickSend.form.value.receiver" 
+              label="Receiver" 
+              placeholder="0XXXXXXXXXX, 66XXXXXXXX"
+              @keydown="handlePhoneKeydown"
+            />
+          </ElFormItem>
+
+          <div class="flex justify-between items-center text-gray-600">
+            <div class="flex items-center gap-2">
+              <div>
+                <IconsInfo class="w-[15px] h-[15px]" />
+              </div>
+              <SharedTypography tag="p" variant="body-small" class="text-secondary-600"
+                :label="'**Add Phone Number choose delimiter (, . | )'" />
+            </div>
+            <div>
+              <SharedTypography tag="p" variant="body-small" class="text-secondary-600"
+                :label="`${receiverCount}/${MAXIMUM_RECEIVER}`" />
+            </div>
           </div>
-          <div>
-            <SharedTypography tag="p" variant="body-small" class="text-secondary-600" :label="`${countedInputReceiverChar}/${maximumReceiver}`"/>
-          </div>
         </div>
-      </div>
 
-      <SharedSelect
-          :items="[]"
-          label="Send ID" 
-          placeholder="Select Sender"
-        />
-
-      <div>
-        <div class="flex justify-between">
-          <SharedTypography tag="p" variant="body-small" :label="'Message'"/>
-          <SharedTypography tag="p" variant="body-small" :label="`${countedMessageChar}/${maximumMessage}`"/>
-        </div>
-        <ElInput
-          type="textarea"
-          :rows="5"
-          v-model="messageInput"
-          :maxlength="maximumMessage"
-          placeholder="Enter a message..."
-        />
-      </div>
-
-      <el-checkbox v-model="schedule" size="large" label="Set Schedule" />
-
-      <div v-show="schedule" class="grid grid-cols-2 gap-8">
-        <div>
-          <SharedTypography tag="p" variant="body-small" :label="'Date'"/>
-          <el-date-picker
-            v-model="date"
-            type="date"
-            placeholder="Pick a day"
-            :size="'large'"
-            class="!w-full"
-          />
-        </div>
-        <div>
-          <SharedTypography tag="p" variant="body-small" :label="'Time'"/>
-          <el-time-picker 
-            v-model="time"
-            size="large" 
-            class="!w-full"
-          />
-        </div>
-        <div class="col-span-2">
+        <ElFormItem prop="senderId">
           <SharedSelect
-            label="Frequency"
-            :items="[]"
-          />
+          v-model="useQuickSend.form.value.senderId"
+          :items="senderOptions"
+          label="Send ID" placeholder="Select Sender" />
+        </ElFormItem>
+        
+
+        <div>
+          <div class="flex justify-between">
+            <SharedTypography tag="p" variant="body-small" :label="'Message'" />
+            <SharedTypography tag="p" variant="body-small"
+              :label="`${messageCount.remaining}/${MAXIMUM_MESSAGE}`" />
+          </div>
+          <ElFormItem prop="message">
+            <ElInput type="textarea" :rows="5" v-model="useQuickSend.form.value.message" placeholder="Enter a message..." />
+          </ElFormItem>
+          
         </div>
-      </div>
 
-        <div class="grid grid-cols-4 items-center bg-secondary-150 rounded-lg py-8 px-4 gap-y-4">
-          <SharedTypography tag="p" variant="body-small" :label="'Characters'"/>
-          <SharedInput 
-            readonly
-            value="0"
-          />
-
-          <SharedTypography tag="p" variant="body-small" class="text-end pr-10" :label="'Total'"/>
-          <SharedInput 
-            readonly
-            value="0"
-          />
-
-          <SharedTypography tag="p" variant="body-small" :label="'Total Number of Recipients'"/>
-          <SharedInput 
-            readonly
-            value="0"
-            class="col-span-3"
-          />
-
-          <SharedTypography tag="p" variant="body-small" :label="'Credit Use'"/>
-          <SharedInput
-            readonly 
-            value="0"
-            class="col-span-3"
-          />
-        </div>
+        <SharedSMSSummary 
+          :characters="messageCount.length"
+          :total="messageCount.messages"
+          :recipients="receiverCount"
+          :creditUse="messageCount.messages"
+        />
 
         <div class="flex justify-end">
-          <ElButton type="primary" class="!bg-primary-300 !h-[40px]">
-            <div v-if="schedule" class="flex items-center gap-2">
-              <div><IconsSchedule/></div>
-              <SharedTypography tag="p" variant="body-small" :label="'Set Schedule Message'"/>
-            </div>
-            <div v-else class="flex items-center gap-2">
-              <div><IconsPaperAirplane class="text-white"/></div>
-              <SharedTypography tag="p" variant="body-small" :label="'Send Now'"/>
+          <ElButton type="primary" class="!bg-primary-300 !h-[40px]" @click="handleSendClick">
+            <div class="flex items-center gap-2">
+              <div>
+                <IconsPaperAirplane class="text-white" />
+              </div>
+              <SharedTypography tag="p" variant="body-small" :label="'Send Now'" />
             </div>
           </ElButton>
         </div>
-    </form>
+      </ElForm>
     </SharedPanel>
 
-    <SharedMessageDemo/>
+    <SharedMessageDemo :message="useQuickSend.form.value.message" />
   </div>
 </template>
 
 <script setup lang="ts">
-const maximumReceiver = 10000
-const maximumMessage = 160
+import PaperAirplane from '~/components/icons/PaperAirplane.vue'
+import useQuickSendComposable from '~/composables/quick-send/use.quick.send.composable'
+import useSendingComposable from '~/composables/sending/use.sending.composable'
+import { SmsCounter } from '~/helpers/sms'
+import { MAXIMUM_MESSAGE, MAXIMUM_RECEIVER } from '~/utils/constants/sms.constant'
 
-const messageInput = ref<string>('')
-const receiverInput = ref<string>('')
-const schedule = ref()
-const date = ref()
-const time = ref()
+const delimiterPattern = /[,|. ]/
+const useQuickSend = useQuickSendComposable()
+const useSenderId = useSendingComposable()
+const alertDialogStore = useAlertDialogStore()
+const { count } = SmsCounter
 
-const countedInputReceiverChar = computed(() => {
-  return receiverInput.value.length
+const messageCount = computed(() => count(useQuickSend.form.value.message))
+
+useSenderId.query.value.limit = 0
+useSenderId.query.value.status = ["ACTIVE"]
+await useSenderId.get()
+
+const senderOptions = computed(() => 
+  useSenderId.senders.value.items.map((sender) => ({ label: sender.sender_id, value: sender.sender_id }))
+);
+
+const receiverCount = computed(() => {
+  // Split by delimiters: comma, dot, pipe, space
+  const parts = useQuickSend.form.value.receiver.split(/[,|. ]+/)
+
+  // Filter out empty strings and invalid formats if needed
+  const validPhones = parts.filter(phone => phone.trim().length > 0)
+
+  return validPhones.length
 })
 
-const countedMessageChar = computed(() => {
-  return messageInput.value.length
+//prevent user to input more delimiter if exceeded maximum receiver
+const handlePhoneKeydown = (e: KeyboardEvent) => {
+  const value = useQuickSend.form.value.receiver || ''
+  const parts = value.split(/[,|. ]+/).filter(p => p.trim().length > 0)
+
+  const isDelimiter = delimiterPattern.test(e.key)
+
+  if (parts.length >= MAXIMUM_RECEIVER && isDelimiter) {
+    e.preventDefault()
+  }
+}
+
+const handleSendClick = async () => {
+  if (!useQuickSend.formRef.value) return;
+
+  await useQuickSend.formRef.value.validate(async (valid, fields) => {
+    if (!valid) {
+      return
+    }
+
+    alertDialogStore.isAlertDialogOpen = true
+    alertDialogStore.confirmBtnLabel = 'Send'
+    alertDialogStore.header.title = 'Quick Send'
+    alertDialogStore.header.icon = PaperAirplane
+    alertDialogStore.description = 'Are you sure to send quick send now? This action cannot be undone, so please confirm your decision.'
+    alertDialogStore.onConfirm = async () => await useQuickSend.create()
+  });
+
+}
+
+watch(() => useQuickSend.form.value.receiver, (newVal) => {
+  const numbers = newVal
+    .split(/[,|. ]+/)
+    .map(n => n.trim())
+    .filter(n => n.length > 0)
+
+  if (numbers.length > MAXIMUM_RECEIVER) {
+    // Trim to maximum allowed and update the input
+    useQuickSend.form.value.receiver = numbers.slice(0, MAXIMUM_RECEIVER).join(', ')
+  }
 })
 
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

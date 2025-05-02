@@ -5,7 +5,7 @@ import type { Status } from "~/types/common/state.common";
 import type { OrderDetailDTO, OrderDTO, UpdateSlipDTO } from "~/types/dto/order/order.dto";
 import type { PaginatedQuery, PaginatedResult } from "~/types/dto/pagination.dto";
 import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
+import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 import { getOrderByIdService } from "~/services/order/get.order.by.id.service";
 import type { UploadUserFile } from "element-plus";
 import { updateOrderSlipService } from "~/services/order/update.order.slip.service";

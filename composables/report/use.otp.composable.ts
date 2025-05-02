@@ -6,8 +6,8 @@ import type {
 } from "~/types/dto/pagination.dto";
 import { getOTPReportService } from "~/services/report/get.otp.service";
 import { useDebounceFn } from "@vueuse/core";
-import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce";
 import { ErrorNotification } from "~/helpers/notification";
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
 interface State extends Status {
   query: PaginatedQuery;

@@ -2,9 +2,9 @@
   <el-dropdown>
    <div class="flex gap-6 items-center !outline-none !border-none">
       <div class="w-[48px] h-[48px] rounded-full overflow-hidden">
-        <img :src="cacheBustedUrl(user.image?.signed_utl as string) || '/images/user.png'" alt="user">
+        <img :src="cacheBustedUrl(profile?.image?.signed_utl as string) || '/images/user.png'" alt="user">
       </div>
-      <SharedTypography tag="p" variant="body-medium" class="hidden md:block text-white" :label="user.fullname"/>
+      <SharedTypography tag="p" variant="body-medium" class="hidden md:block text-white" :label="profile?.fullname || ''"/>
       <IconsArrowDown class="hidden md:block"/>
    </div>
     <template #dropdown class="">
@@ -17,24 +17,24 @@
               </div>
               <div>
                 <SharedTypography tag="p" variant="body-small" :label="'Balance Credit'"/>
-                <SharedTypography tag="p" variant="body-small" :label="user?.credit?.toString()"/>
+                <SharedTypography tag="p" variant="body-small" :label="profile?.credit?.toString() || ''"/>
               </div>
             </div>
           </el-dropdown-item>
-          <el-dropdown-item divided>
-            <div @click="handleProfileClick" class="flex gap-2 items-center">
+          <el-dropdown-item divided @click="handleProfileClick">
+            <div class="flex gap-2 items-center">
               <IconsProfile/>
               <p>Profile</p>
             </div>
           </el-dropdown-item>
-          <el-dropdown-item>
+          <el-dropdown-item @click="handleSubscriptionsClick">
             <div class="flex gap-2 items-center">
               <IconsShoppingCart class="text-black w-[14px] h-[14px] "/>
               <p>Subscription</p>
             </div>
           </el-dropdown-item>
-          <el-dropdown-item divided>
-            <div class="flex gap-2 items-center" @click="useAuthLogout.logout">
+          <el-dropdown-item divided @click="useAuthLogout.logout">
+            <div class="flex gap-2 items-center">
               <IconsLogout/>
               <p>Logout</p>
             </div>
@@ -47,19 +47,20 @@
 
 <script lang="ts" setup>
 import useAuthLogoutComposable from '~/composables/auth/use.auth.logout.composable';
-import useUserComposable from '~/composables/user/use.user.composable';
 import { cacheBustedUrl } from '~/helpers/image';
 
 const router = useRouter()
 const useAuthLogout = useAuthLogoutComposable()
-const { get, user } = useUserComposable()
-
-await get()
+const profileStore = useProfileStore()
+const { profile } = storeToRefs(profileStore)
 
 const handleProfileClick = () => {
   router.push('/profile')
 }
 
+const handleSubscriptionsClick = () => {
+  router.push('/subscriptions')
+}
 </script>
 
 <style scoped>

@@ -18,12 +18,12 @@
               <IconsRightArrow class="rotate-180" />
             </SharedButton>
             <div v-show="selectedRange.from || selectedRange.to" class="space-x-2 flex flex-col sm:flex-row items-center text-sm md:text-lg font-medium md:font-semibold">
-              <p class="md:text-nowrap">{{ selectedRange.from ? format(selectedRange.from, 'dd MMMM yyyy') : 'Not Selected' }}</p>
+              <p class="md:text-nowrap">{{ selectedRange.from ? dayjs(selectedRange.from).format('DD MMMM YYYY') : 'Not Selected' }}</p>
               <p class="md:text-nowrap">to</p>
-              <p class="md:text-nowrap">{{ selectedRange.to ? format(selectedRange.to, 'dd MMMM yyyy') : 'Not Selected' }}</p>
+              <p class="md:text-nowrap">{{ selectedRange.to ? dayjs(selectedRange.to).format('DD MMMM YYYY') : 'Not Selected' }}</p>
             </div>
             <div v-show="!selectedRange.from && !selectedRange.to">
-              <p class="text-nowrap text-sm md:text-lg font-medium md:font-semibold">{{ format(selectedDate, 'MMMM yyyy') }}</p>
+              <p class="text-nowrap text-sm md:text-lg font-medium md:font-semibold">{{ dayjs(selectedDate).format('MMMM YYYY') }}</p>
             </div>
             <SharedButton variants="outline" class="!border-secondary-400" @click="handleDateChange('next-month')">
               <IconsRightArrow />
@@ -53,8 +53,8 @@
 import { ref, watch } from 'vue'
 import type { CalendarDateType, CalendarInstance } from 'element-plus'
 import { nextTick } from 'vue'
-import { format } from 'date-fns'
-import { MONTHS } from '~/utils/constants/month'
+import dayjs from 'dayjs'
+import { MONTHS } from '~/utils/constants/month.constant'
 
 export interface SelectedRange { 
   from: string | Date | null, 
@@ -74,7 +74,7 @@ const handleDateChange = (val: CalendarDateType) => {
   calendar.value.selectDate(val)
   nextTick(() => {
     selectedMonth.value = selectedDate.value.getMonth()
-    const newStartDate = format(selectedDate.value, 'yyyy-MM-dd')
+    const newStartDate = dayjs(selectedDate.value).format('YYYY-MM-DD')
     if(val === 'today'){
       selectedRange.value = { from: newStartDate, to: null }
     }
@@ -109,13 +109,12 @@ const handleResetClick = () => {
 }
 
 watch(selectedMonth, () => {
-  const newSelectedDate = new Date(selectedDate.value.setMonth(selectedMonth.value))
-  const today = new Date()
-  const formatSelectedDate = format(newSelectedDate, 'MM-yyyy')
-  const formatToday = format(today, 'MM-yyyy')
+  const newSelectedDate = dayjs(selectedDate.value).month(selectedMonth.value).toDate()
+  const today = dayjs()
+  const formatSelectedDate = dayjs(newSelectedDate).format('MM-YYYY')
+  const formatToday = today.format('MM-YYYY')
   const isToday = formatSelectedDate === formatToday
-  newSelectedDate.setDate(isToday ? today.getDate() : 1)
-  selectedDate.value = newSelectedDate
+  selectedDate.value = isToday ? today.toDate() : dayjs(newSelectedDate).date(1).toDate()
 })
 
 
@@ -123,7 +122,7 @@ watch(selectedDate, () => selectedMonth.value = selectedDate.value.getMonth())
 
 watch(selectedRange, () => {
   if (selectedRange.value.from && selectedRange.value.to) {
-    const fromDate = new Date(selectedRange.value.from)
+    const fromDate = dayjs(selectedRange.value.from).toDate()
     selectedDate.value = fromDate
     selectedMonth.value = fromDate.getMonth()
   }

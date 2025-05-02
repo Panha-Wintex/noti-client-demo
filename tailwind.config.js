@@ -1,3 +1,4 @@
+// tailwind.config.js
 module.exports = {
   darkMode: "class",
   open: "class",
@@ -9,11 +10,16 @@ module.exports = {
     "./app.vue",
     "./error.vue",
   ],
+
   theme: {
     extend: {
-      opacity: {
-        6: "0.06",
-        3: "0.03",
+      keyframes: {
+        shimmer: {
+          '100%': { transform: 'translateX(100%)' },
+        },
+      },
+      animation: {
+        shimmer: 'shimmer 1.5s infinite',
       },
       colors: {
         primary: {
@@ -92,7 +98,7 @@ module.exports = {
         success: "rgba(var(--success))",
         warning: "rgba(var(--warning))",
         error: "rgba(var(--error))",
-        info: "rgba(var(--info))"
+        info: "rgba(var(--info))",
       },
       gridTemplateColumns: {
         7: "repeat(7, 1fr)",

@@ -9,7 +9,10 @@
       ${ variants === 'ghost' && '!bg-transparent !border-none !text-primary-300 hover:!bg-primary-300/10' }
     `"
   >
-    <slot/>
+    <div class="flex gap-3 items-center justify-center">
+      <IconsLoader v-show="loading" class="text-white"/>
+      <slot/>
+    </div>
   </ElButton>
 </template>
 
@@ -17,10 +20,12 @@
 
 interface Props {
   variants?: 'default' | 'outline' | 'ghost'
+  loading?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  variants: 'default'
+  variants: 'default',
+  loading: false
 })
 
 

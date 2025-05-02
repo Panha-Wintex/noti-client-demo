@@ -7,8 +7,6 @@ import { getSenderService } from '~/services/sending/get.sender.service';
 import { getSenderByIdService } from '~/services/sending/get.sender.by.id.service';
 import { updateSenderService } from '~/services/sending/update.sender.service';
 import { deleteSenderByIdService } from '~/services/sending/delete.sender.by.id.service';
-import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
 import { ErrorNotification, SuccessNotification } from '~/helpers/notification';
 
 interface FormFields {
@@ -18,6 +16,7 @@ interface FormFields {
   document?: UploadUserFile[] | null;
   companyLink?: string | null;
   example: string | null;
+  enabledUrl: boolean
 }
 
 interface State extends Status {
@@ -29,41 +28,58 @@ interface State extends Status {
   senders: PaginatedResult<SenderDTO>
 }
 
-const state = reactive<State>({
-  status: "pending",
-
-  formRef: null,
-
-  form: {
-    sender: '',
-    company: '',
-    category: 'MKT',
-    document: [],
-    companyLink: null,
-    example: null,
-  },
-
-  formRules: {
-    sender: [
-      { required: true, min: 1, message: 'Sender is required', trigger: 'blur' }
-    ],
-    company: [
-      { required: true, min: 1, message: 'Company name is required', trigger: 'blur' }
-    ],
-    category: [
-      { required: true, min: 1, message: 'Category is required', trigger: 'blur' }
-    ],
-  },
-  sender: {} as SenderDTO,
-  senders: {} as PaginatedResult<SenderDTO>,
-  query: {
-    limit: 10,
-    page: 1
-  } as SenderQuery,
-});
-
 export default function () {
   const { t } = useI18n()
+
+  const state = reactive<State>({
+    status: "pending",
+  
+    formRef: null,
+  
+    form: {
+      sender: '',
+      company: '',
+      category: 'MKT',
+      document: [],
+      companyLink: null,
+      example: null,
+      enabledUrl: false
+    },
+  
+    formRules: {
+      sender: [
+        { required: true, min: 1, message: 'Sender is required', trigger: 'blur' }
+      ],
+      company: [
+        { required: true, min: 1, message: 'Company name is required', trigger: 'blur' }
+      ],
+      category: [
+        { required: true, min: 1, message: 'Category is required', trigger: 'blur' }
+      ],
+      document: [
+        {
+          validator: (rule, value, callback) => {
+            !state.form.enabledUrl && value.length === 0 ? callback(new Error('Document is required')) : callback();
+          },
+          trigger: 'blur'
+        }
+      ],
+      companyLink: [
+        {
+          validator: (rule, value, callback) => {
+            state.form.enabledUrl && !value ? callback(new Error('Company link is required')) : callback();
+          },
+          trigger: 'blur'
+        }
+      ]
+    },
+    sender: {} as SenderDTO,
+    senders: {} as PaginatedResult<SenderDTO>,
+    query: {
+      limit: 10,
+      page: 1
+    } as SenderQuery,
+  });
 
   const getById = async (
     uid: string,
@@ -103,8 +119,8 @@ export default function () {
   };
 
   const create = async (
-    onSuccess?: () => Promise<void>, 
-    onError?: () => Promise<void>
+    onSuccess?: () => Promise<void> | void, 
+    onError?: () => Promise<void> | void
   ) => {
     if (!state.formRef) return;
 
@@ -147,8 +163,8 @@ export default function () {
 
   const update = async (
     uid: string,
-    onSuccess?: () => Promise<void>, 
-    onError?: () => Promise<void>
+    onSuccess?: () => Promise<void> | void, 
+    onError?: () => Promise<void> | void
   ) => {
     
     if (!state.formRef) return;
@@ -216,19 +232,13 @@ export default function () {
     state.form.example = null
   }
 
-  const setFormData = (data: SenderDTO) => {
+  const setForm = (data: SenderDTO) => {
     state.form.sender = data.sender_id
     state.form.company = data.company_name
     state.form.category = data.category as SenderCategory
     state.form.companyLink = data.url_link_text 
     state.form.example = data.text_snippet
   } 
-
-  watch(
-    () => state.query,
-    useDebounceFn(async () => await get(), DEFAULT_DEBOUNCE_MS), 
-    { deep: true }
-  );
 
   return {
     ...toRefs(state),
@@ -238,6 +248,6 @@ export default function () {
     getById,
     get,
     deleteById,
-    setFormData
+    setForm
   };
 }

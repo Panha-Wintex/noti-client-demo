@@ -11,7 +11,7 @@ export interface PaginatedQuery {
   page?: number;
   q?: string;
   order?: string;
-  sort?: 'asc' | 'desc';
+  sort?: 'asc' | 'desc' | string;
   cursor?: number;
 }
 

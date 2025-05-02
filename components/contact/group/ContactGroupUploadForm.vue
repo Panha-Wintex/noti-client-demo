@@ -11,7 +11,7 @@
           </ElFormItem>
 
           <ElFormItem prop="countryCodeUid">
-            <SharedSelect :items="countryCodes" v-model="useContactGroup.form.value.countryCodeUid" label="Country Code"/>
+            <SharedSelect :items="countryCodeOptions" v-model="useContactGroup.form.value.countryCodeUid" label="Country Code"/>
           </ElFormItem>
 
           <ElFormItem prop="status">
@@ -44,10 +44,8 @@
             </div>
             <div class="md:w-full">
               <ElFormItem>
-                <SharedButton :disabled="confirmButtonDisabled" type="primary" @click="handleNextClick">
-                  <SharedTypography v-show="!confirmButtonDisabled" tag="p" variant="body-small" type="primary"
-                    label="Next" />
-                  <IconsLoader v-show="confirmButtonDisabled" class="text-white" />
+                <SharedButton :disabled="loading" :loading="loading" type="primary" @click="handleNextClick">
+                  <SharedTypography tag="p" variant="body-small" type="primary" label="Next" />
                 </SharedButton>
               </ElFormItem>
             </div>
@@ -72,10 +70,8 @@
               </SharedButton>
             </div>
             <div class="w-full">
-              <SharedButton :disabled="confirmButtonDisabled" type="primary" @click="handleConfirmClick">
-                <SharedTypography v-show="!confirmButtonDisabled" tag="p" variant="body-small" type="primary"
-                  label="Confirm" />
-                <IconsLoader v-show="confirmButtonDisabled" class="text-white" />
+              <SharedButton :disabled="loading" :loading="loading" type="primary" @click="handleConfirmClick">
+                <SharedTypography tag="p" variant="body-small" type="primary" label="Confirm" />
               </SharedButton>
             </div>
           </div>
@@ -90,18 +86,24 @@ import { Swiper, SwiperSlide } from 'swiper/vue';
 import 'swiper/swiper-bundle.css';
 
 import useContactGroupComposable from '~/composables/contact/use.contact.group.composable'
-import useGetCountryComposable from '~/composables/country/use.get.country.composable'
 import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce";
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import type { SwiperClass } from 'swiper/react';
 import type { DocumentUploadType } from '~/types/common/document.common';
 import useContactUploadComposable from '~/composables/contact/use.contact.upload.composable';
+import { useCountryComposable } from '~/composables/country/use.country.composable';
 
-const { getCountries, countries } = useGetCountryComposable()
+interface EmitEvents {
+  (e: 'success'): void
+}
+
+const emit = defineEmits<EmitEvents>()
 const useContactGroup = useContactGroupComposable()
-const { document, verifiedResults, verifyUploadFile, reset:UploadReset, uploadFile } = useContactUploadComposable()
+const { countryCodeOptions } = await useCountryComposable()
+const { document, verifiedResults, verifyUploadFile, uploadFile } = useContactUploadComposable()
 const dialogStore = useDialogStore()
-const { isDialogOpen, resetData } = storeToRefs(dialogStore)
+const { isDialogOpen } = storeToRefs(dialogStore)
+const loading = ref<boolean>(false)
 
 const requestData = {
   type: 'contact' as DocumentUploadType
@@ -109,46 +111,26 @@ const requestData = {
 
 const swiperRef = ref<SwiperClass>()
 
-resetData.value = () => {
-  useContactGroup.reset()
-  UploadReset()
-}
-
 const onSwiper = (swiperInstance: SwiperClass) => {
   swiperRef.value = swiperInstance
 }
 
-const countryCodes = computed(() => {
-  const codes = countries.value.map((country) => {
-    return { label: `${country.name} (${country.dialing_code})`, value: country.uid }
-  })
-  return codes
-})
-
-const confirmButtonDisabled = computed(() => {
-  const disabled = useContactGroup.status.value === 'pending' ? true : false
-  return disabled
-})
-
-const onSuccess = async () => {
-  await useContactGroup.get()
-  isDialogOpen.value = false
-}
-
 const handleNextClick = useDebounceFn(async () => {
   if (!useContactGroup.formRef.value) return
-  
+  loading.value = true
   await useContactGroup.formRef.value.validate(async (valid, fields) => {
     if (!valid) return;
 
     verifyUploadFile(async () => { swiperRef.value?.slideNext() })
   });
-  
+  loading.value = false
 }, DEFAULT_DEBOUNCE_MS)
 
 const handleConfirmClick = async () => {
-  await useContactGroup.create(onSuccess)
-  await uploadFile(useContactGroup.contactGroup.value.uid)
+  loading.value = true
+  await useContactGroup.create()
+  await uploadFile(useContactGroup.contactGroup.value.uid, () => emit('success'))
+  loading.value = false
 }
 
 const handleBackClick = useDebounceFn(async () => {
@@ -159,5 +141,4 @@ const handleCancelClick = () => {
   isDialogOpen.value = false
 }
 
-await getCountries()
 </script>

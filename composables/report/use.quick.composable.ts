@@ -6,7 +6,7 @@ import type {
 } from "~/types/dto/pagination.dto";
 import { getQuickReportService } from "~/services/report/get.quick.service";
 import { useDebounceFn } from "@vueuse/core";
-import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce";
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import { ErrorNotification } from "~/helpers/notification";
 
 interface State extends Status {

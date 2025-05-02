@@ -59,7 +59,7 @@
 
 <script lang="ts" setup>
 import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
+import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 
 const alertDialogStore = useAlertDialogStore()
 const { 

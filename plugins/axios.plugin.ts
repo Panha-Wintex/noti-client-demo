@@ -32,9 +32,10 @@ export default defineNuxtPlugin((nuxtApp) => {
       return response
     },
     (error) => {
+      const accessToken = useCookie("$auth");
       // Handle response error
       if (error.response && error.response.status === 401) {
-        
+        accessToken.value = null
       }
       return Promise.reject(error)
     },

@@ -16,7 +16,7 @@
           tag="span"
           variant="body-small"
           class="text-slate-600 dark:text-white"
-          :label="format(scope.row.created_at, 'dd/MM/yy HH:mm:ss')"
+          :label="dateTimeAsFormat(scope.row.created_at)"
         />
       </template>
     </el-table-column>
@@ -145,7 +145,6 @@
 </template>
 
 <script setup lang="ts">
-import { format } from 'date-fns';
 import useOrderComposable from '~/composables/order/use.order.composable';
 import usePagerCountComposable from '~/composables/table/use.pager.count.composable';
 import { getPaymentIcon } from '~/helpers/payment';
@@ -153,6 +152,7 @@ import { PAGE_ROWS } from '~/utils/constants/page.constant';
 import Document from '../icons/Document.vue';
 import OrderDetailDialogContent from './OrderDetailDialogContent.vue';
 import No from '../icons/No.vue';
+import { dateTimeAsFormat } from '~/helpers/time';
 
 const { pagerCount } = usePagerCountComposable()
 const useOrder = useOrderComposable()

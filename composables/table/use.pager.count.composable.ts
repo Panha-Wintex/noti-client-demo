@@ -1,5 +1,5 @@
 import { useWindowSize } from '@vueuse/core';
-import { BREAKPOINT } from '~/utils/constants/screen';
+import { BREAKPOINT } from '~/utils/constants/screen.constant';
 
 const pagerCount = ref<number>(6)
 

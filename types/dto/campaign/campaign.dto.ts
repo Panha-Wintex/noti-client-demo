@@ -10,3 +10,14 @@ export interface CampaignDTO {
   percent_success: number;
   contact: number;
 }
+
+export interface CreateCampaignDTO {
+  campaign_name: string;
+  sender_id: string;
+  contact_groups: string[];
+  message: string;
+  schedule: boolean;
+  schedule_date: string;
+  schedule_time: string;
+  timezone: string;
+}

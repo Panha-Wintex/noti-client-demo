@@ -15,10 +15,8 @@
             </SharedButton>
           </div>
           <div class="w-full">
-            <SharedButton :disabled="confirmButtonDisabled" type="primary" @click="handleNextClick">
-              <SharedTypography v-show="!confirmButtonDisabled" tag="p" variant="body-small" type="primary"
-                label="Next" />
-              <IconsLoader v-show="confirmButtonDisabled" class="text-white" />
+            <SharedButton :disabled="loading" :loading="loading" type="primary" @click="handleNextClick">
+              <SharedTypography tag="p" variant="body-small" type="primary" label="Next" />
             </SharedButton>
           </div>
         </div>
@@ -42,10 +40,8 @@
               </SharedButton>
             </div>
             <div class="w-full">
-              <SharedButton :disabled="confirmButtonDisabled" type="primary" @click="handleConfirmClick">
-                <SharedTypography v-show="!confirmButtonDisabled" tag="p" variant="body-small" type="primary"
-                  label="Confirm" />
-                <IconsLoader v-show="confirmButtonDisabled" class="text-white" />
+              <SharedButton :disabled="loading" :loading="loading" type="primary" @click="handleConfirmClick">
+                <SharedTypography tag="p" variant="body-small" type="primary" label="Confirm" />
               </SharedButton>
             </div>
           </div>
@@ -59,18 +55,26 @@
 import { Swiper, SwiperSlide } from 'swiper/vue';
 import 'swiper/swiper-bundle.css';
 import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce";
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import type { SwiperClass } from 'swiper/react';
 import type { DocumentUploadType } from '~/types/common/document.common';
-import useContactComposable from '~/composables/contact/use.contact.composable';
 import useContactUploadComposable from '~/composables/contact/use.contact.upload.composable';
 
-const useContact = useContactComposable()
-const {document, verifiedResults, verifyUploadFile, uploadFile, reset} = useContactUploadComposable()
-const dialogStore = useDialogStore()
-const { isDialogOpen, resetData } = storeToRefs(dialogStore)
+interface Props {
+  groupUid: string
+}
 
-resetData.value = reset
+interface EmitEvents {
+  (e: 'success'): void
+}
+
+const emit = defineEmits<EmitEvents>()
+const { groupUid } = defineProps<Props>()
+
+const {document, verifiedResults, verifyUploadFile, uploadFile } = useContactUploadComposable()
+const dialogStore = useDialogStore()
+const { isDialogOpen  } = storeToRefs(dialogStore)
+const loading = ref<boolean>(false)
 
 const requestData = {
   type: 'contact' as DocumentUploadType
@@ -82,22 +86,16 @@ const onSwiper = (swiperInstance: SwiperClass) => {
   swiperRef.value = swiperInstance
 }
 
-const confirmButtonDisabled = computed(() => {
-  const disabled = useContact.status.value === 'pending' ? true : false
-  return disabled
-})
-
-const onSuccess = async () => {
-  await useContact.get()
-  isDialogOpen.value = false
-}
-
 const handleNextClick = useDebounceFn(async () => {
-  verifyUploadFile(async () => { swiperRef.value?.slideNext() })
+  loading.value = true
+  await verifyUploadFile(async () => { swiperRef.value?.slideNext() })
+  loading.value = false
 }, DEFAULT_DEBOUNCE_MS)
 
 const handleConfirmClick = async () => {
-  await uploadFile(useContact.groupUid.value, onSuccess)
+  loading.value = true
+  await uploadFile(groupUid, () => emit('success'))
+  loading.value = false
 }
 
 const handleBackClick = useDebounceFn(async () => {

@@ -2,20 +2,25 @@
   <div class="flex flex-col md:flex-row gap-4">
     <SharedPanel class="w-full">
       <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="'Send With File'" />
-      <form action="" class="space-y-4 pt-4">
-        <div class="space-y-1">
-          <SharedInput v-model="receiverInput" label="Name Campaign" placeholder="Name" />
-        </div>
+      <ElForm :ref="useSendWithFile.formRef" :model="useSendWithFile.form" :rules="useSendWithFile.formRules.value"
+        class="space-y-4 pt-4">
+        <ElFormItem prop="name">
+          <SharedInput v-model="useSendWithFile.form.value.name" label="Name Campaign" placeholder="Name" />
+        </ElFormItem>
 
-        <SharedSelect :items="[]" label="Send ID" placeholder="Select Sender" />
+        <ElFormItem prop="senderId">
+          <SharedSelect v-model="useSendWithFile.form.value.senderId" :items="senderOptions" label="Send ID"
+            placeholder="Select Sender" />
+        </ElFormItem>
 
         <div>
-          <SharedUpload v-model:file-list="fileList" :limit="1" :auto-upload="false" :multiple="false"
-            remarks="File CSV, XSLS (Limit Phone No 200,000)" />
-
+          <ElFormItem prop="document">
+            <SharedUpload v-model:file-list="useSendWithFile.form.value.document" :request-data="requestData" :limit="1"
+              remarks="File CSV, XLSX (Limit Phone No 200,000)" class="w-full" accept=".xlsx,.csv,.txt" />
+          </ElFormItem>
           <div class="flex flex-col md:flex-row gap-3">
             <div>
-              <ElButton class="!border-primary-300">
+              <ElButton class="!border-primary-300" @click="handleDownloadExample('example', 'csv')">
                 <div class="flex gap-1 items-center justify-center">
                   <CSV class="text-primary-300" />
                   <SharedTypography tag="p" variant="body-extra-small" weight="medium" class="text-primary-300"
@@ -25,7 +30,7 @@
             </div>
 
             <div>
-              <ElButton class="!border-primary-300">
+              <ElButton class="!border-primary-300" @click="handleDownloadExample('example', 'xlsx')">
                 <div class="flex gap-1 items-center justify-center">
                   <XLS class="text-primary-300" />
                   <SharedTypography tag="p" variant="body-extra-small" weight="medium" class="text-primary-300"
@@ -36,39 +41,35 @@
           </div>
         </div>
 
-        <el-checkbox v-model="schedule" size="large" label="Set Schedule" />
+        <el-checkbox v-model="useSendWithFile.form.value.schedule" size="large" label="Set Schedule" />
 
-        <div v-show="schedule" class="grid grid-cols-2 gap-8">
-          <div>
-            <SharedTypography tag="p" variant="body-small" :label="'Date'" />
-            <el-date-picker v-model="date" type="date" placeholder="Pick a day" :size="'large'" class="!w-full" />
-          </div>
-          <div>
-            <SharedTypography tag="p" variant="body-small" :label="'Time'" />
-            <el-time-picker v-model="time" size="large" class="!w-full" />
-          </div>
-          <div class="col-span-2">
-            <SharedSelect label="Frequency" :items="[]" />
-          </div>
+        <div v-show="useSendWithFile.form.value.schedule"
+          class="grid grid-cols-1 md:grid-cols-2 items-center justify-center md:gap-x-6">
+          <ElFormItem prop="scheduleDate">
+            <SharedDatePicker v-model="useSendWithFile.form.value.scheduleDate" :label="'Date'" class="md:mb-1" />
+          </ElFormItem>
+
+          <ElFormItem prop="scheduleTime">
+            <SharedTimeSelect v-model="useSendWithFile.form.value.scheduleTime" :label="'Time'" class="!m-0" />
+          </ElFormItem>
+
+          <ElFormItem prop="timezone" class="md:col-span-2">
+            <SharedSelect v-model="useSendWithFile.form.value.timezone" label="Time zones" :items="TIME_ZONES" />
+          </ElFormItem>
         </div>
 
-        <div class="grid grid-cols-4 items-center bg-secondary-150 rounded-lg py-8 px-4 gap-y-4">
-          <SharedTypography tag="p" variant="body-small" :label="'Characters'" />
-          <SharedInput readonly value="0" />
-
-          <SharedTypography tag="p" variant="body-small" class="text-end pr-10" :label="'Total'" />
-          <SharedInput readonly value="0" />
-
-          <SharedTypography tag="p" variant="body-small" :label="'Total Number of Recipients'" />
-          <SharedInput readonly value="0" class="col-span-3" />
-
-          <SharedTypography tag="p" variant="body-small" :label="'Credit Use'" />
-          <SharedInput readonly value="0" class="col-span-3" />
+        <div
+          v-show="verified"
+          class="grid grid-cols-1 md:grid-cols-4 items-center bg-secondary-150 rounded-lg py-8 px-4 md:gap-x-4 gap-y-4">
+          <div v-for="(result, index) in useSendWithFile.verifiedResults.value" :key="index" class="col-span-2">
+            <SharedTypography tag="p" variant="body-small" :label="result.label" />
+            <SharedInput readonly :value="result.value" class="" />
+          </div>
         </div>
 
         <div class="flex justify-end">
-          <ElButton type="primary" class="!bg-primary-300 !h-[40px]">
-            <div v-if="schedule" class="flex items-center gap-2">
+          <SharedButton v-show="verified" type="primary" class="!bg-primary-300 !h-[40px] !w-auto" @click="handleSendClick">
+            <div v-if="useSendWithFile.form.value.schedule" class="flex items-center gap-2">
               <div>
                 <IconsSchedule />
               </div>
@@ -80,38 +81,103 @@
               </div>
               <SharedTypography tag="p" variant="body-small" :label="'Send Now'" />
             </div>
-          </ElButton>
+          </SharedButton>
+          <SharedButton v-show="!verified" type="primary" class="!bg-primary-300 !h-[40px] !w-auto" @click="handleVerifyClick">
+            <SharedTypography tag="p" variant="body-small" :label="'Verify'" />
+          </SharedButton>
         </div>
-      </form>
+      </ElForm>
     </SharedPanel>
 
-    <SharedMessageDemo />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ElButton, type UploadInstance, type UploadProps, type UploadRawFile, type UploadUserFile } from 'element-plus'
 import CSV from '~/components/icons/CSV.vue'
+import PaperAirplane from '~/components/icons/PaperAirplane.vue';
 import XLS from '~/components/icons/XLS.vue'
+import useSendWithFileComposable from '~/composables/send-with-file/use.send.with.file.composable';
+import useSendingComposable from '~/composables/sending/use.sending.composable';
+import useUploadVerifyComposable from '~/composables/upload/use.upload.verify.composable';
+import { exportData } from '~/helpers/file';
+import type { DocumentUploadType } from '~/types/common/document.common';
+import { TIME_ZONES } from '~/utils/constants/timezone.constant';
 
-const maximumReceiver = 10000
-const maximumMessage = 160
+const useSendWithFile = useSendWithFileComposable()
+const useSenderId = useSendingComposable()
+const alertDialogStore = useAlertDialogStore()
+const { verifyUploadFile } = useUploadVerifyComposable()
+const verified = ref<boolean>(false)
 
-const messageInput = ref<string>('')
-const receiverInput = ref<string>('')
-const schedule = ref()
-const date = ref()
-const time = ref()
+const exampleMessages = [
+  {
+    "Phone Number": 85566999999999,
+    "Message": 'Hello John'
+  },
+  {
+    "Phone Number": 85566999999998,
+    "Message": 'Hello Jane'
+  }
+];
 
-const fileList = ref<UploadUserFile[]>([])
+useSenderId.query.value.limit = 0
+useSenderId.query.value.status = ["ACTIVE"]
 
-const countedInputReceiverChar = computed(() => {
-  return receiverInput.value.length
+await useSenderId.get()
+
+const requestData = {
+  type: 'campaign' as DocumentUploadType
+}
+
+const senderOptions = computed(() =>
+  useSenderId.senders.value.items.map((sender) => ({ label: sender.sender_id, value: sender.sender_id }))
+);
+
+const handleDownloadExample = (fileName: string, fileType: 'xlsx' | 'csv') => {
+  exportData(exampleMessages, { fileName, fileType })
+}
+
+const handleVerifyClick = async () => {
+  if (!useSendWithFile.formRef.value) return;
+
+  await useSendWithFile.formRef.value.validate(async (valid, fields) => {
+    if (!valid) {
+      return
+    }
+    useSendWithFile.verifiedResults.value = await verifyUploadFile(
+      useSendWithFile.form.value.document || null,
+      () => { verified.value = true }
+    )
+  });
+}
+
+const handleSendClick = async () => {
+  if (!useSendWithFile.formRef.value) return;
+
+  await useSendWithFile.formRef.value.validate(async (valid, fields) => {
+    if (!valid) {
+      return
+    }
+
+    if (!verified) {
+      useSendWithFile.verifiedResults.value = await verifyUploadFile(useSendWithFile.form.value.document || null)
+      return
+    }
+
+    alertDialogStore.isAlertDialogOpen = true
+    alertDialogStore.confirmBtnLabel = 'Send'
+    alertDialogStore.header.title = 'Quick Send'
+    alertDialogStore.header.icon = PaperAirplane
+    alertDialogStore.description = 'Are you sure to make this campaign?'
+    alertDialogStore.onConfirm = async () => await useSendWithFile.create()
+  });
+
+}
+
+watch(() => useSendWithFile.form.value.document, () => {
+  if(useSendWithFile.form.value.document?.length === 0) verified.value = false
 })
 
-const countedMessageChar = computed(() => {
-  return messageInput.value.length
-})
 </script>
 
 <style scoped></style>
