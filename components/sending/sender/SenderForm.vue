@@ -1,0 +1,107 @@
+<template>
+  <div>
+    <ElForm :ref="useSending.formRef" :model="useSending.form" :rules="useSending.formRules.value" class="space-y-5">
+      <ElFormItem prop="sender">
+        <SharedInput v-model="useSending.form.value.sender" label="Sender" placeholder="Sender" />
+      </ElFormItem>
+
+      <ElFormItem prop="company">
+        <SharedInput v-model="useSending.form.value.company" label="Company" placeholder="Company" />
+      </ElFormItem>
+
+      <ElFormItem prop="category">
+        <SharedSelect :items="SENDER_CATEGORIES" v-model="useSending.form.value.category" label="Category"
+          placeholder="Category" />
+      </ElFormItem>
+
+      <div>
+        <label>
+          <SharedTypography tag="p" variant="body-small" label="Evidence of requesting the sender" />
+        </label>
+        <el-radio-group class="flex flex-col !items-start !w-full" v-model="useSending.form.value.enabledUrl">
+          <!-- works when >=2.6.0, recommended ✔️ not work when <2.6.0 ❌ -->
+          <el-radio :value='false'>Company documents</el-radio>
+          <div v-show="!useSending.form.value.enabledUrl" class="w-full">
+            <ElFormItem prop="document">
+              <SharedUpload v-model:file-list="useSending.form.value.document" :limit="1" class="w-full" />
+            </ElFormItem>
+          </div>
+          <!-- works when <2.6.0, deprecated act as value when >=3.0.0 -->
+          <el-radio :value="true">Company url</el-radio>
+          <div v-show="useSending.form.value.enabledUrl" class="w-full">
+            <ElFormItem prop="companyLink">
+              <SharedInput v-model="useSending.form.value.companyLink" placeholder="url" class="w-full" />
+            </ElFormItem>
+          </div>
+        </el-radio-group>
+
+      </div>
+
+      <div>
+        <label>
+          <SharedTypography tag="p" variant="body-small" label="Example" />
+        </label>
+        <ElFormItem prop="snippet">
+          <ElInput v-model="useSending.form.value.example" type="textarea" :rows="3" placeholder="Enter a message..." />
+        </ElFormItem>
+      </div>
+
+
+      <div class="flex flex-col-reverse md:flex-row gap-2">
+        <div class="md:w-full">
+          <SharedButton @click="handleCancelClick" variants="outline" class="!text-secondary-600 !border-secondary-600">
+            <SharedTypography  tag="p" variant="body-small" label="Cancel" />
+
+          </SharedButton>
+        </div>
+        <div class="md:w-full">
+          <ElFormItem>
+            <SharedButton :disabled="loading" :loading="loading" type="primary" @click="handleConfirmClick">
+              <SharedTypography tag="p" variant="body-small" type="primary" :label="`${data?.uid ? 'Update Now' : 'Create Now'}`" />
+            </SharedButton>
+          </ElFormItem>
+        </div>
+      </div>
+    </ElForm>
+  </div>
+</template>
+
+<script setup lang="ts">
+import useSendingComposable from '~/composables/sending/use.sending.composable'
+import type { SenderDTO } from '~/types/dto/sending/sender.dto';
+import { SENDER_CATEGORIES } from '~/utils/constants/sender.constant'
+
+interface Props {
+  data?: SenderDTO
+}
+
+interface EmitEvents {
+  (e: 'success'): void
+}
+
+const emit = defineEmits<EmitEvents>()
+const { data } = defineProps<Props>()
+
+const useSending = useSendingComposable()
+const dialogStore = useDialogStore()
+const { isDialogOpen } = storeToRefs(dialogStore)
+const loading = ref<boolean>(false)
+
+if(data){
+  useSending.setForm(data)
+  useSending.form.value.enabledUrl = data?.document ? false : true
+}
+
+const handleConfirmClick = async () => {
+  loading.value = true
+  data?.uid
+    ? await useSending.update(data?.uid, () => emit('success'))
+    : await useSending.create(() => emit('success'))
+  loading.value = false
+}
+
+const handleCancelClick = () => {
+  isDialogOpen.value = false
+}
+
+</script>

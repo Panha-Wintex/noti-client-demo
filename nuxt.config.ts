@@ -1,28 +1,32 @@
-import { resolve } from "path";
-// https://nuxt.com/docs/api/configuration/nuxt-config
-
 export default defineNuxtConfig({
-  compatibilityDate: '2025-01-14',
+  compatibilityDate: "2024-11-01",
   devtools: { enabled: true },
   ssr: false,
   nitro: {
     preset: "cloudflare-pages",
   },
-  modules: ['@nuxtjs/i18n', "@element-plus/nuxt"],
+  modules: ["@nuxtjs/i18n", "@element-plus/nuxt", "@pinia/nuxt"],
+  runtimeConfig: {
+    public: {
+      api: process.env.NUXT_PUBLIC_API_URL,
+      domain: process.env.NUXT_PUBLIC_DOMAIN,
+      currencyUnit: process.env.NUXT_PUBLIC_CURRENCY_UNIT,
+    },
+  },
   i18n: {
     locales: [
       {
         code: "en",
-        file: "en.json",
+        file: "locales/en.json",
         name: "English",
       },
       {
         code: "th",
-        file: "th.json",
+        file: "locales/th.json",
         name: "ภาษาไทย",
       },
     ],
-    defaultLocale: 'en',
+    defaultLocale: "en",
     lazy: true,
     detectBrowserLanguage: {
       useCookie: true,
@@ -31,21 +35,18 @@ export default defineNuxtConfig({
       fallbackLocale: "en",
     },
   },
-  hooks: {
-    "pages:extend"(pages) {
-      pages.push({
-        name: "404",
-        path: "/:catchall(.*)",
-        file: resolve(__dirname, "pages/404.vue"),
-      });
-    },
+  elementPlus: {
+    /** Options */
   },
-  elementPlus: { /** Options */ },
-  css: ['~/assets/css/main.css'],
+  css: [
+    "~/assets/css/main.css",
+    "~/assets/css/font.css",
+    "~/assets/css/element.css",
+  ],
   postcss: {
     plugins: {
       tailwindcss: {},
       autoprefixer: {},
     },
   },
-})
+});

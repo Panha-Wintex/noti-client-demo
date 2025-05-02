@@ -128,3 +128,7 @@ export function convertUCT(isoTime: string) {
   const datetimeLocal = new Date(isoTime);
   return datetimeLocal.toISOString();
 }
+
+export const dateTimeAsFormat = (date: string) => {
+  return dayjs(date).format('DD/MM/YY HH:mm:ss');
+}

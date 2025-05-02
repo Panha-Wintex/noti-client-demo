@@ -1,0 +1,156 @@
+import { ErrorNotification, SuccessNotification } from "~/helpers/notification";
+import type { Status } from "~/types/common/state.common";
+import type { CampaignDTO } from "~/types/dto/campaign/campaign.dto";
+import type { DateTimeQuery, PaginatedQuery, PaginatedResult } from "~/types/dto/pagination.dto";
+import type { FormInstance, FormRules, UploadUserFile } from "element-plus";
+import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+import timezone from 'dayjs/plugin/timezone';
+import type { CreateSendWithFileDTO } from "~/types/dto/send.with.file.dto";
+import { createSendWithFileService } from "~/services/send-with-file/create.send.with.file.service";
+dayjs.extend(utc);
+dayjs.extend(timezone);
+dayjs.extend(utc);
+
+interface FormFields {
+  name: string
+  senderId: string
+  document?: UploadUserFile[] | null
+  schedule: boolean
+  scheduleDate: string
+  scheduleTime: string
+  timezone: string
+}
+
+interface CampaignQuery extends PaginatedQuery, DateTimeQuery { }
+
+interface State extends Status {
+  formRef: FormInstance | null,
+  form: FormFields,
+  formRules: FormRules<FormFields>
+  campaigns: PaginatedResult<CampaignDTO>
+  query: CampaignQuery
+  verifiedResults: { label: string, value: number }[];
+}
+
+export default function () {
+  const { t } = useI18n()
+
+  const state = reactive<State>({
+    status: "pending",
+  
+    formRef: null,
+  
+    form: {
+      name: '',
+      senderId: "",
+      document: [],
+      schedule: false,
+      scheduleDate: "",
+      scheduleTime: "",
+      timezone: ""
+    },
+  
+    formRules: {
+      name: [
+        { required: true, min: 1, message: 'Name is required', trigger: 'blur' }
+      ],
+      senderId: [
+        { required: true, min: 1, message: 'Sender Id is required', trigger: 'blur' }
+      ],
+      document: [
+        {
+          validator: (rule, value, callback) => {
+            Array.isArray(value) && value.length === 0
+              ? callback(new Error('file is required'))
+              : callback();
+          },
+          trigger: 'blur'
+        }
+      ],
+      scheduleDate: [
+        {
+          validator: (rule, value, callback) => {
+            state.form.schedule && !value
+              ? callback(new Error('Schedule Date is required'))
+              : callback();
+          },
+          trigger: 'blur'
+        }
+      ],
+      scheduleTime: [
+        {
+          validator: (rule, value, callback) => {
+            state.form.schedule && !value
+              ? callback(new Error('Schedule Time is required'))
+              : callback();
+          },
+          trigger: 'blur'
+        }
+      ],
+      timezone: [
+        {
+          validator: (rule, value, callback) => {
+            state.form.schedule && !value
+              ? callback(new Error('Timezone is required'))
+              : callback();
+          },
+          trigger: 'blur'
+        }
+      ]
+    },
+  
+    campaigns: {} as PaginatedResult<CampaignDTO>,
+    query: {},
+    verifiedResults: []
+  });
+
+  const create = async (
+    onSuccess?: () => Promise<void>,
+    onError?: () => Promise<void>
+  ) => {
+    if (!state.formRef) return;
+
+    await state.formRef.validate(async (valid, fields) => {
+      if (!valid) return;
+
+      state.status = 'pending'
+      
+      const payload: CreateSendWithFileDTO = {
+        campaign_name: state.form.name,
+        sender_id: state.form.senderId,
+        schedule: state.form.schedule,
+        schedule_date: '',
+        schedule_time: state.form.scheduleTime,
+        timezone: state.form.timezone
+      }
+
+      if(state.form.scheduleDate){
+        payload.schedule_date = dayjs.tz(state.form.scheduleDate, 'UTC').format()
+      }
+
+      if (state.form.document && state.form.document.length > 0) {
+        //@ts-ignore
+        payload.file_path = state.form.document[0].response.data[0].filePath as string
+      }
+
+      const { status, message } = await createSendWithFileService({ payload })
+
+      state.status = "completed";
+
+      if (status === "error") {
+        ErrorNotification({ title: t('something_wrong'), message: message as string })
+        await onError?.()
+        return
+      }
+
+      await onSuccess?.()
+      SuccessNotification({ title: 'Created Successfully', message: 'Campaign has been created!' })
+    });
+  };
+
+  return {
+    ...toRefs(state),
+    create
+  };
+}

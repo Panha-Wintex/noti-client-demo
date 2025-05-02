@@ -1,0 +1,22 @@
+{
+  "page_found": "page found",
+  "status_dr": "DR Status",
+  "unverified": "Unverified",
+  "expored": "Expired",
+  "verified": "Verified",
+  "send_fail_dr": "DR Failed",
+  "waitting_dr": "Waitting DR",
+  "created_at": "Created at",
+  "sender": "Sender",
+  "phone": "Mobile Number",
+  "cost": "Cost",
+  "network_success": "Sent to network",
+  "network_fail": "Failed to network",
+  "send_success_dr": "DR Success",
+  "send_pending": "Sending",
+  "delivered": "Delivered",
+  "fail": "Failed",
+  "block": "Blocked",
+  "invalidMsn": "invalid Number",
+  "status": "Status"
+}

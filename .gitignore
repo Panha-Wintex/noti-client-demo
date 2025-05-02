@@ -25,3 +25,4 @@ logs
 
 docker-compose.yml
 /docker
+yarn.lock
