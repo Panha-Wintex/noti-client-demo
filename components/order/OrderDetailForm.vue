@@ -37,7 +37,7 @@
         <ElButton class="!h-[44px]">
           <SharedTypography tag="p" variant="body-small" label="Cancel"/>
         </ElButton>
-        <ElButton type="primary" class="!bg-primary-300 !h-[44px]">
+        <ElButton type="primary" @click="handlePurchaseClick" class="!bg-primary-300 !h-[44px]">
           <div class="flex gap-1 items-center">
             <SharedTypography tag="p" variant="body-small" label="Purchase"/>
             <IconsLongRightArrow/>
@@ -49,9 +49,22 @@
 </template>
 
 <script setup lang="ts">
+import usePlanRedeemComposable from '~/composables/plan-redeem/use.plan-redeem.composable';
+
 
 const profileStore = useProfileStore()
 const { profile } = storeToRefs(profileStore)
+const usePlanRedeem = usePlanRedeemComposable()
+const route = useRoute()
+const router = useRouter()
+
+usePlanRedeem.uid.value = route.query['plan-uid'] as string
+
+const handlePurchaseClick = async() => {
+  await usePlanRedeem.create(async () => {
+    await router.push(`/order`);
+  })
+}
 
 </script>
 

@@ -12,3 +12,7 @@ export interface CurrentPlanRedeemDTO {
   credit_current: number;
   credit_percent: number;
 }
+
+export interface CreatePlanRedeemPurchaseDTO {
+  plan_uid: string
+}
