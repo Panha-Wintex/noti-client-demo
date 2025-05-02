@@ -7,29 +7,53 @@
   >
     <el-table-column prop="phone" min-width="150" sortable>
       <template #header>
-        <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600" :label="'Phone'" />
+        <shared-typography
+          tag="span"
+          variant="body-extra-small"
+          weight="medium"
+          class="text-secondary-800 dark:text-secondary-600"
+          :label="'Phone'"
+        />
       </template>
       <template #default="scope">
-        <shared-typography tag="span" variant="body-small" class="text-slate-600" :label="scope.row.phone" />
+        <shared-typography
+          tag="span"
+          variant="body-small"
+          class="text-slate-600"
+          :label="scope.row.phone"
+        />
       </template>
     </el-table-column>
     <el-table-column prop="created_at" min-width="150px">
       <template #header>
-        <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800 text-nowrap"
-          :label="'Created At'" />
+        <shared-typography
+          tag="span"
+          variant="body-extra-small"
+          weight="medium"
+          class="text-secondary-800 text-nowrap"
+          :label="'Created At'"
+        />
       </template>
       <template #default="scope">
         <div class="flex items-center gap-2">
-          <shared-typography tag="p" variant="body-small" class="text-slate-600 text-nowrap"
-            :label="dateTimeAsFormat(scope.row.created_at)" />
+          <shared-typography
+            tag="p"
+            variant="body-small"
+            class="text-slate-600 text-nowrap"
+            :label="dateTimeAsFormat(scope.row.created_at)"
+          />
         </div>
       </template>
     </el-table-column>
     <el-table-column prop="is_enabled" min-width="150px">
       <template #header>
-        <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800 text-nowrap"
-          :label="'Status'" />
+        <shared-typography
+          tag="span"
+          variant="body-extra-small"
+          weight="medium"
+          class="text-secondary-800 text-nowrap"
+          :label="'Status'"
+        />
       </template>
       <template #default="scope">
         <div class="flex gap-2 items-center">
@@ -38,8 +62,12 @@
             @change="(value) => emit('statusChange',scope.row.uid, value as boolean)" 
           />
           <div>
-            <shared-typography tag="span" variant="body-small" class="text-slate-600"
-              :label="scope.row.is_enabled ? 'Active' : 'Inactive'" />
+            <shared-typography
+              tag="span"
+              variant="body-small"
+              class="text-slate-600"
+              :label="scope.row.is_enabled ? 'Active' : 'Inactive'"
+            />
           </div>
         </div>
       </template>
@@ -47,8 +75,13 @@
     <el-table-column min-width="140px">
       <template #header>
         <div class="flex items-center">
-          <shared-typography tag="span" variant="body-extra-small" weight="medium"
-            class="text-secondary-800 dark:text-secondary-250" :label="'Actions'" />
+          <shared-typography
+            tag="span"
+            variant="body-extra-small"
+            weight="medium"
+            class="text-secondary-800 dark:text-secondary-250"
+            :label="'Actions'"
+          />
         </div>
       </template>
       <template #default="scope">
