@@ -1,4 +1,4 @@
-import { ErrorNotification, SuccessNotification } from "~/helpers/notification";
+import { errorNotification, successNotification } from "~/helpers/notification";
 import type { Status } from "~/types/common/state.common";
 import type { FormInstance, FormRules } from "element-plus";
 import dayjs from 'dayjs';
@@ -96,13 +96,13 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
 
     await onSuccess?.()
-    SuccessNotification({ title: 'Created Successfully', message: 'Campaign has been created!' })
+    successNotification({ title: 'Created Successfully', message: 'Campaign has been created!' })
   };
 
   return {

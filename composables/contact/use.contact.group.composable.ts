@@ -1,7 +1,7 @@
 import type { FormInstance, FormRules } from 'element-plus';
 import type { Status } from '~/types/common/state.common';
 import type { PaginatedResult } from '~/types/dto/pagination.dto';
-import { ErrorNotification, SuccessNotification } from '~/helpers/notification';
+import { errorNotification, successNotification } from '~/helpers/notification';
 import type { ContactGroupDTO, ContactGroupQuery, CreateContactGroupDTO } from '~/types/dto/contact/contact.group.dto';
 import { getContactGroupService } from '~/services/contact-group/get.contact.group.service';
 import { getContactGroupByIdService } from '~/services/contact-group/get.contact.group.by.id.service';
@@ -64,7 +64,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t("something_wrong"), message: message })
+      errorNotification({ title: t("something_wrong"), message: message })
       await onError?.()
       return
     }
@@ -83,7 +83,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t("something_wrong"), message: message })
+      errorNotification({ title: t("something_wrong"), message: message })
       await onError?.()
       return
     }
@@ -111,7 +111,7 @@ export default function () {
       state.status = "completed";
 
       if (status === "error") {
-        ErrorNotification({ title: t('something_wrong'), message: message as string })
+        errorNotification({ title: t('something_wrong'), message: message as string })
         await onError?.()
         return
       }
@@ -119,7 +119,7 @@ export default function () {
       state.contactGroup = data as ContactGroupDTO
 
       await onSuccess?.()
-      SuccessNotification({ title: 'Created Successfully', message: 'A new contact group has been created!' })
+      successNotification({ title: 'Created Successfully', message: 'A new contact group has been created!' })
     });
   };
 
@@ -146,14 +146,14 @@ export default function () {
       state.status = "completed";
 
       if (status === "error") {
-        ErrorNotification({ title: t('something_wrong'), message: message as string })
+        errorNotification({ title: t('something_wrong'), message: message as string })
         await onError?.()
         return
       }
 
       state.contactGroup = data as ContactGroupDTO
       await onSuccess?.()
-      SuccessNotification({ title: 'Updated Successfully', message: 'Contact group has been updated!' })
+      successNotification({ title: 'Updated Successfully', message: 'Contact group has been updated!' })
     });
   }
 
@@ -170,14 +170,14 @@ export default function () {
     })
 
     if (updateError === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
 
     state.status = "completed";
     await onSuccess?.()
-    SuccessNotification({ title: 'Status Updated Successfully!' })
+    successNotification({ title: 'Status Updated Successfully!' })
   }
 
   const deleteById = async (
@@ -190,13 +190,13 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
 
     await onSuccess?.()
-    SuccessNotification({ title: 'Deleted Successfully', message: `The contact group has been deleted` })
+    successNotification({ title: 'Deleted Successfully', message: `The contact group has been deleted` })
   }
 
   const reset = () => {

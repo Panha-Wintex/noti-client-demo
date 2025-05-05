@@ -19,16 +19,11 @@
 </template>
 
 <script setup lang="ts">
-import No from '~/components/icons/No.vue'
-import useOrderComposable from '~/composables/order/use.order.composable'
-import { ErrorNotification } from '~/helpers/notification'
+import { errorNotification } from '~/helpers/notification'
 
-const useAlertDialog = useAlertDialogStore()
-const { variants, header: alertDialogHeader, onConfirm, isAlertDialogOpen, confirmBtnLabel } = storeToRefs(useAlertDialog)
 const route = useRoute()
 const router = useRouter()
 const uid = route.params.slug as string
-const useOrder = useOrderComposable()
 
 const handleBackClick = () => {
   router.push('/order')
@@ -36,7 +31,7 @@ const handleBackClick = () => {
 
 const handlePrintClick = () => {
   if(!route.params.slug){
-    ErrorNotification({title: 'Order not Found!'})
+    errorNotification({title: 'Order not Found!'})
     return 
   }
   router.push(`/order/${uid}/print`)

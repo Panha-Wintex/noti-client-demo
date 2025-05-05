@@ -1,5 +1,5 @@
 
-import { ErrorNotification, SuccessNotification } from "~/helpers/notification";
+import { errorNotification, successNotification, warningNotification } from "~/helpers/notification";
 import { getOrderService } from "~/services/order/get.order.service";
 import type { Status } from "~/types/common/state.common";
 import type { OrderDetailDTO, OrderDTO, UpdateSlipDTO } from "~/types/dto/order/order.dto";
@@ -48,7 +48,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
@@ -70,7 +70,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
@@ -85,10 +85,15 @@ export default function () {
     onError?: () => Promise<void>
   ) => {
 
+    if(!state.paymentMethodUid){
+      warningNotification({ title: t('Reminder'), message: 'Make sure to select payment method to update'})
+      return
+    }
+
     const slipUploaded = state.document && state.document.length > 0
 
     if(!slipUploaded){
-      ErrorNotification({ title: t('something_wrong'), message: 'Slip not found. Please upload an invoice slip to update'})
+      warningNotification({ title: t('Reminder'), message: 'Make sure to upload slip to update'})
       return
     }
 
@@ -103,13 +108,13 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      //ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
     
     await onSuccess?.()
-    SuccessNotification({ title: 'Updated Successfully', message: 'Invoice Slip has been updated! ' })
+    successNotification({ title: 'Updated Successfully', message: 'Invoice Slip has been updated! ' })
   }
 
   const cancel = async (
@@ -123,13 +128,13 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
     
     await onSuccess?.()
-    SuccessNotification({ title: 'Canceled Successfully', message: 'Order has been canceled! ' })
+    successNotification({ title: 'Canceled Successfully', message: 'Order has been canceled! ' })
   }
 
   return {

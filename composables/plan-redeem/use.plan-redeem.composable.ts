@@ -1,4 +1,4 @@
-import { ErrorNotification, SuccessNotification } from '~/helpers/notification';
+import { errorNotification, successNotification } from '~/helpers/notification';
 import { createCurrentPlanRedeemPurchase } from '~/services/plan-redeem/create.current.plan.redeem.purchase.service';
 import { getCurrentPlanRedeemService } from '~/services/plan-redeem/get.current.plan-redeem.service';
 import type { Status } from '~/types/common/state.common';
@@ -40,7 +40,7 @@ export default function () {
     state.status = 'pending'
 
     if(!state.uid){
-      ErrorNotification({ title: t("something_wrong"), message: 'Missing plan uid!' })
+      errorNotification({ title: t("something_wrong"), message: 'Missing plan uid!' })
       return
     }
 
@@ -52,13 +52,13 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t("something_wrong"), message: message })
+      errorNotification({ title: t("something_wrong"), message: message })
       await onError?.()
       return
     }
 
     await onSuccess?.()
-    SuccessNotification({ title: 'Purchased Successfully' })
+    successNotification({ title: 'Purchased Successfully' })
   };
 
   return {

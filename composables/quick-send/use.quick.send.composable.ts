@@ -1,6 +1,6 @@
 import type { FormInstance, FormRules } from 'element-plus';
 import type { Status } from '~/types/common/state.common';
-import { ErrorNotification, SuccessNotification } from '~/helpers/notification';
+import { errorNotification, successNotification } from '~/helpers/notification';
 import type { CreateQuickSendDTO } from '~/types/dto/quick-send/quick.send.dto';
 import { createQuickSendService } from '~/services/quick-send/create.quick.send.service';
 import type { CountryDTO } from '~/types/dto/country/country.dto';
@@ -67,13 +67,13 @@ export default function () {
       state.status = "completed";
 
       if (status === "error") {
-        ErrorNotification({title: t("something_wrong"), message: message})
+        errorNotification({title: t("something_wrong"), message: message})
         await onError?.()
         return
       }
 
       await onSuccess?.()
-      SuccessNotification({ title: 'Created Successfully', message: 'Quick send has been created!'})
+      successNotification({ title: 'Created Successfully', message: 'Quick send has been created!'})
   };
 
   const reset = () => {

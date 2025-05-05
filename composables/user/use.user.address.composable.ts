@@ -1,5 +1,5 @@
 import type { FormInstance, FormRules } from "element-plus";
-import { ErrorNotification, SuccessNotification } from "~/helpers/notification";
+import { errorNotification, successNotification } from "~/helpers/notification";
 import { getUserService } from "~/services/user/get.user.service";
 import { updateUserAddressService } from "~/services/user/update.user.address.service";
 import type { Status } from "~/types/common/state.common";
@@ -82,13 +82,13 @@ export default function () {
         state.status = "completed";
   
         if (status === "error") {
-          ErrorNotification({title: t("something_wrong"), message: message})
+          errorNotification({title: t("something_wrong"), message: message})
           await onError?.()
           return
         }
   
         await onSuccess?.()
-        SuccessNotification({ title: 'Updated Successfully', message: 'Address has been updated!'})
+        successNotification({ title: 'Updated Successfully', message: 'Address has been updated!'})
       });
     }
 

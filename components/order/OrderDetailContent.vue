@@ -63,7 +63,8 @@ import type { PlanDTO } from '~/types/dto/plan/plan.dto';
 import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 import { useDebounceFn } from '@vueuse/core';
 import { beforeUploadImage } from '~/helpers/upload';
-import { ErrorNotification } from '~/helpers/notification';
+import { errorNotification } from '~/helpers/notification';
+import No from '../icons/No.vue';
 
 interface Props {
   print?: boolean
@@ -77,7 +78,9 @@ const requestData = {
   type: 'invoice' as DocumentUploadType
 }
 
-const { order, getById, document, paymentMethodUid, updateOrderSlip, reset, uid } = useOrderComposable()
+const { order, getById, document, paymentMethodUid, updateOrderSlip, reset, uid, cancel } = useOrderComposable()
+const useAlertDialog = useAlertDialogStore()
+const { variants, header: alertDialogHeader, onConfirm, isAlertDialogOpen, confirmBtnLabel } = storeToRefs(useAlertDialog)
 const usePaymentMethod = usePaymentMethodComposable()
 const plan = ref<PlanDTO>()
 const router = useRouter()
@@ -86,7 +89,7 @@ const route = useRoute()
 if (route.params.slug) {
   uid.value = route.params.slug
 } else {
-  ErrorNotification('Order not Found!')
+  errorNotification('Order not Found!')
 }
 
 await getById()
@@ -113,7 +116,7 @@ const handleCancelClick = () => {
   variants.value = 'delete'
   alertDialogHeader.value.title = 'Are you sure you want to cancel this order?'
   alertDialogHeader.value.icon = No
-  onConfirm.value = async () => await useOrder.cancel(uid, onSuccess)
+  onConfirm.value = async () => await cancel(uid.value, onSuccess)
   confirmBtnLabel.value = 'Cancel'
   isAlertDialogOpen.value = true
 }
