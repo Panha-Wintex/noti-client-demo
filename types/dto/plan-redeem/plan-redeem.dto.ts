@@ -16,3 +16,7 @@ export interface CurrentPlanRedeemDTO {
 export interface CreatePlanRedeemPurchaseDTO {
   plan_uid: string
 }
+
+export interface CreatePlanRedeemPurchaseResponseDTO {
+  invoice_uid: string
+}

@@ -34,7 +34,7 @@ export default function () {
   };
 
   const create = async (
-    onSuccess?: () => Promise<void> | void,
+    onSuccess?: (invoiceId: string) => Promise<void> | void,
     onError?: () => Promise<void> | void
   ) => {
     state.status = 'pending'
@@ -57,7 +57,7 @@ export default function () {
       return
     }
 
-    await onSuccess?.()
+    await onSuccess?.(data?.invoice_uid as string)
     successNotification({ title: 'Purchased Successfully' })
   };
 

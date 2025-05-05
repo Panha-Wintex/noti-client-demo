@@ -86,19 +86,11 @@ const currentPlanStatuses: Record<CurrentPlanStatusKey, { label: string; style: 
 };
 
 const handlePaymentVerify = async () => {
-  if(currentPlan?.status.toLocaleLowerCase() !== 'pending'){
-    width.value = '800px'
-    header.value.title = 'Order'
-    header.value.color = 'info'
-    header.value.icon = Document
-
-    body.value = OrderDetailDialogContent
-    useOrder.uid.value = currentPlan?.invoice_uid as string
-    isDialogOpen.value = true
-    return
+  if(currentPlan?.status === 'ENDED'){
+    return router.push('/subscriptions')
   }
 
-  router.push(`/subscriptions`);
+  router.push(`/order/${currentPlan?.invoice_uid}`);
 };
 </script>
 
