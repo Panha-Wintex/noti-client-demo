@@ -28,6 +28,38 @@ export const MENU_ROUTES: Route[] = [
     path: "/order-list",
   },
   {
+    name: "Sending",
+    icon: Briefcase,
+    sub: [
+      {
+        name: "Sender ID",
+        path: "/sending/sender-id",
+      },
+      {
+        name: "SMS Template",
+        path: "/sending/sms-template",
+      },
+      {
+        name: "Tracking Domain",
+        path: "/sending/tracking-domain",
+      },
+    ],
+  },
+  {
+    name: "Contact",
+    icon: User,
+    sub: [
+      {
+        name: "Group Contact",
+        path: "/contact/group",
+      },
+      {
+        name: "Blacklist",
+        path: "/contact/blacklist",
+      },
+    ],
+  },
+  {
     name: "SMS",
     icon: PaperAirplane,
     sub: [
@@ -46,20 +78,6 @@ export const MENU_ROUTES: Route[] = [
       {
         name: "Make Project OTP",
         path: "/sms/otp",
-      },
-    ],
-  },
-  {
-    name: "Contact",
-    icon: User,
-    sub: [
-      {
-        name: "Group Contact",
-        path: "/contact/group",
-      },
-      {
-        name: "Blacklist",
-        path: "/contact/blacklist",
       },
     ],
   },
@@ -94,24 +112,6 @@ export const MENU_ROUTES: Route[] = [
       {
         name: "OTP",
         path: "/reports/otp",
-      },
-    ],
-  },
-  {
-    name: "Sending",
-    icon: Briefcase,
-    sub: [
-      {
-        name: "Sender ID",
-        path: "/sending/sender-id",
-      },
-      {
-        name: "SMS Template",
-        path: "/sending/sms-template",
-      },
-      {
-        name: "Tracking Domain",
-        path: "/sending/tracking-domain",
       },
     ],
   },
