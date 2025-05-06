@@ -76,7 +76,10 @@ const { profile } = storeToRefs(profileStore)
 const { get:getUser, user } = await useUserComposable()
 
 await getUser()
-profile.value = user.value
+
+if(user){
+  profile.value = user.value
+}
 
 if (data) {
   Object.assign(configStore.config, data)

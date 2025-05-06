@@ -9,7 +9,7 @@ export const getUserService = async(): Promise<ResponseService<UserDTO>> => {
     const { data } = await $axios.get<ResponseService<UserDTO>>(endpoint);
     return {
       status: "success",
-      data: data.data,
+      data: data.data,  
     };
   } catch (e: any) {
     return {

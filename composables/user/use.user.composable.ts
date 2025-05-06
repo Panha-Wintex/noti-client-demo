@@ -70,8 +70,10 @@ export default async function () {
       return
     }
     
-    state.user = data as UserDTO
-    
+    if(data){
+      state.user = data as UserDTO
+    }
+  
     await onSuccess?.()
   }
 
