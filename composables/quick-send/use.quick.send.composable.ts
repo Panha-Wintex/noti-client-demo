@@ -4,7 +4,7 @@ import { errorNotification, successNotification } from '~/helpers/notification';
 import type { CreateQuickSendDTO } from '~/types/dto/quick-send/quick.send.dto';
 import { createQuickSendService } from '~/services/quick-send/create.quick.send.service';
 import type { CountryDTO } from '~/types/dto/country/country.dto';
-import { receiverValidator } from '~/helpers/validator';
+import { MAXIMUM_RECEIVER } from '~/utils/constants/sms.constant';
 
 interface FormFields {
   receiver: string
@@ -19,37 +19,58 @@ interface State extends Status {
   formRules: FormRules<FormFields>
 }
 
-const state = reactive<State>({
-  status: "pending",
+function receiverValidator(rule: any, value: any, callback: any) {
+  const numbers = value
+    .split(/[,|. ]+/)
+    .map((num: string) => num.trim())
+    .filter((num: string) => num.length > 0);
 
-  formRef: null,
-
-  form: {
-    receiver: '',
-    senderId: '',
-    message: '',
-    countryCode: {} as CountryDTO
-  },
-
-  formRules: {
-    receiver: [
-      { required: true, message: 'Please enter at least one phone number' , trigger: 'blur' },
-      { validator: receiverValidator, trigger:['blue', 'change']}
-    ],
-    senderId: [
-      { required: true, min: 1, message: 'Sender Id is required', trigger: 'blur' }
-    ],
-    message: [
-      { required: true, min: 1, message: 'Message is required', trigger: 'blur' }
-    ],
-    countryCode: [
-      { required: true, min: 1, message: 'Country code is required', trigger: 'blur' }
-    ],
+  if (numbers.length > MAXIMUM_RECEIVER) {
+    callback(new Error(`You can only enter up to ${MAXIMUM_RECEIVER} phone numbers.`));
+    return;
   }
-});
+
+  // Check if the user is continuously pressing delimiters
+  const lastChar = value.trim().slice(-1);
+  if ([',', '|', '.', ' '].includes(lastChar) && numbers.length === MAXIMUM_RECEIVER) {
+    callback(new Error('You have reached the maximum number of phone numbers.'));
+    return;
+  }
+
+  callback();
+}
 
 export default function () {
   const { t } = useI18n()
+
+  const state = reactive<State>({
+    status: "pending",
+  
+    formRef: null,
+  
+    form: {
+      receiver: '',
+      senderId: '',
+      message: '',
+      countryCode: {} as CountryDTO
+    },
+  
+    formRules: {
+      receiver: [
+        { required: true, message: 'Please enter at least one phone number' , trigger: 'blur' },
+        { validator: receiverValidator, trigger:['blue', 'change']}
+      ],
+      senderId: [
+        { required: true, min: 1, message: 'Sender Id is required', trigger: 'blur' }
+      ],
+      message: [
+        { required: true, min: 1, message: 'Message is required', trigger: 'blur' }
+      ],
+      countryCode: [
+        { required: true, min: 1, message: 'Country code is required', trigger: 'blur' }
+      ],
+    }
+  });
 
   const create = async (
     onSuccess?: () => Promise<void>, 

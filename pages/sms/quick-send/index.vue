@@ -10,7 +10,7 @@
               v-model:select="useQuickSend.form.value.countryCode"
               v-model="useQuickSend.form.value.receiver" 
               label="Receiver" 
-              placeholder="0XXXXXXXXXX, 66XXXXXXXX"
+              placeholder="0XXXXXXXXXX, 855XXXXXXXX"
               @keydown="handlePhoneKeydown"
             />
           </ElFormItem>

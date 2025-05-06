@@ -52,7 +52,6 @@
 import usePlanRedeemComposable from '~/composables/plan-redeem/use.plan-redeem.composable';
 import ShoppingCart from '../icons/ShoppingCart.vue';
 
-
 const profileStore = useProfileStore()
 const { profile } = storeToRefs(profileStore)
 const usePlanRedeem = usePlanRedeemComposable()
