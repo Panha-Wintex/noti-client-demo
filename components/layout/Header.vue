@@ -16,14 +16,8 @@
       <div>
         <img src="https://flagcdn.com/gb.svg" alt="English" class="w-[28px] h-[28px] object-cover rounded-full">
       </div>
-      <div class="hidden md:block">
+      <div class="cursor-pointer" @click="handleCartClick">
         <IconsShoppingCart class="text-white"/>
-      </div>
-      <div class="hidden md:block">
-        <IconsSearch/>
-      </div>
-      <div>
-        <IconsBellActive/>
       </div>
       <div>
         <LayoutProfileDropdown/>
@@ -38,6 +32,11 @@ const { title } = storeToRefs(pageStore)
 const sidebarStore = useSidebarStore()
 const { isOpen } = storeToRefs(sidebarStore)
 
+const router = useRouter()
+
+const handleCartClick = () => {
+  router.push('/subscriptions')
+}
 
 const handleSidebarToggle = () => {
   isOpen.value = !isOpen.value
