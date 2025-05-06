@@ -22,7 +22,8 @@
     "swiper": "^11.2.6",
     "vue": "latest",
     "vue-router": "latest",
-    "xlsx": "^0.18.5"
+    "xlsx": "^0.18.5",
+    "unhead": "^1.11.18"
   },
   "devDependencies": {
     "@element-plus/nuxt": "^1.0.10",

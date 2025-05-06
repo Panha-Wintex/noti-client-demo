@@ -44,10 +44,10 @@ export const MENU_ROUTES: Route[] = [
         path: "/sms/send-with-file",
       },
       {
-        name: 'Make Project OTP',
-        path: '/sms/otp'
-      }
-    ]
+        name: "Make Project OTP",
+        path: "/sms/otp",
+      },
+    ],
   },
   {
     name: "Contact",
