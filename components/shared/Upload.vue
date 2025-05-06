@@ -22,8 +22,8 @@
       <SharedTypography tag="p" variant="body-extra-small" class="text-secondary-600"
         :label="remarks" />
     </div>
-    <div>
-      <SharedButton v-if="variant === 'Button'">{{ buttonLabel }}</SharedButton>
+    <div v-else>
+      <slot/>
     </div>
   </el-upload>
 </template>
@@ -34,9 +34,10 @@ import { genFileId } from 'element-plus'
 import type { DocumentUploadType } from '~/types/common/document.common'
 
 interface Props {
-  variant?: 'Drag' | 'Button'
+  variant?: 'Drag' | 'custom'
   buttonLabel?: string
   remarks?: string
+  buttonWidth?: string
   requestData?: {
     type?: DocumentUploadType,
     imgWidth?: string

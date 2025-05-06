@@ -37,7 +37,7 @@
         <ElButton class="!h-[44px]">
           <SharedTypography tag="p" variant="body-small" label="Cancel"/>
         </ElButton>
-        <ElButton type="primary" class="!bg-primary-300 !h-[44px]">
+        <ElButton type="primary" @click="handlePurchaseClick" class="!bg-primary-300 !h-[44px]">
           <div class="flex gap-1 items-center">
             <SharedTypography tag="p" variant="body-small" label="Purchase"/>
             <IconsLongRightArrow/>
@@ -49,9 +49,31 @@
 </template>
 
 <script setup lang="ts">
+import usePlanRedeemComposable from '~/composables/plan-redeem/use.plan-redeem.composable';
+import ShoppingCart from '../icons/ShoppingCart.vue';
 
 const profileStore = useProfileStore()
 const { profile } = storeToRefs(profileStore)
+const usePlanRedeem = usePlanRedeemComposable()
+const alertDialogStore = useAlertDialogStore()
+const { isAlertDialogOpen, header, description, onConfirm, variants, confirmBtnLabel } = storeToRefs(alertDialogStore)
+const route = useRoute()
+const router = useRouter()
+
+usePlanRedeem.uid.value = route.query['plan-uid'] as string
+
+const handlePurchaseClick = async() => {
+  header.value.icon = ShoppingCart
+  header.value.title = 'Purchase'
+  description.value = 'Are you sure to purchase this plan ?'
+
+  isAlertDialogOpen.value = true
+  confirmBtnLabel.value = 'Confirm'
+  onConfirm.value = async() => await usePlanRedeem.create(async (invoiceId) => {
+    await router.push(`/order/${invoiceId}`);
+  })
+  
+}
 
 </script>
 

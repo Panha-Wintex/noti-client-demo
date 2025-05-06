@@ -1,6 +1,6 @@
 import type { Status } from '~/types/common/state.common';
 import type { PaginatedQuery, PaginatedResult } from '~/types/dto/pagination.dto';
-import { ErrorNotification } from '~/helpers/notification';
+import { errorNotification } from '~/helpers/notification';
 
 import type { BlackListDTO } from '~/types/dto/blacklist/blacklist.dto';
 import { getBlacklistService } from '~/services/blacklist/get.blacklist.service';
@@ -32,7 +32,7 @@ export default function useBlacklistComposable() {
     state.status = "completed";
 
     if(status === "error"){ 
-      ErrorNotification({title: t('something_wrong'), message: message as string})
+      errorNotification({title: t('something_wrong'), message: message as string})
       await onError?.()
       return
     }

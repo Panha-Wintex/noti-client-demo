@@ -7,7 +7,7 @@ import { getSenderService } from '~/services/sending/get.sender.service';
 import { getSenderByIdService } from '~/services/sending/get.sender.by.id.service';
 import { updateSenderService } from '~/services/sending/update.sender.service';
 import { deleteSenderByIdService } from '~/services/sending/delete.sender.by.id.service';
-import { ErrorNotification, SuccessNotification } from '~/helpers/notification';
+import { errorNotification, successNotification } from '~/helpers/notification';
 
 interface FormFields {
   sender: string;
@@ -91,7 +91,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({title: t("something_wrong"), message: message})
+      errorNotification({title: t("something_wrong"), message: message})
       await onError?.()
       return
     }
@@ -109,7 +109,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({title: t("something_wrong"), message: message})
+      errorNotification({title: t("something_wrong"), message: message})
       await onError?.()
       return
     }
@@ -150,14 +150,14 @@ export default function () {
       state.status = "completed";
 
       if (status === "error") {
-        ErrorNotification({title: t("something_wrong"), message: message})
+        errorNotification({title: t("something_wrong"), message: message})
         await onError?.()
         return
       }
 
       state.sender = data as SenderDTO
       await onSuccess?.()
-      SuccessNotification({ title: 'Created Successfully', message: 'Sender has been created!'})
+      successNotification({ title: 'Created Successfully', message: 'Sender has been created!'})
     });
   };
 
@@ -193,14 +193,14 @@ export default function () {
       state.status = "completed";
 
       if (status === "error") {
-        ErrorNotification({title: t("something_wrong"), message: message})
+        errorNotification({title: t("something_wrong"), message: message})
         await onError?.()
         return
       }
 
       state.sender = data as SenderDTO
       await onSuccess?.()
-      SuccessNotification({ title: 'Updated Successfully', message: 'Sender has been updated!'})
+      successNotification({ title: 'Updated Successfully', message: 'Sender has been updated!'})
     });
   }
 
@@ -214,13 +214,13 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({title: t("something_wrong"), message: message})
+      errorNotification({title: t("something_wrong"), message: message})
       await onError?.()
       return
     }
 
     await onSuccess?.()
-    SuccessNotification({ title: 'Deleted Successfully', message:`${data?.sender_id} has been deleted`})
+    successNotification({ title: 'Deleted Successfully', message:`${data?.sender_id} has been deleted`})
   }
 
   const reset = () => {

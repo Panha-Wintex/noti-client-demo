@@ -73,7 +73,6 @@
 </template>
 
 <script setup lang="ts">
-import FileUpload from "~/components/icons/UploadFile.vue";
 import Phone from "~/components/icons/Phone.vue";
 import Search from "~/components/icons/Search.vue";
 import useContactComposable from "~/composables/contact/use.contact.composable";
@@ -82,6 +81,7 @@ import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import type { SortValue } from "~/types/common/table.common";
 import type { ContactDTO } from "~/types/dto/contact/contact.dto";
 import Trash from "~/components/icons/Trash.vue";
+import FileUpload from "~/components/icons/UploadFile.vue";
 
 const ContactForm = defineAsyncComponent(
   () => import("~/components/contact/ContactForm.vue")

@@ -60,7 +60,7 @@
 
 <script setup lang="ts">
 import { formatNumberWithCommas } from '~/helpers/number';
-import OrderDetailDialogContent from '../order/OrderDetailDialogContent.vue';
+import OrderDetailDialogContent from '../order/OrderDetailContent.vue';
 import useOrderComposable from '~/composables/order/use.order.composable';
 import dayjs from "dayjs";
 import type { CurrentPlanRedeemDTO } from '~/types/dto/plan-redeem/plan-redeem.dto';
@@ -86,19 +86,11 @@ const currentPlanStatuses: Record<CurrentPlanStatusKey, { label: string; style: 
 };
 
 const handlePaymentVerify = async () => {
-  if(currentPlan?.status.toLocaleLowerCase() !== 'pending'){
-    width.value = '800px'
-    header.value.title = 'Order'
-    header.value.color = 'info'
-    header.value.icon = Document
-
-    body.value = OrderDetailDialogContent
-    useOrder.uid.value = currentPlan?.invoice_uid as string
-    isDialogOpen.value = true
-    return
+  if(currentPlan?.status === 'ENDED'){
+    return router.push('/subscriptions')
   }
 
-  router.push(`/subscriptions`);
+  router.push(`/order/${currentPlan?.invoice_uid}`);
 };
 </script>
 
