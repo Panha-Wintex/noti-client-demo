@@ -1,14 +1,29 @@
 <template>
   <div class="space-y-4">
     <SharedPanel class="overflow-hidden">
-      <div class="flex flex-col md:flex-row md:justify-between md:items-center pb-4 gap-4">
+      <div
+        class="flex flex-col md:flex-row md:justify-between md:items-center pb-4 gap-4"
+      >
         <div class="flex items-center gap-4">
-          <IconsLongRightArrow class="rotate-180 text-black cursor-pointer" @click="handleBackClick"/>
-          <SharedTypography weight="medium" tag="h1" variant="body-extra-medium" label="Contact" />
+          <IconsLongRightArrow
+            class="rotate-180 text-black cursor-pointer"
+            @click="handleBackClick"
+          />
+          <SharedTypography
+            weight="medium"
+            tag="h1"
+            variant="body-extra-medium"
+            label="Contact"
+          />
         </div>
-        <div class="flex flex-col gap-4 justify-start md:flex-row md:justify-end">
+        <div
+          class="flex flex-col gap-4 justify-start md:flex-row md:justify-end"
+        >
           <div class="w-full">
-            <SharedInput :prefixIcon="Search" v-model="useContact.query.value.q" />
+            <SharedInput
+              :prefixIcon="Search"
+              v-model="useContact.query.value.q"
+            />
           </div>
           <div class="flex">
             <SharedButton variants="outline" @click="handleImportFile">
@@ -16,7 +31,12 @@
                 <div>
                   <IconsUploadFileNoBg />
                 </div>
-                <SharedTypography label="Import" weight="medium" tag="p" variant="body-small" />
+                <SharedTypography
+                  label="Import"
+                  weight="medium"
+                  tag="p"
+                  variant="body-small"
+                />
               </div>
             </SharedButton>
             <SharedButton @click="handleAddClick">
@@ -24,21 +44,26 @@
                 <div>
                   <IconsPlus />
                 </div>
-                <SharedTypography label="Add new" weight="medium" tag="p" variant="body-small" />
+                <SharedTypography
+                  label="Add new"
+                  weight="medium"
+                  tag="p"
+                  variant="body-small"
+                />
               </div>
             </SharedButton>
           </div>
         </div>
       </div>
-      <ContactTable 
-        :data="useContact.contacts.value.items" 
-        @edit="handleEditClick" 
+      <ContactTable
+        :data="useContact.contacts.value.items"
+        @edit="handleEditClick"
         @delete="handleDeleteClick"
         @statusChange="handleStatusChange"
         @sortChange="handleSortChange"
       />
-      <SharedPagination 
-        v-model:current-page="useContact.query.value.page" 
+      <SharedPagination
+        v-model:current-page="useContact.query.value.page"
         :page-size="useContact.query.value.limit"
         v-model:rows="useContact.query.value.limit"
         :total="useContact.contacts.value.total"
@@ -48,94 +73,110 @@
 </template>
 
 <script setup lang="ts">
-import FileUpload from '~/components/icons/FileUpload.vue';
-import Phone from '~/components/icons/Phone.vue';
-import Search from '~/components/icons/Search.vue';
-import useContactComposable from '~/composables/contact/use.contact.composable';
-import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
-import type { SortValue } from '~/types/common/table.common';
-import type { ContactDTO } from '~/types/dto/contact/contact.dto';
-import Trash from '~/components/icons/Trash.vue';
+import FileUpload from "~/components/icons/UploadFile.vue";
+import Phone from "~/components/icons/Phone.vue";
+import Search from "~/components/icons/Search.vue";
+import useContactComposable from "~/composables/contact/use.contact.composable";
+import { useDebounceFn } from "@vueuse/core";
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
+import type { SortValue } from "~/types/common/table.common";
+import type { ContactDTO } from "~/types/dto/contact/contact.dto";
+import Trash from "~/components/icons/Trash.vue";
 
-const ContactForm = defineAsyncComponent(() => import('~/components/contact/ContactForm.vue'))
-const ContactUploadForm = defineAsyncComponent(() => import('~/components/contact/ContactUploadForm.vue'))
+const ContactForm = defineAsyncComponent(
+  () => import("~/components/contact/ContactForm.vue")
+);
+const ContactUploadForm = defineAsyncComponent(
+  () => import("~/components/contact/ContactUploadForm.vue")
+);
 
-const route = useRoute()
-const router = useRouter()
-const useContact = useContactComposable()
-const dialogStore = useDialogStore()
-const alertDialogStore = useAlertDialogStore()
+const route = useRoute();
+const router = useRouter();
+const useContact = useContactComposable();
+const dialogStore = useDialogStore();
+const alertDialogStore = useAlertDialogStore();
+
+const { isDialogOpen, header, body } = storeToRefs(dialogStore);
 
 const {
-  isDialogOpen,
-  header,
-  body,
-} = storeToRefs(dialogStore)
+  variants,
+  isAlertDialogOpen,
+  header: AlertDialogHeader,
+  description,
+  onConfirm,
+} = storeToRefs(alertDialogStore);
+const groupUid = route.params.slug;
+useContact.groupUid.value = groupUid as string;
 
-const { variants, isAlertDialogOpen, header: AlertDialogHeader, description, onConfirm } = storeToRefs(alertDialogStore)
-const groupUid = route.params.slug
-useContact.groupUid.value = groupUid as string
-
-await useContact.get()
+await useContact.get();
 
 const handleSubmitSuccess = async () => {
-  await useContact.get()
-  isDialogOpen.value = false
-}
+  await useContact.get();
+  isDialogOpen.value = false;
+};
 
 const handleEditClick = async (data: ContactDTO) => {
-  body.value = h(ContactForm, { data, groupUid: groupUid as string, onSuccess: handleSubmitSuccess})
+  body.value = h(ContactForm, {
+    data,
+    groupUid: groupUid as string,
+    onSuccess: handleSubmitSuccess,
+  });
 
-  header.value.title = 'Edit Contact'
-  header.value.icon = Phone
-  header.value.color = 'warning'
+  header.value.title = "Edit Contact";
+  header.value.icon = Phone;
+  header.value.color = "warning";
 
-  isDialogOpen.value = true
-}
+  isDialogOpen.value = true;
+};
 
 const handleDeleteClick = async (uid: string) => {
-  isAlertDialogOpen.value = true
-  variants.value = 'delete'
+  isAlertDialogOpen.value = true;
+  variants.value = "delete";
 
-  AlertDialogHeader.value.title = 'Delete this contact forever?'
-  AlertDialogHeader.value.icon = Trash
+  AlertDialogHeader.value.title = "Delete this contact forever?";
+  AlertDialogHeader.value.icon = Trash;
 
-  description.value = 'Are you sure to delete this contact? This action cannot be undone, so please confirm your decision.'
+  description.value =
+    "Are you sure to delete this contact? This action cannot be undone, so please confirm your decision.";
 
   onConfirm.value = async () => {
-    await useContact.deleteById(uid)
-    await useContact.get()
-  }
-}
+    await useContact.deleteById(uid);
+    await useContact.get();
+  };
+};
 
 const handleStatusChange = useDebounceFn((uid: string, status: boolean) => {
-  useContact.updateStatus(uid, status)
-}, DEFAULT_DEBOUNCE_MS)
+  useContact.updateStatus(uid, status);
+}, DEFAULT_DEBOUNCE_MS);
 
 const handleSortChange = (value: SortValue) => {
-  useContact.query.value.order = value.prop
-  useContact.query.value.sort = value.order === 'descending' ? 'desc' : 'asc'
-}
+  useContact.query.value.order = value.prop;
+  useContact.query.value.sort = value.order === "descending" ? "desc" : "asc";
+};
 
 const handleAddClick = () => {
-  header.value.icon = Phone
-  header.value.title = 'Add New Contact'
-  header.value.color = 'success'
-  body.value = h(ContactForm, {groupUid: groupUid as string, onSuccess: handleSubmitSuccess})
-  isDialogOpen.value = true
-}
+  header.value.icon = Phone;
+  header.value.title = "Add New Contact";
+  header.value.color = "success";
+  body.value = h(ContactForm, {
+    groupUid: groupUid as string,
+    onSuccess: handleSubmitSuccess,
+  });
+  isDialogOpen.value = true;
+};
 
 const handleImportFile = () => {
-  header.value.icon = FileUpload
-  header.value.title = 'Import Contact'
-  header.value.color = 'info'
-  body.value = h(ContactUploadForm, {groupUid: groupUid as string, onSuccess: handleSubmitSuccess})
-  isDialogOpen.value = true
-}
+  header.value.icon = FileUpload;
+  header.value.title = "Import Contact";
+  header.value.color = "info";
+  body.value = h(ContactUploadForm, {
+    groupUid: groupUid as string,
+    onSuccess: handleSubmitSuccess,
+  });
+  isDialogOpen.value = true;
+};
 
 const handleBackClick = () => {
-  router.push('/contact/group')
-}
-
+  router.push("/contact/group");
+};
 </script>
