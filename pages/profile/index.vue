@@ -97,12 +97,11 @@ import Profile from '~/components/icons/Profile.vue';
 import usePlanRedeemComposable from '~/composables/plan-redeem/use.plan-redeem.composable';
 import useUserComposable from '~/composables/user/use.user.composable';
 import { cacheBustedUrl } from '~/helpers/image';
-import { ErrorNotification } from '~/helpers/notification';
+import { errorNotification } from '~/helpers/notification';
 
 const ProfilePasswordForm = defineAsyncComponent(() => import('~/components/profile/ProfilePasswordForm.vue'))
 const ProfileAddressForm = defineAsyncComponent(() => import('~/components/profile/ProfileAddressForm.vue'))
 const ProfileForm = defineAsyncComponent(() => import('~/components/profile/ProfileForm.vue'))
-
 
 const profileStore = useProfileStore()
 const { profile } = storeToRefs(profileStore)
@@ -115,7 +114,7 @@ const mounted = ref(false);
 if(profile.value){
   user.value = profile.value
 } else {
-  ErrorNotification({title: 'Error', message: 'Profile not found!'})
+  errorNotification({title: 'Error', message: 'Profile not found!'})
 }
 
 await getCurrentPlanRedeem()

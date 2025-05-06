@@ -3,7 +3,7 @@ interface Notification {
   message?: string;
 }
 
-export const ErrorNotification = ({title, message}: Notification) => {
+export const errorNotification = ({title, message}: Notification) => {
   return ElNotification({
     title: title,
     message: message,
@@ -11,10 +11,18 @@ export const ErrorNotification = ({title, message}: Notification) => {
   });
 } 
 
-export const SuccessNotification = ({title, message}: Notification) => {
+export const successNotification = ({title, message}: Notification) => {
   return ElNotification({
     title: title,
     message: message,
     type: "success",
+  });
+}
+
+export const warningNotification = ({title, message}: Notification) => {
+  return ElNotification({
+    title: title,
+    message: message,
+    type: "warning",
   });
 }

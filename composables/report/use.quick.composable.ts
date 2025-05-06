@@ -7,7 +7,7 @@ import type {
 import { getQuickReportService } from "~/services/report/get.quick.service";
 import { useDebounceFn } from "@vueuse/core";
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
-import { ErrorNotification } from "~/helpers/notification";
+import { errorNotification } from "~/helpers/notification";
 
 interface State extends Status {
   query: PaginatedQuery;
@@ -37,7 +37,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t("something_wrong"), message: message });
+      errorNotification({ title: t("something_wrong"), message: message });
       await onError?.();
       return;
     }

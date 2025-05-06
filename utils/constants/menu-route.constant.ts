@@ -7,8 +7,6 @@ import PaperAirplane from "~/components/icons/PaperAirplane.vue";
 import Store from "~/components/icons/Store.vue";
 import Plugin from "~/components/icons/Plugin.vue";
 import Briefcase from "~/components/icons/Briefcase.vue";
-import Money from "~/components/icons/Money.vue";
-import Bookmark from "~/components/icons/Bookmark.vue";
 import type { Route } from "~/types/common/route.common";
 
 export const MENU_ROUTES: Route[] = [
@@ -25,7 +23,7 @@ export const MENU_ROUTES: Route[] = [
   {
     name: "Order List",
     icon: Table,
-    path: "/order-list",
+    path: "/order",
   },
   {
     name: "SMS",
@@ -109,10 +107,10 @@ export const MENU_ROUTES: Route[] = [
         name: "SMS Template",
         path: "/sending/sms-template",
       },
-      {
-        name: "Tracking Domain",
-        path: "/sending/tracking-domain",
-      },
+      // {
+      //   name: "Tracking Domain",
+      //   path: "/sending/tracking-domain",
+      // },
     ],
   },
   {
@@ -150,4 +148,8 @@ export const OTHER_ACCESSIBLE_ROUTES: Route[] = [
     name: "Contact",
     path: "/contact/group/:slug",
   },
+  {
+    name: 'Order Information',
+    path: "/order/:slug"
+  }
 ];

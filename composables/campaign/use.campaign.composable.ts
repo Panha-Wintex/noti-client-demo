@@ -1,4 +1,4 @@
-import { ErrorNotification, SuccessNotification } from "~/helpers/notification";
+import { errorNotification, successNotification } from "~/helpers/notification";
 import { getCampaignService } from "~/services/campaign/get.campaign.service";
 import type { Status } from "~/types/common/state.common";
 import type { CampaignDTO, CreateCampaignDTO } from "~/types/dto/campaign/campaign.dto";
@@ -119,7 +119,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
@@ -156,13 +156,13 @@ export default function () {
       state.status = "completed";
 
       if (status === "error") {
-        ErrorNotification({ title: t('something_wrong'), message: message as string })
+        errorNotification({ title: t('something_wrong'), message: message as string })
         await onError?.()
         return
       }
 
       await onSuccess?.()
-      SuccessNotification({ title: 'Created Successfully', message: 'Campaign has been created!' })
+      successNotification({ title: 'Created Successfully', message: 'Campaign has been created!' })
     });
   };
 

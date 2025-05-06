@@ -1,7 +1,7 @@
 import type { Status } from "~/types/common/state.common";
 import type { CardReport } from "~/types/dto/report";
 import { getOTPCardService } from "~/services/report/get.otp.card.service";
-import { ErrorNotification } from "~/helpers/notification";
+import { errorNotification } from "~/helpers/notification";
 
 interface State extends Status {
   card: CardReport;
@@ -24,7 +24,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t("something_wrong"), message: message });
+      errorNotification({ title: t("something_wrong"), message: message });
       await onError?.();
       return;
     }

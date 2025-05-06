@@ -1,0 +1,58 @@
+<template>
+  <SharedPanel>
+    <div class="flex flex-col md:flex-row md:justify-between md:items-center pb-4">
+      <SharedTypography label="Order List" weight="medium" tag="h1" variant="body-extra-medium" />
+      <div class="flex md:justify-end">
+        <SharedInput :prefixIcon="Search" v-model="useOrder.query.value.q" class="!w-[280px]" />
+      </div>
+    </div>
+    <OrderTable 
+      :data="useOrder.orders.value.items" 
+      @view="handleViewClick" 
+      @cancel="handleCancelClick"
+    />
+    <SharedPagination 
+      v-model:currentPage="useOrder.query.value.page" 
+      v-model:rows="useOrder.query.value.limit"
+      :page-size="useOrder.query.value.limit" 
+      :total="useOrder.orders.value.total"
+    />
+  </SharedPanel>
+</template>
+
+<script setup lang="ts">
+import No from '~/components/icons/No.vue';
+import Search from '~/components/icons/Search.vue';
+import useOrderComposable from '~/composables/order/use.order.composable';
+import { useDebounceFn } from '@vueuse/core';
+import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
+
+const useOrder = useOrderComposable()
+const router = useRouter()
+const useAlertDialog = useAlertDialogStore()
+const { variants, header: alertDialogHeader, onConfirm, isAlertDialogOpen, confirmBtnLabel } = storeToRefs(useAlertDialog)
+
+await useOrder.get()
+
+const handleViewClick = (uid: string) => {
+  router.push(`/order/${uid}`)
+}
+
+const handleCancelClick = (uid: string) => {
+  variants.value = 'delete'
+  alertDialogHeader.value.title = 'Are you sure you want to cancel this order?'
+  alertDialogHeader.value.icon = No
+  onConfirm.value = async () => await useOrder.cancel(uid, async () => await useOrder.get())
+  confirmBtnLabel.value = 'Cancel'
+  isAlertDialogOpen.value = true
+}
+
+watch(
+  () => useOrder.query,
+  useDebounceFn(async () => await useOrder.get(), DEFAULT_DEBOUNCE_MS),
+  { deep: true }
+);
+
+</script>
+
+<style scoped></style>

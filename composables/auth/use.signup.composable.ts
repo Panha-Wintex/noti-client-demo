@@ -6,6 +6,7 @@ import type { Status } from '~/types/common/state.common';
 import type { CreateSignUpDTO } from '~/types/dto/auth/signup.dto';
 import type { CountryDTO } from '~/types/dto/country/country.dto';
 import { signInService } from '~/services/auth/signin.service';
+import { validateConfirmPassword, validateNewPassword } from '~/helpers/el.form.validator';
 
 interface FormFields {
   username: string;
@@ -55,11 +56,11 @@ export default function (){
         phone: [
           { required: true, message: 'Please enter a phone number', trigger: 'blur' }
         ],
-        confirmPassword: [
-          { validator: validateConfirmPassword, trigger: 'blur' }
+        confirmPassword: [ 
+          { validator: (rule, value, callback): void => validateConfirmPassword(rule, value, callback, state.form.fields.password), trigger: 'blur' }
         ],
         password: [
-          { required: true, min: 8, message: 'Password must be at least 8 characters', trigger: 'blur' }
+          { validator: validateNewPassword, trigger: "blur" }
         ],
         type: [
           { required: true,  message: 'Please select a type', trigger: 'blur' }
@@ -67,16 +68,6 @@ export default function (){
       }
     },
   });
-
-  function validateConfirmPassword (rule: any, value: any, callback: any) {
-    if (value === '') {
-      callback(new Error('Password must be at least 8 characters'))
-    } else if (value !== state.form.fields.password) {
-      callback(new Error("Password do not match!"))
-    } else {
-      callback()
-    }
-  }
 
   const signUp = async () => {
     if (!state.formRef) return;
