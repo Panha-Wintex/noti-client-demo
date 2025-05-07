@@ -42,7 +42,7 @@ export const MENU_ROUTES: Route[] = [
         path: "/sms/send-with-file",
       },
       {
-        name: "Make Project OTP",
+        name: "OTP",
         path: "/sms/otp",
       },
     ],
@@ -151,5 +151,9 @@ export const OTHER_ACCESSIBLE_ROUTES: Route[] = [
   {
     name: 'Order Information',
     path: "/order/:slug"
+  },
+  {
+    name: 'Make OTP Project',
+    path: "/sms/otp/create"
   }
 ];
