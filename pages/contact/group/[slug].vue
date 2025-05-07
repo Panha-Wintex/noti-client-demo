@@ -80,7 +80,7 @@ import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 import type { SortValue } from '~/types/common/table.common';
 import type { ContactDTO } from '~/types/dto/contact/contact.dto';
 import Trash from '~/components/icons/Trash.vue';
-import FileUpload from '~/components/icons/FileUpload.vue';
+import UploadFile from '~/components/icons/UploadFile.vue';
 
 const ContactForm = defineAsyncComponent(
   () => import("~/components/contact/ContactForm.vue")
@@ -165,7 +165,7 @@ const handleAddClick = () => {
 };
 
 const handleImportFile = () => {
-  header.value.icon = FileUpload;
+  header.value.icon = UploadFile;
   header.value.title = "Import Contact";
   header.value.color = "info";
   body.value = h(ContactUploadForm, {

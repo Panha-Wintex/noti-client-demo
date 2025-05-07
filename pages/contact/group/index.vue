@@ -62,7 +62,8 @@ import type { ContactGroupDTO } from '~/types/dto/contact/contact.group.dto';
 import { useDebounceFn } from '@vueuse/core';
 import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 import type { SortValue } from '~/types/common/table.common';
-import FIleUpload from '~/components/icons/FileUpload.vue';
+import UploadFile from '~/components/icons/UploadFile.vue';
+
 
 const ContactGroupForm = defineAsyncComponent(() => import('~/components/contact/group/ContactGroupForm.vue'))
 const ContactGroupUploadForm = defineAsyncComponent(() => import('~/components/contact/group/ContactGroupUploadForm.vue'))
@@ -136,7 +137,7 @@ const handleAddClick = () => {
 }
 
 const handleImportClick = () => {
-  header.value.icon = FIleUpload
+  header.value.icon = UploadFile
   header.value.title = 'Import Contact Group'
   header.value.color = 'info'
   body.value = h(ContactGroupUploadForm, { onSuccess: handleSubmitSuccess })
