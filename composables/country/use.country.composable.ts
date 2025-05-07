@@ -9,16 +9,23 @@ interface Country {
 
 interface UseCountryComposableReturn {
   countryCodeOptions: Item<string>[];
-  countries: CountryDTO[]
+  countries: CountryDTO[];
+  getDefaultCountryCodeUid: (name?: string) => string;
 }
 
 export const useCountryComposable = async(): Promise<UseCountryComposableReturn> => {
   const countries = useNuxtApp().$countries as CountryDTO[];
-  const countryCodeOptions = countries?.map((country: Country) => ({ label: `${country.name} (${country.dialing_code})`, value: country.uid })) || [];
 
+  const countryCodeOptions = countries?.map((country: Country) => ({ label: `${country.name} (${country.dialing_code})`, value: country.uid })) || [];
+  
+  const getDefaultCountryCodeUid = (name: string = 'cambodia') => {
+    return countries?.find((country) => country.name.toLowerCase() === name)?.uid || ''
+  }
+  
   return {
     countryCodeOptions,
-    countries
+    countries,
+    getDefaultCountryCodeUid
   };
 };
 

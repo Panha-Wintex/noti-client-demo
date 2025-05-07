@@ -81,7 +81,7 @@
             tag="p"
             variant="body-small"
             class="text-slate-600 dark:text-white text-nowrap"
-            :label="scope.row.payment_method?.type ?? 'Free'"
+            :label="scope.row.payment_method?.type ?? 'Unverified'"
         />
         </div>
       </template>

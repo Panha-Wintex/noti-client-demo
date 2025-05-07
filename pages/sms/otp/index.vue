@@ -1,185 +1,81 @@
 <template>
-  <div class="flex flex-col md:flex-row gap-4">
-    <SharedPanel class="w-full">
-      <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="'Make Project OTP'" />
-      <ElForm :ref="useOTPProject.formRef" :model="useOTPProject.form" :rules="useOTPProject.formRules.value">
-        <ElFormItem prop="name">
-          <SharedInput v-model="useOTPProject.form.value.name" label="Name" placeholder="Name" />
-        </ElFormItem>
-
-        <ElFormItem prop="senderId">
-          <SharedSelect v-model="useOTPProject.form.value.senderId" :items="senderOptions" label="Sender ID"
-            placeholder="Select sender" />
-        </ElFormItem>
-
-        <ElFormItem prop="description">
-          <SharedInput v-model="useOTPProject.form.value.description" label="Description" placeholder="Description..." />
-        </ElFormItem>
-
-        <ElFormItem prop="otpLength">
-          <SharedSelect v-model="useOTPProject.form.value.otpLength" :items="otpLengthOptions" label="Length of OTP"
-            placeholder="Select length" />
-        </ElFormItem>
-
-        <ElFormItem prop="expirationPeriod">
-          <SharedSelect v-model="useOTPProject.form.value.expirationPeriod" :items="expirationPeriodOptions"
-            label="Expiration Period" placeholder="Select expiration period" />
-        </ElFormItem>
-
-        <ElFormItem prop="refCodeLength">
-          <SharedSelect v-model="useOTPProject.form.value.refCodeLength" :items="refCodeLengthOptions"
-            label="Length of Ref Code" placeholder="Select length" />
-        </ElFormItem>
-
-        <div class="pb-3">
-          <SharedTypography tag="p" variant="body-small" label="Template" />
-          <el-radio-group class="flex" v-model="useOTPProject.form.value.isDefault">
-            <el-radio :value="true" label="Default Template" />
-            <el-radio :value="false" label="Customize Template" />
-          </el-radio-group>
-        </div>
-
-        <div v-show="useOTPProject.form.value.isDefault">
-          <div class="flex justify-between mb-1">
-            <SharedTypography tag="p" variant="body-small" label="Template Message" />
-            <SharedTypography tag="p" variant="body-small" class="text-secondary-600"
-              :label="`${messageCount.length} Characters | ${messageCount.messages} Credit`" />
+  <SharedPanel>
+    <div class="flex flex-col md:flex-row md:justify-between md:items-center pb-4">
+      <SharedTypography label="OTP Listing" weight="medium" tag="h1" variant="body-extra-medium" />
+      <div class="flex md:justify-end gap-4">
+        <SharedInput :prefixIcon="Search" v-model="useOTPProject.query.value.q" class="!w-[280px]" />
+        <SharedButton @click="handleAddClick">
+          <div class="flex gap-2 items-center">
+            <IconsPlus/>
+            <SharedTypography label="Add new"  weight="medium" tag="p" variant="body-small" />
           </div>
-          <ElFormItem prop="message">
-            <SharedSelect v-model="useOTPProject.form.value.message" :items="templateOptions"
-              placeholder="Select template" />
-          </ElFormItem>
-        </div>
-
-        <div v-show="!useOTPProject.form.value.isDefault" class="space-y-3 mb-3">
-          <div class="flex justify-between items-center">
-            <SharedTypography tag="p" variant="body-small" :label="'Message'" />
-            <SharedTypography tag="p" variant="body-small" class="text-secondary-600"
-              :label="`${messageCount.length} Characters | ${messageCount.messages} Credit`" />
-          </div>
-
-          <div class="inline-flex">
-            <SharedButton v-for="(fill, index) in autoFills" :key="index" variants="outline" @click="handleAutoFillClick(fill.value)">
-              <SharedTypography tag="p" variant="body-small" :label="fill.label" />
-            </SharedButton>
-          </div>
-
-          <ElFormItem prop="message">
-            <ElInput type="textarea" v-model="useOTPProject.form.value.message" :autosize="{ minRows: 8 }"
-              placeholder="Enter a message..." />
-          </ElFormItem>
-        </div>
-
-        <ElFormItem>
-          <SharedInputTag :label="'IP Whitelist'" v-model="useOTPProject.form.value.ipWhiteList" clearable
-            placeholder="IP Whitelist v4/v6" />
-        </ElFormItem>
-
-        <div class="flex justify-end mt-6">
-          <ElButton type="primary" class="!bg-primary-300 !h-[40px]" @click="handleSaveClick">
-            <div class="flex justify-center items-center gap-2">
-              <IconsSave class="mb-0.5"/>
-              <SharedTypography tag="p" variant="body-small" :label="'Save Template'" />
-            </div>
-          </ElButton>
-        </div>
-
-      </ElForm>
-    </SharedPanel>
-
-    <SharedMessageDemo :message="useOTPProject.form.value.message" />
-
-  </div>
+        </SharedButton>
+      </div>
+    </div>
+    <OtpTable
+      :data="useOTPProject.otpProjects.value.items" 
+      @edit="handleEditClick" 
+      @delete="handleDeleteClick"
+      @status-change="handleStatusChange"
+      @sort-change="handleSortChange"
+    />
+    <SharedPagination 
+      v-model:currentPage="useOTPProject.query.value.page" 
+      v-model:rows="useOTPProject.query.value.limit"
+      :page-size="useOTPProject.query.value.limit" 
+      :total="useOTPProject.otpProjects.value.total"
+    />
+  </SharedPanel>
 </template>
 
 <script setup lang="ts">
-import PaperAirplane from '~/components/icons/PaperAirplane.vue';
+import No from '~/components/icons/No.vue';
+import Search from '~/components/icons/Search.vue';
+import { useDebounceFn } from '@vueuse/core';
+import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 import useOtpProjectComposable from '~/composables/otp-project/use.otp.project.composable';
-import useSendingComposable from '~/composables/sending/use.sending.composable';
-import { SmsCounter } from '~/helpers/sms';
+import type { SortValue } from '~/types/common/table.common';
 
-const alertDialogStore = useAlertDialogStore()
 const useOTPProject = useOtpProjectComposable()
-const useSenderId = useSendingComposable()
-const { count } = SmsCounter
+const router = useRouter()
+const useAlertDialog = useAlertDialogStore()
+const { variants, header: alertDialogHeader, onConfirm, isAlertDialogOpen, confirmBtnLabel } = storeToRefs(useAlertDialog)
 
-const templateOptions = [
-  {
-    label: 'Your OTP is {otp} (Ref: {ref}) valid for {valid} minute.',
-    value: 'Your OTP is {otp} (Ref: {ref}) valid for {valid} minute.'
-  },
-  {
-    label: 'Your One Time Password (OTP) is {otp}. Reference Number ({ref}) Use it to Complete youy transaction in {valid} minutes. Thank you.',
-    value: 'Your One Time Password (OTP) is {otp}. Reference Number ({ref}) Use it to Complete youy transaction in {valid} minutes. Thank you.'
-  },
-  {
-    label: 'លេខកូដផ្ទៀងផ្ទាត់របស់អ្នកគឺ {otp} (លេខយោង: {ref}) មានសុពលភាព {valid} នាទី។',
-    value: 'លេខកូដផ្ទៀងផ្ទាត់របស់អ្នកគឺ {otp} (លេខយោង: {ref}) មានសុពលភាព {valid} នាទី។'
-  },
-  {
-    label: 'លេខកូដផ្ទៀងផ្ទាត់របស់អ្នក (OTP) គឺ {otp}។ លេខយោង ({ref}) ប្រើវាដើម្បីបញ្ចប់ប្រតិបត្តិការរបស់អ្នកក្នុងរយៈពេល {valid} នាទី។ សូមអរគុណ។',
-    value: 'លេខកូដផ្ទៀងផ្ទាត់របស់អ្នក (OTP) គឺ {otp}។ លេខយោង ({ref}) ប្រើវាដើម្បីបញ្ចប់ប្រតិបត្តិការរបស់អ្នកក្នុងរយៈពេល {valid} នាទី។ សូមអរគុណ។'
-  }
-]
+await useOTPProject.get()
 
-useSenderId.query.value.limit = 0
-useSenderId.query.value.status = ["ACTIVE"]
+const handleAddClick = () => {
+  router.push(`/sms/otp/create`)
+}
 
-const autoFills = [
-  {
-    label: 'OTP',
-    value: '{otp}'
-  },
-  {
-    label: 'Ref',
-    value: '{ref}'
-  },
-  {
-    label: 'Valid',
-    value: '{valid}'
-  }
-]
-const otpLengthOptions = generateOptions(4, 8);
-const expirationPeriodOptions = generateOptions(5, 30);
-const refCodeLengthOptions = generateOptions(4, 6);
+const handleEditClick = (uid: string) => {
+  router.push(`/sms/otp/create?uid=${uid}`)
+}
 
-const messageCount = computed(() => count(useOTPProject.form.value.message))
+const handleStatusChange = useDebounceFn((uid: string, status: boolean) => {
+  useOTPProject.updateStatus(uid, status, async() => await useOTPProject.get())
+}, DEFAULT_DEBOUNCE_MS)
 
-const senderOptions = computed(() =>
-  useSenderId.senders.value.items.map((sender) => ({ label: sender.sender_id, value: sender.sender_id }))
+const handleSortChange = (value: SortValue) => {
+  useOTPProject.query.value.order = value.prop
+  useOTPProject.query.value.sort = value.order === 'descending' ? 'desc' : 'asc'
+}
+
+
+const handleDeleteClick = (uid: string) => {
+  variants.value = 'delete'
+  alertDialogHeader.value.title = 'Are you sure you want to delete this OTP Project?'
+  alertDialogHeader.value.icon = No
+  onConfirm.value = async () => await useOTPProject.deleteById(uid, async () => await useOTPProject.get())
+  confirmBtnLabel.value = 'Delete'
+  isAlertDialogOpen.value = true
+}
+
+watch(
+  () => useOTPProject.query,
+  useDebounceFn(async () => await useOTPProject.get(), DEFAULT_DEBOUNCE_MS),
+  { deep: true }
 );
 
-const handleAutoFillClick = (value: string) => {
-  useOTPProject.form.value.message = useOTPProject.form.value.message.concat(' ', value)
-}
-
-const handleSaveClick = async () => {
-  if (!useOTPProject.formRef.value) return;
-
-  await useOTPProject.formRef.value.validate(async (valid, fields) => {
-    if (!valid) {
-      return
-    }
-
-    alertDialogStore.isAlertDialogOpen = true
-    alertDialogStore.confirmBtnLabel = 'Save'
-    alertDialogStore.header.title = 'Make OTP Project'
-    alertDialogStore.header.icon = PaperAirplane
-    alertDialogStore.description = 'Are you to save this OTP project?'
-    alertDialogStore.onConfirm = async () => {
-      await useOTPProject.create()
-    }
-  });
-}
-
-function generateOptions(start: number, end: number){
-  return  Array.from({ length: end - start + 1 }, (_, i) => ({ label: (i + start).toString(), value: (i + start).toString() }));
-}
-
-await useSenderId.get()
-
-watch(() => useOTPProject.form.value.isDefault, () => {
-  useOTPProject.form.value.message = ''
-})
-
 </script>
+
+<style scoped></style>

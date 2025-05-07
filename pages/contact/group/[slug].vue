@@ -4,10 +4,9 @@
       <div
         class="flex flex-col md:flex-row md:justify-between md:items-center pb-4 gap-4"
       >
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-4 cursor-pointer" @click="handleBackClick">
           <IconsLongRightArrow
-            class="rotate-180 text-black cursor-pointer"
-            @click="handleBackClick"
+            class="rotate-180 text-black "
           />
           <SharedTypography
             weight="medium"
