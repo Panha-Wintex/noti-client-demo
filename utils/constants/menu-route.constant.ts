@@ -114,27 +114,6 @@ export const MENU_ROUTES: Route[] = [
     ],
   },
   {
-<<<<<<< HEAD
-=======
-    name: "Sending",
-    icon: Briefcase,
-    sub: [
-      {
-        name: "Sender ID",
-        path: "/sending/sender-id",
-      },
-      {
-        name: "SMS Template",
-        path: "/sending/sms-template",
-      },
-      // {
-      //   name: "Tracking Domain",
-      //   path: "/sending/tracking-domain",
-      // },
-    ],
-  },
-  {
->>>>>>> f5894903da232ed34b0693901ae4f68b4680a1f4
     name: "Branch",
     icon: Store,
     path: "/branch",
@@ -170,7 +149,7 @@ export const OTHER_ACCESSIBLE_ROUTES: Route[] = [
     path: "/contact/group/:slug",
   },
   {
-    name: 'Order Information',
-    path: "/order/:slug"
-  }
+    name: "Order Information",
+    path: "/order/:slug",
+  },
 ];
