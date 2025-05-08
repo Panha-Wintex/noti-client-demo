@@ -21,7 +21,7 @@
         </div>
         <div
           class="border-[1px] border-primary-300 bg-white rounded-lg flex justify-center items-center !h-[52px]">
-          <SharedTypography tag="p" variant="body-medium" weight="medium" :label="`Total ${grandTotal} ${runTimeConfig.public.currencyUnit}`"
+          <SharedTypography tag="p" variant="body-medium" weight="medium" :label="`Total ${applyCurrencyFormat(plan?.currency.format as string, grandTotal as number)}`"
             class="text-primary-300" />
         </div>
       </div>
@@ -45,6 +45,7 @@
 </template>
 
 <script setup lang="ts">
+import { applyCurrencyFormat } from '~/helpers/currency';
 import type { PlanDTO } from '~/types/dto/plan/plan.dto';
 
 interface Props {

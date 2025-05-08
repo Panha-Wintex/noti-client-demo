@@ -29,7 +29,6 @@ export interface UpdateUserDTO {
 
 export interface UserAddressDTO {
   line_1: string;
-  line_2: string;
   district: string;
   province: string;
   postal_code: string;

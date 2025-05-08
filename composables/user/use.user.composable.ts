@@ -77,12 +77,12 @@ export default async function () {
     await onSuccess?.()
   }
 
-  const setForm = (data: UserDTO) => {
-    state.form.fullname = data.fullname
-    state.form.email = data.email
-    state.form.phone = data.phone
-    state.form.type = data.type as Member
-    state.form.country = countries?.find(country => country.uid === data.country_code_uid) || {} as CountryDTO;
+  const setForm = (data: UserDTO | null) => {
+    state.form.fullname = data?.fullname ?? ''
+    state.form.email = data?.email ?? '' 
+    state.form.phone = data?.phone ?? ''
+    state.form.type = data?.type as Member ?? 'PEOPLE'
+    state.form.country = countries?.find(country => country.uid === data?.country_code_uid) || {} as CountryDTO;
   }
 
   const update = async (
