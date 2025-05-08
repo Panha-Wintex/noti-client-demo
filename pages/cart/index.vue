@@ -26,6 +26,7 @@ const { config } = useConfigStore()
 query.value.limit = 0
 query.value.sort= 'asc'
 query.value.page= 1
+query.value.order = 'custom_order'
 await getPlans()
 
 const planUid = route.query['plan-uid'];
