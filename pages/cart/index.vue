@@ -23,9 +23,9 @@ const router = useRouter()
 const { plans, getPlans, query } = usePlanComposable()
 const { config } = useConfigStore()
 
-query.value.limit = 20
-query.value.sort='asc'
-query.value.page=1
+query.value.limit = 0
+query.value.sort= 'asc'
+query.value.page= 1
 await getPlans()
 
 const planUid = route.query['plan-uid'];
