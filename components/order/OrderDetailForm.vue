@@ -24,9 +24,6 @@
           <div class="lg:col-span-2">
             <SharedInput readonly :value="profile?.address.line_1" label="Address" placeholder="Address"/>
           </div>
-          <div class="lg:col-span-2">
-            <SharedInput readonly :value="profile?.address.line_2" label="Address (continue)" placeholder="Address"/>
-          </div>
           <SharedInput readonly :value="profile?.address.province" label="Province" placeholder="Select Sender"/>
           <SharedInput readonly :value="profile?.address.district" label="District" placeholder="Select Sender"/>
           <SharedInput readonly :value="profile?.address.province" label="City" placeholder="Select Sender"/>
@@ -51,16 +48,42 @@
 <script setup lang="ts">
 import usePlanRedeemComposable from '~/composables/plan-redeem/use.plan-redeem.composable';
 import ShoppingCart from '../icons/ShoppingCart.vue';
+import useUserComposable from '~/composables/user/use.user.composable';
+import Profile from '../icons/Profile.vue';
+
+const ProfileAddressForm = defineAsyncComponent(() => import('~/components/profile/ProfileAddressForm.vue'))
 
 const profileStore = useProfileStore()
 const { profile } = storeToRefs(profileStore)
 const usePlanRedeem = usePlanRedeemComposable()
 const alertDialogStore = useAlertDialogStore()
 const { isAlertDialogOpen, header, description, onConfirm, variants, confirmBtnLabel } = storeToRefs(alertDialogStore)
+const dialogStore = useDialogStore()
+const dialog = storeToRefs(dialogStore)
 const route = useRoute()
 const router = useRouter()
+const { get, user } = await useUserComposable()
 
 usePlanRedeem.uid.value = route.query['plan-uid'] as string
+
+const onUpdateSuccess = async() => {
+  dialog.isDialogOpen.value = false;
+  await get()
+  profile.value = user.value
+  router.push(`/cart?plan-uid=${usePlanRedeem.uid.value}`)
+}
+
+if (!profile.value?.address || Object.entries(profile.value.address).some(([key, value]) => key !== 'website' && !value && key !== 'line_2')) {
+  router.push('/profile')
+  dialog.isDialogOpen.value = true
+  dialog.isEdit.value = true
+
+  dialog.header.value.title = 'Edit Profile'
+  dialog.header.value.icon = Profile
+  dialog.header.value.color = 'warning'
+
+  dialog.body.value = h(ProfileAddressForm, { data: null, onSuccess: onUpdateSuccess })
+}
 
 const handlePurchaseClick = async() => {
   header.value.icon = ShoppingCart
