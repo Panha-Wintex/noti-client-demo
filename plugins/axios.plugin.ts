@@ -18,7 +18,7 @@ export default defineNuxtPlugin((nuxtApp) => {
         config.headers.Authorization = `Bearer ${accessToken.value}`;
       }
 
-      config.headers["X-Domain"] = runtimeConfig.public.domain || "";
+      // config.headers["X-Domain"] = runtimeConfig.public.domain || "";
       config.headers["Accept-Language"] = $i18n?.locale?.value || "en";
 
       return config;

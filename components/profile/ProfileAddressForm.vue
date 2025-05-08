@@ -1,7 +1,7 @@
 <template>
   <div>
     <ElForm :ref="useUserAddress.formRef" :model="useUserAddress.form" :rules="useUserAddress.formRules.value" class="grid grid-cols-2 gap-y-1 gap-x-3">
-      <ElFormItem prop="fullname">
+      <ElFormItem prop="company">
         <SharedInput v-model="useUserAddress.form.value.company" label="Company" placeholder="Company" />
       </ElFormItem>
 
@@ -97,7 +97,7 @@ import useUserAddressComposable from '~/composables/user/use.user.address.compos
 import type { UserDTO } from '~/types/dto/user/user.dto';
 
 interface Props {
-  data: UserDTO
+  data: UserDTO | null
 }
 
 interface EmitEvents {

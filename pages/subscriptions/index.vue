@@ -28,7 +28,12 @@
 <script setup lang="ts">
 import usePlanComposable from '~/composables/plan/use.plan.composable';
 
-const { plans, getPlans } = usePlanComposable()
+const { plans, getPlans, query } = usePlanComposable()
+
+query.value.limit = 0
+query.value.sort= 'asc'
+query.value.page= 1
+query.value.order = 'custom_order'
 await getPlans()
 
 </script>

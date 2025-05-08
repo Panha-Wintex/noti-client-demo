@@ -72,7 +72,7 @@ import type { UserDTO } from '~/types/dto/user/user.dto';
 import { MEMBER_TYPE } from '~/utils/constants/member-type.constant';
 
 interface Props {
-  data: UserDTO
+  data: UserDTO | null
 }
 
 interface EmitEvents {
