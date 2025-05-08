@@ -112,7 +112,7 @@ const handleSidebarToggle = () => {
 const handleMenuClick = (route: string) => router.push(route);
 
 watch(width, () => {
-  isOpen.value = width.value < BREAKPOINT.MD ? false : true
+  isOpen.value = width.value < BREAKPOINT.LG ? false : true
 }, { immediate: true })
 
 watch(
