@@ -2,9 +2,9 @@
   <div>
     <div class="flex flex-col md:flex-row gap-4 bg-secondary-100 p-4 rounded-lg">
       <div class="w-full flex gap-3 ">
-        <DatePicker v-model="selectedFrom" label="From"/>
+        <DatePicker v-model="selectedFrom" label="From" placeholder="Pick a start date"/>
 
-        <DatePicker v-model="selectedTo" label="To"/>
+        <DatePicker v-model="selectedTo" label="To" placeholder="Pick an end date"/>
       </div>
     </div>
 
@@ -76,12 +76,10 @@ const creditReports = [
 
 watch([selectedFrom, selectedTo], async() => {
   if(selectedFrom.value){
-    console.log(dayjs.tz(selectedFrom.value, 'UTC').format())
     useCreditReport.query.value.from = dayjs.tz(selectedFrom.value, 'UTC').format()
   }
 
   if(selectedTo.value){
-    console.log(dayjs.tz(selectedTo.value, 'UTC').format())
     useCreditReport.query.value.to = dayjs.tz(selectedTo.value, 'UTC').format()
   }
 
