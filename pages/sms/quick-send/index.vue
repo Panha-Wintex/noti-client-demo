@@ -34,7 +34,7 @@
           <SharedSelect
           v-model="useQuickSend.form.value.senderId"
           :items="senderOptions"
-          label="Send ID" placeholder="Select Sender" />
+          label="Sender ID" placeholder="Select Sender" />
         </ElFormItem>
         
 
@@ -86,11 +86,13 @@ const useQuickSend = useQuickSendComposable()
 const useSenderId = useSendingComposable()
 const alertDialogStore = useAlertDialogStore()
 const { count } = SmsCounter
+const router = useRouter()
 
 const messageCount = computed(() => count(useQuickSend.form.value.message))
 
 useSenderId.query.value.limit = 0
 useSenderId.query.value.status = ["ACTIVE"]
+useSenderId.query.value.category = ['MKT']
 await useSenderId.get()
 
 const senderOptions = computed(() => 
@@ -132,7 +134,10 @@ const handleSendClick = async () => {
     alertDialogStore.header.title = 'Quick Send'
     alertDialogStore.header.icon = PaperAirplane
     alertDialogStore.description = 'Are you sure to send quick send now? This action cannot be undone, so please confirm your decision.'
-    alertDialogStore.onConfirm = async () => await useQuickSend.create()
+    alertDialogStore.onConfirm = async () => {
+      await useQuickSend.create()
+      router.push('/reports/quick')
+    }
   });
 
 }
