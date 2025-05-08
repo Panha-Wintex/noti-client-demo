@@ -9,7 +9,6 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       api: process.env.NUXT_PUBLIC_API_URL,
-      currencyUnit: process.env.NUXT_PUBLIC_CURRENCY_UNIT,
     },
   },
   i18n: {

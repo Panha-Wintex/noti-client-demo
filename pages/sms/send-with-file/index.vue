@@ -46,7 +46,7 @@
         <div v-show="useSendWithFile.form.value.schedule"
           class="grid grid-cols-1 md:grid-cols-2 items-center justify-center md:gap-x-6">
           <ElFormItem prop="scheduleDate">
-            <SharedDatePicker v-model="useSendWithFile.form.value.scheduleDate" :label="'Date'" class="md:mb-1" />
+            <SharedDatePicker v-model="useSendWithFile.form.value.scheduleDate" placeholder="Pick a date" :label="'Date'" class="md:mb-1" />
           </ElFormItem>
 
           <ElFormItem prop="scheduleTime">
