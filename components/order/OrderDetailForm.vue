@@ -14,7 +14,7 @@
           <SharedInput readonly :value="profile?.fullname" class="col-span-2" label="First name" placeholder="your first name"/>
           <SharedInput readonly :value="profile?.address.tax_id" label="ID Card No"/>
           <SharedInput readonly :value="profile?.email" label="E-mail" placeholder="sample@email.com"/>
-          <SharedPhoneInput readonly :value="profile?.phone" label="Phone Number (Mobile Phone)" placeholder="XXX XXX XXXX"/>
+          <SharedPhoneInput readonly :disabled-country-selection="true" :value="profile?.phone" label="Phone Number (Mobile Phone)" placeholder="XXX XXX XXXX"/>
           <SharedInput readonly label="Phone Number (Home/Office)" placeholder="XXX XXX XXXX"/>
         </div>
       </div>
@@ -31,7 +31,7 @@
         </div>
       </div>
       <div class="flex justify-between pt-4">
-        <ElButton class="!h-[44px]">
+        <ElButton class="!h-[44px]" @click="handleCancelClick">
           <SharedTypography tag="p" variant="body-small" label="Cancel"/>
         </ElButton>
         <ElButton type="primary" @click="handlePurchaseClick" class="!bg-primary-300 !h-[44px]">
@@ -96,6 +96,10 @@ const handlePurchaseClick = async() => {
     await router.push(`/order/${invoiceId}`);
   })
   
+}
+
+const handleCancelClick = () => {
+  router.push('/subscriptions')
 }
 
 </script>

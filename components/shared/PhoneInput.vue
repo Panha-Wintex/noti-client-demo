@@ -7,7 +7,7 @@
       class="rounded-md el-input" 
     >
       <template #prepend>
-        <el-select v-model="select" class="!w-[70px]">
+        <el-select :disabled="disabledCountrySelection" v-model="select" class="!w-[70px]">
           <template #label="{ value }">
             <div v-if="value" class="flex gap-2 items-center">
               <img 
@@ -42,10 +42,12 @@ import type { CountryDTO } from '~/types/dto/country/country.dto';
 
 interface Props {
   label?: string;
+  disabledCountrySelection?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   label: '',
+  disabledCountrySelection: false
 });
 
 const { countries } = await useCountryComposable()
