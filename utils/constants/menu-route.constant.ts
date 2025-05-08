@@ -37,10 +37,10 @@ export const MENU_ROUTES: Route[] = [
         name: "SMS Template",
         path: "/sending/sms-template",
       },
-      {
-        name: "Tracking Domain",
-        path: "/sending/tracking-domain",
-      },
+      // {
+      //   name: "Tracking Domain",
+      //   path: "/sending/tracking-domain",
+      // },
     ],
   },
   {

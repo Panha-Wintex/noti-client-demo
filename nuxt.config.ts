@@ -10,7 +10,7 @@ export default defineNuxtConfig({
     public: {
       api: process.env.NUXT_PUBLIC_API_URL,
       domain: process.env.NUXT_PUBLIC_DOMAIN,
-      currencyUnit: process.env.NUXT_PUBLIC_CURRENCY_UNIT
+      currencyUnit: process.env.NUXT_PUBLIC_CURRENCY_UNIT,
     },
   },
   i18n: {
@@ -21,9 +21,9 @@ export default defineNuxtConfig({
         name: "English",
       },
       {
-        code: "th",
-        file: "locales/th.json",
-        name: "ภาษาไทย",
+        code: "kh",
+        file: "locales/kh.json",
+        name: "ភាសាខ្មែរ",
       },
     ],
     defaultLocale: "en",

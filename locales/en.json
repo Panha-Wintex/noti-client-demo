@@ -23,5 +23,6 @@
   "generate_token": "Generate Token",
   "description": "Description",
   "code": "Code",
-  "copied_successfully": "Copied successfully"
+  "copied_successfully": "Copied successfully",
+  "blacklist":"Blacklist"
 }
