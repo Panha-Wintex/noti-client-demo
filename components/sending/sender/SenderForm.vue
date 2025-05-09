@@ -24,7 +24,7 @@
           <div v-show="!useSending.form.value.enabledUrl" class="w-full">
             <ElFormItem prop="document">
               <SharedUpload 
-                v-model:file-list="useSending?.form?.value?.document" 
+                v-model:file-list="useSending.form.value.document" 
                 :file-url="data?.document ?? ''" 
                 :limit="1" 
                 class="w-full"
@@ -111,9 +111,9 @@ const handleCancelClick = () => {
 
 watch(() => useSending.form.value.enabledUrl, () => {
   if(useSending.form.value.enabledUrl) {
-    useSending.form.value.document = null
+    useSending.form.value.document = []
   } else {
-    useSending.form.value.companyLink = null
+    useSending.form.value.companyLink = ''
   }
 }, {deep: true, immediate: true})
 
