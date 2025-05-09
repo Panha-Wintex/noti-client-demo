@@ -1,5 +1,5 @@
 import type { UploadUserFile } from "element-plus";
-import { ErrorNotification, SuccessNotification } from "~/helpers/notification";
+import { errorNotification, successNotification } from "~/helpers/notification";
 import { verifyUploadFileService } from "~/services/upload/verify.upload.file.service";
 import type { VerifyFileDTO } from "~/types/dto/contact/contact.dto";
 import { useI18n } from 'vue-i18n'
@@ -33,7 +33,7 @@ export default function () {
     const { data, message, status } = await verifyUploadFileService({ payload })
   
     if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return results
     }
@@ -43,7 +43,7 @@ export default function () {
     }
   
     await onSuccess?.()
-    SuccessNotification({ title: t('success'), message: 'Verified!' })
+    successNotification({ title: t('success'), message: 'Verified!' })
   
     results = [
       { label: 'Total contacts', value: data.total },

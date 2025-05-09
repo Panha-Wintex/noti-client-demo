@@ -1,7 +1,7 @@
 <template>
   <div>
     <ElForm :ref="useUserAddress.formRef" :model="useUserAddress.form" :rules="useUserAddress.formRules.value" class="grid grid-cols-2 gap-y-1 gap-x-3">
-      <ElFormItem prop="fullname">
+      <ElFormItem prop="company">
         <SharedInput v-model="useUserAddress.form.value.company" label="Company" placeholder="Company" />
       </ElFormItem>
 
@@ -30,11 +30,11 @@
       </ElFormItem>
 
       <ElFormItem prop="address" class="col-span-2">
-        <SharedInput 
+       <SharedInput 
           v-model="useUserAddress.form.value.address" 
           label="Address"
           placeholder="Address"
-        />
+        /> 
       </ElFormItem>
 
       <ElFormItem prop="district">
@@ -46,9 +46,16 @@
       </ElFormItem>
 
       <ElFormItem prop="province">
-        <SharedInput 
+        <!-- <SharedInput 
           v-model="useUserAddress.form.value.province"
           label="Province"
+          placeholder="Province" 
+        /> -->
+
+        <SharedSelect
+          :items="PROVINCES_KH"
+          label="Province"
+          v-model="useUserAddress.form.value.province"
           placeholder="Province" 
         />
       </ElFormItem>
@@ -62,10 +69,17 @@
       </ElFormItem>
 
       <ElFormItem prop="country">
-        <SharedInput
+        <!-- <SharedInput
           v-model="useUserAddress.form.value.country" 
           label="Country"
           placeholder="Country" 
+        /> -->
+
+        <SharedSelect
+          :items="countries.map((country) => ({ label:country.name, value:country.name }))"
+          label="Province"
+          v-model="useUserAddress.form.value.country"
+          placeholder="Province" 
         />
       </ElFormItem>
 
@@ -93,11 +107,13 @@
 </template>
 
 <script setup lang="ts">
+import { useCountryComposable } from '~/composables/country/use.country.composable';
 import useUserAddressComposable from '~/composables/user/use.user.address.composable';
 import type { UserDTO } from '~/types/dto/user/user.dto';
+import { PROVINCES_KH } from '~/utils/constants/province.constant';
 
 interface Props {
-  data: UserDTO
+  data: UserDTO | null
 }
 
 interface EmitEvents {
@@ -110,7 +126,9 @@ const props = defineProps<Props>()
 const dialogStore = useDialogStore() 
 const { isDialogOpen } = storeToRefs(dialogStore)
 const useUserAddress = useUserAddressComposable()
+const { countries } = await useCountryComposable()
 const loading = ref<boolean>(false)
+
 
 useUserAddress.setForm(props.data)
 

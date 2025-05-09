@@ -1,21 +1,19 @@
-import axios from "axios";
-import type { IDevelopConfig } from "@/types/config";
-import { queryParams } from "~/helpers/endpoint";
+import type { IDevelopConfig } from "~/types/dto/uncategorized";
+import type { ResponseService } from "~/types/http/service.http";
 
-interface IGetConfigServiceResponse {
-  status: string;
-  message?: string;
-  data?: IDevelopConfig;
-}
-
-async function getConfigService(): Promise<IGetConfigServiceResponse> {
-  let endpoint = queryParams("/developer/config");
+export const getTokenService = async (): Promise<
+  ResponseService<IDevelopConfig>
+> => {
+  const { $axios } = useNuxtApp();
+  const endpoint = "/developer/config";
 
   try {
-    const { data } = await axios.get(endpoint);
+    const { data } = await $axios.get<ResponseService<IDevelopConfig>>(
+      endpoint
+    );
     return {
       status: "success",
-      data: data?.data,
+      data: data.data,
     };
   } catch (e: any) {
     return {
@@ -23,6 +21,4 @@ async function getConfigService(): Promise<IGetConfigServiceResponse> {
       message: e.response.data.message,
     };
   }
-}
-
-export default getConfigService;
+};

@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { isClient } from '@vueuse/core'
 
 export default defineNuxtPlugin((nuxtApp) => {
   const runtimeConfig = useRuntimeConfig()
@@ -9,36 +10,39 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   axiosInstance.interceptors.request.use(
     (config) => {
-      // Modify request config before sending the request
-      const runtimeConfig = useRuntimeConfig();
-      const accessToken = useCookie("$auth");
-      const { $i18n } = useNuxtApp()
+      const accessToken = isClient ? useCookie('$auth') : { value: null };
+      const { $i18n } = useNuxtApp();
 
-      config.headers.Authorization = `Bearer ${accessToken.value}` || ""
-      config.headers["X-Domain"] = runtimeConfig.public.domain || "";
-      config.headers["Accept-Language"] = $i18n.locale.value || "en";
 
-      return config
+      if (accessToken?.value) {
+        config.headers.Authorization = `Bearer ${accessToken.value}`;
+      }
+
+      //config.headers["X-Domain"] = 'smst2fly-frontend.pages.dev';
+      config.headers["Accept-Language"] = $i18n?.locale?.value || "en";
+
+      return config;
     },
-    (error) => {
-      // Handle request error
-      return Promise.reject(error)
-    },
+    async (error) => {
+      return Promise.reject(error);
+    }
   )
 
   axiosInstance.interceptors.response.use(
-    (response) => {
-      // Handle successful response
-      return response
-    },
+    (response) => response,
     (error) => {
-      const accessToken = useCookie("$auth");
-      // Handle response error
-      if (error.response && error.response.status === 401) {
-        accessToken.value = null
+      const accessToken = isClient ? useCookie('$auth') : { value: null };
+
+      if (error.response?.status === 401) {
+        accessToken.value = null;
+
+        if (isClient) {
+          window.location.href = '/';
+        }
       }
-      return Promise.reject(error)
-    },
+
+      return Promise.reject(error);
+    }
   )
 
   return {

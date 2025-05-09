@@ -1,5 +1,5 @@
 import type { FormInstance } from "element-plus";
-import { ErrorNotification, SuccessNotification } from "~/helpers/notification";
+import { errorNotification, successNotification } from "~/helpers/notification";
 import { resetPasswordService } from "~/services/auth/reset.password.service";
 import type { IForm } from "~/types/common/form.common";
 import type { Status } from "~/types/common/state.common";
@@ -121,7 +121,7 @@ export default function () {
     await state.formRef.validate(async (valid) => {
 
       if(!state.form.fields.oldPassword){
-        ErrorNotification({
+        errorNotification({
           title: "Password Requirement",
           message: 'Old password is required',
         });
@@ -131,7 +131,7 @@ export default function () {
       if (!valid) {
         const failedRule = Object.values(state.passwordRules).find(rule => !rule.isValid);
         if (failedRule) {
-          ErrorNotification({
+          errorNotification({
             title: "Password Requirement",
             message: failedRule.name,
           });
@@ -151,13 +151,13 @@ export default function () {
       state.status = "completed";
   
       if (status === "error") {
-        ErrorNotification({ title: t("something_wrong"), message });
+        errorNotification({ title: t("something_wrong"), message });
         await onError?.();
         return;
       }
   
       await onSuccess?.();
-      SuccessNotification({
+      successNotification({
         title: "Updated Successfully",
         message: "Password has been reset!",
       });

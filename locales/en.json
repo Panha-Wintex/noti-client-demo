@@ -18,5 +18,11 @@
   "fail": "Failed",
   "block": "Blocked",
   "invalidMsn": "invalid Number",
-  "status": "Status"
+  "status": "Status",
+  "document": "Document",
+  "generate_token": "Generate Token",
+  "description": "Description",
+  "code": "Code",
+  "copied_successfully": "Copied successfully",
+  "blacklist":"Blacklist"
 }

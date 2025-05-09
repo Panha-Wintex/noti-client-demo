@@ -1,3 +1,5 @@
+import type { DateTimeQuery, PaginatedQuery } from "../pagination.dto"
+
 export interface CreateTemplateDTO {
   name: string,
   message: string,
@@ -14,4 +16,8 @@ export interface TemplateDTO {
 
 export interface UpdateTemplateQuery {
   status: boolean
+}
+
+export interface TemplateQuery extends PaginatedQuery, DateTimeQuery {
+  status?: boolean
 }

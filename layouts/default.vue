@@ -61,6 +61,7 @@ import { getConfigService } from '~/services/default/get.config.service';
 import { getRouteNameFromPath } from '~/helpers/menu';
 import { MENU_ROUTES } from '~/utils/constants/menu-route.constant';
 import useUserComposable from '~/composables/user/use.user.composable';
+import { errorNotification } from '~/helpers/notification';
 
 const router = useRouter();
 const route = useRoute();
@@ -69,14 +70,22 @@ const sidebarStore = useSidebarStore()
 const { title } = storeToRefs(pageStore);
 const { isOpen } = storeToRefs(sidebarStore)
 const { width } = useWindowSize()
-const { data } = await getConfigService()
+const { data, message } = await getConfigService()
 const configStore = useConfigStore()
 const profileStore = useProfileStore()
 const { profile } = storeToRefs(profileStore)
 const { get:getUser, user } = await useUserComposable()
 
+if(message){
+  errorNotification({title: 'Error', message})
+}
+
+
 await getUser()
-profile.value = user.value
+
+if(user){
+  profile.value = user.value
+}
 
 if (data) {
   Object.assign(configStore.config, data)
@@ -109,7 +118,7 @@ const handleSidebarToggle = () => {
 const handleMenuClick = (route: string) => router.push(route);
 
 watch(width, () => {
-  isOpen.value = width.value < BREAKPOINT.MD ? false : true
+  isOpen.value = width.value < BREAKPOINT.LG ? false : true
 }, { immediate: true })
 
 watch(

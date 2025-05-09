@@ -1,5 +1,5 @@
 
-import { ErrorNotification } from "~/helpers/notification";
+import { errorNotification } from "~/helpers/notification";
 import type { Status } from "~/types/common/state.common";
 import type { PaginatedQuery, PaginatedResult } from "~/types/dto/pagination.dto";
 import type { CreditLogDTO } from "~/types/dto/payment/payment.dto";
@@ -31,7 +31,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }

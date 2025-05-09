@@ -4,10 +4,9 @@
       <div
         class="flex flex-col md:flex-row md:justify-between md:items-center pb-4 gap-4"
       >
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-4 cursor-pointer" @click="handleBackClick">
           <IconsLongRightArrow
-            class="rotate-180 text-black cursor-pointer"
-            @click="handleBackClick"
+            class="rotate-180 text-black "
           />
           <SharedTypography
             weight="medium"
@@ -73,15 +72,15 @@
 </template>
 
 <script setup lang="ts">
-import FileUpload from "~/components/icons/UploadFile.vue";
-import Phone from "~/components/icons/Phone.vue";
-import Search from "~/components/icons/Search.vue";
-import useContactComposable from "~/composables/contact/use.contact.composable";
-import { useDebounceFn } from "@vueuse/core";
-import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
-import type { SortValue } from "~/types/common/table.common";
-import type { ContactDTO } from "~/types/dto/contact/contact.dto";
-import Trash from "~/components/icons/Trash.vue";
+import Phone from '~/components/icons/Phone.vue';
+import Search from '~/components/icons/Search.vue';
+import useContactComposable from '~/composables/contact/use.contact.composable';
+import { useDebounceFn } from '@vueuse/core';
+import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
+import type { SortValue } from '~/types/common/table.common';
+import type { ContactDTO } from '~/types/dto/contact/contact.dto';
+import Trash from '~/components/icons/Trash.vue';
+import UploadFile from '~/components/icons/UploadFile.vue';
 
 const ContactForm = defineAsyncComponent(
   () => import("~/components/contact/ContactForm.vue")
@@ -166,7 +165,7 @@ const handleAddClick = () => {
 };
 
 const handleImportFile = () => {
-  header.value.icon = FileUpload;
+  header.value.icon = UploadFile;
   header.value.title = "Import Contact";
   header.value.color = "info";
   body.value = h(ContactUploadForm, {

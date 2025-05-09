@@ -1,5 +1,5 @@
 import type { FormInstance, FormRules, UploadUserFile } from "element-plus";
-import { ErrorNotification, SuccessNotification } from "~/helpers/notification";
+import { errorNotification, successNotification } from "~/helpers/notification";
 import { getUserService } from "~/services/user/get.user.service";
 import { updateUserService } from "~/services/user/update.user.service";
 import type { Member } from "~/types/common/member.common";
@@ -65,22 +65,24 @@ export default async function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
     
-    state.user = data as UserDTO
-    
+    if(data){
+      state.user = data as UserDTO
+    }
+  
     await onSuccess?.()
   }
 
-  const setForm = (data: UserDTO) => {
-    state.form.fullname = data.fullname
-    state.form.email = data.email
-    state.form.phone = data.phone
-    state.form.type = data.type as Member
-    state.form.country = countries?.find(country => country.uid === data.country_code_uid) || {} as CountryDTO;
+  const setForm = (data: UserDTO | null) => {
+    state.form.fullname = data?.fullname ?? ''
+    state.form.email = data?.email ?? '' 
+    state.form.phone = data?.phone ?? ''
+    state.form.type = data?.type as Member ?? 'PEOPLE'
+    state.form.country = countries?.find(country => country.uid === data?.country_code_uid) || {} as CountryDTO;
   }
 
   const update = async (
@@ -111,14 +113,14 @@ export default async function () {
         state.status = "completed";
   
         if (status === "error") {
-          ErrorNotification({title: t("something_wrong"), message: message})
+          errorNotification({title: t("something_wrong"), message: message})
           await onError?.()
           return
         }
   
         state.user = data as UserDTO
         await onSuccess?.()
-        SuccessNotification({ title: 'Updated Successfully', message: 'Profile has been updated!'})
+        successNotification({ title: 'Updated Successfully', message: 'Profile has been updated!'})
       });
     }
 

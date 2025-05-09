@@ -14,47 +14,20 @@
 
     <SharedPanel>
       <div
-        class="flex flex-col md:flex-row md:justify-between md:items-center pb-6"
+        class="flex flex-col md:flex-row md:justify-end md:items-center pb-6"
       >
-        <SharedTypography
-          weight="medium"
-          tag="h1"
-          variant="body-extra-medium"
-          label="All Messages"
-        />
-        <div
-          class="flex flex-col gap-4 justify-start md:flex-row md:justify-end"
-        >
-          <div class="w-full">
-            <SharedInput
-              :prefixIcon="Search"
-              v-model="useQuickReport.query.value.q"
-            />
-          </div>
-          <!-- <div>
-            <SharedButton variants="outline">
-              <div class="flex gap-2 items-center">
-                <div class="pb-1">
-                  <UploadFileNoBg class="text-primary" />
-                </div>
-                <SharedTypography
-                  label="Export"
-                  weight="medium"
-                  tag="p"
-                  variant="body-small"
-                />
-              </div>
-            </SharedButton>
-          </div> -->
+        <div class="flex">
+          <SharedInput
+            :prefixIcon="Search"
+            v-model="useQuickReport.query.value.q"
+          />
         </div>
       </div>
 
-      <div class="">
-        <ReportsQuickTable
-          :data="useQuickReport.senders.value"
-          :query="useQuickReport.query.value"
-        />
-      </div>
+      <ReportsQuickTable
+        :data="useQuickReport.senders.value"
+        :query="useQuickReport.query.value"
+      />
     </SharedPanel>
   </div>
 </template>

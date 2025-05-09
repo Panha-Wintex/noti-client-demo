@@ -7,8 +7,6 @@ import PaperAirplane from "~/components/icons/PaperAirplane.vue";
 import Store from "~/components/icons/Store.vue";
 import Plugin from "~/components/icons/Plugin.vue";
 import Briefcase from "~/components/icons/Briefcase.vue";
-import Money from "~/components/icons/Money.vue";
-import Bookmark from "~/components/icons/Bookmark.vue";
 import type { Route } from "~/types/common/route.common";
 
 export const MENU_ROUTES: Route[] = [
@@ -25,7 +23,39 @@ export const MENU_ROUTES: Route[] = [
   {
     name: "Order List",
     icon: Table,
-    path: "/order-list",
+    path: "/order",
+  },
+  {
+    name: "Sending",
+    icon: Briefcase,
+    sub: [
+      {
+        name: "Sender ID",
+        path: "/sending/sender-id",
+      },
+      {
+        name: "SMS Template",
+        path: "/sending/sms-template",
+      },
+      // {
+      //   name: "Tracking Domain",
+      //   path: "/sending/tracking-domain",
+      // },
+    ],
+  },
+  {
+    name: "Contact",
+    icon: User,
+    sub: [
+      {
+        name: "Group Contact",
+        path: "/contact/group",
+      },
+      {
+        name: "Blacklist",
+        path: "/contact/blacklist",
+      },
+    ],
   },
   {
     name: "SMS",
@@ -44,22 +74,8 @@ export const MENU_ROUTES: Route[] = [
         path: "/sms/send-with-file",
       },
       {
-        name: "Make Project OTP",
+        name: "OTP",
         path: "/sms/otp",
-      },
-    ],
-  },
-  {
-    name: "Contact",
-    icon: User,
-    sub: [
-      {
-        name: "Group Contact",
-        path: "/contact/group",
-      },
-      {
-        name: "Blacklist",
-        path: "/contact/blacklist",
       },
     ],
   },
@@ -98,24 +114,6 @@ export const MENU_ROUTES: Route[] = [
     ],
   },
   {
-    name: "Sending",
-    icon: Briefcase,
-    sub: [
-      {
-        name: "Sender ID",
-        path: "/sending/sender-id",
-      },
-      {
-        name: "SMS Template",
-        path: "/sending/sms-template",
-      },
-      {
-        name: "Tracking Domain",
-        path: "/sending/tracking-domain",
-      },
-    ],
-  },
-  {
     name: "Branch",
     icon: Store,
     path: "/branch",
@@ -149,5 +147,13 @@ export const OTHER_ACCESSIBLE_ROUTES: Route[] = [
   {
     name: "Contact",
     path: "/contact/group/:slug",
+  },
+  {
+    name: "Order Information",
+    path: "/order/:slug",
+  },
+  {
+    name: "Make OTP Project",
+    path: "/sms/otp/create",
   },
 ];

@@ -1,6 +1,6 @@
 <template>
   <div class="bg-white h-screen pt-[50px]">
-    <OrderDetailDialogContent :print="true"/>
+    <OrderDetailContent :print="true"/>
   </div>
 </template>
 
@@ -10,8 +10,11 @@ definePageMeta({
   layout: "none",
 });
 
+const { vueApp } = useNuxtApp()
+vueApp.$nuxt._loadingIndicator?.finish()
+
 onMounted(async() => {
-  useHead({ title: 'Order Detail' })
+  useHead({ title: 'Order Information' })
   //wait for image to be fully loaded before printing
   setTimeout(()=> { window.print() }, 500)
 });

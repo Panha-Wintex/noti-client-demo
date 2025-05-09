@@ -1,16 +1,14 @@
 import type { FormInstance, FormRules } from 'element-plus';
 import type { Status } from '~/types/common/state.common';
 import type { PaginatedQuery, PaginatedResult } from '~/types/dto/pagination.dto';
-import { ErrorNotification, SuccessNotification } from '~/helpers/notification';
+import { errorNotification, successNotification } from '~/helpers/notification';
 import { getTemplateByIdService } from '~/services/template/get.template.by.id.service';
-import type { CreateTemplateDTO, TemplateDTO } from '~/types/dto/template/template.dto';
+import type { CreateTemplateDTO, TemplateDTO, TemplateQuery } from '~/types/dto/template/template.dto';
 import { getTemplateService } from '~/services/template/get.template.service';
 import { createTemplateService } from '~/services/template/create.template.service';
 import { updateTemplateService } from '~/services/template/update.template.service';
 import { deleteTemplateByIdService } from '~/services/template/delete.template.by.id.service';
-import { useDebounceFn } from '@vueuse/core';
 import { updateTemplateStatusService } from '~/services/template/update.template.status.service';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 
 interface FormFields {
   name: string;
@@ -24,7 +22,7 @@ interface State extends Status {
   formRules: FormRules<FormFields>
   template: TemplateDTO
   templates: PaginatedResult<TemplateDTO>
-  query: PaginatedQuery
+  query: TemplateQuery
 }
 
 export default function () {
@@ -63,7 +61,7 @@ export default function () {
     state.status = "completed";
 
     if(status === "error"){ 
-      ErrorNotification({title: t('something_wrong'), message: message as string})
+      errorNotification({title: t('something_wrong'), message: message as string})
       await onError?.()
       return
     }
@@ -80,7 +78,7 @@ export default function () {
     state.status = "completed";
 
     if(status === "error"){ 
-      ErrorNotification({title: t('something_wrong'), message: message as string})
+      errorNotification({title: t('something_wrong'), message: message as string})
       await onError?.()
       return
     }
@@ -104,14 +102,14 @@ export default function () {
       state.status = "completed";
 
       if(status === "error"){ 
-        ErrorNotification({title: t('something_wrong'), message: message as string})
+        errorNotification({title: t('something_wrong'), message: message as string})
         await onError?.()
         return
       }
 
       state.template = data as TemplateDTO
       await onSuccess?.()
-      SuccessNotification({ title: 'Created Successfully', message: 'Template has been created!'})
+      successNotification({ title: 'Created Successfully', message: 'Template has been created!'})
     });
   };
 
@@ -134,14 +132,14 @@ export default function () {
       state.status = "completed";
 
       if(status === "error"){ 
-        ErrorNotification({title: t('something_wrong'), message:message as string})
+        errorNotification({title: t('something_wrong'), message:message as string})
         await onError?.()
         return
       }
 
       state.template = data as TemplateDTO
       await onSuccess?.()
-      SuccessNotification({ title: 'Updated Successfully', message: 'Template has been updated!'})
+      successNotification({ title: 'Updated Successfully', message: 'Template has been updated!'})
     });
   }
 
@@ -158,14 +156,14 @@ export default function () {
     })
 
     if(updateError === "error"){ 
-      ErrorNotification({title: t('something_wrong'), message:message as string})
+      errorNotification({title: t('something_wrong'), message:message as string})
       await onError?.()
       return
     }
 
     state.status = "completed";
     await onSuccess?.()
-    SuccessNotification({ title: 'Status Updated Successfully!' })
+    successNotification({ title: 'Status Updated Successfully!' })
   }
 
   const deleteById = async(
@@ -178,13 +176,13 @@ export default function () {
     state.status = "completed";
 
     if(status === "error"){ 
-      ErrorNotification({title: t('something_wrong'),message: message as string})
+      errorNotification({title: t('something_wrong'),message: message as string})
       await onError?.()
       return
     }
 
     await onSuccess?.()
-    SuccessNotification({ title: 'Deleted Successfully', message:`The template has been deleted`})
+    successNotification({ title: 'Deleted Successfully', message:`The template has been deleted`})
   }
 
   const reset = () => {

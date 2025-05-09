@@ -55,8 +55,8 @@
 
       <!-- Step 2 -->
       <swiper-slide>
-        <div v-show="verifiedResults" class="h-full">
-          <div class="bg-secondary-150 rounded-md p-4 space-y-4 flex-grow">
+        <div v-show="verifiedResults" class="h-[584px] flex flex-col justify-between">
+          <div class="bg-secondary-150 rounded-md p-4 space-y-4">
             <div v-for="(result, index) in verifiedResults" :key="index" class="flex justify-between">
               <SharedTypography tag="p" variant="body-small" :label="result.label" />
               <SharedTypography tag="p" variant="body-small" :label="String(result.value)" />

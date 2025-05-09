@@ -14,7 +14,7 @@
           <SharedInput readonly :value="profile?.fullname" class="col-span-2" label="First name" placeholder="your first name"/>
           <SharedInput readonly :value="profile?.address.tax_id" label="ID Card No"/>
           <SharedInput readonly :value="profile?.email" label="E-mail" placeholder="sample@email.com"/>
-          <SharedPhoneInput readonly :value="profile?.phone" label="Phone Number (Mobile Phone)" placeholder="XXX XXX XXXX"/>
+          <SharedPhoneInput readonly :disabled-country-selection="true" :value="profile?.phone" label="Phone Number (Mobile Phone)" placeholder="XXX XXX XXXX"/>
           <SharedInput readonly label="Phone Number (Home/Office)" placeholder="XXX XXX XXXX"/>
         </div>
       </div>
@@ -24,9 +24,6 @@
           <div class="lg:col-span-2">
             <SharedInput readonly :value="profile?.address.line_1" label="Address" placeholder="Address"/>
           </div>
-          <div class="lg:col-span-2">
-            <SharedInput readonly :value="profile?.address.line_2" label="Address (continue)" placeholder="Address"/>
-          </div>
           <SharedInput readonly :value="profile?.address.province" label="Province" placeholder="Select Sender"/>
           <SharedInput readonly :value="profile?.address.district" label="District" placeholder="Select Sender"/>
           <SharedInput readonly :value="profile?.address.province" label="City" placeholder="Select Sender"/>
@@ -34,10 +31,10 @@
         </div>
       </div>
       <div class="flex justify-between pt-4">
-        <ElButton class="!h-[44px]">
+        <ElButton class="!h-[44px]" @click="handleCancelClick">
           <SharedTypography tag="p" variant="body-small" label="Cancel"/>
         </ElButton>
-        <ElButton type="primary" class="!bg-primary-300 !h-[44px]">
+        <ElButton type="primary" @click="handlePurchaseClick" class="!bg-primary-300 !h-[44px]">
           <div class="flex gap-1 items-center">
             <SharedTypography tag="p" variant="body-small" label="Purchase"/>
             <IconsLongRightArrow/>
@@ -49,9 +46,61 @@
 </template>
 
 <script setup lang="ts">
+import usePlanRedeemComposable from '~/composables/plan-redeem/use.plan-redeem.composable';
+import ShoppingCart from '../icons/ShoppingCart.vue';
+import useUserComposable from '~/composables/user/use.user.composable';
+import Profile from '../icons/Profile.vue';
+
+const ProfileAddressForm = defineAsyncComponent(() => import('~/components/profile/ProfileAddressForm.vue'))
 
 const profileStore = useProfileStore()
 const { profile } = storeToRefs(profileStore)
+const usePlanRedeem = usePlanRedeemComposable()
+const alertDialogStore = useAlertDialogStore()
+const { isAlertDialogOpen, header, description, onConfirm, variants, confirmBtnLabel } = storeToRefs(alertDialogStore)
+const dialogStore = useDialogStore()
+const dialog = storeToRefs(dialogStore)
+const route = useRoute()
+const router = useRouter()
+const { get, user } = await useUserComposable()
+
+usePlanRedeem.uid.value = route.query['plan-uid'] as string
+
+const onUpdateSuccess = async() => {
+  dialog.isDialogOpen.value = false;
+  await get()
+  profile.value = user.value
+  router.push(`/cart?plan-uid=${usePlanRedeem.uid.value}`)
+}
+
+if (!profile.value?.address || Object.entries(profile.value.address).some(([key, value]) => key !== 'website' && !value && key !== 'line_2')) {
+  router.push('/profile')
+  dialog.isDialogOpen.value = true
+  dialog.isEdit.value = true
+
+  dialog.header.value.title = 'Edit Profile'
+  dialog.header.value.icon = Profile
+  dialog.header.value.color = 'warning'
+
+  dialog.body.value = h(ProfileAddressForm, { data: null, onSuccess: onUpdateSuccess })
+}
+
+const handlePurchaseClick = async() => {
+  header.value.icon = ShoppingCart
+  header.value.title = 'Purchase'
+  description.value = 'Are you sure to purchase this plan ?'
+
+  isAlertDialogOpen.value = true
+  confirmBtnLabel.value = 'Confirm'
+  onConfirm.value = async() => await usePlanRedeem.create(async (invoiceId) => {
+    await router.push(`/order/${invoiceId}`);
+  })
+  
+}
+
+const handleCancelClick = () => {
+  router.push('/subscriptions')
+}
 
 </script>
 

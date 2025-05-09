@@ -3,7 +3,7 @@ import type { Status } from '~/types/common/state.common';
 import type { PaginatedResult } from '~/types/dto/pagination.dto';
 import { useDebounceFn } from '@vueuse/core';
 import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
-import { ErrorNotification, SuccessNotification } from '~/helpers/notification';
+import { errorNotification, successNotification } from '~/helpers/notification';
 import type { ContactDTO, ContactQuery, CreateContactDTO } from '~/types/dto/contact/contact.dto';
 import { getContactService } from '~/services/contact/get.contact.service';
 import { createContactService } from '~/services/contact/create.contact.service';
@@ -61,7 +61,7 @@ export default function () {
   ) => {
 
     if (!state.groupUid) {
-      ErrorNotification({ title: t("something_wrong"), message: 'Group uid not found!' })
+      errorNotification({ title: t("something_wrong"), message: 'Group uid not found!' })
       return
     }
 
@@ -73,7 +73,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t("something_wrong"), message: message })
+      errorNotification({ title: t("something_wrong"), message: message })
       await onError?.()
       return
     }
@@ -89,7 +89,7 @@ export default function () {
   ) => {
 
     if (!groupUid) {
-      ErrorNotification({ title: t("something_wrong"), message: 'Group uid not found!' })
+      errorNotification({ title: t("something_wrong"), message: 'Group uid not found!' })
       return
     }
 
@@ -111,14 +111,14 @@ export default function () {
       state.status = "completed";
 
       if (status === "error") {
-        ErrorNotification({ title: t('something_wrong'), message: message as string })
+        errorNotification({ title: t('something_wrong'), message: message as string })
         await onError?.()
         return
       }
 
       state.contact = data as ContactDTO
       await onSuccess?.()
-      SuccessNotification({ title: 'Created Successfully', message: 'A new contact has been created!' })
+      successNotification({ title: 'Created Successfully', message: 'A new contact has been created!' })
     });
   };
 
@@ -130,7 +130,7 @@ export default function () {
   ) => {
 
     if (!groupUid) {
-      ErrorNotification({ title: t("something_wrong"), message: 'Group uid not found!' })
+      errorNotification({ title: t("something_wrong"), message: 'Group uid not found!' })
       return
     }
 
@@ -155,14 +155,14 @@ export default function () {
       state.status = "completed";
 
       if (status === "error") {
-        ErrorNotification({ title: t('something_wrong'), message: message as string })
+        errorNotification({ title: t('something_wrong'), message: message as string })
         await onError?.()
         return
       }
 
       state.contact = data as ContactDTO
       await onSuccess?.()
-      SuccessNotification({ title: 'Updated Successfully', message: 'Contact has been updated!' })
+      successNotification({ title: 'Updated Successfully', message: 'Contact has been updated!' })
     });
   }
 
@@ -180,14 +180,14 @@ export default function () {
     })
 
     if (updateError === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
 
     state.status = "completed";
     await onSuccess?.()
-    SuccessNotification({ title: 'Status Updated Successfully!' })
+    successNotification({ title: 'Status Updated Successfully!' })
   }
 
   const deleteById = async (
@@ -202,13 +202,13 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
 
     await onSuccess?.()
-    SuccessNotification({ title: 'Deleted Successfully', message: `The contact has been deleted` })
+    successNotification({ title: 'Deleted Successfully', message: `The contact has been deleted` })
   }
 
   const reset = () => {

@@ -1,11 +1,9 @@
 
-import { ErrorNotification, SuccessNotification } from "~/helpers/notification";
+import { errorNotification, successNotification, warningNotification } from "~/helpers/notification";
 import { getOrderService } from "~/services/order/get.order.service";
 import type { Status } from "~/types/common/state.common";
 import type { OrderDetailDTO, OrderDTO, UpdateSlipDTO } from "~/types/dto/order/order.dto";
 import type { PaginatedQuery, PaginatedResult } from "~/types/dto/pagination.dto";
-import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 import { getOrderByIdService } from "~/services/order/get.order.by.id.service";
 import type { UploadUserFile } from "element-plus";
 import { updateOrderSlipService } from "~/services/order/update.order.slip.service";
@@ -20,21 +18,21 @@ interface State extends Status {
   paymentMethodUid: string 
 }
 
-const state = reactive<State>({
-  uid: '',
-  status: "pending",
-  orders: {} as PaginatedResult<OrderDTO>,
-  order: {} as OrderDetailDTO,
-  query: {
-    limit: 10,
-    page: 1
-  },
-  document: [],
-  paymentMethodUid: ''
-}); 
-
 export default function () {
   const { t } = useI18n()
+
+  const state = reactive<State>({
+    uid: '',
+    status: "pending",
+    orders: {} as PaginatedResult<OrderDTO>,
+    order: {} as OrderDetailDTO,
+    query: {
+      limit: 10,
+      page: 1
+    },
+    document: [],
+    paymentMethodUid: ''
+  }); 
 
   const reset = () => {
     state.document = []
@@ -50,7 +48,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
@@ -72,7 +70,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
@@ -87,10 +85,15 @@ export default function () {
     onError?: () => Promise<void>
   ) => {
 
+    if(!state.paymentMethodUid){
+      warningNotification({ title: t('Reminder'), message: 'Make sure to select payment method to update'})
+      return
+    }
+
     const slipUploaded = state.document && state.document.length > 0
 
     if(!slipUploaded){
-      ErrorNotification({ title: t('something_wrong'), message: 'Slip not found. Please upload an invoice slip to update'})
+      warningNotification({ title: t('Reminder'), message: 'Make sure to upload slip to update'})
       return
     }
 
@@ -105,13 +108,13 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      //ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
     
     await onSuccess?.()
-    SuccessNotification({ title: 'Updated Successfully', message: 'Invoice Slip has been updated! ' })
+    successNotification({ title: 'Updated Successfully', message: 'Invoice Slip has been updated! ' })
   }
 
   const cancel = async (
@@ -125,20 +128,14 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
     
     await onSuccess?.()
-    SuccessNotification({ title: 'Canceled Successfully', message: 'Order has been canceled! ' })
+    successNotification({ title: 'Canceled Successfully', message: 'Order has been canceled! ' })
   }
-
-  watch(
-    () => state.query,
-    useDebounceFn(async () => await get(), DEFAULT_DEBOUNCE_MS), 
-    { deep: true }
-  );
 
   return {
     ...toRefs(state),

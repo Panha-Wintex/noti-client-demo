@@ -1,4 +1,4 @@
-import { ErrorNotification, SuccessNotification } from "~/helpers/notification";
+import { errorNotification, successNotification } from "~/helpers/notification";
 import { getCampaignService } from "~/services/campaign/get.campaign.service";
 import type { Status } from "~/types/common/state.common";
 import type { CampaignDTO, CreateCampaignDTO } from "~/types/dto/campaign/campaign.dto";
@@ -40,9 +40,9 @@ export default function () {
 
   const state = reactive<State>({
     status: "pending",
-  
+
     formRef: null,
-  
+
     form: {
       name: '',
       senderId: "",
@@ -53,7 +53,7 @@ export default function () {
       scheduleTime: "",
       timezone: ""
     },
-  
+
     formRules: {
       name: [
         { required: true, min: 1, message: 'Name is required', trigger: 'blur' }
@@ -105,7 +105,7 @@ export default function () {
         }
       ]
     },
-  
+
     campaigns: {} as PaginatedResult<CampaignDTO>,
     query: {}
   });
@@ -119,7 +119,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
@@ -134,36 +134,33 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    if (!state.formRef) return;
+    state.status = 'pending'
+    const payload: CreateCampaignDTO = {
+      campaign_name: state.form.name,
+      sender_id: state.form.senderId,
+      contact_groups: state.form.contactGroup,
+      message: state.form.message,
+    }
 
-    await state.formRef.validate(async (valid, fields) => {
-      if (!valid) return;
+    if (state.form.schedule) {
+      payload.schedule = state.form.schedule
+      payload.schedule_date = dayjs.tz(state.form.scheduleDate, 'UTC').format()
+      payload.schedule_time = state.form.scheduleTime
+      payload.timezone = state.form.timezone
+    }
 
-      state.status = 'pending'
-      const payload: CreateCampaignDTO = {
-        campaign_name: state.form.name,
-        sender_id: state.form.senderId,
-        contact_groups: state.form.contactGroup,
-        message: state.form.message,
-        schedule: state.form.schedule,
-        schedule_date: dayjs.tz(state.form.scheduleDate, 'UTC').format(),
-        schedule_time: state.form.scheduleTime,
-        timezone: state.form.timezone
-      }
+    const { status, message } = await createCampaignService({ payload })
 
-      const { status, message } = await createCampaignService({ payload })
+    state.status = "completed";
 
-      state.status = "completed";
+    if (status === "error") {
+      errorNotification({ title: t('something_wrong'), message: message as string })
+      await onError?.()
+      return
+    }
 
-      if (status === "error") {
-        ErrorNotification({ title: t('something_wrong'), message: message as string })
-        await onError?.()
-        return
-      }
-
-      await onSuccess?.()
-      SuccessNotification({ title: 'Created Successfully', message: 'Campaign has been created!' })
-    });
+    await onSuccess?.()
+    successNotification({ title: 'Created Successfully', message: 'Campaign has been created!' })
   };
 
   watch(

@@ -1,4 +1,4 @@
-import { ErrorNotification, SuccessNotification } from "~/helpers/notification";
+import { errorNotification, successNotification } from "~/helpers/notification";
 import type { Status } from "~/types/common/state.common";
 import type { CampaignDTO } from "~/types/dto/campaign/campaign.dto";
 import type { DateTimeQuery, PaginatedQuery, PaginatedResult } from "~/types/dto/pagination.dto";
@@ -8,6 +8,7 @@ import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
 import type { CreateSendWithFileDTO } from "~/types/dto/send.with.file.dto";
 import { createSendWithFileService } from "~/services/send-with-file/create.send.with.file.service";
+import type { Item } from "~/types/common/select.common";
 dayjs.extend(utc);
 dayjs.extend(timezone);
 dayjs.extend(utc);
@@ -30,7 +31,7 @@ interface State extends Status {
   formRules: FormRules<FormFields>
   campaigns: PaginatedResult<CampaignDTO>
   query: CampaignQuery
-  verifiedResults: { label: string, value: number }[];
+  verifiedResults: Item<number>[];
 }
 
 export default function () {
@@ -139,13 +140,13 @@ export default function () {
       state.status = "completed";
 
       if (status === "error") {
-        ErrorNotification({ title: t('something_wrong'), message: message as string })
+        errorNotification({ title: t('something_wrong'), message: message as string })
         await onError?.()
         return
       }
 
       await onSuccess?.()
-      SuccessNotification({ title: 'Created Successfully', message: 'Campaign has been created!' })
+      successNotification({ title: 'Created Successfully', message: 'Campaign has been created!' })
     });
   };
 

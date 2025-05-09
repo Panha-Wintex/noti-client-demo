@@ -1,13 +1,14 @@
 import type { UploadUserFile } from 'element-plus';
 import type { Status } from '~/types/common/state.common';
-import { ErrorNotification, SuccessNotification } from '~/helpers/notification';
+import { errorNotification, successNotification } from '~/helpers/notification';
 import { verifyUploadFileService } from '~/services/upload/verify.upload.file.service';
 import type { UploadContactDTO, VerifyFileDTO } from '~/types/dto/contact/contact.dto';
 import { uploadContactFileService } from '~/services/contact/upload.contact.file.service';
+import type { Item } from '~/types/common/select.common';
 
 interface State extends Status {
   document?: UploadUserFile[] | null;
-  verifiedResults: { label: string, value: number }[];
+  verifiedResults: Item<number>[];
 }
 
 export default function () {
@@ -27,7 +28,7 @@ export default function () {
   ) => {
 
     if (!state.document || state.document.length <= 0) {
-      ErrorNotification({ title: t('something_wrong'), message: 'File not found!' })
+      errorNotification({ title: t('something_wrong'), message: 'File not found!' })
       await onError?.()
       return
     }
@@ -45,13 +46,13 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
 
     await onSuccess?.()
-    SuccessNotification({ title: t('success'), message: 'Contact uploaded successfully!' })
+    successNotification({ title: t('success'), message: 'Contact uploaded successfully!' })
   }
 
   const verifyUploadFile = async (
@@ -60,7 +61,7 @@ export default function () {
   ) => {
 
     if (!state.document || state.document.length <= 0) {
-      ErrorNotification({ title: t('something_wrong'), message: 'File not found!' })
+      errorNotification({ title: t('something_wrong'), message: 'File not found!' })
       await onError?.()
       return
     }
@@ -76,7 +77,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
@@ -95,7 +96,7 @@ export default function () {
 
     state.verifiedResults = results
     await onSuccess?.()
-    SuccessNotification({ title: t('success'), message: 'Verified!' })
+    successNotification({ title: t('success'), message: 'Verified!' })
   };
 
   const reset = () => {

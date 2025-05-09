@@ -6,7 +6,7 @@ import type {
 } from "~/types/dto/pagination.dto";
 import { getOTPReportService } from "~/services/report/get.otp.service";
 import { useDebounceFn } from "@vueuse/core";
-import { ErrorNotification } from "~/helpers/notification";
+import { errorNotification } from "~/helpers/notification";
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
 interface State extends Status {
@@ -37,7 +37,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t("something_wrong"), message: message });
+      errorNotification({ title: t("something_wrong"), message: message });
       await onError?.();
       return;
     }

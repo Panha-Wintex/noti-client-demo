@@ -1,5 +1,5 @@
 import type { FormInstance, FormRules } from "element-plus";
-import { ErrorNotification, SuccessNotification } from "~/helpers/notification";
+import { errorNotification, successNotification } from "~/helpers/notification";
 import { getUserService } from "~/services/user/get.user.service";
 import { updateUserAddressService } from "~/services/user/update.user.address.service";
 import type { Status } from "~/types/common/state.common";
@@ -39,19 +39,44 @@ export default function () {
       businessType: "",
       company: ""
     },
-    formRules: {}
+    formRules: {
+      address: [
+        { required: true, min: 1, message: 'Address is required', trigger: 'blur' }
+      ],
+      district: [
+        { required: true, min: 1, message: 'District is required', trigger: 'blur' }
+      ],
+      province: [
+        { required: true, min: 1, message: 'Province is required', trigger: 'blur' }
+      ],
+      postalCode: [
+        { required: true, min: 1, message: 'Postal Code is required', trigger: 'blur' }
+      ],
+      country: [
+        { required: true, min: 1, message: 'Country is required', trigger: 'blur' }
+      ],
+      taxNumber: [
+        { required: true, min: 1, message: 'Tax Number is required', trigger: 'blur' }
+      ],
+      businessType: [
+        { required: true, min: 1, message: 'Business Type is required', trigger: 'blur' }
+      ],
+      company: [
+        { required: true, min: 1, message: 'Company is required', trigger: 'blur' }
+      ]
+    }
   });
 
-  const setForm = (data: UserDTO) => {
-    state.form.address = data.address.line_1,
-    state.form.district = data.address.district,
-    state.form.province = data.address.province,
-    state.form.postalCode = data.address.postal_code,
-    state.form.country = data.address.country,
-    state.form.website = data.address.website,
-    state.form.taxNumber = data.address.tax_id,
-    state.form.businessType = data.address.business_type,
-    state.form.company = data.address.fullname
+  const setForm = (data: UserDTO | null) => {
+    state.form.address = data?.address?.line_1 || "",
+    state.form.district = data?.address?.district || "",
+    state.form.province = data?.address?.province || "",
+    state.form.postalCode = data?.address?.postal_code || "",
+    state.form.country = data?.address?.country || "",
+    state.form.website = data?.address?.website || "",
+    state.form.taxNumber = data?.address?.tax_id || "",
+    state.form.businessType = data?.address?.business_type || "",
+    state.form.company = data?.address?.fullname || ""
   }
 
   const update = async (
@@ -67,7 +92,6 @@ export default function () {
         state.status = 'pending'
         const payload: UserAddressDTO = {
           line_1: state.form.address,
-          line_2: "",
           district: state.form.district,
           province: state.form.province,
           postal_code: state.form.postalCode,
@@ -82,13 +106,13 @@ export default function () {
         state.status = "completed";
   
         if (status === "error") {
-          ErrorNotification({title: t("something_wrong"), message: message})
+          errorNotification({title: t("something_wrong"), message: message})
           await onError?.()
           return
         }
   
         await onSuccess?.()
-        SuccessNotification({ title: 'Updated Successfully', message: 'Address has been updated!'})
+        successNotification({ title: 'Updated Successfully', message: 'Address has been updated!'})
       });
     }
 

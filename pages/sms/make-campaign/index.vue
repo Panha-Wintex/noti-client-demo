@@ -22,10 +22,14 @@
         />
       </ElFormItem>
 
+      <ElFormItem prop="template">
+        <SharedSelect v-model="template"  @change="handleTemplateChange" :items="templateOptions" label="Template" placeholder="Select template" />
+      </ElFormItem>
+
       <div>
         <div class="flex justify-between">
           <SharedTypography tag="p" variant="body-small" :label="'Message'" />
-          <SharedTypography tag="p" variant="body-small" :label="`${messageCount.remaining}/${MAXIMUM_MESSAGE}`" />
+          <SharedTypography tag="p" variant="body-small" :label="`${messageCount.remaining}/${messageCount.maximumLength}`" />
         </div>
         <ElFormItem prop="message">
           <ElInput type="textarea" v-model="useCampaign.form.value.message" :autosize="{ minRows: 8 }" placeholder="Enter a message..." />
@@ -40,7 +44,7 @@
 
         <div v-show="useCampaign.form.value.schedule" class="grid grid-cols-1 md:grid-cols-2 items-center justify-center md:gap-x-6">
           <ElFormItem prop="scheduleDate">
-             <SharedDatePicker v-model="useCampaign.form.value.scheduleDate" :label="'Date'" class="md:mb-1"/>
+             <SharedDatePicker v-model="useCampaign.form.value.scheduleDate" placeholder="Pick a date" :label="'Date'" class="md:mb-1"/>
           </ElFormItem>
 
           <ElFormItem prop="scheduleTime">
@@ -91,23 +95,21 @@ import useContactGroupComposable from '~/composables/contact/use.contact.group.c
 import useSendingComposable from '~/composables/sending/use.sending.composable';
 import useTemplateComposable from '~/composables/template/use.template.composable';
 import { SmsCounter } from '~/helpers/sms';
-import { MAXIMUM_MESSAGE } from '~/utils/constants/sms.constant';
 import { TIME_ZONES } from '~/utils/constants/timezone.constant';
 
 const alertDialogStore = useAlertDialogStore()
 const useCampaign = useCampaignComposable()
 const useSenderId = useSendingComposable()
 const useContactGroup = useContactGroupComposable()
+const useTemplate = useTemplateComposable()
+const router = useRouter()
 const { count } = SmsCounter
 
-useSenderId.query.value.limit = 0
-useSenderId.query.value.status = ["ACTIVE"]
-
-useContactGroup.query.value.limit = 0
-useContactGroup.query.value.isEnable = true
+const template = ref<string>('')
 
 //count based on selected group contacts
 const messageCount = computed(() => count(useCampaign.form.value.message))
+
 const totalRecipients = computed(() => {
   return useCampaign.form.value.contactGroup.reduce((acc: number, groupUid) => {
     const group = useContactGroup.contactGroups.value.items.find(g => g.uid === groupUid);
@@ -124,6 +126,33 @@ const contactGroupOptions = computed(() =>
   useContactGroup.contactGroups.value.items.map((group) => ({ label: group.name, value: group.uid }))
 );
 
+const templateOptions = computed(() => 
+  useTemplate.templates.value.items.map((template) => ({ label: template.name, value: template.message }))
+);
+
+const getSenderId = async () => {
+  useSenderId.query.value.limit = 0
+  useSenderId.query.value.category = ["MKT"]
+  useSenderId.query.value.status = ["ACTIVE"]
+  await useSenderId.get()
+}
+
+const getContactGroup = async () => {
+  useContactGroup.query.value.limit = 0
+  useContactGroup.query.value.isEnable = true
+  await useContactGroup.get()
+}
+
+const getTemplate = async () => {
+  useTemplate.query.value.limit = 0
+  useTemplate.query.value.status = true
+  await useTemplate.get()
+}
+
+const handleTemplateChange = (value: string) => {
+  useCampaign.form.value.message = value
+}
+
 const handleSendClick = async () => {
   if (!useCampaign.formRef.value) return;
 
@@ -132,19 +161,21 @@ const handleSendClick = async () => {
       return
     }
 
-    alertDialogStore.isAlertDialogOpen = true
     alertDialogStore.confirmBtnLabel = 'Start'
     alertDialogStore.header.title = 'Make Campaign'
     alertDialogStore.header.icon = PaperAirplane
     alertDialogStore.description = 'Are you sure to make this campaign?'
     alertDialogStore.onConfirm = async () => {
       await useCampaign.create()
+      router.push('/reports/campaigns')
     }
+    alertDialogStore.isAlertDialogOpen = true
   });
 
 }
 
-await useSenderId.get()
-await useContactGroup.get()
+await getSenderId()
+await getContactGroup()
+await getTemplate()
 
 </script>
