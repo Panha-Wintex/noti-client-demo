@@ -127,9 +127,7 @@ const contactGroupOptions = computed(() =>
 );
 
 const templateOptions = computed(() => 
-  useTemplate.templates.value.items
-  .filter((template) => template.status === true)
-  .map((template) => ({ label: template.name, value: template.message }))
+  useTemplate.templates.value.items.map((template) => ({ label: template.name, value: template.message }))
 );
 
 const getSenderId = async () => {
@@ -147,6 +145,7 @@ const getContactGroup = async () => {
 
 const getTemplate = async () => {
   useTemplate.query.value.limit = 0
+  useTemplate.query.value.status = true
   await useTemplate.get()
 }
 

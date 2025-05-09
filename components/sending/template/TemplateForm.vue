@@ -8,9 +8,8 @@
       <ElFormItem prop="message">
         <div class="w-full flex justify-between">
           <div><SharedTypography tag="p" variant="body-small" label="Message" /></div>
-          <div>
-            <SharedTypography tag="p" variant="body-small" :label="`${messageCount.remaining}/${messageCount.maximumLength}`" />
-          </div>
+          <SharedTypography tag="p" variant="body-small" class="text-secondary-600"
+            :label="`${messageCount.length} Characters | ${messageCount.messages} Credit`" />
         </div>
         <ElInput 
           v-model="useTemplate.form.value.message" 
