@@ -9,7 +9,7 @@
         </ElFormItem>
 
         <ElFormItem prop="senderId">
-          <SharedSelect v-model="useSendWithFile.form.value.senderId" :items="senderOptions" label="Send ID"
+          <SharedSelect v-model="useSendWithFile.form.value.senderId" :items="senderOptions" label="Sender ID"
             placeholder="Select Sender" />
         </ElFormItem>
 
@@ -58,13 +58,8 @@
           </ElFormItem>
         </div>
 
-        <div
-          v-show="verified"
-          class="grid grid-cols-1 md:grid-cols-4 items-center bg-secondary-150 rounded-lg py-8 px-4 md:gap-x-4 gap-y-4">
-          <div v-for="(result, index) in useSendWithFile.verifiedResults.value" :key="index" class="col-span-2">
-            <SharedTypography tag="p" variant="body-small" :label="result.label" />
-            <SharedInput readonly :value="result.value" class="" />
-          </div>
+        <div v-show="verified">
+          <SharedContactVerification :verified-results="useSendWithFile.verifiedResults.value"/>
         </div>
 
         <div class="flex justify-end">
@@ -108,6 +103,7 @@ const useSenderId = useSendingComposable()
 const alertDialogStore = useAlertDialogStore()
 const { verifyUploadFile } = useUploadVerifyComposable()
 const verified = ref<boolean>(false)
+const router = useRouter()
 
 const exampleMessages = [
   {
@@ -120,10 +116,12 @@ const exampleMessages = [
   }
 ];
 
-useSenderId.query.value.limit = 0
-useSenderId.query.value.status = ["ACTIVE"]
-
-await useSenderId.get()
+const getSenderId = async () => {
+  useSenderId.query.value.limit = 0
+  useSenderId.query.value.category = ['MKT']
+  useSenderId.query.value.status = ["ACTIVE"]
+  await useSenderId.get()
+}
 
 const requestData = {
   type: 'campaign' as DocumentUploadType
@@ -165,14 +163,18 @@ const handleSendClick = async () => {
     }
 
     alertDialogStore.isAlertDialogOpen = true
-    alertDialogStore.confirmBtnLabel = 'Send'
-    alertDialogStore.header.title = 'Quick Send'
+    alertDialogStore.confirmBtnLabel = 'Start'
+    alertDialogStore.header.title = 'Make Campaign'
     alertDialogStore.header.icon = PaperAirplane
     alertDialogStore.description = 'Are you sure to make this campaign?'
-    alertDialogStore.onConfirm = async () => await useSendWithFile.create()
+    alertDialogStore.onConfirm = async () => {
+      await useSendWithFile.create()
+      router.push('/reports/campaigns')
+    }
   });
-
 }
+
+await getSenderId()
 
 watch(() => useSendWithFile.form.value.document, () => {
   if(useSendWithFile.form.value.document?.length === 0) verified.value = false

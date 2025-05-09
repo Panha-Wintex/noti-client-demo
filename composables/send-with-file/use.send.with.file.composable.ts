@@ -8,6 +8,7 @@ import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
 import type { CreateSendWithFileDTO } from "~/types/dto/send.with.file.dto";
 import { createSendWithFileService } from "~/services/send-with-file/create.send.with.file.service";
+import type { Item } from "~/types/common/select.common";
 dayjs.extend(utc);
 dayjs.extend(timezone);
 dayjs.extend(utc);
@@ -30,7 +31,7 @@ interface State extends Status {
   formRules: FormRules<FormFields>
   campaigns: PaginatedResult<CampaignDTO>
   query: CampaignQuery
-  verifiedResults: { label: string, value: number }[];
+  verifiedResults: Item<number>[];
 }
 
 export default function () {
