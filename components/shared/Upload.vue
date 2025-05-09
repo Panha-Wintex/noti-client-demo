@@ -1,5 +1,5 @@
 <template>
-  <el-upload v-show="!hasUploaded" v-bind="$attrs" ref="upload" :on-exceed="handleExceed" :action="uploadEndpoint"
+  <el-upload v-show="!hasUploaded && !hasUrl" v-bind="$attrs" ref="upload" :on-exceed="handleExceed" :action="uploadEndpoint"
     :auto-upload="true" :headers="header" :data="requestData" multiple :drag="variant === 'Drag'"
     :before-upload="handleBeforeUpload" :show-file-list="false">
     <div v-if="variant === 'Drag'">
@@ -17,7 +17,7 @@
       <slot />
     </div>
   </el-upload>
-  <div v-show="hasUploaded" class="border border-secondary-200 rounded-lg flex justify-between p-4 w-full">
+  <div v-show="hasUploaded && !hasUrl" class="border border-secondary-200 rounded-lg flex justify-between p-4 w-full">
     <div class="flex gap-2 w-full">
       <div>
         <IconsFilePin class="text-secondary-800" />
@@ -45,6 +45,31 @@
       </div>
     </div>
   </div>
+  <div v-show="hasUploaded && hasUrl" class="border border-secondary-200 rounded-lg flex justify-between p-4 w-full">
+    <div class="flex gap-2 w-full">
+      <div class="flex justify-between items-center w-full">
+
+        <div class="flex items-center gap-2">
+          <div>
+            <IconsFilePin />
+          </div>
+          <div class="flex">
+            <shared-typography tag="span" variant="body-small" weight="medium" label="Download document"
+              class="text-nowrap" />
+          </div>
+        </div>
+
+        <div class="flex gap-4 items-center">
+          <div @click="handleDownload" class="cursor-pointer">
+            <IconsDownload class="w-5 h-5" />
+          </div>
+          <div @click="handleCancel" class="cursor-pointer">
+            <IconsTrash />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -58,6 +83,7 @@ interface Props {
   buttonLabel?: string
   remarks?: string
   buttonWidth?: string
+  fileUrl?: string
   requestData?: {
     type?: DocumentUploadType,
     imgWidth?: string
@@ -85,13 +111,13 @@ const header = {
 }
 
 const upload = ref<UploadInstance>()
-const hasUploaded = ref(false)
+const hasUploaded = ref( props.fileUrl ? true : false)
 const file = ref<UploadRawFile | null>(null)
+const hasUrl = ref<boolean>( props.fileUrl ? true : false)
 
 const name = computed(() => file.value?.name || '')
 const size = computed(() => file.value?.size || 0)
 const percentage = ref(0)
-
 
 const handleExceed: UploadProps['onExceed'] = (files) => {
   const file = files[0] as UploadRawFile
@@ -112,7 +138,17 @@ const handleBeforeUpload = (rawFile: UploadRawFile) => {
 
 const handleCancel = () => {
   hasUploaded.value = false
+  hasUrl.value = false
   upload.value?.clearFiles()
+}
+
+const handleDownload = () => {
+  if (props.fileUrl) {
+    const link = document.createElement('a');
+    link.href = props.fileUrl;
+    link.download = 'document';
+    link.click();
+  }
 }
 
 </script>

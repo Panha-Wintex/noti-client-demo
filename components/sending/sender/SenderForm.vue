@@ -23,7 +23,12 @@
           <el-radio :value='false'>Company documents</el-radio>
           <div v-show="!useSending.form.value.enabledUrl" class="w-full">
             <ElFormItem prop="document">
-              <SharedUpload v-model:file-list="useSending.form.value.document" :limit="1" class="w-full" />
+              <SharedUpload 
+                v-model:file-list="useSending.form.value.document" 
+                :file-url="data?.document ?? ''" 
+                :limit="1" 
+                class="w-full"
+               />
             </ElFormItem>
           </div>
           <!-- works when <2.6.0, deprecated act as value when >=3.0.0 -->
@@ -103,5 +108,14 @@ const handleConfirmClick = async () => {
 const handleCancelClick = () => {
   isDialogOpen.value = false
 }
+
+watch(() => useSending.form.value.enabledUrl, () => {
+  if(useSending.form.value.enabledUrl) {
+    useSending.form.value.document = []
+  } else {
+    useSending.form.value.companyLink = ''
+  }
+}, {deep: true, immediate: true})
+
 
 </script>
