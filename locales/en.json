@@ -75,6 +75,7 @@
   "verify": "Verify",
   "reset": "Reset",
   "export": "Export",
+  "import": "Import",
 
   "menu": {
     "dashboard": "Dashboard",

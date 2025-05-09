@@ -2,7 +2,7 @@
   <div class="space-y-4">
     <SharedReportCard
       :icon="Group"
-      label="Number of all contact"
+      :label="$t('report.number_of_all_contact')"
       :value="useContactGroup.contactGroups.value.total || 0"
       class="bg-white w-full md:w-[352px]"
     />
@@ -14,7 +14,7 @@
           weight="medium"
           tag="h1"
           variant="body-extra-medium"
-          label="Group Contact"
+          :label="$t('menu.group_contact')"
         />
         <div
           class="flex flex-col gap-4 justify-start md:flex-row md:justify-end"
@@ -32,7 +32,7 @@
                   <IconsUploadFileNoBg />
                 </div>
                 <SharedTypography
-                  label="Import"
+                  :label="$t('import')"
                   weight="medium"
                   tag="p"
                   variant="body-small"
@@ -45,7 +45,7 @@
                   <IconsPlus />
                 </div>
                 <SharedTypography
-                  label="Add new"
+                  :label="$t('add_new')"
                   weight="medium"
                   tag="p"
                   variant="body-small"
