@@ -57,7 +57,7 @@
       </div>
       <ContactGroupTable
         :data="useContactGroup.contactGroups.value.items || []"
-        @contactGroupClick="handleContactGroupClick"
+        @view="handleViewClick"
         @edit="handleEditClick"
         @statusChange="handleStatusChange"
         @delete="handleDeleteClick"
@@ -120,7 +120,7 @@ const handleSortChange = (value: SortValue) => {
     value.order === "descending" ? "desc" : "asc";
 };
 
-const handleContactGroupClick = (uid: string) => {
+const handleViewClick = (uid: string) => {
   router.push(`/contact/group/${uid}`);
 };
 
