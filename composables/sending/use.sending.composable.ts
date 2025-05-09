@@ -177,7 +177,9 @@ export default function () {
         sender_id: state.form.sender,
         company_name: state.form.company,
         category: state.form.category,
-        text_snippet: state.form.example
+        text_snippet: state.form.example,
+        document: null,
+        url_link_text: null,
       }
 
       if (state.form.document && state.form.document.length > 0) {
