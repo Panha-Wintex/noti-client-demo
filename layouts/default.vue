@@ -15,18 +15,18 @@
             <el-icon v-if="item.icon">
               <component class="text-gray-500" :is="item.icon" />
             </el-icon>
-            {{ item.name }}
+            {{ t(item.name) }}
           </el-menu-item>
           <el-sub-menu v-else :index="index.toString()" class="!transition-all">
             <template #title>
               <el-icon v-if="item.icon">
                 <component class="text-gray-500" :is="item.icon" />
               </el-icon>
-              {{ item.name }}
+              {{ t(item.name) }}
             </template>
             <el-menu-item v-for="(subItem, subIndex) in item.sub" :key="subIndex" :index="`${index}-${subIndex}`"
               class="!pl-[49px]" @click="handleMenuClick(subItem.path)">
-              {{ subItem.name }}
+              {{ t(subItem.name) }}
             </el-menu-item>
           </el-sub-menu>
 
@@ -127,4 +127,8 @@ watch(
 onMounted(() => {
   updateWidth();
 });
+
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 </script>

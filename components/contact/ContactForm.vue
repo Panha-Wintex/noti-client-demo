@@ -3,7 +3,7 @@
     <ElForm :ref="useContact.formRef" :model="useContact.form" :rules="useContact.formRules.value"
       class="space-y-5">
       <ElFormItem prop="phone">
-        <SharedInput v-model="useContact.form.value.phone" label="Phone"
+        <SharedInput v-model="useContact.form.value.phone" :label="t('phone')"
           placeholder="Phone number" />
       </ElFormItem>
 
@@ -20,13 +20,13 @@
       <div class="flex flex-col-reverse md:flex-row gap-2">
         <div class="md:w-full">
           <SharedButton @click="handleCancelClick" variants="outline" class="!text-secondary-600 !border-secondary-600">
-            <SharedTypography tag="p" variant="body-small" label="Cancel" />
+            <SharedTypography tag="p" variant="body-small" :label="t('cancel')" />
           </SharedButton>
         </div>
         <div class="md:w-full">
           <ElFormItem>
             <SharedButton :disabled="loading" :loading="loading" type="primary" @click="handleConfirmClick">
-              <SharedTypography tag="p" variant="body-small" type="primary" :label="`${data?.uid ? 'Update Now' : 'Create Now'}`" />
+              <SharedTypography tag="p" variant="body-small" type="primary" :label="`${data?.uid ? t('update_now') : t('create_now')}`" />
             </SharedButton>
           </ElFormItem>
         </div>
@@ -71,5 +71,7 @@ const handleConfirmClick = async () => {
 const handleCancelClick = () => {
   isDialogOpen.value = false
 }
+import { useI18n } from 'vue-i18n';
 
+const { t } = useI18n();
 </script>

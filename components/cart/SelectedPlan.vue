@@ -2,8 +2,8 @@
   <div class="space-y-3">
       <div class="flex items-center justify-between">
         <div>
-          <SharedTypography tag="p" variant="body-extra-medium" weight="medium" label="Selected Plan" />
-          <SharedTypography tag="p" variant="body-small" label="Manage your personal information"
+          <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="t('selected_plan')" />
+          <SharedTypography tag="p" variant="body-small" :label="t('manage_your_personal_information')"
             class="line-clamp-1" />
         </div>
       </div>
@@ -12,7 +12,7 @@
 
       <div class="bg-secondary-150 rounded-lg p-5 space-y-2">
         <div class="flex justify-between">
-          <SharedTypography tag="p" variant="body-small" label="Sub Total" />
+          <SharedTypography tag="p" variant="body-small" :label="t('sub_total')" />
           <SharedTypography tag="p" variant="body-small" :label="`${subTotal || 0}`" />
         </div>
         <div class="flex justify-between">
@@ -29,17 +29,17 @@
       <div class="space-y-2 border-t-[1px] pt-3">
         <div class="flex justify-between items-center">
           <SharedTypography tag="p" weight="medium" variant="body-small"
-          :label="`Remarks`"
+          :label="t('remarks')"
           class="text-primary-300" />
           <div>
             <IconsInfo/>
           </div>
         </div>
         <SharedTypography tag="p" variant="body-small"
-          :label="`The company will send the tax invoice to the address specified during the order process. This will only be done after receiving the withholding tax certificate, a copy of the company certificate, and a VAT registration certificate (Por.Por.20).`"
+          :label="t('remarks_description')"
           class="text-secondary-600" />
         <SharedTypography tag="p" variant="body-small"
-          :label="`Please send the documents to: Accounting Department `" class="text-secondary-600" />
+          :label="t('please_send_the_documents_to')" class="text-secondary-600" />
       </div>
     </div>
 </template>
@@ -58,5 +58,9 @@ interface Props {
 const runTimeConfig = useRuntimeConfig()
 const { plan } = defineProps<Props>()
 const { config } = useConfigStore()
+
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 
 </script>

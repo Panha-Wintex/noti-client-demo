@@ -7,15 +7,16 @@
     <el-form-item prop="member"> 
       <SharedSelect 
         v-model="useGoogleSignup.form.value.fields.type" 
-        label="Member Type" 
+        :label="t('member_type')" 
         size="large" 
         placeholder="Member type" 
         :items="MEMBER_TYPE" 
       />
     </el-form-item>
+
     <el-form-item prop="phone">
       <SharedPhoneInput
-        label="Phone Number"
+        :label="t('phone_number')"
         v-model="useGoogleSignup.form.value.fields.phone"
         v-model:select="useGoogleSignup.form.value.fields.country!"
       />
@@ -37,7 +38,9 @@ const route = useRoute()
 const useGoogleSignup = useGoogleSignupComposable()
 const { config } = useConfigStore()
 const useGoogleClient = useGoogleClientComposable();
+import { useI18n } from 'vue-i18n';
 
+const { t } = useI18n();
 useGoogleClient.googleAccessToken.value = route.query.client_id as string;
 useGoogleSignup.clientId.value = route.query.client_id as string;
 useGoogleSignup.brandKey.value = config.brand_key
