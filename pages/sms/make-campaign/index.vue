@@ -25,7 +25,7 @@
       <div>
         <div class="flex justify-between">
           <SharedTypography tag="p" variant="body-small" :label="'Message'" />
-          <SharedTypography tag="p" variant="body-small" :label="`${messageCount.remaining}/${MAXIMUM_MESSAGE}`" />
+          <SharedTypography tag="p" variant="body-small" :label="`${messageCount.remaining}/${messageCount.maximumLength}`" />
         </div>
         <ElFormItem prop="message">
           <ElInput type="textarea" v-model="useCampaign.form.value.message" :autosize="{ minRows: 8 }" placeholder="Enter a message..." />
@@ -91,7 +91,6 @@ import useContactGroupComposable from '~/composables/contact/use.contact.group.c
 import useSendingComposable from '~/composables/sending/use.sending.composable';
 import useTemplateComposable from '~/composables/template/use.template.composable';
 import { SmsCounter } from '~/helpers/sms';
-import { MAXIMUM_MESSAGE } from '~/utils/constants/sms.constant';
 import { TIME_ZONES } from '~/utils/constants/timezone.constant';
 
 const alertDialogStore = useAlertDialogStore()
@@ -108,6 +107,7 @@ useContactGroup.query.value.isEnable = true
 
 //count based on selected group contacts
 const messageCount = computed(() => count(useCampaign.form.value.message))
+
 const totalRecipients = computed(() => {
   return useCampaign.form.value.contactGroup.reduce((acc: number, groupUid) => {
     const group = useContactGroup.contactGroups.value.items.find(g => g.uid === groupUid);
