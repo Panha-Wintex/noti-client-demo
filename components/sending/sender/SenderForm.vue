@@ -25,9 +25,10 @@
             <ElFormItem prop="document">
               <SharedUpload 
                 v-model:file-list="useSending.form.value.document" 
-                :file-url="data?.document ?? ''" 
+                :file-url="useSending.form.value?.documentUrl ?? ''" 
                 :limit="1" 
                 class="w-full"
+                accept=".pdf,.docx,.doc,.xlsx,.xls,.jpg,.png,.jpeg"
                />
             </ElFormItem>
           </div>
@@ -112,10 +113,11 @@ const handleCancelClick = () => {
 watch(() => useSending.form.value.enabledUrl, () => {
   if(useSending.form.value.enabledUrl) {
     useSending.form.value.document = []
+    useSending.form.value.documentUrl = null
+    useSending.form.value.documentPath = null
   } else {
     useSending.form.value.companyLink = ''
   }
 }, {deep: true, immediate: true})
-
 
 </script>

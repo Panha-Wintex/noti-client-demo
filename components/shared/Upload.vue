@@ -111,9 +111,10 @@ const header = {
 }
 
 const upload = ref<UploadInstance>()
-const hasUploaded = ref( props.fileUrl ? true : false)
+
 const file = ref<UploadRawFile | null>(null)
-const hasUrl = ref<boolean>( props.fileUrl ? true : false)
+const hasUrl = ref<boolean>(!!props.fileUrl)
+const hasUploaded = ref<boolean>(!!props.fileUrl)
 
 const name = computed(() => file.value?.name || '')
 const size = computed(() => file.value?.size || 0)
@@ -150,5 +151,10 @@ const handleDownload = () => {
     link.click();
   }
 }
+
+watch(() => props.fileUrl, (newValue) => {
+  hasUrl.value = !!newValue
+  hasUploaded.value = !!newValue
+})
 
 </script>

@@ -1,4 +1,5 @@
 import type { PaymentMethodType } from "../payment/payment.dto";
+import type { PlanCurrency } from "../plan/plan.dto";
 import type { UserAddressDTO } from "../user/user.dto";
 
 export interface PaymentMethod {
@@ -22,6 +23,7 @@ export interface CompanyLogo {
 
 export interface OrderItem {
   uid: string;
+  currency: PlanCurrency
   price: string;
   credit: string;
   name: string;
