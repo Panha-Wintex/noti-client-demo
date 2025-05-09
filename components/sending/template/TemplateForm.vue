@@ -9,14 +9,13 @@
         <div class="w-full flex justify-between">
           <div><SharedTypography tag="p" variant="body-small" label="Message" /></div>
           <div>
-            <SharedTypography tag="p" variant="body-small" :label="`${useTemplate.form.value.message.length}/${MAXIMUM_MESSAGE}`" />
+            <SharedTypography tag="p" variant="body-small" :label="`${messageCount.remaining}/${messageCount.maximumLength}`" />
           </div>
         </div>
         <ElInput 
           v-model="useTemplate.form.value.message" 
           type="textarea"
           :rows="4"
-          :maxlength="MAXIMUM_MESSAGE"
           placeholder="Message..." 
         />
       </ElFormItem>
@@ -61,8 +60,8 @@
 import useTemplateComposable from '~/composables/template/use.template.composable'
 import { useDebounceFn } from '@vueuse/core';
 import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
-import { MAXIMUM_MESSAGE } from '~/utils/constants/sms.constant'
 import type { TemplateDTO } from '~/types/dto/template/template.dto';
+import { SmsCounter } from '~/helpers/sms';
 
 interface Props {
   data?: TemplateDTO
@@ -78,11 +77,14 @@ const { data } = defineProps<Props>()
 const useTemplate = useTemplateComposable()
 const dialogStore = useDialogStore()
 const { isDialogOpen } = storeToRefs(dialogStore)
+const { count } = SmsCounter
 const loading = ref<boolean>(false)
 
 if(data?.uid){
   useTemplate.setForm(data)
 }
+
+const messageCount = computed(() => count(useTemplate.form.value.message))
 
 const handleConfirmClick = useDebounceFn(async () => {
   loading.value = true
