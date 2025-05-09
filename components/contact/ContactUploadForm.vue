@@ -25,13 +25,7 @@
       <!-- Step 2 -->
       <swiper-slide>
         <div v-show="verifiedResults" class="h-full">
-          <div class="bg-secondary-150 rounded-md p-4 space-y-4 flex-grow">
-            <div v-for="(result, index) in verifiedResults" :key="index"
-              class="flex justify-between">
-              <SharedTypography tag="p" variant="body-small" :label="result.label" />
-              <SharedTypography tag="p" variant="body-small" :label="String(result.value)" />
-            </div>
-          </div>
+          <SharedContactVerification :verified-results="verifiedResults"/>
           <div class="flex flex-col-reverse sm:flex-row gap-2 py-4">
             <div class="w-full">
               <SharedButton @click="handleBackClick" variants="outline"

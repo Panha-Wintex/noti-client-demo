@@ -10,7 +10,6 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   axiosInstance.interceptors.request.use(
     (config) => {
-      const runtimeConfig = useRuntimeConfig();
       const accessToken = isClient ? useCookie('$auth') : { value: null };
       const { $i18n } = useNuxtApp();
 
