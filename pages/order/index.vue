@@ -1,7 +1,7 @@
 <template>
   <SharedPanel>
     <div class="flex flex-col md:flex-row md:justify-between md:items-center pb-4">
-      <SharedTypography label="Order List" weight="medium" tag="h1" variant="body-extra-medium" />
+      <SharedTypography :label="$t('menu.order')" weight="medium" tag="h1" variant="body-extra-medium" />
       <div class="flex md:justify-end">
         <SharedInput :prefixIcon="Search" v-model="useOrder.query.value.q" class="!w-[280px]" />
       </div>

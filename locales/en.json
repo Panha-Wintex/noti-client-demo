@@ -59,6 +59,22 @@
   "cancel": "Cancel",
   "update_now": "Update Now",
   "create_now": "Create Now",
+  "type": "Type",
+  "date": "Date",
+  "today": "Today",
+
+  "user": "User",
+  "amount": "Amount",
+  "before": "Before",
+  "after": "After",
+  "upgrade_package": "Upgrade Package",
+
+  "sale_contact": "Sale Contact",
+  "add_new": "Add new",
+  "start": "Start",
+  "verify": "Verify",
+  "reset": "Reset",
+  "export": "Export",
 
   "menu": {
     "dashboard": "Dashboard",
@@ -89,5 +105,123 @@
     "plans": "Plans",
     "orders": "Orders",
     "settings": "Settings"
+  },
+
+  "home":{
+    "payment_history": "Payment History",
+    "package_detail": "Package Detail",
+    "credit_reports": "Credit Reports",
+    "report_send": "Report Send",
+    "balance_credit": "Balance Credit",
+    "credit_use": "Credit Use",
+    "credit_sending": "Credit Sending",
+    "credit_pending": "Credit Pending",
+    "sms_send": "SMS Send",
+    "sent_success": "Sent Success",
+    "sent": "Sent",
+    "fail": "Fail",
+
+    "current_plan": "Current Plan",
+    "you_don`t_have_any_plan_yet": "You don't have any plan yet."
+  },
+
+  "sub": {
+    "package_plan": "Package Plan",
+    "find_the_plan_that_fits_your_needs": "Find the plan that fits your needs."
+  },
+
+  "order": {
+    "invoice_key": "Invoice Key",
+    "payment_method": "Payment Method",
+    "action": "Actions"
+  },
+
+  "sending": {
+    "category": "Category",
+
+    "template": "Template",
+    "template_name": "Template Name",
+    "message": "Message"
+  },
+
+  "sms":{
+    "receiver": "Receiver",
+    "add_phone_number_choose_delimiter": "Add Phone Number choose delimiter",
+    "select_sender": "select_sender",
+    "enter_a_message": "Enter a message...",
+
+    "characters": "Characters",
+    "total": "Total",
+    "total_number_of_recipients": "Total Number of Recipients",
+    "send_now": "Send Now",
+    "example_message": "Example Message",
+    "Please input": "Please input",
+
+    "name_campaign": "Name Campaign",
+    "name": "Name",
+    "contact_group": "Contact Group",
+    "set_schedule": "Set Schedule",
+
+    "otp_listing": "OTP Listing",
+    "project_id": "Project ID"
+  },
+
+  "report": {
+    "campaign_name": "Campaign name",
+    "upload_type": "Upload type",
+    "success_rate": "Success rate",
+
+    "number_of_all_contact": "Number of all contact",
+    "dr_status": "DR Status",
+
+    "ref_code": "Ref Code"
+  },
+
+  "sms_api":{
+    "api_endpoint": "API Endpoint",
+    "success": "Success",
+    "system_is_not_ready_please_try_again_later": "System is not ready. Please try again later",
+    "invalid_cp_status": "Invalid CP Status",
+    "your_service_status_is_not_available_please_contact_us": "Your service status is not available. Please contact us",
+    "quota_limit_exceed": "Quota Limit exceed",
+    "duplicate_refno": "Duplicate RefNo",
+    "your_account_is_expired": "Your account is expired",
+    "number_of_snList_is_over_than_1000": "Number of MsnList is over than 1000.",
+    "sno_length_limit_exceed": "Sno length limit exceed",
+    "message_is_null": "Message is null",
+    "invalid_msn": "Invalid Msn",
+    "invalid_user_and_password": "Invalid User / Invalid Password",
+    "message_length_exceed_8_concatenated_messages": "Message length exceed 8 concatenated messages",
+    "invalid_sender": "Invalid Sender",
+    "sender_expire": "Sender Expire",
+    "encoding_is_null": "Encoding is null",
+    "msg_type_is_null": "MsgType is null",
+    "timestamp_is_null": "TimeStamp is null",
+    "invalid_concat": "Invalid Concat",
+    "reference_number_is_null": "Reference Number is null",
+    "reference_number_length_exceed_15_digit": "Reference Number length exceed 15 digit",
+    "invalid_encoding": "Invalid Encoding",
+    "invalid_userheader": "Invalid UserHeader",
+
+    "eng_message_than_160_characters": "Eng message length can not longer than 160 characters",
+    "thai_message_than_70_characters": "Thai message length can not longer than 70 characters",
+    "hexadecimal_message_than_280_characters": "Hexadecimal message length can not longer than 280 characters",
+    "eng_message_than_153_characters": "Eng message length can not longer than 153 characters",
+    "thai_message_than_67_characters": "Thai message length can not longer than 67 characters",
+    "hexadecimal_message_than_268_characters": "Hexadecimal message length can not longer than 268 characters",
+
+    "invalid_timeStamp": "Invalid TimeStamp",
+    "invalid_validperiod": "Invalid Validperiod",
+    "invalid_msg_type": "Invalid msg type",
+    "maximum_valid_period_is_12_hrs": "Maximum Valid Period is 12 hrs. or 43200 second",
+    "maximum_valid_period_is_10_hrs": "Minimum Valid Period is 10 minute. Or 600 second",
+
+    "user_is_null": "User is null",
+    "password_is_null": "Password is null",
+    "sno_is_not_number": "Sno is not number",
+    "database_is_not_ready": "Database is not ready"
+
   }
+
+
 }

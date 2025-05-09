@@ -5,7 +5,7 @@
         tag="h1"
         variant="headline-1"
         weight="medium"
-        label="Current Plan"
+        :label="$t('home.current_plan')"
       />
       <hr />
       <div v-if="currentPlan?.uid">
@@ -91,7 +91,7 @@
         <SharedTypography
           tag="p"
           variant="body-medium"
-          label="You don't have any plan yet."
+          :label="$t('home.you_don`t_have_any_plan_yet')"
         />
       </div>
     </div>

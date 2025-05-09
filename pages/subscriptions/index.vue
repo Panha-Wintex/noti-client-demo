@@ -3,14 +3,14 @@
     <div>
       <div class="flex justify-between items-center">
         <div>
-          <shared-typography tag="h4" variant="headline-4" weight="medium" :label="`Package Plan`" />
+          <shared-typography tag="h4" variant="headline-4" weight="medium" :label="$t('sub.package_plan')" />
           <shared-typography tag="p" variant="body-small" :label="`Find the plan that fits your needs.`" />
         </div>
         <div>
           <ElButton class="!h-[52px] !border-primary-300 !border-2">
             <div class="flex items-center text-primary-300 gap-2">
               <IconsHeadphones class="text-primary-300" />
-              <shared-typography tag="p" variant="body-small" weight="medium" :label="`Sale Contact`" />
+              <shared-typography tag="p" variant="body-small" weight="medium" :label="$t('sale_contact')" />
             </div>
           </ElButton>
         </div>

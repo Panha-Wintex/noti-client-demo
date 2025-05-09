@@ -27,7 +27,7 @@
     "blacklist": "បញ្ជីខ្មៅ",
   
     "create_new_account": "បង្កើតគណនីថ្មី",
-    "sign_up_and_start_your_free_trail": "ចុះឈ្មោះ និងចាប់ផ្តើមការសាកល្បងឥតគិតថ្លៃរបស់អ្នក។",
+    "sign_up_and_start_your_free_trail": "ចុះឈ្មោះ និងចាប់ផ្តើមការសាកល្បងឥតគិតថ្លៃរបស់អ្នក.",
     "dont_have_an_account": "អ្នកមិនមានគណនីទេ?",
     "sign_in": "ចុះឈ្មោះចូល",
     "email_phone_number": "អ៊ីមែល / លេខទូរស័ព្ទ",
@@ -52,13 +52,29 @@
     "vat": "ពន្ធលើប្រាក់ចំណេញ",
     "total": "សរុប",
     "remarks": "ចំណាំ",
-    "remarks_description": "ក្រុមហ៊ុននឹងផ្ញើវិក្កយបត្រពន្ធដារទៅកាន់អាសយដ្ឋានដែលបានបញ្ជាក់ក្នុងអំឡុងពេលដំណើរការបញ្ជាទិញ។ នេះនឹងត្រូវធ្វើបន្ទាប់ពីទទួលបានវិញ្ញាបនបត្រពន្ធដារទប់ស្កាត់ ច្បាប់ចម្លងនៃវិញ្ញាបនបត្រក្រុមហ៊ុន និងវិញ្ញាបនបត្រចុះឈ្មោះពន្ធលើប្រាក់ចំណេញ (Por.Por.20)។",
+    "remarks_description": "ក្រុមហ៊ុននឹងផ្ញើវិក្កយបត្រពន្ធដារទៅកាន់អាសយដ្ឋានដែលបានបញ្ជាក់ក្នុងអំឡុងពេលដំណើរការបញ្ជាទិញ. នេះនឹងត្រូវធ្វើបន្ទាប់ពីទទួលបានវិញ្ញាបនបត្រពន្ធដារទប់ស្កាត់ ច្បាប់ចម្លងនៃវិញ្ញាបនបត្រក្រុមហ៊ុន និងវិញ្ញាបនបត្រចុះឈ្មោះពន្ធលើប្រាក់ចំណេញ (Por.Por.20).",
     "please_send_the_documents_to": "សូមផ្ញើឯកសារទៅ៖",
     "accounting_department": "នាយកដ្ឋានគណនេយ្យ",
     "please_send_the_documents_to_description": "សូមផ្ញើឯកសារទៅ៖ នាយកដ្ឋានគណនេយ្យ",
     "cancel": "បោះបង់",
     "update_now": "ធ្វើបច្ចុប្បន្នភាពឥឡូវនេះ",
     "create_now": "បង្កើតឥឡូវនេះ",
+    "type": "ប្រភេទ",
+    "date": "កាលបរិច្ឆេទ",
+    "today": "ថ្ងៃនេះ",
+
+    "user": "អ្នកប្រើប្រាស់",
+    "amount": "ចំនួនទឹកប្រាក់",
+    "before": "ពីមុន",
+    "after": "បន្ទាប់ពី",
+    "upgrade_package": "ដំឡើងកំណែកញ្ចប់",
+
+    "sale_contact":"ទំនាក់ទំនងផ្នែកលក់",
+    "add_new": "បន្ថែមថ្មី",
+    "start": "ចាប់ផ្តើម",
+    "verify": "ផ្ទៀងផ្ទាត់",
+    "reset": "កំណត់ឡើងវិញ",
+    "export": "នាំចេញ",
 
     "menu": {
         "dashboard": "ផ្ទាំងគ្រប់គ្រង",
@@ -89,6 +105,115 @@
         "plans": "ផែនការ",
         "orders": "ការបញ្ជាទិញ",
         "settings": "ការកំណត់"
+    },
+
+    "home":{
+        "payment_history": "ប្រវត្តិការទូទាត់",
+        "package_detail": "ព័ត៌មានលម្អិតអំពីកញ្ចប់",
+        "credit_reports": "របាយការណ៍ឥណទាន",
+        "report_send": "របាយការណ៍ផ្ញើ",
+        "balance_credit": "សមតុល្យឥណទាន",
+        "credit_use": "ការប្រើប្រាស់ឥណទាន",
+        "credit_sending": "ការផ្ញើឥណទាន",
+        "credit_pending": "ឥណទានកំពុងរង់ចាំ",
+        "sms_send": "ផ្ញើសារ SMS",
+        "sent_success": "បានផ្ញើជោគជ័យ",
+        "sent": "បានផ្ញើ",
+        "fail": "បរាជ័យ",
+
+        "current_plan": "ផែនការបច្ចុប្បន្ន",
+        "you_don`t_have_any_plan_yet": "អ្នកមិនទាន់មានគម្រោងនៅឡើយទេ."
+    },
+
+    "sub": {
+        "package_plan": "កញ្ចប់ផែនការ",
+        "find_the_plan_that_fits_your_needs": "សូមស្វែងរកផែនការដែលសមរម្យនឹងតម្រូវការរបស់អ្នក"
+    },
+    "order": {
+        "invoice_key": "លេខវិក័យប័ត្រ",
+        "payment_method": "វិធីសាស្ត្រទូទាត់",
+        "action": "សកម្មភាព"
+    },
+    "sending": {
+        "category": "ប្រភេទ",
+        "template": "ពុម្ព",
+        "template_name": "ឈ្មោះពុម្ព",
+        "message": "សារ"
+    },
+    "sms": {
+        "receiver": "អ្នកទទួល",
+        "add_phone_number_choose_delimiter": "បញ្ចូលលេខទូរស័ព្ទ ដោយជ្រើសរើសសញ្ញាចែក",
+        "select_sender": "ជ្រើសរើសអ្នកផ្ញើ",
+        "enter_a_message": "បញ្ចូលសារ...",
+
+        "characters": "តួអក្សរ",
+        "total": "សរុប",
+        "total_number_of_recipients": "ចំនួនអ្នកទទួលសរុប",
+        "send_now": "ផ្ញើឥឡូវនេះ",
+        "example_message": "សារឧទាហរណ៍",
+        "Please input": "សូមបញ្ចូល",
+
+        "name_campaign": "ឈ្មោះយុទ្ធនាការ",
+        "name": "ឈ្មោះ",
+        "contact_group": "ក្រុមទំនាក់ទំនង",
+        "set_schedule": "កំណត់កាលវិភាគ",
+
+        "otp_listing": "បញ្ជី OTP",
+        "project_id": "លេខសម្គាល់គម្រោង"
+    },
+    "report": {
+        "campaign_name": "ឈ្មោះយុទ្ធនាការ",
+        "upload_type": "ប្រភេទផ្ទុកឡើង",
+        "success_rate": "អត្រាជោគជ័យ",
+
+        "number_of_all_contact": "ចំនួនទំនាក់ទំនងសរុប",
+        "dr_status": "ស្ថានភាព DR",
+
+        "ref_code": "លេខយោង"
+    },
+    "sms_api": {
+        "api_endpoint": "ចំណុចចូល API",
+        "success": "ជោគជ័យ",
+        "system_is_not_ready_please_try_again_later": "ប្រព័ន្ធមិនទាន់រួចរាល់ទេ. សូមសាកល្បងម្តងទៀតក្រោយមក",
+        "invalid_cp_status": "ស្ថានភាព CP មិនត្រឹមត្រូវ",
+        "your_service_status_is_not_available_please_contact_us": "ស្ថានភាពសេវាកម្មរបស់អ្នកមិនអាចប្រើបានទេ. សូមទាក់ទងមកកាន់ពួកយើង",
+        "quota_limit_exceed": "លើសកំណត់គូតា",
+        "duplicate_refno": "លេខយោងស្ទួន",
+        "your_account_is_expired": "គណនីរបស់អ្នកផុតកំណត់",
+        "number_of_snList_is_over_than_1000": "ចំនួន MsnList លើសពី 1000",
+        "sno_length_limit_exceed": "ប្រវែង Sno លើសកំណត់",
+        "message_is_null": "សារគឺទទេ",
+        "invalid_msn": "Msn មិនត្រឹមត្រូវ",
+        "invalid_user_and_password": "ឈ្មោះអ្នកប្រើ / ពាក្យសម្ងាត់ មិនត្រឹមត្រូវ",
+        "message_length_exceed_8_concatenated_messages": "ប្រវែងសារ លើស 8 សារភ្ជាប់គ្នា",
+        "invalid_sender": "អ្នកផ្ញើមិនត្រឹមត្រូវ",
+        "sender_expire": "អ្នកផ្ញើផុតកំណត់",
+        "encoding_is_null": "Encoding គឺទទេ",
+        "msg_type_is_null": "ប្រភេទសារគឺទទេ",
+        "timestamp_is_null": "Timestamp គឺទទេ",
+        "invalid_concat": "ការភ្ជាប់មិនត្រឹមត្រូវ",
+        "reference_number_is_null": "លេខយោងគឺទទេ",
+        "reference_number_length_exceed_15_digit": "ប្រវែងលេខយោងលើសពី 15 ខ្ទង់",
+        "invalid_encoding": "Encoding មិនត្រឹមត្រូវ",
+        "invalid_userheader": "UserHeader មិនត្រឹមត្រូវ",
+
+        "eng_message_than_160_characters": "សារភាសាអង់គ្លេសមិនអាចលើសពី 160 តួអក្សរបានទេ",
+        "thai_message_than_70_characters": "សារភាសាថៃមិនអាចលើសពី 70 តួអក្សរបានទេ",
+        "hexadecimal_message_than_280_characters": "សារទ្រង់ទ្រាយ Hexadecimal មិនអាចលើសពី 280 តួអក្សរបានទេ",
+        "eng_message_than_153_characters": "សារភាសាអង់គ្លេសមិនអាចលើសពី 153 តួអក្សរបានទេ",
+        "thai_message_than_67_characters": "សារភាសាថៃមិនអាចលើសពី 67 តួអក្សរបានទេ",
+        "hexadecimal_message_than_268_characters": "សារទ្រង់ទ្រាយ Hexadecimal មិនអាចលើសពី 268 តួអក្សរបានទេ",
+
+        "invalid_timeStamp": "Timestamp មិនត្រឹមត្រូវ",
+        "invalid_validperiod": "រយៈពេលមានសុពលភាពមិនត្រឹមត្រូវ",
+        "invalid_msg_type": "ប្រភេទសារមិនត្រឹមត្រូវ",
+        "maximum_valid_period_is_12_hrs": "រយៈពេលមានសុពលភាពអតិបរមា គឺ 12 ម៉ោង ឬ 43200 វិនាទី",
+        "maximum_valid_period_is_10_hrs": "រយៈពេលមានសុពលភាពអប្បបរមា គឺ 10 នាទី ឬ 600 វិនាទី",
+
+        "user_is_null": "អ្នកប្រើគឺទទេ",
+        "password_is_null": "ពាក្យសម្ងាត់គឺទទេ",
+        "sno_is_not_number": "Sno មិនមែនជាលេខ",
+        "database_is_not_ready": "មូលដ្ឋានទិន្នន័យមិនទាន់រួចរាល់"
     }
 }
   

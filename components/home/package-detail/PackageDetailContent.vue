@@ -12,7 +12,7 @@
           weight="medium"
           variant="body-small"
           class="text-white"
-          :label="'Upgrade Package'"
+          :label="$t('upgrade_package')"
         />
       </div>
     </ElButton>

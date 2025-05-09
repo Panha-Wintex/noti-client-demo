@@ -4,7 +4,7 @@
     <el-table-column width="160">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600" :label="'User'" />
+          class="text-secondary-800 dark:text-secondary-600" :label="$t('user')" />
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
@@ -14,7 +14,7 @@
     <el-table-column label="Name" width="230">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600 text-nowrap" :label="'Created At'" />
+          class="text-secondary-800 dark:text-secondary-600 text-nowrap" :label="$t('created_at')" />
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
@@ -24,7 +24,7 @@
     <el-table-column>
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600" :label="'Amount'" />
+          class="text-secondary-800 dark:text-secondary-600" :label="$t('amount')" />
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
@@ -34,7 +34,7 @@
     <el-table-column>
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600" :label="'Before'" />
+          class="text-secondary-800 dark:text-secondary-600" :label="$t('before')" />
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
@@ -44,7 +44,7 @@
     <el-table-column min-width="120px">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600" :label="'After'" />
+          class="text-secondary-800 dark:text-secondary-600" :label="$t('after')" />
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
@@ -54,7 +54,7 @@
     <el-table-column min-width="140px">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600" :label="'Type'" />
+          class="text-secondary-800 dark:text-secondary-600" :label="$t('type')" />
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
@@ -64,7 +64,7 @@
     <el-table-column min-width="120px">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600" :label="'Description'" />
+          class="text-secondary-800 dark:text-secondary-600" :label="$t('description')" />
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"

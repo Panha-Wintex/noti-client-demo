@@ -2,22 +2,22 @@
   <div>
     <div class="flex flex-col md:flex-row gap-4 bg-secondary-100 p-4 rounded-lg">
       <div class="w-full">
-        <SharedSelect placeholder="Type" :items="items" />
+        <SharedSelect :placeholder="$t('type')" :items="items" />
       </div>
       <div class="w-full">
-        <SharedSelect placeholder="Sender" :items="items" />
+        <SharedSelect :placeholder="$t('sender')" :items="items" />
       </div>
       <div class="w-full flex gap-3 ">
-        <el-date-picker v-model="value1" type="date" placeholder="Date" class="!w-full !h-[46px]" />
+        <el-date-picker v-model="value1" type="date" :placeholder="$t('date')" class="!w-full !h-[46px]" />
         <ElButton type="primary" class="!bg-primary-300 !h-[44px]">
-          Today
+          {{ $t('today') }}
         </ElButton>
       </div>
     </div>
 
     <div class="space-y-4 pt-4">
       <div>
-        <SharedTypography :label="'Credit Reports'" weight="medium" tag="p" variant="body-medium"/>
+        <SharedTypography :label="$t('home.credit_reports')" weight="medium" tag="p" variant="body-medium"/>
       </div>
 
       <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -26,7 +26,7 @@
       </div>
 
       <div>
-        <SharedTypography :label="'Report Send'" weight="medium" tag="p" variant="body-medium"/>
+        <SharedTypography :label="$t('home.report_send')" weight="medium" tag="p" variant="body-medium"/>
       </div>
 
       <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -48,7 +48,9 @@ import Sending from '../../icons/report/Sending.vue';
 import Success from '../../icons/report/Success.vue';
 import Use from '../../icons/report/Use.vue';
 
+
 const value1 = ref('')
+const { t } = useI18n();
 
 const items = [
   {
@@ -60,22 +62,22 @@ const items = [
 const creditReports = [
   {
     icon: Credit,
-    label: 'Balance Credit',
+    label: t('home.balance_credit'),
     value: 43000
   },
   {
     icon: Use,
-    label: 'Credit Use',
+    label: t('home.credit_use'),
     value: 4000
   },
   {
     icon: Sending,
-    label: 'Credit Sending',
+    label: t('home.credit_sending'),
     value: 2900
   },
   {
     icon: Pending,
-    label: 'Credit Pending',
+    label: t('home.credit_pending'),
     value: 200
   }
 ]
@@ -83,22 +85,22 @@ const creditReports = [
 const sendReports = [
   {
     icon: Send,
-    label: 'SMS Send',
+    label: t('home.sms_send'),
     value: 43000
   },
   {
     icon: Success,
-    label: 'Sent Success',
+    label: t('home.sent_success'),
     value: 4000
   },
   {
     icon: OpenedMail,
-    label: 'Sent',
+    label: t('home.sent'),
     value: 2900
   },
   {
     icon: Fail,
-    label: 'Fail',
+    label: t('home.fail'),
     value: 200
   }
 ]

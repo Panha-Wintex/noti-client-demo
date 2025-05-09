@@ -8,7 +8,7 @@
     <el-table-column prop="sender_id" min-width="150" sortable>
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600" :label="'Sender ID'" />
+          class="text-secondary-800 dark:text-secondary-600" :label="$t('menu.sender_id')" />
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
@@ -18,7 +18,7 @@
     <el-table-column prop="status" min-width="180">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600 text-nowrap" :label="'Status'" />
+          class="text-secondary-800 dark:text-secondary-600 text-nowrap" :label="$t('status')"/>
       </template>
       <template #default="scope">
         <div class="flex items-center gap-2">
@@ -44,7 +44,7 @@
     <el-table-column prop="usageType" min-width="150px">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800 text-nowrap"
-          :label="'Category'" />
+          :label="$t('sending.category')" />
       </template>
       <template #default="scope">
         <div class="flex items-center gap-2">
@@ -57,7 +57,7 @@
       <template #header>
         <div class="flex items-center">
           <shared-typography tag="span" variant="body-extra-small" weight="medium"
-            class="text-secondary-800 dark:text-secondary-250" :label="'Actions'" />
+            class="text-secondary-800 dark:text-secondary-250" :label="$t('order.action')"/>
         </div>
       </template>
       <template #default="scope">

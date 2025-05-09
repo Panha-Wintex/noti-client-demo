@@ -12,7 +12,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800 dark:text-secondary-600"
-          :label="'Date'"
+          :label="$t('date')"
         />
       </template>
       <template #default="scope">
@@ -31,7 +31,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800 dark:text-secondary-600 text-nowrap"
-          :label="'Invoice Key'"
+          :label="$t('order.invoice_key')"
         />
       </template>
       <template #default="scope">
@@ -50,7 +50,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800 dark:text-secondary-600"
-          :label="'Amount'"
+          :label="$t('amount')"
         />
       </template>
       <template #default="scope">
@@ -69,7 +69,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800 text-nowrap"
-          :label="'Payment Method'"
+          :label="$t('order.payment_method')"
         />
       </template>
       <template #default="scope">
@@ -93,7 +93,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800 dark:text-secondary-600"
-          :label="'Status'"
+          :label="$t('status')"
         />
       </template>
       <template #default="scope">
@@ -113,7 +113,7 @@
             variant="body-extra-small"
             weight="medium"
             class="text-secondary-800 dark:text-secondary-250"
-            :label="'Actions'"
+            :label="$t('order.action')"
           />
         </div>
       </template>
