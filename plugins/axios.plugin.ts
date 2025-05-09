@@ -14,6 +14,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       const accessToken = isClient ? useCookie('$auth') : { value: null };
       const { $i18n } = useNuxtApp();
 
+
       if (accessToken?.value) {
         config.headers.Authorization = `Bearer ${accessToken.value}`;
       }
