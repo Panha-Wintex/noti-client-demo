@@ -16,8 +16,8 @@ export interface CreateCampaignDTO {
   sender_id: string;
   contact_groups: string[];
   message: string;
-  schedule: boolean;
-  schedule_date: string;
-  schedule_time: string;
-  timezone: string;
+  schedule?: boolean;
+  schedule_date?: string;
+  schedule_time?: string;
+  timezone?: string;
 }
