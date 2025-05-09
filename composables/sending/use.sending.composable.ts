@@ -17,6 +17,8 @@ interface FormFields {
   companyLink?: string | null;
   example: string | null;
   enabledUrl: boolean
+  documentUrl?: string | null;
+  documentPath?: string | null
 }
 
 interface State extends Status {
@@ -43,7 +45,9 @@ export default function () {
       document: [],
       companyLink: null,
       example: null,
-      enabledUrl: false
+      enabledUrl: false,
+      documentUrl: null,
+      documentPath: null
     },
   
     formRules: {
@@ -59,7 +63,7 @@ export default function () {
       document: [
         {
           validator: (rule, value, callback) => {
-            !state.form.enabledUrl && value.length === 0 ? callback(new Error('Document is required')) : callback();
+            !state.form.enabledUrl && value.length === 0 && !state.form.documentUrl ? callback(new Error('Document is required')) : callback();
           },
           trigger: 'blur'
         }
@@ -178,7 +182,7 @@ export default function () {
         company_name: state.form.company,
         category: state.form.category,
         text_snippet: state.form.example,
-        document: null,
+        document: state.form.documentPath,
         url_link_text: null,
       }
 
@@ -232,6 +236,8 @@ export default function () {
     state.form.document = []
     state.form.companyLink = null
     state.form.example = null
+    state.form.documentUrl = null
+    state.form.documentPath = null
   }
 
   const setForm = (data: SenderDTO) => {
@@ -240,6 +246,8 @@ export default function () {
     state.form.category = data.category as SenderCategory
     state.form.companyLink = data.url_link_text 
     state.form.example = data.text_snippet
+    state.form.documentPath = data.document_path 
+    state.form.documentUrl = data.document
   } 
 
   return {
