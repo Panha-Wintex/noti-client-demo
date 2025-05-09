@@ -63,18 +63,18 @@ const dialog = storeToRefs(dialogStore)
 const route = useRoute()
 const router = useRouter()
 const { get, user } = await useUserComposable()
-
+const localePath = useLocalePath();
 usePlanRedeem.uid.value = route.query['plan-uid'] as string
 
 const onUpdateSuccess = async() => {
   dialog.isDialogOpen.value = false;
   await get()
   profile.value = user.value
-  router.push(`/cart?plan-uid=${usePlanRedeem.uid.value}`)
+  router.push(localePath(`/cart?plan-uid=${usePlanRedeem.uid.value}`))
 }
 
 if (!profile.value?.address || Object.entries(profile.value.address).some(([key, value]) => key !== 'website' && !value && key !== 'line_2')) {
-  router.push('/profile')
+  router.push(localePath('/profile'))
   dialog.isDialogOpen.value = true
   dialog.isEdit.value = true
 
@@ -93,13 +93,13 @@ const handlePurchaseClick = async() => {
   isAlertDialogOpen.value = true
   confirmBtnLabel.value = 'Confirm'
   onConfirm.value = async() => await usePlanRedeem.create(async (invoiceId) => {
-    await router.push(`/order/${invoiceId}`);
+    await router.push(localePath(`/order/${invoiceId}`));
   })
   
 }
 
 const handleCancelClick = () => {
-  router.push('/subscriptions')
+  router.push(localePath('/subscriptions'))
 }
 
 </script>

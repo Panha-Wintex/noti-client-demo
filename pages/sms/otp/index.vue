@@ -42,13 +42,13 @@ const useAlertDialog = useAlertDialogStore()
 const { variants, header: alertDialogHeader, onConfirm, isAlertDialogOpen, confirmBtnLabel } = storeToRefs(useAlertDialog)
 
 await useOTPProject.get()
-
+const localePath = useLocalePath();
 const handleAddClick = () => {
-  router.push(`/sms/otp/create`)
+  router.push(localePath(`/sms/otp/create`))
 }
 
 const handleEditClick = (uid: string) => {
-  router.push(`/sms/otp/create?uid=${uid}`)
+  router.push(localePath(`/sms/otp/create?uid=${uid}`))
 }
 
 const handleStatusChange = useDebounceFn((uid: string, status: boolean) => {

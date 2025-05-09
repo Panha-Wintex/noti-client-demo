@@ -72,13 +72,14 @@ const { title } = storeToRefs(pageStore);
 const sidebarStore = useSidebarStore();
 const { isOpen } = storeToRefs(sidebarStore);
 
+const localePath = useLocalePath();
 const router = useRouter();
 const { locale, locales } = useI18n();
 
 const switchLocalePath = useSwitchLocalePath();
 
 const handleCartClick = () => {
-  router.push("/subscriptions");
+  router.push(localePath("/subscriptions"));
 };
 
 const handleSidebarToggle = () => {

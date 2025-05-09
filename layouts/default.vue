@@ -108,8 +108,8 @@ const updateWidth = () => {
 const handleSidebarToggle = () => {
   isOpen.value = !isOpen.value
 }
-
-const handleMenuClick = (route: string) => router.push(route);
+const localePath = useLocalePath();
+const handleMenuClick = (route: string) => router.push(localePath(route));
 
 watch(width, () => {
   isOpen.value = width.value < BREAKPOINT.LG ? false : true

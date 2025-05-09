@@ -20,11 +20,11 @@ import { ElButton } from 'element-plus';
 definePageMeta({
     layout: false,
 })
-
+const localePath = useLocalePath();
 const router = useRouter()
 
 const handleReturnClick = () =>{
-    router.push('/home')
+    router.push(localePath('/home'))
 }
 
 </script>

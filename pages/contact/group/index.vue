@@ -119,9 +119,9 @@ const handleSortChange = (value: SortValue) => {
   useContactGroup.query.value.sort =
     value.order === "descending" ? "desc" : "asc";
 };
-
+const localePath = useLocalePath();
 const handleContactGroupClick = (uid: string) => {
-  router.push(`/contact/group/${uid}`);
+  router.push(localePath(`/contact/group/${uid}`));
 };
 
 const handleEditClick = async (data: ContactGroupDTO) => {

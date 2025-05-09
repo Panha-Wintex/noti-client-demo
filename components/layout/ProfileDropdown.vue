@@ -48,18 +48,18 @@
 <script lang="ts" setup>
 import useAuthLogoutComposable from '~/composables/auth/use.auth.logout.composable';
 import { cacheBustedUrl } from '~/helpers/image';
-
+const localePath = useLocalePath();
 const router = useRouter()
 const useAuthLogout = useAuthLogoutComposable()
 const profileStore = useProfileStore()
 const { profile } = storeToRefs(profileStore)
 
 const handleProfileClick = () => {
-  router.push('/profile')
+  router.push(localePath('/profile'))
 }
 
 const handleSubscriptionsClick = () => {
-  router.push('/subscriptions')
+  router.push(localePath('/subscriptions'))
 }
 </script>
 

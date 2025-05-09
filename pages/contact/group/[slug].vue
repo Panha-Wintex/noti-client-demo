@@ -174,8 +174,8 @@ const handleImportFile = () => {
   });
   isDialogOpen.value = true;
 };
-
+const localePath = useLocalePath();
 const handleBackClick = () => {
-  router.push("/contact/group");
+  router.push(localePath("/contact/group"));
 };
 </script>

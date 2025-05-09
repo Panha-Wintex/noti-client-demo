@@ -127,13 +127,13 @@ const currentPlanStatuses: Record<
   ENDED: { label: "Ended", style: "!bg-error/70 !border-error" },
   RENEW: { label: "Renew", style: "!bg-purple-600/70 !border-purple-600" },
 };
-
+const localePath = useLocalePath();
 const handlePaymentVerify = async () => {
   if (currentPlan?.status === "ENDED") {
-    return router.push("/subscriptions");
+    return router.push(localePath("/subscriptions"));
   }
 
-  router.push(`/order/${currentPlan?.invoice_uid}`);
+  router.push(localePath(`/order/${currentPlan?.invoice_uid}`));
 };
 </script>
 

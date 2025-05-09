@@ -174,7 +174,7 @@ const senderOptions = computed(() =>
 const handleAutoFillClick = (value: string) => {
   useOTPProject.form.value.message = useOTPProject.form.value.message.concat(' ', value)
 }
-
+const localePath = useLocalePath();
 const handleSaveClick = async () => {
   if (!useOTPProject.formRef.value) return;
 
@@ -192,13 +192,13 @@ const handleSaveClick = async () => {
     
     alertDialogStore.onConfirm = async () => {
       isUpdate ? await useOTPProject.update(uid) : await useOTPProject.create()
-      router.push('/sms/otp')
+      router.push(localePath('/sms/otp'))
     }
   });
 }
 
 const handleBackClick = () => {
-  router.push('/sms/otp')
+  router.push(localePath('/sms/otp'))
 }
 
 function generateOptions(start: number, end: number){

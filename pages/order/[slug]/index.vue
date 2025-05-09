@@ -22,11 +22,12 @@
 import { errorNotification } from '~/helpers/notification'
 
 const route = useRoute()
+const localePath = useLocalePath();
 const router = useRouter()
 const uid = route.params.slug as string
 
 const handleBackClick = () => {
-  router.push('/order')
+  router.push(localePath('/order'))
 }
 
 const handlePrintClick = () => {
@@ -34,7 +35,7 @@ const handlePrintClick = () => {
     errorNotification({title: 'Order not Found!'})
     return 
   }
-  router.push(`/order/${uid}/print`)
+  router.push(localePath(`/order/${uid}/print`))
 }
 
 </script>

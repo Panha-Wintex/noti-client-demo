@@ -28,6 +28,7 @@ import { useDebounceFn } from '@vueuse/core';
 import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 
 const useOrder = useOrderComposable()
+const localePath = useLocalePath();
 const router = useRouter()
 const useAlertDialog = useAlertDialogStore()
 const { variants, header: alertDialogHeader, onConfirm, isAlertDialogOpen, confirmBtnLabel } = storeToRefs(useAlertDialog)
@@ -35,7 +36,7 @@ const { variants, header: alertDialogHeader, onConfirm, isAlertDialogOpen, confi
 await useOrder.get()
 
 const handleViewClick = (uid: string) => {
-  router.push(`/order/${uid}`)
+  router.push(localePath(`/order/${uid}`))
 }
 
 const handleCancelClick = (uid: string) => {

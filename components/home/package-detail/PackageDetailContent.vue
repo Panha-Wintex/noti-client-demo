@@ -122,12 +122,12 @@
 import ShoppingCart from "~/components/icons/ShoppingCart.vue";
 import usePlanRedeemComposable from "~/composables/plan-redeem/use.plan-redeem.composable";
 import { formatNumberWithCommas } from "~/helpers/number";
-
+const localePath = useLocalePath();
 const router = useRouter();
 const { getCurrentPlanRedeem, currentPlan } = usePlanRedeemComposable();
 
 const handleUpgradeClick = () => {
-  router.push("/subscriptions");
+  router.push(localePath("/subscriptions"));
 };
 
 await getCurrentPlanRedeem();
