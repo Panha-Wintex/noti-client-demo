@@ -147,16 +147,17 @@
 
   "sms":{
     "receiver": "Receiver",
-    "add_phone_number_choose_delimiter": "Add Phone Number choose delimiter",
-    "select_sender": "select_sender",
+    "add_phone_number_choose_delimiter": "**Add Phone Number choose delimiter",
+    "select_sender": "Select Sender",
     "enter_a_message": "Enter a message...",
+    "send_id": "Send ID",
+    "select_contact_group": "Select contact group",
 
     "characters": "Characters",
     "total": "Total",
     "total_number_of_recipients": "Total Number of Recipients",
     "send_now": "Send Now",
     "example_message": "Example Message",
-    "Please input": "Please input",
 
     "name_campaign": "Name Campaign",
     "name": "Name",
@@ -175,11 +176,13 @@
     "number_of_all_contact": "Number of all contact",
     "dr_status": "DR Status",
 
+    "otp_code": "OTP Code",
     "ref_code": "Ref Code"
   },
 
   "sms_api":{
-    "api_endpoint": "API Endpoint",
+    "api_endpoint": "API Endpoint :",
+    "api_key": "API Key :",
     "success": "Success",
     "system_is_not_ready_please_try_again_later": "System is not ready. Please try again later",
     "invalid_cp_status": "Invalid CP Status",

@@ -1,16 +1,16 @@
 <template>
   <div class="flex flex-col md:flex-row gap-4">
     <SharedPanel class="w-full">
-      <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="'Send With File'" />
+      <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="$t('menu.send_with_file')" />
       <ElForm :ref="useSendWithFile.formRef" :model="useSendWithFile.form" :rules="useSendWithFile.formRules.value"
         class="space-y-4 pt-4">
         <ElFormItem prop="name">
-          <SharedInput v-model="useSendWithFile.form.value.name" label="Name Campaign" placeholder="Name" />
+          <SharedInput v-model="useSendWithFile.form.value.name" :label="$t('sms.name_campaign')" :placeholder="$t('sms.name')" />
         </ElFormItem>
 
         <ElFormItem prop="senderId">
-          <SharedSelect v-model="useSendWithFile.form.value.senderId" :items="senderOptions" label="Send ID"
-            placeholder="Select Sender" />
+          <SharedSelect v-model="useSendWithFile.form.value.senderId" :items="senderOptions" :label="$t('sms.send_id')"
+            :placeholder="$t('sms.select_sender')" />
         </ElFormItem>
 
         <div>
@@ -41,7 +41,7 @@
           </div>
         </div>
 
-        <el-checkbox v-model="useSendWithFile.form.value.schedule" size="large" label="Set Schedule" />
+        <el-checkbox v-model="useSendWithFile.form.value.schedule" size="large" :label="$t('sms.set_schedule')" />
 
         <div v-show="useSendWithFile.form.value.schedule"
           class="grid grid-cols-1 md:grid-cols-2 items-center justify-center md:gap-x-6">
@@ -83,7 +83,7 @@
             </div>
           </SharedButton>
           <SharedButton v-show="!verified" type="primary" class="!bg-primary-300 !h-[40px] !w-auto" @click="handleVerifyClick">
-            <SharedTypography tag="p" variant="body-small" :label="'Verify'" />
+            <SharedTypography tag="p" variant="body-small" :label="$t('verify')" />
           </SharedButton>
         </div>
       </ElForm>

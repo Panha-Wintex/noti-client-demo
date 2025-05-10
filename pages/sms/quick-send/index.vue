@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col md:flex-row gap-4">
     <SharedPanel class="w-full">
-      <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="'Quick Send'" />
+      <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="$t('menu.quick_send')" />
       <ElForm :ref="useQuickSend.formRef" :model="useQuickSend.form" :rules="useQuickSend.formRules.value"
         class="space-y-5">
         <div class="space-y-1">
@@ -9,7 +9,7 @@
             <SharedPhoneInput 
               v-model:select="useQuickSend.form.value.countryCode"
               v-model="useQuickSend.form.value.receiver" 
-              label="Receiver" 
+              :label="$t('sms.receiver')" 
               placeholder="0XXXXXXXXXX, 855XXXXXXXX"
               @keydown="handlePhoneKeydown"
             />
@@ -21,7 +21,7 @@
                 <IconsInfo class="w-[15px] h-[15px]" />
               </div>
               <SharedTypography tag="p" variant="body-small" class="text-secondary-600"
-                :label="'**Add Phone Number choose delimiter (, . | )'" />
+                :label="$t('sms.add_phone_number_choose_delimiter') + '(, . | )'" />
             </div>
             <div>
               <SharedTypography tag="p" variant="body-small" class="text-secondary-600"
@@ -34,18 +34,18 @@
           <SharedSelect
           v-model="useQuickSend.form.value.senderId"
           :items="senderOptions"
-          label="Send ID" placeholder="Select Sender" />
+          :label="$t('sms.send_id')" :placeholder="$t('sms.select_sender')" />
         </ElFormItem>
         
 
         <div>
           <div class="flex justify-between">
-            <SharedTypography tag="p" variant="body-small" :label="'Message'" />
+            <SharedTypography tag="p" variant="body-small" :label="$t('sending.message')" />
             <SharedTypography tag="p" variant="body-small"
               :label="`${messageCount.remaining}/${MAXIMUM_MESSAGE}`" />
           </div>
           <ElFormItem prop="message">
-            <ElInput type="textarea" :rows="5" v-model="useQuickSend.form.value.message" placeholder="Enter a message..." />
+            <ElInput type="textarea" :rows="5" v-model="useQuickSend.form.value.message" :placeholder="$t('sms.enter_a_message')" />
           </ElFormItem>
           
         </div>
@@ -63,7 +63,7 @@
               <div>
                 <IconsPaperAirplane class="text-white" />
               </div>
-              <SharedTypography tag="p" variant="body-small" :label="'Send Now'" />
+              <SharedTypography tag="p" variant="body-small" :label="$t('sms.send_now')" />
             </div>
           </ElButton>
         </div>

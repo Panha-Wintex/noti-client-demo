@@ -4,7 +4,7 @@
     <el-table-column width="160">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600" :label="'Campaign name'" />
+          class="text-secondary-800 dark:text-secondary-600" :label="$t('report.campaign_name')" />
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
@@ -14,7 +14,7 @@
     <el-table-column label="Name" width="230">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600 text-nowrap" :label="'Contacts'" />
+          class="text-secondary-800 dark:text-secondary-600 text-nowrap" :label="$t('menu.contacts')" />
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
@@ -24,7 +24,7 @@
     <el-table-column min-width="130">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 text-nowrap" :label="'Upload type'" />
+          class="text-secondary-800 text-nowrap" :label="$t('report.upload_type')" />
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
@@ -34,7 +34,7 @@
     <el-table-column min-width="130">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800" :label="'Status'" />
+          class="text-secondary-800" :label="$t('status')" />
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
@@ -45,7 +45,7 @@
     <el-table-column min-width="120px">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600" :label="'Success rate'" />
+          class="text-secondary-800 dark:text-secondary-600" :label="$t('report.success_rate')" />
       </template>
       <template #default="scope">
           <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"

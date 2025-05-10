@@ -143,16 +143,17 @@
     },
     "sms": {
         "receiver": "អ្នកទទួល",
-        "add_phone_number_choose_delimiter": "បញ្ចូលលេខទូរស័ព្ទ ដោយជ្រើសរើសសញ្ញាចែក",
+        "add_phone_number_choose_delimiter": "**បញ្ចូលលេខទូរស័ព្ទ ដោយជ្រើសរើសសញ្ញាចែក",
         "select_sender": "ជ្រើសរើសអ្នកផ្ញើ",
         "enter_a_message": "បញ្ចូលសារ...",
+        "send_id": "ផ្ញើលេខសម្គាល់",
+        "select_contact_group": "ជ្រើសរើសក្រុមទំនាក់ទំនង",
 
         "characters": "តួអក្សរ",
         "total": "សរុប",
         "total_number_of_recipients": "ចំនួនអ្នកទទួលសរុប",
         "send_now": "ផ្ញើឥឡូវនេះ",
         "example_message": "សារឧទាហរណ៍",
-        "Please input": "សូមបញ្ចូល",
 
         "name_campaign": "ឈ្មោះយុទ្ធនាការ",
         "name": "ឈ្មោះ",
@@ -170,10 +171,12 @@
         "number_of_all_contact": "ចំនួនទំនាក់ទំនងសរុប",
         "dr_status": "ស្ថានភាព DR",
 
-        "ref_code": "លេខយោង"
+        "otp_code": "លេខកូដ OTP",
+        "ref_code": "លេខកូដយោង"
     },
     "sms_api": {
-        "api_endpoint": "ចំណុចចូល API",
+        "api_endpoint": "ចំណុចចូល API :",
+        "api_key": "លេខសោ API :",
         "success": "ជោគជ័យ",
         "system_is_not_ready_please_try_again_later": "ប្រព័ន្ធមិនទាន់រួចរាល់ទេ. សូមសាកល្បងម្តងទៀតក្រោយមក",
         "invalid_cp_status": "ស្ថានភាព CP មិនត្រឹមត្រូវ",

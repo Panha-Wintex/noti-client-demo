@@ -8,7 +8,7 @@
       <el-table-column prop="created_at" min-width="150">
         <template #header>
           <shared-typography tag="span" variant="body-extra-small" weight="medium"
-            class="text-secondary-800" :label="'Date'" />
+            class="text-secondary-800" :label="$t('date')" />
         </template>
         <template #default="scope">
           <shared-typography tag="span" variant="body-small" class="text-slate-600"
@@ -18,7 +18,7 @@
       <el-table-column prop="name" min-width="180" sortable>
         <template #header>
           <shared-typography tag="span" variant="body-extra-small" weight="medium"
-            class="text-secondary-800" :label="'Name'" />
+            class="text-secondary-800" :label="$t('sms.name')" />
         </template>
         <template #default="scope">
           <shared-typography tag="span" variant="body-small" class="text-slate-600"
@@ -28,7 +28,7 @@
       <el-table-column prop="project_id" min-width="180">
         <template #header>
           <shared-typography tag="span" variant="body-extra-small" weight="medium"
-            class="text-secondary-800" :label="'Project ID'" />
+            class="text-secondary-800" :label="$t('sms.project_id')" />
         </template>
         <template #default="scope">
           <shared-typography tag="span" variant="body-small" class="text-slate-600"
@@ -42,7 +42,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800 dark:text-secondary-600"
-          :label="'Status'"
+          :label="$t('status')"
         />
       </template>
       <template #default="scope">
@@ -66,7 +66,7 @@
         <template #header>
           <div class="flex items-center">
             <shared-typography tag="span" variant="body-extra-small" weight="medium"
-              class="text-secondary-800 dark:text-secondary-250" :label="'Actions'" />
+              class="text-secondary-800 dark:text-secondary-250" :label="$t('order.action')" />
           </div>
         </template>
         <template #default="scope">

@@ -5,204 +5,204 @@ export default function () {
     httpCode: [
       {
         uid: "0",
-        descriptionEN: "Success",
+        descriptionEN: t('sms_api.success'),
         descriptionLocal: "Success",
       },
       {
         uid: "-1",
-        descriptionEN: "System is not ready. Please try again later",
+        descriptionEN: t('sms_api.system_is_not_ready_please_try_again_later'),
         descriptionLocal: "System is not ready. Please try again later",
       },
       {
         uid: "-101",
-        descriptionEN: "Invalid CP Status",
+        descriptionEN: t('sms_api.invalid_cp_status'),
         descriptionLocal: "สถานะ CP ยังไม่พร้อมให้บริการ",
       },
       {
         uid: "-102",
         descriptionEN:
-          "Your service status is not available. Please contact us",
+          t('sms_api.your_service_status_is_not_available_please_contact_us'),
         descriptionLocal:
           "Your service status is not available. Please contact us",
       },
       {
         uid: "-103",
-        descriptionEN: "Quota Limit exceed",
+        descriptionEN: t('sms_api.quota_limit_exceed'),
         descriptionLocal: "ไม่สามารถส่งได้ ข้อความเกินขีดจำกัด",
       },
       {
         uid: "-104",
-        descriptionEN: "Duplicate RefNo",
+        descriptionEN: t('sms_api.duplicate_refno'),
         descriptionLocal: "RefNo ซ้ำ",
       },
       {
         uid: "-105",
-        descriptionEN: "Your account is expired",
+        descriptionEN: t('sms_api.your_account_is_expired'),
         descriptionLocal: "บัญชีของคุณหมดอายุ",
       },
       {
         uid: "-106",
-        descriptionEN: "Number of MsnList is over than 1000.",
+        descriptionEN: t('sms_api.number_of_snList_is_over_than_1000'),
         descriptionLocal: "Number of MsnList is over than 1000.",
       },
       {
         uid: "-107",
-        descriptionEN: "Sno length limit exceed",
+        descriptionEN: t('sms_api.sno_length_limit_exceed'),
         descriptionLocal: "Sno length limit exceed",
       },
       {
         uid: "-108",
-        descriptionEN: "Message is null",
+        descriptionEN: t('sms_api.message_is_null'),
         descriptionLocal: "Message is null",
       },
       {
         uid: "-109",
-        descriptionEN: "Invalid Msn",
+        descriptionEN: t('sms_api.invalid_msn'),
         descriptionLocal: "Invalid Msn",
       },
       {
         uid: "-110",
-        descriptionEN: "Invalid User / Invalid Password",
+        descriptionEN: t('sms_api.invalid_user_and_password'),
         descriptionLocal: "Not valid User or Password",
       },
       {
         uid: "-111",
-        descriptionEN: "Message length exceed 8 concatenated messages",
+        descriptionEN: t('sms_api.message_length_exceed_8_concatenated_messages'),
         descriptionLocal:
           "The length of parameter “Msg” is over than 8 concatenated messages.",
       },
       {
         uid: "-112",
-        descriptionEN: "Invalid Sender",
+        descriptionEN: t('sms_api.invalid_sender'),
         descriptionLocal:
           "Invalid Sender, this sender does not existed or inactive",
       },
       {
         uid: "-113",
-        descriptionEN: "Sender Expire",
+        descriptionEN: t('sms_api.sender_expire'),
         descriptionLocal: "Invalid Sender, this sender is already expired",
       },
       {
         uid: "-114",
-        descriptionEN: "Encoding is null",
+        descriptionEN: t('sms_api.encoding_is_null'),
         descriptionLocal: "Parameter",
       },
       {
         uid: "-115",
-        descriptionEN: "MsgType is null",
+        descriptionEN: t('sms_api.msg_type_is_null'),
         descriptionLocal: "Parameter",
       },
       {
         uid: "-116",
-        descriptionEN: "TimeStamp is null",
+        descriptionEN: t('sms_api.timestamp_is_null'),
         descriptionLocal: "Parameter",
       },
       {
         uid: "-117",
-        descriptionEN: "Invalid Concat",
+        descriptionEN: t('sms_api.invalid_concat'),
         descriptionLocal: "Invalid Concat",
       },
       {
         uid: "-118",
-        descriptionEN: "Reference Number is null",
+        descriptionEN: t('sms_api.reference_number_is_null'),
         descriptionLocal: "Parameter",
       },
       {
         uid: "-119",
-        descriptionEN: "Reference Number length exceed 15 digit",
+        descriptionEN: t('sms_api.reference_number_length_exceed_15_digit'),
         descriptionLocal: "Reference Number length exceed 15 digit",
       },
       {
         uid: "-120",
-        descriptionEN: "Invalid Encoding",
+        descriptionEN: t('sms_api.invalid_encoding'),
         descriptionLocal: "Invalid Encoding",
       },
       {
         uid: "-121",
-        descriptionEN: "Invalid UserHeader",
+        descriptionEN: t('sms_api.invalid_userheader'),
         descriptionLocal: "Invalid UserHeader",
       },
       {
         uid: "-122",
-        descriptionEN: "Eng message length can not longer than 160 characters",
+        descriptionEN: t('sms_api.eng_message_than_160_characters'),
         descriptionLocal:
           "Eng message length can not longer than 160 characters (Validate when userheader is submitted)",
       },
       {
         uid: "-123",
-        descriptionEN: "Thai message length can not longer than 70 characters",
+        descriptionEN: t('sms_api.eng_message_than_160_charathai_message_than_70_characterscters'),
         descriptionLocal:
           "Thai message length can not longer than 70 characters (Validate when userhader is submitted)",
       },
       {
         uid: "-124",
         descriptionEN:
-          "Hexadecimal message length can not longer than 280 characters",
+          t('sms_api.hexadecimal_message_than_280_characters'),
         descriptionLocal:
           "Hexadecimal message length can not longer than 280 characters (Validate when userhader is submitted)",
       },
       {
         uid: "-125",
-        descriptionEN: "Eng message length can not longer than 153 characters",
+        descriptionEN: t('sms_api.eng_message_than_153_characters'),
         descriptionLocal:
           "Eng message length can not longer than 153 characters (Validate when userhader is submitted)",
       },
       {
         uid: "-126",
-        descriptionEN: "Thai message length can not longer than 67 characters",
+        descriptionEN: t('sms_api.thai_message_than_67_characters'),
         descriptionLocal:
           "Thai message length can not longer than 67 characters (Validate when userhader is submitted)",
       },
       {
         uid: "-127",
         descriptionEN:
-          "Hexadecimal message length can not longer than 268 characters",
+          t('sms_api.hexadecimal_message_than_268_characters'),
         descriptionLocal:
           "Hexadecimal message length can not longer than 268 characters (Validate when userhader is submitted)",
       },
       {
         uid: "-128",
-        descriptionEN: "Invalid TimeStamp",
+        descriptionEN: t('sms_api.invalid_timeStamp'),
         descriptionLocal: "Invalid TimeStamp",
       },
       {
         uid: "-129",
-        descriptionEN: "Invalid Validperiod",
+        descriptionEN: t('sms_api.invalid_validperiod'),
         descriptionLocal: "Invalid Validperiod",
       },
       {
         uid: "-131",
-        descriptionEN: "Invalid msg type",
+        descriptionEN: t('sms_api.invalid_msg_type'),
         descriptionLocal: "Invalid msg type",
       },
       {
         uid: "-132",
-        descriptionEN: "Maximum Valid Period is 12 hrs. or 43200 second",
+        descriptionEN: t('sms_api.maximum_valid_period_is_12_hrs'),
         descriptionLocal: "Maximum Valid Period is 12 hrs. or 43200 second",
       },
       {
         uid: "-133",
-        descriptionEN: "Minimum Valid Period is 10 minute. Or 600 second",
+        descriptionEN: t('sms_api.maximum_valid_period_is_10_hrs'),
         descriptionLocal: "Minimum Valid Period is 10 minute . or 600 second",
       },
       {
         uid: "-134",
-        descriptionEN: "User is null",
+        descriptionEN: t('sms_api.user_is_null'),
         descriptionLocal: "Parameter",
       },
       {
         uid: "-135",
-        descriptionEN: "Password is null",
+        descriptionEN: t('sms_api.password_is_null'),
         descriptionLocal: "Parameter",
       },
       {
         uid: "-136",
-        descriptionEN: "Sno is not number",
+        descriptionEN: t('sms_api.sno_is_not_number'),
         descriptionLocal: "Parameter",
       },
       {
         uid: "-501",
-        descriptionEN: "Database is not ready.",
+        descriptionEN: t('sms_api.database_is_not_ready'),
         descriptionLocal:
           "Database is not ready. Please try to post again later.(Ex. 1st 2nd 3rd 4th retry = 1 minute 5nd retry = 10 minute N)",
       },

@@ -5,12 +5,12 @@
         <div class="flex flex-col md:flex-row items-center gap-2">
           <div class="w-full">
             <SharedButton class="!bg-primary-300 !h-[40px]" size="small" @click="handleDateChange('today')">
-              <SharedTypography tag="p" variant="body-small" :label="'Today'" />
+              <SharedTypography tag="p" variant="body-small" :label="$t('today')" />
             </SharedButton>
           </div>
           <div class="w-full">
             <SharedButton class="!h-[40px] md:!w-auto !bg-primary-300" @click="handleResetClick()">
-              <SharedTypography tag="p" variant="body-small" class="text-white" :label="'Reset'" />
+              <SharedTypography tag="p" variant="body-small" class="text-white" :label="$t('reset')" />
             </SharedButton>
           </div>
           <div class="w-full flex flex-col md:flex-row justify-between items-center gap-3">

@@ -1,40 +1,40 @@
 <template>
   <div class="flex flex-col md:flex-row gap-4">
    <SharedPanel class="w-full">
-    <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="'Make Campaign'" />
+    <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="$t('menu.make_campaign')" />
     <ElForm :ref="useCampaign.formRef" :model="useCampaign.form" :rules="useCampaign.formRules.value">
       <ElFormItem prop="name">
-        <SharedInput v-model="useCampaign.form.value.name" label="Name Campaign" placeholder="Name" />
+        <SharedInput v-model="useCampaign.form.value.name" :label="$t('sms.name_campaign')" :placeholder="$t('sms.name')" />
       </ElFormItem>
 
       <ElFormItem prop="senderId">
-        <SharedSelect v-model="useCampaign.form.value.senderId" :items="senderOptions" label="Sender ID" placeholder="Select sender" />
+        <SharedSelect v-model="useCampaign.form.value.senderId" :items="senderOptions" :label="$t('menu.sender_id')" :placeholder="$t('sms.select_sender')" />
       </ElFormItem>
 
       <ElFormItem prop="contactGroup">
         <SharedSelect 
           v-model="useCampaign.form.value.contactGroup" 
           :items="contactGroupOptions" 
-          label="Contact Group" 
+          :label="$t('sms.contact_group')" 
           multiple 
-          placeholder="Select contact group" 
+          :placeholder="$t('sms.select_contact_group')" 
           clearable
         />
       </ElFormItem>
 
       <div>
         <div class="flex justify-between">
-          <SharedTypography tag="p" variant="body-small" :label="'Message'" />
+          <SharedTypography tag="p" variant="body-small" :label="$t('sending.message')" />
           <SharedTypography tag="p" variant="body-small" :label="`${messageCount.remaining}/${MAXIMUM_MESSAGE}`" />
         </div>
         <ElFormItem prop="message">
-          <ElInput type="textarea" v-model="useCampaign.form.value.message" :autosize="{ minRows: 8 }" placeholder="Enter a message..." />
+          <ElInput type="textarea" v-model="useCampaign.form.value.message" :autosize="{ minRows: 8 }" :placeholder="$t('sms.enter_a_message')" />
         </ElFormItem>
       </div>
 
       <div class="flex flex-col">
         <ElFormItem prop="schedule">
-          <el-checkbox v-model="useCampaign.form.value.schedule" size="large" label="Set Schedule" />
+          <el-checkbox v-model="useCampaign.form.value.schedule" size="large" :label="$t('sms.set_schedule')" />
         </ElFormItem>
         
 
@@ -72,7 +72,7 @@
             <div>
               <IconsPaperAirplane class="text-white" />
             </div>
-            <SharedTypography tag="p" variant="body-small" :label="'Start'" />
+            <SharedTypography tag="p" variant="body-small" :label="$t('start')" />
           </div>
         </ElButton>
       </div>

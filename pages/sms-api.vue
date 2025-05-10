@@ -97,7 +97,7 @@
             variant="body-small"
             weight="medium"
             class="text-slate-600 dark:text-white"
-            :label="'API Endpoint :'"
+            :label="$t('sms_api.api_endpoint')"
           />
         </div>
         <div
@@ -119,7 +119,7 @@
             variant="body-small"
             weight="medium"
             class="text-slate-600 dark:text-white"
-            :label="'API Key :'"
+            :label="$t('sms_api.api_key')"
           />
         </div>
         <div class="col-span-12 md:col-span-9 2xl:col-span-10">

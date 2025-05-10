@@ -2,7 +2,7 @@
   <div class="rounded-lg w-full md:w-[552px]">
     <div class="bg-primary px-4 py-6 rounded-t-xl">
       <SharedTypography tag="p" variant="body-extra-medium" weight="medium" class="text-white"
-        :label="'Example Message'" />
+        :label="$t('sms.example_message')" />
     </div>
     <div class="px-4 py-6 bg-white min-h-[410px] h-auto rounded-b-xl">
       <div class="space-y-2">

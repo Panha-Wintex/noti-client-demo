@@ -49,7 +49,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800 text-nowrap"
-          :label="`OTP Code`"
+          :label="$t('report.otp_code')"
         />
       </template>
       <template #default="scope">
@@ -106,7 +106,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800 dark:text-secondary-600"
-          :label="'Ref Code'"
+          :label="$t('report.ref_code')"
         />
       </template>
       <template #default="scope">
@@ -125,7 +125,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800 dark:text-secondary-600"
-          :label="'Status'"
+          :label="$t('status')"
         />
       </template>
       <template #default="scope">

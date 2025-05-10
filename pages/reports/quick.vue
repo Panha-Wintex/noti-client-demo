@@ -41,25 +41,26 @@ import Search from "~/components/icons/Search.vue";
 import useQuickReportComposable from "~/composables/report/use.quick.composable";
 import useQuickCardComposable from "~/composables/report/use.quick.card.composable";
 
+const { t } = useI18n();
 const sendReports = reactive({
   total_contact: {
     icon: Send,
-    label: "Number of all contact",
+    label: t('report.number_of_all_contact'),
     value: 43000,
   },
   total_success: {
     icon: Success,
-    label: "Sent Success",
+    label: t('home.sent_success'),
     value: 4000,
   },
   total_pending: {
     icon: OpenedMail,
-    label: "Sent",
+    label: t('home.sent'),
     value: 2900,
   },
   total_fail: {
     icon: Fail,
-    label: "Fail",
+    label: t('home.fail'),
     value: 200,
   },
 });
