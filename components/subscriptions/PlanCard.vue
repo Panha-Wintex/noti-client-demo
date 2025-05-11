@@ -53,7 +53,7 @@
       <ElButton class="!w-full !h-[52px] !bg-primary-300 !text-white" @click="handleBuyPackageClick">
         <div class="flex gap-2 items-center">
           <IconsShoppingBag class="text-white w-5 h-5"/>
-          <SharedTypography tag="p" variant="body-medium" weight="medium" label="Buy Package" />
+          <SharedTypography tag="p" variant="body-medium" weight="medium" :label="$t('buy_package')" />
         </div>
       </ElButton>
     </div>

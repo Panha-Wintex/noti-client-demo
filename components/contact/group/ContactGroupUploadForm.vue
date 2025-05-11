@@ -6,12 +6,12 @@
         <ElForm :ref="useContactGroup.formRef" :model="useContactGroup.form" :rules="useContactGroup.formRules.value"
           class="space-y-5">
           <ElFormItem prop="name">
-            <SharedInput v-model="useContactGroup.form.value.name" label="Group Contact Name"
-              placeholder="Enter your group contact name" />
+            <SharedInput v-model="useContactGroup.form.value.name" :label="$t('group_contact_name')"
+            :placeholder="$t('enter_your_group_contact_name')" />
           </ElFormItem>
 
           <ElFormItem prop="countryCodeUid">
-            <SharedSelect :items="countryCodeOptions" v-model="useContactGroup.form.value.countryCodeUid" label="Country Code"/>
+            <SharedSelect :items="countryCodeOptions" v-model="useContactGroup.form.value.countryCodeUid" :label="$t('country_code')"/>
           </ElFormItem>
 
           <ElFormItem prop="status">
@@ -19,7 +19,7 @@
               <el-switch v-model="useContactGroup.form.value.isActive" />
               <div>
                 <shared-typography tag="span" variant="body-small" class="text-slate-600"
-                  :label="useContactGroup.form.value.isActive ? 'Active' : 'Inactive'" />
+                  :label="useContactGroup.form.value.isActive ? $t('active') : $t('inactive')" />
               </div>
             </div>
           </ElFormItem>
@@ -29,7 +29,7 @@
               v-model:file-list="document" 
               :request-data="requestData"
               :limit="1" 
-              remarks='For successful import of supported files: .xlsx, .csv, .txt'
+              :remarks="$t('for_successful_import_of_supported_files')+': .xlsx, .csv, .txt'"
               class="w-full" 
               accept=".xlsx,.csv,.txt"
             />
@@ -39,13 +39,13 @@
             <div class="md:w-full">
               <SharedButton @click="handleCancelClick" variants="outline"
                 class="!text-secondary-600 !border-secondary-600">
-                <SharedTypography tag="p" variant="body-small" label="Cancel" />
+                <SharedTypography tag="p" variant="body-small" :label="$t('cancel')"  />
               </SharedButton>
             </div>
             <div class="md:w-full">
               <ElFormItem>
                 <SharedButton :disabled="loading" :loading="loading" type="primary" @click="handleNextClick">
-                  <SharedTypography tag="p" variant="body-small" type="primary" label="Next" />
+                  <SharedTypography tag="p" variant="body-small" type="primary" :label="$t('next')" />
                 </SharedButton>
               </ElFormItem>
             </div>

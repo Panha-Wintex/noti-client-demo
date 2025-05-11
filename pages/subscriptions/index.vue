@@ -4,7 +4,7 @@
       <div class="flex justify-between items-center">
         <div>
           <shared-typography tag="h4" variant="headline-4" weight="medium" :label="$t('sub.package_plan')" />
-          <shared-typography tag="p" variant="body-small" :label="`Find the plan that fits your needs.`" />
+          <shared-typography tag="p" variant="body-small" :label="$t('sub.find_the_plan_that_fits_your_needs')" />
         </div>
         <div>
           <ElButton class="!h-[52px] !border-primary-300 !border-2">

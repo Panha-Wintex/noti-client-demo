@@ -40,15 +40,15 @@
 
         <div v-show="useCampaign.form.value.schedule" class="grid grid-cols-1 md:grid-cols-2 items-center justify-center md:gap-x-6">
           <ElFormItem prop="scheduleDate">
-             <SharedDatePicker v-model="useCampaign.form.value.scheduleDate" :label="'Date'" class="md:mb-1"/>
+             <SharedDatePicker v-model="useCampaign.form.value.scheduleDate" :label="$t('date')"  class="md:mb-1"/>
           </ElFormItem>
 
           <ElFormItem prop="scheduleTime">
-            <SharedTimeSelect v-model="useCampaign.form.value.scheduleTime" :label="'Time'" class="!m-0"/>
+            <SharedTimeSelect v-model="useCampaign.form.value.scheduleTime" :label="$t('time')" class="!m-0"/>
           </ElFormItem>
 
           <ElFormItem prop="timezone" class="md:col-span-2">
-            <SharedSelect v-model="useCampaign.form.value.timezone" label="Time zones" :items="TIME_ZONES" />
+            <SharedSelect v-model="useCampaign.form.value.timezone" :label="$t('time_zone')" :items="TIME_ZONES" />
           </ElFormItem>
         </div>
       </div>
@@ -66,7 +66,7 @@
             <div>
               <IconsSchedule />
             </div>
-            <SharedTypography tag="p" variant="body-small" :label="'Set Schedule Message'" />
+            <SharedTypography tag="p" variant="body-small" :label="$t('set_schedule_message')" />
           </div>
           <div v-else class="flex items-center gap-2">
             <div>

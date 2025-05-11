@@ -76,6 +76,96 @@
     "reset": "កំណត់ឡើងវិញ",
     "export": "នាំចេញ",
     "import": "នាំចូល",
+    "add_new_sender": "បន្ថែមអ្នកផ្ញើថ្មី",
+    "company": "ក្រុមហ៊ុន",
+    "evidence_of_requesting_the_sender": "ភស្តុតាងនៃការស្នើសុំអ្នកផ្ញើ",
+    "company_document": "ឯកសារក្រុមហ៊ុន",
+    "company_url": "អាសយដ្ឋានគេហទំព័រក្រុមហ៊ុន",
+    "example": "ឧទាហរណ៍",
+    "add_new_template": "បន្ថែមគំរូថ្មី",
+    "active": "សកម្ម",
+    "inactive": "អសកម្ម",
+    
+    "import_contact_group": "នាំចូលក្រុមទំនាក់ទំនង",
+    "group_contact_name": "ឈ្មោះក្រុមទំនាក់ទំនង",
+    "enter_your_group_contact_name": "បញ្ចូលឈ្មោះក្រុមទំនាក់ទំនងរបស់អ្នក",
+    "country_code": "លេខកូដប្រទេស",
+    "select": "ជ្រើសរើស",
+    "drag_&_drop_or": "អូស និងទម្លាក់ ឬ",
+    "choose_file": "ជ្រើសឯកសារ",
+    "to_upload": "ដើម្បីផ្ទុកឡើង",
+    "for_successful_import_of_supported_files": "សម្រាប់ការនាំចូលជោគជ័យនៃឯកសារដែលគាំទ្រ",
+    "next": "បន្ទាប់",
+    "add_new_contact_group": "បន្ថែមក្រុមទំនាក់ទំនងថ្មី",
+    "pick_a_day": "ជ្រើសរើសថ្ងៃ",
+    "time_zone": "តំបន់ពេលវេលា",
+    "time": "ពេលវេលា",
+    "set_schedule_message": "កំណត់សារតាមកាលវិភាគ",
+    "download_example": "ទាញយកឧទាហរណ៍",
+    "file": "ឯកសារ",
+    "limit_phone_no": "កំណត់ចំនួនលេខទូរស័ព្ទ",
+
+    "make_project_otp": "បង្កើតគម្រោង OTP",
+    "select_country_code": "ជ្រើសរើសលេខកូដប្រទេស",
+    "length_of_otp": "ប្រវែង OTP",
+    "select_length": "ជ្រើសរើសប្រវែង",
+    "expiration_period": "រយៈពេលផុតកំណត់",
+    "select_expiration_period": "ជ្រើសរើសរយៈពេលផុតកំណត់",
+    "length_of_ref_code": "ប្រវែងលេខកូដយោង",
+    "default_template": "គំរូលំនាំដើម",
+    "costomize_template": "ប្ដូរគំរូតាមចំណង់ចំណូលចិត្ត",
+    "template_message": "សារគំរូ",
+    "select_template": "ជ្រើសរើសគំរូ",
+    "character": "តួអក្សរ",
+    "credit": "ឥណទាន",
+    "ip_whitelist": "បញ្ជីស IP",
+    "save_template": "រក្សាទុកគំរូ",
+
+    "logout": "ចាកចេញ",
+    "change_password": "ផ្លាស់ប្ដូរពាក្យសម្ងាត់",
+    "credit_balance": "សមតុល្យឥណទាន",
+    "edit": "កែសម្រួល",
+    "email": "អ៊ីមែល",
+    "mobile_no": "លេខទូរស័ព្ទ",
+    "address": "អាសយដ្ឋាន",
+    "tax_number": "លេខពន្ធ",
+    "district": "ស្រុក",
+    "post_code": "កូដប្រៃសណីយ៍",
+    "website": "វេបសាយ",
+    "business": "អាជីវកម្ម",
+    "province": "ខេត្ត",
+    "country": "ប្រទេស",
+    "sign_up": "ចុះឈ្មោះ",
+    "buy_package": "ទិញកញ្ចប់",
+    "confirm": "បញ្ជាក់",
+    "apply": "អនុវត្ត",
+    "edit_address": "កែសម្រួលអាសយដ្ឋាន",
+
+    "welcome_back": "សូមស្វាគមន៍ការត្រឡប់មកវិញ !",
+    "watch_data_grow": "មើលទិន្នន័យរបស់អ្នកកើនឡើងពីគ្រប់ទីកន្លែងជាមួយវិភាគពីចម្ងាយ.",
+    "login_to_your_account": "ចូលទៅគណនីរបស់អ្នក",
+    "welcome_please_enter_details": "សូមស្វាគមន៍! សូមបញ្ចូលព័ត៌មានលម្អិតរបស់អ្នក.",
+
+    "profile": {
+        "password_rules": "ច្បាប់ពាក្យសម្ងាត់",
+        "make_sure_these_requirements_are_met": "ប្រាកដថបានបំពេញលក្ខខណ្ឌទាំងនេះ",
+        "min_8_characters": "យ៉ាងហោចណាស់ ៨ តួអក្សរ",
+        "at_least_1_uppercase": "យ៉ាងហោចណាស់ ១ អក្សរធំ",
+        "at_least_1_lowercase": "យ៉ាងហោចណាស់ ១ អក្សរតូច",
+        "at_least_1_special_char": "យ៉ាងហោចណាស់ ១ តួអក្សរពិសេស",
+        "min_2_numbers": "យ៉ាងហោចណាស់ ២ លេខ",
+        "passwords_must_match": "ពាក្យសម្ងាត់ត្រូវតែដូចគ្នា",
+        "old_password": "ពាក្យសម្ងាត់ចាស់",
+        "new_password": "ពាក្យសម្ងាត់ថ្មី",
+
+        "edit_profile": "កែសម្រួលពត៌មានផ្ទាល់ខ្លួន",
+        "full_name": "ឈ្មោះពេញ",
+        "phone_num": "លេខទូរស័ព្ទ",
+        "avatar": "រូបតំណាង",
+        "people": "មនុស្ស",
+        "big_text_company": "ក្រុមហ៊ុន",
+        "business_type": "ប្រភេទអាជីវកម្ម"
+    },
 
     "menu": {
         "dashboard": "ផ្ទាំងគ្រប់គ្រង",
@@ -128,7 +218,7 @@
 
     "sub": {
         "package_plan": "កញ្ចប់ផែនការ",
-        "find_the_plan_that_fits_your_needs": "សូមស្វែងរកផែនការដែលសមរម្យនឹងតម្រូវការរបស់អ្នក"
+        "find_the_plan_that_fits_your_needs": "សូមស្វែងរកផែនការដែលសមរម្យនឹងតម្រូវការរបស់អ្នក."
     },
     "order": {
         "invoice_key": "លេខវិក័យប័ត្រ",
@@ -137,8 +227,8 @@
     },
     "sending": {
         "category": "ប្រភេទ",
-        "template": "ពុម្ព",
-        "template_name": "ឈ្មោះពុម្ព",
+        "template": "គំរូ",
+        "template_name": "ឈ្មោះគំរូ",
         "message": "សារ"
     },
     "sms": {
@@ -218,6 +308,51 @@
         "password_is_null": "ពាក្យសម្ងាត់គឺទទេ",
         "sno_is_not_number": "Sno មិនមែនជាលេខ",
         "database_is_not_ready": "មូលដ្ឋានទិន្នន័យមិនទាន់រួចរាល់"
+    },
+
+    "validate":{
+        "old_password_is_required": "ទាមទារពាក្យសម្ងាត់ចាស់",
+        "password_rule_not_met": "ច្បាប់​លេខ​សម្ងាត់​មិន​ត្រូវ​តាម:",
+        "passwords_must_match": "ពាក្យសម្ងាត់មិនត្រូវគ្នាទេ",
+        "email_is_required": "ទាមទារអ៊ីមែល",
+        "fullname_is_required": "ទាមទារឈ្មោះពេញ",
+        "phone_is_required": "ទាមទារលេខទូរស័ព្ទ",
+        "member_type_is_required": "ទាមទារប្រភេទសមាជិក",
+
+        "address_required": "ទាមទារអាសយដ្ឋាន",
+        "district_required": "ទាមទារស្រុក/ខណ្ឌ",
+        "province_required": "ទាមទារខេត្ត/រាជធានី",
+        "postal_code_required": "ទាមទារសំបុត្រជូនដំណឹង",
+        "country_required": "ទាមទារប្រទេស",
+        "tax_number_required": "ទាមទារលេខពន្ធ",
+        "business_type_required": "ទាមទារប្រភេទអាជីវកម្ម",
+        "company_required": "ទាមទារឈ្មោះក្រុមហ៊ុន",
+
+        "email_required": "សូមបញ្ចូលអ៊ីមែលដែលត្រឹមត្រូវ",
+        "password_min_length": "ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៨ តួអក្សរ",
+       "username_required": "សូមបញ្ចូលឈ្មោះអ្នកប្រើ",
+        "phone_required": "សូមបញ្ចូលលេខទូរសព្ទ",
+        "type_required": "សូមជ្រើសប្រភេទ",
+
+        "sender_required": "សូមបញ្ចូលឈ្មោះអ្នកផ្ញើ",
+        "company_name_is_required": "សូមបញ្ចូលឈ្មោះក្រុមហ៊ុន",
+        "category_required": "សូមជ្រើសរើសប្រភេទ",
+        "document_required": "សូមភ្ជាប់ឯកសារ",
+        "company_link_required": "សូមបញ្ចូលតំណរភ្ជាប់ក្រុមហ៊ុន"
+    },
+
+    "notification":{
+        "requirement": "តម្រូវការពាក្យសម្ងាត់",
+        "updated_successfully": "បានធ្វើបច្ចុប្បន្នភាពដោយជោគជ័យ",
+        "password_reset_success": "ពាក្យសម្ងាត់បានផ្លាស់ប្តូរដោយជោគជ័យ!",
+        "profile_updated": "ព័ត៌មានផ្ទាល់ខ្លួនត្រូវបានធ្វើបច្ចុប្បន្នភាព!",
+
+        "address_updated": "អាសយដ្ឋានត្រូវបានធ្វើបច្ចុប្បន្នភាព!",
+        "created_successfully": "បង្កើតបានជោគជ័យ",
+        "sender_created": "អ្នកផ្ញើត្រូវបានបង្កើត!",
+        "sender_updated": "អ្នកផ្ញើត្រូវបានធ្វើបច្ចុប្បន្នភាព!",
+        "deleted_successfully": "លុបបានជោគជ័យ",
+        "sender_deleted": "ត្រូវបានលុប"
     }
 }
   

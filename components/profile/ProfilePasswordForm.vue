@@ -1,8 +1,8 @@
 <template>
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     <div class="flex flex-col justify-start">
-      <SharedTypography  tag="h1" variant="body-extra-medium" weight="semibold" label="Password Rules" />
-      <SharedTypography  tag="p" variant="body-medium" weight="medium" label="Make sure these requirements are met" class="mb-3" />
+      <SharedTypography  tag="h1" variant="body-extra-medium" weight="semibold" :label="$t('profile.password_rules')" />
+      <SharedTypography  tag="p" variant="body-medium" weight="medium" :label="$t('profile.make_sure_these_requirements_are_met')" class="mb-3" />
       
       <div class="space-y-2">
         <div v-for="rule in useAuthPassword.passwordRules.value" class="flex items-center gap-2">
@@ -15,21 +15,21 @@
     </div>
     <ElForm :ref="useAuthPassword.formRef" :model="useAuthPassword.form.value.fields" :rules="useAuthPassword.form.value.rules" class="space-y-4">
       <ElFormItem prop="oldPassword">
-        <SharedInput v-model="useAuthPassword.form.value.fields.oldPassword" type="password" label="Old Password" placeholder="Old Password" />
+        <SharedInput v-model="useAuthPassword.form.value.fields.oldPassword" type="password" :label="$t('profile.old_password')" :placeholder="$t('profile.old_password')" />
       </ElFormItem>
 
       <ElFormItem prop="newPassword">
-        <SharedInput v-model="useAuthPassword.form.value.fields.newPassword" type="password" label="New Password" placeholder="New Password" />
+        <SharedInput v-model="useAuthPassword.form.value.fields.newPassword" type="password" :label="$t('profile.new_password')" :placeholder="$t('profile.new_password')" />
       </ElFormItem>
 
       <ElFormItem prop="confirmPassword">
-        <SharedInput v-model="useAuthPassword.form.value.fields.confirmPassword" type="password" label="Confirm Password" placeholder="Confirm Password" />
+        <SharedInput v-model="useAuthPassword.form.value.fields.confirmPassword" type="password" :label="$t('profile.passwords_must_match')" :placeholder="$t('profile.passwords_must_match')" />
       </ElFormItem>
 
       <div class="flex flex-col-reverse md:flex-row gap-2 col-span-2 pt-2">
         <div class="md:w-full">
           <SharedButton @click="handleCancelClick" variants="outline" class="!text-secondary-600 !border-secondary-600">
-            <SharedTypography  tag="p" variant="body-small" label="Cancel" />
+            <SharedTypography  tag="p" variant="body-small" :label="$t('cancel')" />
 
           </SharedButton>
         </div>
@@ -37,7 +37,7 @@
           <ElFormItem>
             <SharedButton :disabled="confirmButtonDisabled" type="primary" @click="handleConfirmClick">
               <SharedTypography v-show="!confirmButtonDisabled" tag="p" variant="body-small" type="primary"
-                label="Update Now" />
+                :label="$t('update_now')"/>
               <IconsLoader v-show="confirmButtonDisabled" class="text-white"/>
             </SharedButton>
           </ElFormItem>

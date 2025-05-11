@@ -18,9 +18,9 @@
         </div>
         <div>
           <shared-typography tag="h1" variant="headline-6" weight="semibold" class="text-white"
-            :label="'Welcome Back !'" />
+            :label="$t('welcome_back')" />
           <shared-typography tag="p" variant="body-medium" class="text-white"
-            :label="'Watch your data grow from anywhere with remote analytics.'" />
+            :label="$t('watch_data_grow')" />
         </div>
       </div>
     </div>

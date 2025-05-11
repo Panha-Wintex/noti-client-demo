@@ -85,6 +85,8 @@ import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import type { SortValue } from "~/types/common/table.common";
 import UploadFile from "~/components/icons/UploadFile.vue";
 
+const { t } = useI18n();
+
 const ContactGroupForm = defineAsyncComponent(
   () => import("~/components/contact/group/ContactGroupForm.vue")
 );
@@ -160,7 +162,7 @@ const handleStatusChange = useDebounceFn((uid: string, status: boolean) => {
 
 const handleAddClick = () => {
   header.value.icon = Group3;
-  header.value.title = "Add New Contact Group";
+  header.value.title = t('add_new_contact_group');
   header.value.color = "success";
   body.value = h(ContactGroupForm, { onSuccess: handleSubmitSuccess });
   isDialogOpen.value = true;
@@ -168,7 +170,7 @@ const handleAddClick = () => {
 
 const handleImportClick = () => {
   header.value.icon = UploadFile;
-  header.value.title = "Import Contact Group";
+  header.value.title = t('import_contact_group');
   header.value.color = "info";
   body.value = h(ContactGroupUploadForm, { onSuccess: handleSubmitSuccess });
   isDialogOpen.value = true;

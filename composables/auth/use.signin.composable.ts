@@ -33,10 +33,10 @@ export default function (){
 
     formRules: {
       email: [
-        { required: true, min: 1, type: 'email', message: 'Please enter a valid email', trigger: 'blur' }
+        { required: true, min: 1, type: 'email', message: t("validate.email_required"), trigger: 'blur' }
       ],
       password: [
-        { required: true, min: 8, message: 'Password must be at least 8 characters', trigger: 'blur' }
+        { required: true, min: 8, message: t("validate.password_min_length"), trigger: 'blur' }
       ]
     }
   });

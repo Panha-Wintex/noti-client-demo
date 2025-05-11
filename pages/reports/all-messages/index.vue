@@ -27,7 +27,7 @@
                 <div class="pb-1">
                   <UploadFileNoBg class="text-primary"/>
                 </div>
-                <SharedTypography label="Export" weight="medium" tag="p" variant="body-small" />
+                <SharedTypography label="Exort" weight="medium" tag="p" variant="body-small" />
               </div>
             </SharedButton>
           </div>

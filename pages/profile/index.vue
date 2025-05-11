@@ -2,13 +2,13 @@
   <div class="space-y-8">
     <SharedPanel>
       <div class="flex items-center justify-between">
-      <SharedTypography tag="h1" variant="headline-1" weight="medium" label="Profile" />
+      <SharedTypography tag="h1" variant="headline-1" weight="medium" :label="$t('menu.profile')"/>
       <SharedButton variants="outline" class="!border-secondary-300 !w-auto" @click="handleEditClick">
         <div class="flex items-center gap-2">
           <div class="pb-1">
             <IconsPencil class="text-secondary-700" />
           </div>
-          <SharedTypography tag="p" variant="body-small" class="text-secondary-700" label="Edit" />
+          <SharedTypography tag="p" variant="body-small" class="text-secondary-700" :label="$t('edit')" />
         </div>
       </SharedButton>
     </div>
@@ -26,10 +26,10 @@
             <div class="flex items-center gap-1">
               <IconsLock class="text-secondary-700"/>
               <SharedTypography tag="p" variant="body-small" weight="medium" class="text-secondary-700"
-                label="Change Password" />
+              :label="$t('change_password')" />
             </div>
           </SharedButton>
-          <SharedTypography tag="p" variant="body-small" class="text-secondary-700" label="Credit Balance" />
+          <SharedTypography tag="p" variant="body-small" class="text-secondary-700" :label="$t('credit_balance')" />
           <div class="flex items-center gap-3">
             <IconsCoin />
             <SharedTypography tag="p" weight="medium" variant="body-medium" class="text-primary-300"
@@ -39,11 +39,11 @@
       </div>
       <div class="space-y-2">
         <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`E-mail: ${user?.email || '--'}`" />
+          :label="`${$t('email')}: ${user?.email || '--'}`" />
         <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`Mobile No: ${user?.phone || '--'}`" />
+          :label="`${$t('mobile_no')}: ${user?.phone || '--'}`" />
         <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`Member Type: ${user.type || '--'}`" />
+          :label="`${$t('member_type')}: ${user.type || '--'}`" />
       </div>
     </div>
 
@@ -51,36 +51,36 @@
 
     <div>
       <div class="flex justify-between items-center">
-        <SharedTypography tag="h1" variant="headline-1" weight="medium" label="Address" />
+        <SharedTypography tag="h1" variant="headline-1" weight="medium" :label="$t('address')" />
         <SharedButton variants="outline" class="!border-secondary-300 !w-auto" @click="handleAddressEditClick">
           <div class="flex items-center gap-2">
             <div class="pb-1">
               <IconsPencil class="text-secondary-700" />
             </div>
-            <SharedTypography tag="p" variant="body-small" class="text-secondary-700" label="Edit" />
+            <SharedTypography tag="p" variant="body-small" class="text-secondary-700" :label="$t('edit')" />
           </div>
         </SharedButton>
       </div>
 
       <div class="grid grid-cols-2 gap-2">
         <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`Company: ${user?.address?.fullname || '--'}`" />
+          :label="`${$t('company')}: ${user?.address?.fullname || '--'}`" />
         <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`Website: ${user?.address?.website || '--'}`" />
+          :label="`${$t('website')}: ${user?.address?.website || '--'}`" />
         <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`Tax Number: ${user?.address?.tax_id || '--'}`" />
+          :label="`${$t('tax_number')}: ${user?.address?.tax_id || '--'}`" />
         <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`Business: ${user?.address?.business_type || '--'}`" />
+          :label="`${$t('business')}: ${user?.address?.business_type || '--'}`" />
         <SharedTypography tag="p" variant="body-medium" class="text-secondary-700 col-span-2"
-          :label="`Address: ${user?.address?.line_1 || '--'}`" />
+          :label="`${$t('address')}: ${user?.address?.line_1 || '--'}`" />
         <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`District: ${user?.address?.district || '--'}`" />
+          :label="`${$t('district')}: ${user?.address?.district || '--'}`" />
         <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`Province: ${user?.address?.province || '--'}`" />
+          :label="`${$t('province')}:${user?.address?.province || '--'}`" />
         <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`Post Code: ${user?.address?.postal_code || '--'}`" />
+          :label="`${$t('post_code')}: ${user?.address?.postal_code || '--'}`" />
         <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`Country: ${user?.address?.country || '--'}`" />
+          :label="`${$t('country')}: ${user?.address?.country || '--'}`" />
       </div>
     </div>
     </SharedPanel>
@@ -110,6 +110,7 @@ const { getCurrentPlanRedeem, currentPlan } = usePlanRedeemComposable()
 const dialogStore = useDialogStore()
 const { isDialogOpen, header, isEdit, body, width } = storeToRefs(dialogStore)
 const mounted = ref(false);
+const { t } = useI18n();
 
 if(profile.value){
   user.value = profile.value
@@ -128,7 +129,7 @@ const onUpdateSuccess = async() => {
 const handlePasswordChangeClick = () => {
   width.value = '650px'
 
-  header.value.title = 'Change Password'
+  header.value.title = t('change_password')
   header.value.icon = Lock
   header.value.color = 'warning'
 
@@ -141,7 +142,7 @@ const handleEditClick = () => {
   isDialogOpen.value = true
   isEdit.value = true
 
-  header.value.title = 'Edit Profile'
+  header.value.title = t('profile.edit_profile')
   header.value.icon = Profile
   header.value.color = 'warning'
 
@@ -152,7 +153,7 @@ const handleAddressEditClick = () => {
   isDialogOpen.value = true
   isEdit.value = true
 
-  header.value.title = 'Edit Address'
+  header.value.title = t('edit_address')
   header.value.icon = Profile
   header.value.color = 'warning'
 

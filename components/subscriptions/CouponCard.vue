@@ -14,7 +14,7 @@
           tag="p"
           variant="body-medium"
           class="text-white"
-          label="Apply"
+          :label="$t('apply')"
         />
       </ElButton>
     </div>
@@ -70,7 +70,7 @@
           tag="p"
           variant="body-medium"
           weight="medium"
-          label="Confirm"
+          :label="$t('confirm')"
         />
       </ElButton>
     </div>

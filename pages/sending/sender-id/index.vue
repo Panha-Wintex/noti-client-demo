@@ -46,6 +46,7 @@ import Trash from '~/components/icons/Trash.vue';
 
 const SenderForm = defineAsyncComponent(() => import('~/components/sending/sender/SenderForm.vue'))
 
+const { t } = useI18n()
 const useSenderId = useSendingComposable()
 const DialogStore = useDialogStore()
 const alertDialogStore = useAlertDialogStore()
@@ -72,7 +73,7 @@ const handleSortChange = (value: SortValue) => {
 
 const handleAddClick = () => {
   header.value.icon = Template
-  header.value.title = 'Add New Sender'
+  header.value.title = t('add_new_sender')
   header.value.color = 'success'
 
   body.value = h(SenderForm, {onSuccess: handleSubmitSuccess})

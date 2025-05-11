@@ -4,7 +4,7 @@
     <el-date-picker 
       v-bind="$attrs" 
       type="date" 
-      placeholder="Pick a day" 
+      :placeholder="$t('pick_a_day')"
       :size="'large'" 
       format="DD/MM/YY"
       value-format="YYYY-MM-DDTHH:mm:ss.sss"

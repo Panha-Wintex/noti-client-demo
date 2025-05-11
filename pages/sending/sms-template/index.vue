@@ -46,6 +46,7 @@ import Trash from '~/components/icons/Trash.vue';
 
 const TemplateForm = defineAsyncComponent(() => import('~/components/sending/template/TemplateForm.vue'))
 
+const { t } = useI18n()
 const useTemplate = useTemplateComposable()
 const DialogStore = useDialogStore()
 const alertDialogStore = useAlertDialogStore()
@@ -71,7 +72,7 @@ const handleSortChange = (value: SortValue) => {
 
 const handleAddClick = () => {
   header.value.icon = Template
-  header.value.title = 'Add New Template'
+  header.value.title = t('add_new_template')
   header.value.color = 'success'
 
   body.value = h(TemplateForm, {onSuccess: handleSubmitSuccess})

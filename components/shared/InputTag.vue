@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <shared-typography tag="p" variant="body-small" :label="label" />
-    <el-input-tag v-bind="$attrs" placeholder="IP Whitelist v4/v6" class="!rounded-lg !h-[46px]" />
+    <el-input-tag v-bind="$attrs" :placeholder="`${$t('ip_whitelist')} v4/v6`" class="!rounded-lg !h-[46px]" />
   </div>
 </template>
 

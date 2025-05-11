@@ -4,7 +4,7 @@
       <!-- Step 1 -->
       <swiper-slide>
         <SharedUpload v-model:file-list="document" :request-data="requestData" :limit="1"
-          remarks='For successful import of supported files: .xlsx, .csv, .txt' class="w-full"
+          :remarks="$t('for_successful_import_of_supported_files') + ': .xlsx, .csv, .txt'" class="w-full"
           accept=".xlsx,.csv,.txt" />
 
         <div class="flex flex-col-reverse sm:flex-row gap-2">

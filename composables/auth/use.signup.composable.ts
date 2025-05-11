@@ -48,13 +48,13 @@ export default function (){
 
       rules: {
         username: [
-          { required: true, message: 'Please enter a username', trigger: 'blur' }
+          { required: true, message: t('validate.username_required'), trigger: 'blur' }
         ],
         email: [
-          { required: true, type: 'email', message: 'Please enter a valid email', trigger: 'blur' }
+          { required: true, type: 'email', message: t('validate.email_required'), trigger: 'blur' }
         ],
         phone: [
-          { required: true, message: 'Please enter a phone number', trigger: 'blur' }
+          { required: true, message: t('validate.phone_required'), trigger: 'blur' }
         ],
         confirmPassword: [ 
           { validator: (rule, value, callback): void => validateConfirmPassword(rule, value, callback, state.form.fields.password), trigger: 'blur' }
@@ -63,7 +63,7 @@ export default function (){
           { validator: validateNewPassword, trigger: "blur" }
         ],
         type: [
-          { required: true,  message: 'Please select a type', trigger: 'blur' }
+          { required: true,  message: t('validate.type_required'), trigger: 'blur' }
         ]
       }
     },

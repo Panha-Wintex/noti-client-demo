@@ -41,16 +41,16 @@ export default async function () {
     },
     formRules: {
       email: [
-        { required: true, min: 1, message: 'Email is required', trigger: 'blur' }
+        { required: true, min: 1, message: t("validate.email_is_required"), trigger: 'blur' }
       ],
       fullname: [
-        { required: true, min: 1, message: 'Fullname is required', trigger: 'blur' }
+        { required: true, min: 1, message: t("validate.fullname_is_required"), trigger: 'blur' }
       ],
       phone: [
-        { required: true, min: 1, message: 'Phone is required', trigger: 'blur' }
+        { required: true, min: 1, message: t("validate.phone_is_required"), trigger: 'blur' }
       ],
       type: [
-        { required: true, min: 1, message: 'Member type is required', trigger: 'blur' }
+        { required: true, min: 1, message: t("validate.member_type_is_required"), trigger: 'blur' }
       ],
     },
     user: {} as UserDTO,
@@ -120,7 +120,7 @@ export default async function () {
   
         state.user = data as UserDTO
         await onSuccess?.()
-        successNotification({ title: 'Updated Successfully', message: 'Profile has been updated!'})
+        successNotification({ title: t("notification.updated_successfully"), message: t("notification.profile_updated")})
       });
     }
 

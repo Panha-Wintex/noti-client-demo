@@ -2,32 +2,32 @@
   <div>
     <ElForm :ref="useSending.formRef" :model="useSending.form" :rules="useSending.formRules.value" class="space-y-5">
       <ElFormItem prop="sender">
-        <SharedInput v-model="useSending.form.value.sender" label="Sender" placeholder="Sender" />
+        <SharedInput v-model="useSending.form.value.sender" :label="$t('sender')" :placeholder="$t('sender')" />
       </ElFormItem>
 
       <ElFormItem prop="company">
-        <SharedInput v-model="useSending.form.value.company" label="Company" placeholder="Company" />
+        <SharedInput v-model="useSending.form.value.company" :label="$t('company')" :placeholder="$t('company')" />
       </ElFormItem>
 
       <ElFormItem prop="category">
-        <SharedSelect :items="SENDER_CATEGORIES" v-model="useSending.form.value.category" label="Category"
+        <SharedSelect :items="SENDER_CATEGORIES" v-model="useSending.form.value.category" :label="$t('sending.category')"
           placeholder="Category" />
       </ElFormItem>
 
       <div>
         <label>
-          <SharedTypography tag="p" variant="body-small" label="Evidence of requesting the sender" />
+          <SharedTypography tag="p" variant="body-small" :label="$t('evidence_of_requesting_the_sender')" />
         </label>
         <el-radio-group class="flex flex-col !items-start !w-full" v-model="useSending.form.value.enabledUrl">
           <!-- works when >=2.6.0, recommended ✔️ not work when <2.6.0 ❌ -->
-          <el-radio :value='false'>Company documents</el-radio>
+          <el-radio :value='false'>{{ $t('company_document') }}</el-radio>
           <div v-show="!useSending.form.value.enabledUrl" class="w-full">
             <ElFormItem prop="document">
               <SharedUpload v-model:file-list="useSending.form.value.document" :limit="1" class="w-full" />
             </ElFormItem>
           </div>
           <!-- works when <2.6.0, deprecated act as value when >=3.0.0 -->
-          <el-radio :value="true">Company url</el-radio>
+          <el-radio :value="true">{{ $t('company_url') }}</el-radio>
           <div v-show="useSending.form.value.enabledUrl" class="w-full">
             <ElFormItem prop="companyLink">
               <SharedInput v-model="useSending.form.value.companyLink" placeholder="url" class="w-full" />
@@ -39,10 +39,10 @@
 
       <div>
         <label>
-          <SharedTypography tag="p" variant="body-small" label="Example" />
+          <SharedTypography tag="p" variant="body-small" :label="$t('example')" />
         </label>
         <ElFormItem prop="snippet">
-          <ElInput v-model="useSending.form.value.example" type="textarea" :rows="3" placeholder="Enter a message..." />
+          <ElInput v-model="useSending.form.value.example" type="textarea" :rows="3" :placeholder="$t('sms.enter_a_message')" />
         </ElFormItem>
       </div>
 
@@ -50,14 +50,14 @@
       <div class="flex flex-col-reverse md:flex-row gap-2">
         <div class="md:w-full">
           <SharedButton @click="handleCancelClick" variants="outline" class="!text-secondary-600 !border-secondary-600">
-            <SharedTypography  tag="p" variant="body-small" label="Cancel" />
+            <SharedTypography  tag="p" variant="body-small" :label="$t('cancel')" />
 
           </SharedButton>
         </div>
         <div class="md:w-full">
           <ElFormItem>
             <SharedButton :disabled="loading" :loading="loading" type="primary" @click="handleConfirmClick">
-              <SharedTypography tag="p" variant="body-small" type="primary" :label="`${data?.uid ? 'Update Now' : 'Create Now'}`" />
+              <SharedTypography tag="p" variant="body-small" type="primary" :label="`${data?.uid ? $t('update_now') : $t('create_now')}`" />
             </SharedButton>
           </ElFormItem>
         </div>

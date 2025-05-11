@@ -48,18 +48,18 @@ export default function () {
   
     formRules: {
       sender: [
-        { required: true, min: 1, message: 'Sender is required', trigger: 'blur' }
+        { required: true, min: 1, message: t('validate.sender_required'), trigger: 'blur' }
       ],
       company: [
-        { required: true, min: 1, message: 'Company name is required', trigger: 'blur' }
+        { required: true, min: 1, message: t('validate.company_name_is_required'), trigger: 'blur' }
       ],
       category: [
-        { required: true, min: 1, message: 'Category is required', trigger: 'blur' }
+        { required: true, min: 1, message: t('validate.category_required'), trigger: 'blur' }
       ],
       document: [
         {
           validator: (rule, value, callback) => {
-            !state.form.enabledUrl && value.length === 0 ? callback(new Error('Document is required')) : callback();
+            !state.form.enabledUrl && value.length === 0 ? callback(new Error(t('validate.document_required'))) : callback();
           },
           trigger: 'blur'
         }
@@ -67,7 +67,7 @@ export default function () {
       companyLink: [
         {
           validator: (rule, value, callback) => {
-            state.form.enabledUrl && !value ? callback(new Error('Company link is required')) : callback();
+            state.form.enabledUrl && !value ? callback(new Error(t('validate.company_link_required'))) : callback();
           },
           trigger: 'blur'
         }
@@ -157,7 +157,7 @@ export default function () {
 
       state.sender = data as SenderDTO
       await onSuccess?.()
-      successNotification({ title: 'Created Successfully', message: 'Sender has been created!'})
+      successNotification({ title: t('notification.created_successfully'), message: t('notification.sender_created')})
     });
   };
 
@@ -200,7 +200,7 @@ export default function () {
 
       state.sender = data as SenderDTO
       await onSuccess?.()
-      successNotification({ title: 'Updated Successfully', message: 'Sender has been updated!'})
+      successNotification({ title: t('notification.updaupdated_successfullyte_'), message: t('notification.sender_updated')})
     });
   }
 
@@ -220,7 +220,7 @@ export default function () {
     }
 
     await onSuccess?.()
-    successNotification({ title: 'Deleted Successfully', message:`${data?.sender_id} has been deleted`})
+    successNotification({ title: t('deleted_successfully'), message:`${data?.sender_id} has been deleted`})
   }
 
   const reset = () => {

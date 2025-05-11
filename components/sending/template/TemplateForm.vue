@@ -2,12 +2,12 @@
   <div>
     <ElForm :ref="useTemplate.formRef" :model="useTemplate.form" :rules="useTemplate.formRules.value" class="space-y-5">
       <ElFormItem prop="name">
-        <SharedInput v-model="useTemplate.form.value.name" label="Template Name" placeholder="Name" />
+        <SharedInput v-model="useTemplate.form.value.name" :label="$t('sending.template_name')" :placeholder="$t('sms.name')" />
       </ElFormItem>
 
       <ElFormItem prop="message">
         <div class="w-full flex justify-between">
-          <div><SharedTypography tag="p" variant="body-small" label="Message" /></div>
+          <div><SharedTypography tag="p" variant="body-small" :label="$t('sending.message')" /></div>
           <div>
             <SharedTypography tag="p" variant="body-small" :label="`${useTemplate.form.value.message.length}/${MAXIMUM_MESSAGE}`" />
           </div>
@@ -17,7 +17,7 @@
           type="textarea"
           :rows="4"
           :maxlength="MAXIMUM_MESSAGE"
-          placeholder="Message..." 
+          :placeholder="$t('sending.message')+ '...'" 
         />
       </ElFormItem>
 
@@ -31,7 +31,7 @@
               tag="span"
               variant="body-small"
               class="text-slate-600"
-              :label="useTemplate.form.value.status === true ? 'Active' : 'Inactive'"
+              :label="useTemplate.form.value.status === true ? $t('active') : $t('inactive')"
             />
           </div>
         </div>
@@ -41,14 +41,14 @@
       <div class="flex flex-col-reverse md:flex-row gap-2">
         <div class="md:w-full">
           <SharedButton @click="handleCancelClick" variants="outline" class="!text-secondary-600 !border-secondary-600">
-            <SharedTypography tag="p" variant="body-small" label="Cancel" />
+            <SharedTypography tag="p" variant="body-small" :label="$t('cancel')" />
           </SharedButton>
         </div>
         <div class="md:w-full">
           <ElFormItem>
             <SharedButton type="primary" :loading="loading" :disabled="loading" @click="handleConfirmClick">
               <SharedTypography tag="p" variant="body-small" type="primary"
-                :label="`${data?.uid ? 'Update Now' : 'Create Now'}`" />
+                :label="`${data?.uid ? $t('update_now') : $t('create_now')}`" />
             </SharedButton>
           </ElFormItem>
         </div>

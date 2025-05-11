@@ -3,67 +3,67 @@
     <SharedPanel class="w-full">
       <div class="flex items-center gap-4 cursor-pointer" @click="handleBackClick">
         <IconsLongRightArrow class="rotate-180 text-black"/>
-        <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="'Make Project OTP'" />
+        <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="$t('make_project_otp')" />
       </div>
       <ElForm :ref="useOTPProject.formRef" :model="useOTPProject.form" :rules="useOTPProject.formRules.value">
         <ElFormItem prop="name">
-          <SharedInput v-model="useOTPProject.form.value.name" label="Name" placeholder="Name" />
+          <SharedInput v-model="useOTPProject.form.value.name" :label="$t('sms.name')" :placeholder="$t('sms.name')" />
         </ElFormItem>
 
         <ElFormItem prop="senderId">
-          <SharedSelect v-model="useOTPProject.form.value.senderId" :items="senderOptions" label="Sender ID"
-            placeholder="Select sender" />
+          <SharedSelect v-model="useOTPProject.form.value.senderId" :items="senderOptions" :label="$t('sms.send_id')"
+            :placeholder="$t('sms.select_sender')" />
         </ElFormItem>
 
         <ElFormItem prop="countryCodeUid">
-          <SharedSelect :items="countryCodeOptions" v-model="useOTPProject.form.value.countryCodeUid" label="Country Code"
-            placeholder="Select country code" />
+          <SharedSelect :items="countryCodeOptions" v-model="useOTPProject.form.value.countryCodeUid" :label="$t('country_code')"
+          :placeholder="$t('select_country_code')" />
         </ElFormItem>
 
         <ElFormItem prop="description">
-          <SharedInput v-model="useOTPProject.form.value.description" label="Description" placeholder="Description..." />
+          <SharedInput v-model="useOTPProject.form.value.description" :label="$t('description')" :placeholder="`${$t('description')}...`" />
         </ElFormItem>
 
         <ElFormItem prop="otpLength">
-          <SharedSelect v-model="useOTPProject.form.value.otpLength" :items="otpLengthOptions" label="Length of OTP"
-            placeholder="Select length" />
+          <SharedSelect v-model="useOTPProject.form.value.otpLength" :items="otpLengthOptions" :label="$t('length_of_otp')"
+          :placeholder="$t('select_length')" />
         </ElFormItem>
 
         <ElFormItem prop="expirationPeriod">
           <SharedSelect v-model="useOTPProject.form.value.expirationPeriod" :items="expirationPeriodOptions"
-            label="Expiration Period" placeholder="Select expiration period" />
+            :label="$t('expiration_period')" :placeholder="$t('select_expiration_period')" />
         </ElFormItem>
 
         <ElFormItem prop="refCodeLength">
           <SharedSelect v-model="useOTPProject.form.value.refCodeLength" :items="refCodeLengthOptions"
-            label="Length of Ref Code" placeholder="Select length" />
+            :label="$t('length_of_ref_code')" :placeholder="$t('select_length')" />
         </ElFormItem>
 
         <div class="pb-3">
-          <SharedTypography tag="p" variant="body-small" label="Template" />
+          <SharedTypography tag="p" variant="body-small" :label="$t('sending.template')" />
           <el-radio-group class="flex" v-model="useOTPProject.form.value.isDefault">
-            <el-radio :value="true" label="Default Template" />
-            <el-radio :value="false" label="Customize Template" />
+            <el-radio :value="true" :label="$t('default_template')" />
+            <el-radio :value="false" :label="$t('costomize_template')" />
           </el-radio-group>
         </div>
 
         <div v-show="useOTPProject.form.value.isDefault">
           <div class="flex justify-between mb-1">
-            <SharedTypography tag="p" variant="body-small" label="Template Message" />
+            <SharedTypography tag="p" variant="body-small" :label="$t('template_message')" />
             <SharedTypography tag="p" variant="body-small" class="text-secondary-600"
-              :label="`${messageCount.length} Characters | ${messageCount.messages} Credit`" />
+              :label="`${messageCount.length} ${$t('character')} | ${messageCount.messages} ${$t('credit')}`" />
           </div>
           <ElFormItem prop="message">
             <SharedSelect v-model="useOTPProject.form.value.message" :items="templateOptions"
-              placeholder="Select template" />
+              :placeholder="$t('select_template')" />
           </ElFormItem>
         </div>
 
         <div v-show="!useOTPProject.form.value.isDefault" class="space-y-3 mb-3">
           <div class="flex justify-between items-center">
-            <SharedTypography tag="p" variant="body-small" :label="'Message'" />
+            <SharedTypography tag="p" variant="body-small" :label="$t('sending.message')" />
             <SharedTypography tag="p" variant="body-small" class="text-secondary-600"
-              :label="`${messageCount.length} Characters | ${messageCount.messages} Credit`" />
+              :label="`${messageCount.length} ${$t('character')} | ${messageCount.messages} ${$t('credit')}`" />
           </div>
 
           <div class="inline-flex">
@@ -74,20 +74,20 @@
 
           <ElFormItem prop="message">
             <ElInput type="textarea" v-model="useOTPProject.form.value.message" :autosize="{ minRows: 8 }"
-              placeholder="Enter a message..." />
+              :placeholder="$t('sms.enter_a_message')" />
           </ElFormItem>
         </div>
 
         <ElFormItem>
-          <SharedInputTag :label="'IP Whitelist'" v-model="useOTPProject.form.value.ipWhiteList" clearable
-            placeholder="IP Whitelist v4/v6" />
+          <SharedInputTag :label="$t('ip_whitelist')" v-model="useOTPProject.form.value.ipWhiteList" clearable
+            :placeholder="`${$t('ip_whitelist')} v4/v6`" />
         </ElFormItem>
 
         <div class="flex justify-end mt-6">
           <ElButton type="primary" class="!bg-primary-300 !h-[40px]" @click="handleSaveClick">
             <div class="flex justify-center items-center gap-2">
               <IconsSave class="mb-0.5"/>
-              <SharedTypography tag="p" variant="body-small" :label="'Save Template'" />
+              <SharedTypography tag="p" variant="body-small" :label="$t('save_template')" />
             </div>
           </ElButton>
         </div>

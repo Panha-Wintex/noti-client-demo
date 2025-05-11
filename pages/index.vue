@@ -1,7 +1,7 @@
 <template>
   <div>
-    <shared-typography tag="h1" variant="headline-6" weight="semibold" :label="'Log in to your account'" />
-    <shared-typography tag="p" variant="body-small" :label="'Welcome! Please enter your details.'"
+    <shared-typography tag="h1" variant="headline-6" weight="semibold" :label="$t('login_to_your_account')" />
+    <shared-typography tag="p" variant="body-small" :label="$t('welcome_please_enter_details')"
       class="text-secondary-500" />
   </div>
 
@@ -11,10 +11,10 @@
     <AuthSocialLogin />
     
     <div class="flex justify-center pt-3 items-center gap-1">
-      <shared-typography tag="p" variant="body-small" :label="`Don't you have an account ?`"
+      <shared-typography tag="p" variant="body-small" :label="$t('dont_have_an_account')"
         class="text-secondary-500" />
       <NuxtLink to='/signup'>
-        <shared-typography tag="p" variant="body-small" :label="'Sign up'"
+        <shared-typography tag="p" variant="body-small" :label="$t('sign_up')"
           class="text-primary cursor-pointer hover:underline" />
       </NuxtLink>
     </div>

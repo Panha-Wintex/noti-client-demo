@@ -15,9 +15,9 @@
       <IconsUploadFile class="!w-[40px] !h-[40px]" />
       </div>
       <div class="flex gap-1 justify-center">
-        <SharedTypography tag="p" variant="body-medium" weight="medium" class="text-gray-600" label="Drag & Drop or" />
-        <SharedTypography tag="p" variant="body-medium" weight="medium" class="text-primary" label="Choose file" />
-        <SharedTypography tag="p" variant="body-medium" weight="medium" class="text-gray-600" label="to upload" />
+        <SharedTypography tag="p" variant="body-medium" weight="medium" class="text-gray-600" :label="$t('drag_&_drop_or')"  />
+        <SharedTypography tag="p" variant="body-medium" weight="medium" class="text-primary" :label="$t('choose_file')"  />
+        <SharedTypography tag="p" variant="body-medium" weight="medium" class="text-gray-600" :label="$t('to_upload')"  />
       </div>
       <SharedTypography tag="p" variant="body-extra-small" class="text-secondary-600"
         :label="remarks" />

@@ -16,7 +16,7 @@
         <div>
           <ElFormItem prop="document">
             <SharedUpload v-model:file-list="useSendWithFile.form.value.document" :request-data="requestData" :limit="1"
-              remarks="File CSV, XLSX (Limit Phone No 200,000)" class="w-full" accept=".xlsx,.csv,.txt" />
+            :remarks="`${$t('file')} CSV, XLSX (${$t('limit_phone_no')} 200,000)`" class="w-full" accept=".xlsx,.csv,.txt" />
           </ElFormItem>
           <div class="flex flex-col md:flex-row gap-3">
             <div>
@@ -24,7 +24,7 @@
                 <div class="flex gap-1 items-center justify-center">
                   <CSV class="text-primary-300" />
                   <SharedTypography tag="p" variant="body-extra-small" weight="medium" class="text-primary-300"
-                    label="Download Example (CSV)" />
+                    :label="`${$t('download_example')}(CSV)`" />
                 </div>
               </ElButton>
             </div>
@@ -34,7 +34,7 @@
                 <div class="flex gap-1 items-center justify-center">
                   <XLS class="text-primary-300" />
                   <SharedTypography tag="p" variant="body-extra-small" weight="medium" class="text-primary-300"
-                    label="Download Example (XLS)" />
+                  :label="`${$t('download_example')}(XLS)`" />
                 </div>
               </ElButton>
             </div>
@@ -46,15 +46,15 @@
         <div v-show="useSendWithFile.form.value.schedule"
           class="grid grid-cols-1 md:grid-cols-2 items-center justify-center md:gap-x-6">
           <ElFormItem prop="scheduleDate">
-            <SharedDatePicker v-model="useSendWithFile.form.value.scheduleDate" :label="'Date'" class="md:mb-1" />
+            <SharedDatePicker v-model="useSendWithFile.form.value.scheduleDate" :label="$t('date')" class="md:mb-1" />
           </ElFormItem>
 
           <ElFormItem prop="scheduleTime">
-            <SharedTimeSelect v-model="useSendWithFile.form.value.scheduleTime" :label="'Time'" class="!m-0" />
+            <SharedTimeSelect v-model="useSendWithFile.form.value.scheduleTime" :label="$t('time')" class="!m-0" />
           </ElFormItem>
 
           <ElFormItem prop="timezone" class="md:col-span-2">
-            <SharedSelect v-model="useSendWithFile.form.value.timezone" label="Time zones" :items="TIME_ZONES" />
+            <SharedSelect v-model="useSendWithFile.form.value.timezone" :label="$t('time_zone')" :items="TIME_ZONES" />
           </ElFormItem>
         </div>
 
@@ -73,7 +73,7 @@
               <div>
                 <IconsSchedule />
               </div>
-              <SharedTypography tag="p" variant="body-small" :label="'Set Schedule Message'" />
+              <SharedTypography tag="p" variant="body-small" :label="$t('set_schedule_message')" />
             </div>
             <div v-else class="flex items-center gap-2">
               <div>
