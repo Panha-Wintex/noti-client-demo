@@ -391,6 +391,21 @@
         "updated_contact_message": "ទំនាក់ទំនងត្រូវបានធ្វើបច្ចុប្បន្នភាព!",
         "status_updated_successfully": "ស្ថានភាពបានធ្វើបច្ចុប្បន្នភាពដោយជោគជ័យ!",
         "deleted_contact_message": "ទំនាក់ទំនងត្រូវបានលុប!"
-    }
+    },
+
+    "month": {
+        "january": "មករា",
+        "february": "កុម្ភៈ",
+        "march": "មិនា",
+        "april": "មេសា",
+        "may": "ឧសភា",
+        "june": "មិថុនា",
+        "july": "កក្កដា",
+        "august": "សីហា",
+        "september": "កញ្ញា",
+        "october": "តុលា",
+        "november": "វិច្ឆិកា",
+        "december": "ធ្នូ"
+      }
 }
   

@@ -396,7 +396,21 @@
     "updated_contact_message": "Contact has been updated!",
     "status_updated_successfully": "Status Updated Successfully!",
     "deleted_contact_message": "The contact has been deleted"
-  }
+  },
 
+  "month": {
+    "january": "January",
+    "february": "February",
+    "march": "March",
+    "april": "April",
+    "may": "May",
+    "june": "June",
+    "july": "July",
+    "august": "August",
+    "september": "September",
+    "october": "October",
+    "november": "November",
+    "december": "December"
+  }
 
 }
