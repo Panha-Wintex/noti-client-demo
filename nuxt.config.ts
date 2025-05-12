@@ -5,7 +5,13 @@ export default defineNuxtConfig({
   nitro: {
     preset: "cloudflare-pages",
   },
-  modules: ["@nuxtjs/i18n", "@element-plus/nuxt", "@pinia/nuxt"],
+  googleFonts: {
+    display: 'swap',
+    families: {
+      Battambang: true
+    },
+  },
+  modules: ["@nuxtjs/i18n", "@element-plus/nuxt", "@pinia/nuxt",'@nuxtjs/google-fonts'],
   runtimeConfig: {
     public: {
       api: process.env.NUXT_PUBLIC_API_URL,

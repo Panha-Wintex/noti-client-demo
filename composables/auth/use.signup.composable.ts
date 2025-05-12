@@ -121,8 +121,9 @@ export default function (){
 
       if (SignInStatus === "success" && SignInData?.access_token) {
         const accessToken = useCookie("$auth");
+        const localePath = useLocalePath();
         accessToken.value = SignInData?.access_token;
-        await navigateTo(`/home`, {
+        await navigateTo(localePath(`/home`), {
           external: true,
         });
       } 
