@@ -1,0 +1,1 @@
+export type BadgeStatus = 'completed' | 'error' | 'pending' | 'scheduled' | 'expired' | 'cancelled'
