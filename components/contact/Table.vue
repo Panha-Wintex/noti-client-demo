@@ -12,7 +12,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800 dark:text-secondary-600"
-          :label="'Phone'"
+          :label="$t('phone')"
         />
       </template>
       <template #default="scope">
@@ -31,7 +31,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800 text-nowrap"
-          :label="'Created At'"
+          :label="$t('created_at')"
         />
       </template>
       <template #default="scope">
@@ -52,7 +52,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800 text-nowrap"
-          :label="'Status'"
+          :label="$t('status')"
         />
       </template>
       <template #default="scope">
@@ -66,7 +66,7 @@
               tag="span"
               variant="body-small"
               class="text-slate-600"
-              :label="scope.row.is_enabled ? 'Active' : 'Inactive'"
+              :label="scope.row.is_enabled ? $t('active') : $t('inactive')"
             />
           </div>
         </div>
@@ -80,7 +80,7 @@
             variant="body-extra-small"
             weight="medium"
             class="text-secondary-800 dark:text-secondary-250"
-            :label="'Actions'"
+            :label="$t('action')"
           />
         </div>
       </template>

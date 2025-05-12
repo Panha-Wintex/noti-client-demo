@@ -111,7 +111,7 @@ export default function () {
 
       state.template = data as TemplateDTO
       await onSuccess?.()
-      successNotification({ title: t('notification.created_successfully'), message: 'Template has been created!'})
+      successNotification({ title: t('notification.created_successfully'), message: t('notification.template_created')})
     });
   };
 
@@ -141,7 +141,7 @@ export default function () {
 
       state.template = data as TemplateDTO
       await onSuccess?.()
-      successNotification({ title: 'Updated Successfully', message: 'Template has been updated!'})
+      successNotification({ title: t('notification.updated_successfully'), message: t('notification.template_updated')})
     });
   }
 
@@ -184,7 +184,7 @@ export default function () {
     }
 
     await onSuccess?.()
-    successNotification({ title: 'Deleted Successfully', message:`The template has been deleted`})
+    successNotification({ title: t('notification.deleted_successfully'), message:t('notification.template_deleted')})
   }
 
   const reset = () => {

@@ -12,7 +12,7 @@
           <el-switch v-model="useContact.form.value.isActive" />
           <div>
             <shared-typography tag="span" variant="body-small" class="text-slate-600"
-              :label="useContact.form.value.isActive ? 'Active' : 'Inactive'" />
+              :label="useContact.form.value.isActive ? $t('active') : $t('inactive')" />
           </div>
         </div>
       </ElFormItem>

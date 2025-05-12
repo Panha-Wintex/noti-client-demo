@@ -49,7 +49,7 @@
           />
           <div>
             <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
-              :label="scope.row.is_enabled ? 'Active' : 'Inactive'" />
+              :label="scope.row.is_enabled ? $t('active') : $t('inactive')" />
           </div>
         </div>
       </template>

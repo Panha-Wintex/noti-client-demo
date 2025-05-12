@@ -24,7 +24,7 @@
 
     <el-form-item class="pt-2">
       <ElButton type="primary" class="!bg-primary-300 w-full !h-[48px]" @click="useGoogleSignup.signUp">
-        <shared-typography tag="p" variant="body-medium" :label="'Create account'" />
+        <shared-typography tag="p" variant="body-medium" :label="$t('create_account')" />
       </ElButton>
     </el-form-item>
   </ElForm>

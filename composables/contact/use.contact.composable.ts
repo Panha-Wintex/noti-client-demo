@@ -162,7 +162,7 @@ export default function () {
 
       state.contact = data as ContactDTO
       await onSuccess?.()
-      successNotification({ title: 'Updated Successfully', message: t('notification.updated_contact_message') })
+      successNotification({ title: t('notification.updated_successfully'), message: t('notification.updated_contact_message') })
     });
   }
 
@@ -208,7 +208,7 @@ export default function () {
     }
 
     await onSuccess?.()
-    successNotification({ title: 'Deleted Successfully', message: t('notification.deleted_contact_message') })
+    successNotification({ title: t('notification.deleted_successfully'), message: t('notification.deleted_contact_message') })
   }
 
   const reset = () => {

@@ -5,7 +5,7 @@
     </div>
     <div :class="`col-span-1 space-y-4 ${print ? 'sm:col-span-3' : 'lg:col-span-4'}`">
       <div>
-        <SharedTypography tag="p" variant="body-extra-medium" weight="medium" label="Buyer Information" />
+        <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="$t('buyer_information')" />
         <hr class="my-4" />
         <div class="bg-secondary-150 p-3 rounded-lg">
           <SharedTypography tag="p" variant="body-small" :label="`Name: ${order.customer_name}`" />
@@ -17,13 +17,13 @@
       </div>
 
       <div>
-        <SharedTypography tag="p" variant="body-extra-medium" weight="medium" label="Invoice Slip" />
+        <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="$t('invoice_slip')" />
         <hr class="my-4" />
         <div class="flex flex-col justify-center items-center space-y-4 py-4">
           <div class="flex text-left">
             <SharedTypography v-if="print || !allowUpdate" tag="p" variant="body-small" class=""
               :label="`Payment via: ${paymentMethod}`"/>
-            <SharedSelect v-else label="Payment Method" v-model="paymentMethodUid"
+            <SharedSelect v-else :label="$t('payment_method')" v-model="paymentMethodUid"
               :items="usePaymentMethod.paymentMethods.value.items.map((item) => { return { value: item.uid, label: item.name } })"
               class="!w-[250px] sm:!w-[350px] transition-all" 
             />
@@ -32,8 +32,7 @@
           <img :src="order.slip_image || '/images/no-data.png'" alt="no_data"
             class="w-[250px] h-[360px] object-contain">
 
-          <SharedTypography v-show="!order.slip_image" tag="p" variant="body-small" :label="`
-               You don't have invoice slip yet.`" class="text-gray-400 pb-2" />
+          <SharedTypography v-show="!order.slip_image" tag="p" variant="body-small" :label="$t('no_invoice_slip')" class="text-gray-400 pb-2" />
         </div>
 
         <div v-if="!print" class="flex flex-col items-center justify-center gap-4">
@@ -46,7 +45,7 @@
           </SharedUpload>
 
           <SharedButton v-if="order.status.toLowerCase() === 'pending'" variants="outline" @click="handleCancelClick" class="!w-[250px] sm:!w-[350px] transition-all">
-            <SharedTypography tag="p" variant="body-small" :label="'Cancel'" />
+            <SharedTypography tag="p" variant="body-small" :label="$t('cancel')" />
           </SharedButton>
         </div>
       </div>

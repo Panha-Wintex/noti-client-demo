@@ -4,7 +4,7 @@
     <el-table-column width="160">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600" :label="'Date'" />
+          class="text-secondary-800 dark:text-secondary-600" :label="$t('date')" />
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
@@ -14,7 +14,7 @@
     <el-table-column label="Name" width="230">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600 text-nowrap" :label="'Type'" />
+          class="text-secondary-800 dark:text-secondary-600 text-nowrap" :label="$t('type')" />
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
@@ -24,7 +24,7 @@
     <el-table-column min-width="130">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 text-nowrap" :label="'From'" />
+          class="text-secondary-800 text-nowrap" :label="$t('from')" />
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
@@ -34,7 +34,7 @@
     <el-table-column min-width="130">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800" :label="'Branch Sent ID'" />
+          class="text-secondary-800" :label="$t('branch_sent_id')" />
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
@@ -45,7 +45,7 @@
     <el-table-column min-width="120px">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600" :label="'Cost'" />
+          class="text-secondary-800 dark:text-secondary-600" :label="$t('cost')" />
       </template>
       <template #default="scope">
           <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
@@ -56,7 +56,7 @@
     <el-table-column min-width="120px">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600" :label="'Status'" />
+          class="text-secondary-800 dark:text-secondary-600" :label="$t('status')" />
       </template>
       <template #default="scope">
           <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
@@ -67,7 +67,7 @@
     <el-table-column min-width="120px">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600" :label="'No.Recipients'" />
+          class="text-secondary-800 dark:text-secondary-600" :label="$t('number_of_recipients')" />
       </template>
       <template #default="scope">
           <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
@@ -83,7 +83,7 @@
             variant="body-extra-small"
             weight="medium"
             class="text-secondary-800 dark:text-secondary-250"
-            :label="'Actions'"
+            :label="$t('order.action')"
           />
         </div>
       </template>

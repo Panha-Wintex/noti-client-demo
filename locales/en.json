@@ -85,6 +85,30 @@
   "add_new_template": "Add New Template",
   "active": "Active",
   "inactive": "Inactive",
+  "back": "Back",
+  "details": "Details",
+
+  "credit_warning": "Credit Warning",
+  "when_credit_falls_below": "When credit falls below",
+  "notify_me_by": "Notify me by",
+  "on_off_alert": "On/Off Alert",
+  "subscription_warning": "Subscription Warning",
+  "number_of_days_before_subscription_period_end": "Number of Days Before Subscription Period End",
+  "save_changes": "Save Changes",
+  "buyer_information": "Buyer Information",
+  "invoice_slip": "Invoice Slip",
+  "payment_method": "Payment Method",
+  "no_invoice_slip": "You don't have invoice slip yet.",
+  "from": "From",
+  "branch_sent_id": "Branch Sent ID",
+  "number_of_recipients": "No. Recipients",
+  "close": "Close",
+  "print": "Print",
+
+  "your_current_plan_has_started": "Your Current Plan Has Started",
+  "we_will_send_notification_upon_subscription_expiration": "We will send notification upon subscription expiration",
+  "something_went_wrong": "Something went wrong, but we'll get you back on track.",
+  "return_to_dashboard": "Return to dashboard",
 
   "import_contact_group": "Import Contact Group",
   "group_contact_name": "Group Contact Name",
@@ -146,6 +170,23 @@
   "login_to_your_account": "Log in to your account",
   "welcome_please_enter_details": "Welcome ! Please enter your details.",
   "not_selected": "Not selected",
+  "edit_senderId": "Edit Sender ID",
+  "delete_template_forever": "Delete this template forever?",
+  "delete_template_confirmation": "Are you sure to delete this template? This action cannot be undone, so please confirm your decision.",
+  "edit_template": "Edit Template",
+  "edit_contact_group": "Edit Contact Group",
+
+  "order_details": "Order Details",
+  "manage_personal_info": "Manage your personal information",
+  "information": "Information",
+  "first_name": "First name",
+  "id_card_no": "ID Card No",
+  "phone_number_mobile": "Phone Number (Mobile Phone)",
+  "phone_number_home": "Phone Number (Home/Office)",
+  "city": "City",
+  "postal_code": "Postal Code",
+  "purchase": "Purchase",
+  "home_office_phone": "Phone Number (Home/Office)",
 
   "profile":{
     "password_rules": "Password Rules",
@@ -395,7 +436,17 @@
     "created_contact_message": "A new contact has been created!",
     "updated_contact_message": "Contact has been updated!",
     "status_updated_successfully": "Status Updated Successfully!",
-    "deleted_contact_message": "The contact has been deleted"
+    "deleted_contact_message": "The contact has been deleted",
+
+    "template_created": "Template has been created!",
+    "template_updated": "Template has been updated!",
+    "template_deleted": "The template has been deleted",
+    "contact_group_created": "A new contact group has been created!",
+    "contact_group_updated": "Contact group has been updated!",
+    "contact_group_deleted": "The contact group has been deleted",
+    "delete_contact_group_forever": "Delete this contact group forever?",
+    "delete_contact_group_confirmation": "Are you sure to delete this contact group? This action cannot be undone, so please confirm your decision.",
+    "are_you_sure_to_purchase_this_plan": "Are you sure to purchase this plan?"
   },
 
   "month": {

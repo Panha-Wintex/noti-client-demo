@@ -12,7 +12,7 @@
             weight="medium"
             tag="h1"
             variant="body-extra-medium"
-            label="Contact"
+            :label="$t('menu.contact')"
           />
         </div>
         <div
@@ -31,7 +31,7 @@
                   <IconsUploadFileNoBg />
                 </div>
                 <SharedTypography
-                  label="Import"
+                  :label="$t('import')"
                   weight="medium"
                   tag="p"
                   variant="body-small"
@@ -44,7 +44,7 @@
                   <IconsPlus />
                 </div>
                 <SharedTypography
-                  label="Add new"
+                  :label="$t('add_new')"
                   weight="medium"
                   tag="p"
                   variant="body-small"

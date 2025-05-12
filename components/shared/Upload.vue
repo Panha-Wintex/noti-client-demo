@@ -20,7 +20,7 @@
         <SharedTypography tag="p" variant="body-medium" weight="medium" class="text-gray-600" :label="$t('to_upload')"  />
       </div>
       <SharedTypography tag="p" variant="body-extra-small" class="text-secondary-600"
-        :label="remarks" />
+        :label="$t('remarks')" />
     </div>
     <div v-else>
       <slot/>

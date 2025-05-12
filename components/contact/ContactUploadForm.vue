@@ -11,12 +11,12 @@
           <div class="w-full">
             <SharedButton @click="handleCancelClick" variants="outline"
               class="!text-secondary-600 !border-secondary-600">
-              <SharedTypography tag="p" variant="body-small" label="Cancel" />
+              <SharedTypography tag="p" variant="body-small" :label="$t('cancel')" />
             </SharedButton>
           </div>
           <div class="w-full">
             <SharedButton :disabled="loading" :loading="loading" type="primary" @click="handleNextClick">
-              <SharedTypography tag="p" variant="body-small" type="primary" label="Next" />
+              <SharedTypography tag="p" variant="body-small" type="primary" :label="$t('next')" />
             </SharedButton>
           </div>
         </div>
@@ -36,12 +36,12 @@
             <div class="w-full">
               <SharedButton @click="handleBackClick" variants="outline"
                 class="!text-secondary-600 !border-secondary-600">
-                <SharedTypography tag="p" variant="body-small" label="Back" />
+                <SharedTypography tag="p" variant="body-small" :label="$t('back')"/>
               </SharedButton>
             </div>
             <div class="w-full">
               <SharedButton :disabled="loading" :loading="loading" type="primary" @click="handleConfirmClick">
-                <SharedTypography tag="p" variant="body-small" type="primary" label="Confirm" />
+                <SharedTypography tag="p" variant="body-small" type="primary" :label="$t('confirm')" />
               </SharedButton>
             </div>
           </div>

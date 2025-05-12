@@ -51,26 +51,27 @@ import Success from '~/components/icons/report/Success.vue';
 import Search from '~/components/icons/Search.vue';
 import UploadFileNoBg from '~/components/icons/UploadFileNoBg.vue';
 
+const { t } = useI18n();
 const date = ref()
 const sendReports = [
   {
     icon: Send,
-    label: 'Number of all contact',
+    label: t('report.number_of_all_contact'),
     value: 43000
   },
   {
     icon: Success,
-    label: 'Sent Success',
+    label: t('home.sent_success'),
     value: 4000
   },
   {
     icon: OpenedMail,
-    label: 'Sent',
+    label: t('home.sent'),
     value: 2900
   },
   {
     icon: Fail,
-    label: 'Fail',
+    label: t('home.fail'),
     value: 200
   }
 ]

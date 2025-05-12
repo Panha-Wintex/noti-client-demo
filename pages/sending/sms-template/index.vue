@@ -80,7 +80,7 @@ const handleAddClick = () => {
 }
 
 const handleEditClick = async (data: TemplateDTO) => {
-  header.value.title = 'Edit Template'
+  header.value.title = t('edit_template')
   header.value.icon = Template
   header.value.color = 'warning'
 
@@ -96,10 +96,10 @@ const handleDeleteClick = async (uid: string) => {
   isAlertDialogOpen.value = true
   variants.value = 'delete'
 
-  AlertDialogHeader.value.title = 'Delete this template forever?'
+  AlertDialogHeader.value.title = t('delete_template_forever')
   AlertDialogHeader.value.icon = Trash
 
-  description.value = 'Are you sure to delete this template? This action cannot be undone, so please confirm your decision.'
+  description.value = t('delete_template_confirmation')
   onConfirm.value = async () => {
     await useTemplate.deleteById(uid)
     await useTemplate.get()

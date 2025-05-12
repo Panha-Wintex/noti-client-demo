@@ -2,41 +2,41 @@
   <div class="border-t-[1px] mt-6 pt-6 lg:mt-0 lg:pt-0 lg:border-t-0 lg:border-l-[1px] lg:ml-6 lg:pl-6 h-full">
     <div class="flex flex-col lg:flex-row justify-between lg:gap-0 gap-3 ">
       <div>
-        <SharedTypography tag="p" variant="body-medium" weight="medium" label="Order Details"/>
-        <SharedTypography tag="p" variant="body-small" label="Manage your personal information"/>
+        <SharedTypography tag="p" variant="body-medium" weight="medium" :label="$t('order_details')"/>
+        <SharedTypography tag="p" variant="body-small" :label="$t('manage_personal_info')"/>
       </div>
     </div>
 
     <form>
       <div class="border-b-[1px] pb-4">
-        <SharedTypography tag="p" variant="body-medium" weight="medium" label="Information" class="py-4"/>
+        <SharedTypography tag="p" variant="body-medium" weight="medium" :label="$t('information')" class="py-4"/>
         <div class="grid lg:grid-cols-2 gap-5">
-          <SharedInput readonly :value="profile?.fullname" class="col-span-2" label="First name" placeholder="your first name"/>
-          <SharedInput readonly :value="profile?.address.tax_id" label="ID Card No"/>
-          <SharedInput readonly :value="profile?.email" label="E-mail" placeholder="sample@email.com"/>
-          <SharedPhoneInput readonly :disabled-country-selection="true" :value="profile?.phone" label="Phone Number (Mobile Phone)" placeholder="XXX XXX XXXX"/>
-          <SharedInput readonly label="Phone Number (Home/Office)" placeholder="XXX XXX XXXX"/>
+          <SharedInput readonly :value="profile?.fullname" class="col-span-2" :label="$t('first_name')" :placeholder="$t('placeholder.first_name')"/>
+          <SharedInput readonly :value="profile?.address.tax_id" :label="$t('id_card_no')"/>
+          <SharedInput readonly :value="profile?.email" :label="$t('email')" :placeholder="$t('placeholder.email')"/>
+          <SharedPhoneInput readonly :disabled-country-selection="true" :value="profile?.phone" :label="$t('mobile_phone')" :placeholder="$t('placeholder.phone')"/>
+          <SharedInput readonly :label="$t('home_office_phone')" placeholder="XXX XXX XXXX"/>
         </div>
       </div>
       <div class="border-b-[1px] pb-4">
-        <SharedTypography tag="p" variant="body-medium" weight="medium" label="Address" class="py-4"/>
+        <SharedTypography tag="p" variant="body-medium" weight="medium" :label="$t('address')" class="py-4"/>
         <div class="grid lg:grid-cols-2 gap-5">
           <div class="lg:col-span-2">
-            <SharedInput readonly :value="profile?.address.line_1" label="Address" placeholder="Address"/>
+            <SharedInput readonly :value="profile?.address.line_1" :label="$t('address')" :placeholder="$t('placeholder.address')"/>
           </div>
-          <SharedInput readonly :value="profile?.address.province" label="Province" placeholder="Select Sender"/>
-          <SharedInput readonly :value="profile?.address.district" label="District" placeholder="Select Sender"/>
-          <SharedInput readonly :value="profile?.address.province" label="City" placeholder="Select Sender"/>
-          <SharedInput readonly :value="profile?.address.postal_code" label="Postal Code" placeholder="Select Sender"/>
+          <SharedInput readonly :value="profile?.address.province"  :label="$t('province')" :placeholder="$t('placeholder.select')"/>
+          <SharedInput readonly :value="profile?.address.district" :label="$t('district')" :placeholder="$t('placeholder.select')"/>
+          <SharedInput readonly :value="profile?.address.province" :label="$t('city')" :placeholder="$t('placeholder.select')"/>
+          <SharedInput readonly :value="profile?.address.postal_code" :label="$t('postal_code')" :placeholder="$t('placeholder.select')" />
         </div>
       </div>
       <div class="flex justify-between pt-4">
         <ElButton class="!h-[44px]" @click="handleCancelClick">
-          <SharedTypography tag="p" variant="body-small" label="Cancel"/>
+          <SharedTypography tag="p" variant="body-small" :label="$t('cancel')"/>
         </ElButton>
         <ElButton type="primary" @click="handlePurchaseClick" class="!bg-primary-300 !h-[44px]">
           <div class="flex gap-1 items-center">
-            <SharedTypography tag="p" variant="body-small" label="Purchase"/>
+            <SharedTypography tag="p" variant="body-small" :label="$t('purchase')"/>
             <IconsLongRightArrow/>
           </div>
         </ElButton>
@@ -66,6 +66,8 @@ const { get, user } = await useUserComposable()
 const localePath = useLocalePath();
 usePlanRedeem.uid.value = route.query['plan-uid'] as string
 
+const { t } = useI18n();
+
 const onUpdateSuccess = async() => {
   dialog.isDialogOpen.value = false;
   await get()
@@ -87,8 +89,8 @@ if (!profile.value?.address || Object.entries(profile.value.address).some(([key,
 
 const handlePurchaseClick = async() => {
   header.value.icon = ShoppingCart
-  header.value.title = 'Purchase'
-  description.value = 'Are you sure to purchase this plan ?'
+  header.value.title = t('purchase')
+  description.value = t('notification.are_you_sure_to_purchase_this_plan')
 
   isAlertDialogOpen.value = true
   confirmBtnLabel.value = 'Confirm'

@@ -15,7 +15,7 @@
               tag="p"
               variant="body-medium"
               class="text-secondary-700"
-              :label="'Your Current Plan Has Started'"
+              :label="$t('your_current_plan_has_started')"
             />
           </div>
           <div class="hidden md:block" />
@@ -69,7 +69,7 @@
               tag="p"
               variant="body-medium"
               class="text-secondary-700"
-              :label="'We will send notification upon subscription expiration'"
+              :label="$t('we_will_send_notification_upon_subscription_expiration')"
             />
           </div>
           <ElButton

@@ -114,7 +114,7 @@ export default function () {
     }
     
     await onSuccess?.()
-    successNotification({ title: 'Updated Successfully', message: 'Invoice Slip has been updated! ' })
+    successNotification({ title: t('notification.updated_successfully'), message: 'Invoice Slip has been updated! ' })
   }
 
   const cancel = async (

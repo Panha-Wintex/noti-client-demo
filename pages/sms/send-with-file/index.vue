@@ -79,7 +79,7 @@
               <div>
                 <IconsPaperAirplane class="text-white" />
               </div>
-              <SharedTypography tag="p" variant="body-small" :label="'Send Now'" />
+              <SharedTypography tag="p" variant="body-small" :label="$t('sms.send_now')" />
             </div>
           </SharedButton>
           <SharedButton v-show="!verified" type="primary" class="!bg-primary-300 !h-[40px] !w-auto" @click="handleVerifyClick">

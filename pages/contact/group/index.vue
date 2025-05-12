@@ -132,7 +132,7 @@ const handleEditClick = async (data: ContactGroupDTO) => {
     onSuccess: handleSubmitSuccess,
   });
 
-  header.value.title = "Edit Contact Group";
+  header.value.title = t("edit_contact_group");
   header.value.icon = Group3;
   header.value.color = "warning";
 
@@ -144,11 +144,11 @@ const handleDeleteClick = async (uid: string) => {
   isAlertDialogOpen.value = true;
   variants.value = "delete";
 
-  AlertDialogHeader.value.title = "Delete this contact group forever?";
+  AlertDialogHeader.value.title = t('notification.delete_contact_group_forever');
   AlertDialogHeader.value.icon = Trash;
 
   description.value =
-    "Are you sure to delete this contact group? This action cannot be undone, so please confirm your decision.";
+    t('notification.delete_contact_group_confirmation');
 
   onConfirm.value = async () => {
     await useContactGroup.deleteById(uid);

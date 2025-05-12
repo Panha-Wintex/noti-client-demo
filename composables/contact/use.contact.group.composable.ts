@@ -119,7 +119,7 @@ export default function () {
       state.contactGroup = data as ContactGroupDTO
 
       await onSuccess?.()
-      successNotification({ title: t('notification.created_successfully'), message: 'A new contact group has been created!' })
+      successNotification({ title: t('notification.created_successfully'), message: t('notification.contact_group_created') })
     });
   };
 
@@ -153,7 +153,7 @@ export default function () {
 
       state.contactGroup = data as ContactGroupDTO
       await onSuccess?.()
-      successNotification({ title: 'Updated Successfully', message: 'Contact group has been updated!' })
+      successNotification({ title: t('notification.updated_successfully'), message: t('notification.contact_group_updated') })
     });
   }
 
@@ -196,7 +196,7 @@ export default function () {
     }
 
     await onSuccess?.()
-    successNotification({ title: 'Deleted Successfully', message: `The contact group has been deleted` })
+    successNotification({ title: t('notification.deleted_successfully'), message: t('notification.contact_group_deleted') })
   }
 
   const reset = () => {

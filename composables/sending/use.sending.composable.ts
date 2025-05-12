@@ -200,7 +200,7 @@ export default function () {
 
       state.sender = data as SenderDTO
       await onSuccess?.()
-      successNotification({ title: t('notification.updaupdated_successfullyte_'), message: t('notification.sender_updated')})
+      successNotification({ title: t('notification.updated_successfully'), message: t('notification.sender_updated')})
     });
   }
 

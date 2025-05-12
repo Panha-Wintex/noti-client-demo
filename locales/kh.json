@@ -85,6 +85,30 @@
     "add_new_template": "បន្ថែមគំរូថ្មី",
     "active": "សកម្ម",
     "inactive": "អសកម្ម",
+    "back": "ត្រឡប់ក្រោយ",
+    "details": "ព័ត៌មានលម្អិត",
+
+    "credit_warning": "ការព្រមានឥណទាន",
+    "when_credit_falls_below": "នៅពេលឥណទានទាបជាង",
+    "notify_me_by": "ជូនដំណឹងខ្ញុំតាមរយៈ",
+    "on_off_alert": "បើក/បិទការជូនដំណឹង",
+    "subscription_warning": "ការព្រមានការជាវ",
+    "number_of_days_before_subscription_period_end": "ចំនួនថ្ងៃមុនពេលបញ្ចប់អំឡុងពេលជាវ",
+    "save_changes": "រក្សាទុកការផ្លាស់ប្តូរ",
+    "buyer_information": "ព័ត៌មានអ្នកទិញ",
+    "invoice_slip": "វិក្កយបត្រ",
+    "payment_method": "វិធីសាស្ត្របង់ប្រាក់",
+    "no_invoice_slip": "អ្នកមិនមានវិក្កយបត្រឡើយ.",
+    "from": "ពី",
+    "branch_sent_id": "សម្គាល់សាខាដែលបានផ្ញើ",
+    "number_of_recipients": "ចំនួនអ្នកទទួល",
+    "close": "បិទ",
+    "print": "បោះពុម្ព",
+
+    "your_current_plan_has_started": "ផែនការបច្ចុប្បន្នរបស់អ្នកបានចាប់ផ្តើមហើយ",
+    "we_will_send_notification_upon_subscription_expiration": "យើងនឹងផ្ញើការជូនដំណឹងនៅពេលផែនការជាវផុតកំណត់",
+    "something_went_wrong": "មានបញ្ហាអ្វីមួយ ប៉ុន្តែយើងនឹងជួយអ្នកត្រលប់ទៅវិញ。",
+    "return_to_dashboard": "ត្រឡប់ទៅផ្ទាំងគ្រប់គ្រង",
     
     "import_contact_group": "នាំចូលក្រុមទំនាក់ទំនង",
     "group_contact_name": "ឈ្មោះក្រុមទំនាក់ទំនង",
@@ -146,6 +170,23 @@
     "login_to_your_account": "ចូលទៅគណនីរបស់អ្នក",
     "welcome_please_enter_details": "សូមស្វាគមន៍! សូមបញ្ចូលព័ត៌មានលម្អិតរបស់អ្នក.",
     "not_selected": "មិនបានជ្រើសរើស",
+    "edit_senderId": "កែប្រែលេខសម្គាល់អ្នកផ្ញើ",
+    "delete_template_forever": "លុបគំរូនេះចោលជារៀងរហូត?",
+    "delete_template_confirmation": "តើអ្នកប្រាកដជាចង់លុបគំរូនេះមែនទេ? សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ ដូច្នេះសូមបញ្ជាក់ការសម្រេចចិត្តរបស់អ្នក.",
+    "edit_template": "កែសម្រួលគំរូ",
+    "edit_contact_group": "កែសម្រួលក្រុមទំនាក់ទំនង",
+
+   "order_details": "ព័ត៌មានលម្អិតការបញ្ជាទិញ",
+    "manage_personal_info": "គ្រប់គ្រងព័ត៌មានផ្ទាល់ខ្លួន",
+    "information": "ព័ត៌មាន",
+    "first_name": "នាមខ្លួន",
+    "id_card_no": "លេខអត្តសញ្ញាណប័ណ្ណ",
+    "phone_number_mobile": "លេខទូរស័ព្ទ (ចល័ត)",
+    "phone_number_home": "លេខទូរស័ព្ទ (ផ្ទះ/ការិយាល័យ)",
+    "city": "ទីក្រុង",
+    "postal_code": "លេខកូដប្រៃសណីយ៍",
+    "purchase": "ទិញ",
+    "home_office_phone": "លេខទូរស័ព្ទ (ផ្ទះ/ការិយាល័យ)",
 
     "profile": {
         "password_rules": "ច្បាប់ពាក្យសម្ងាត់",
@@ -390,7 +431,17 @@
         "created_contact_message": "ទំនាក់ទំនងថ្មីត្រូវបានបង្កើត!",
         "updated_contact_message": "ទំនាក់ទំនងត្រូវបានធ្វើបច្ចុប្បន្នភាព!",
         "status_updated_successfully": "ស្ថានភាពបានធ្វើបច្ចុប្បន្នភាពដោយជោគជ័យ!",
-        "deleted_contact_message": "ទំនាក់ទំនងត្រូវបានលុប!"
+        "deleted_contact_message": "ទំនាក់ទំនងត្រូវបានលុប!",
+
+        "template_created": "គំរូត្រូវបានបង្កើត",
+        "template_updated": "គំរូត្រូវបានធ្វើបច្ចុប្បន្នភាព!",
+        "template_deleted": "គំរូត្រូវបានលុប!",
+        "contact_group_created": "ក្រុមទំនាក់ទំនងថ្មីត្រូវបានបង្កើត!",
+        "contact_group_updated": "ក្រុមទំនាក់ទំនងត្រូវបានធ្វើបច្ចុប្បន្នភាព!",
+        "contact_group_deleted": "ក្រុមទំនាក់ទំនងត្រូវបានលុបចេញ",
+        "delete_contact_group_forever": "លុបក្រុមទំនាក់ទំនងនេះជាស្ថាពរ?",
+        "delete_contact_group_confirmation": "តើអ្នកប្រាកដថាចង់លុបក្រុមទំនាក់ទំនងនេះមែនទេ? សកម្មភាពនេះមិនអាចដោះស្រាយវិញបានទេ សូមបញ្ជាក់ការសម្រេចចិត្តរបស់អ្នក",
+        "are_you_sure_to_purchase_this_plan": "តើអ្នកប្រាកដថាចង់ទិញផែនការនេះមែនទេ?"
     },
 
     "month": {

@@ -26,7 +26,7 @@
         tag="h1"
         variant="headline-1"
         weight="medium"
-        label="Details"
+        :label="$t('details')"
       />
       <hr class="my-8" />
       <div class="grid grid-cols-2 border border-secondary-200 rounded-lg">
