@@ -108,7 +108,7 @@ export const MENU_ROUTES: Route[] = [
         path: "/reports/quick",
       },
       {
-        name: "One time password",
+        name: "OTP",
         path: "/reports/otp",
       },
     ],

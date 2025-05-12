@@ -60,8 +60,7 @@
       <SharedSMSSummary 
         :characters="messageCount.length" 
         :total="messageCount.messages" 
-        :recipients="totalRecipients" 
-        :creditUse="messageCount.messages" 
+        :recipients="totalRecipients"
       />
 
       <div class="flex justify-end mt-6">

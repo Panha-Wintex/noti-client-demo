@@ -54,7 +54,6 @@
           :characters="messageCount.length"
           :total="messageCount.messages"
           :recipients="receiverCount"
-          :creditUse="messageCount.messages"
         />
 
         <div class="flex justify-end">
