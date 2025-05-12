@@ -47,10 +47,9 @@ if (data) {
 }
 
 onMounted(() => {
-  const localhost = window.location.hostname == "localhost";
-  const domain = `${localhost ? "http://" : "https://"}${
-    window.location.hostname
-  }${localhost ? ":3000" : ""}`;
+
+  const config = useRuntimeConfig()
+  const domain = config.public.domain
 
   const origin = useCookie("origin");
 
