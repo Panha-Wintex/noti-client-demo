@@ -10,7 +10,7 @@ export interface OTPQuery extends PaginatedQuery, DateTimeQuery {
   q?: string;
 }
 
-export interface OTPReport {
+export interface OTPReportDTO {
   from: string;
   to: string;
   otp: string;
@@ -18,6 +18,9 @@ export interface OTPReport {
   status_otp: string;
   otp_valid_time: Date;
   created_at: Date;
+  country_code: {
+    dialog_code: string
+  }
 }
 
 export interface QuickQuery extends PaginatedQuery, DateTimeQuery {
