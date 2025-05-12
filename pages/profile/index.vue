@@ -115,7 +115,7 @@ const { t } = useI18n();
 if(profile.value){
   user.value = profile.value
 } else {
-  errorNotification({title: 'Error', message: 'Profile not found!'})
+  errorNotification({title: 'Error', message: t('notification.profile_not_found')})
 }
 
 await getCurrentPlanRedeem()

@@ -39,10 +39,10 @@ export default function () {
       status: true
     },
     formRules: {
-      name: [{ required: true, min: 1, message: 'Name is required', trigger: 'blur' }],
+      name: [{ required: true, min: 1, message: t('validate.name_required'), trigger: 'blur' }],
       message: [
-        { required: true, message: 'Message is required', trigger: 'blur' },
-        { min: 1, max:160, message: 'Message should be between 1 and 160 characters', trigger: 'blur' }
+        { required: true, message: t('validate.message_required'), trigger: 'blur' },
+        { min: 1, max:160, message: t('validate.message_length'), trigger: 'blur' }
       ]
     },
     template: {} as TemplateDTO,
@@ -111,7 +111,7 @@ export default function () {
 
       state.template = data as TemplateDTO
       await onSuccess?.()
-      successNotification({ title: 'Created Successfully', message: 'Template has been created!'})
+      successNotification({ title: t('notification.created_successfully'), message: 'Template has been created!'})
     });
   };
 
@@ -165,7 +165,7 @@ export default function () {
 
     state.status = "completed";
     await onSuccess?.()
-    successNotification({ title: 'Status Updated Successfully!' })
+    successNotification({ title: t('notification.status_updated_successfully') })
   }
 
   const deleteById = async(

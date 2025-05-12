@@ -43,7 +43,7 @@ export default function () {
   
     formRules: {
       phone: [
-        { required: true, min: 8, message: 'Invalid phone number', trigger: 'blur' }
+        { required: true, min: 8, message: t('notification.invalid_phone_number'), trigger: 'blur' }
       ]
     },
   
@@ -61,7 +61,7 @@ export default function () {
   ) => {
 
     if (!state.groupUid) {
-      errorNotification({ title: t("something_wrong"), message: 'Group uid not found!' })
+      errorNotification({ title: t("something_wrong"), message: t('notification.group_uid_not_found') })
       return
     }
 
@@ -89,7 +89,7 @@ export default function () {
   ) => {
 
     if (!groupUid) {
-      errorNotification({ title: t("something_wrong"), message: 'Group uid not found!' })
+      errorNotification({ title: t("something_wrong"), message: t('notification.group_uid_not_found') })
       return
     }
 
@@ -118,7 +118,7 @@ export default function () {
 
       state.contact = data as ContactDTO
       await onSuccess?.()
-      successNotification({ title: 'Created Successfully', message: 'A new contact has been created!' })
+      successNotification({ title: t('notification.created_successfully'), message: t('notification.created_contact_message') })
     });
   };
 
@@ -130,7 +130,7 @@ export default function () {
   ) => {
 
     if (!groupUid) {
-      errorNotification({ title: t("something_wrong"), message: 'Group uid not found!' })
+      errorNotification({ title: t("something_wrong"), message: t('notification.group_uid_not_found') })
       return
     }
 
@@ -162,7 +162,7 @@ export default function () {
 
       state.contact = data as ContactDTO
       await onSuccess?.()
-      successNotification({ title: 'Updated Successfully', message: 'Contact has been updated!' })
+      successNotification({ title: 'Updated Successfully', message: t('notification.updated_contact_message') })
     });
   }
 
@@ -187,7 +187,7 @@ export default function () {
 
     state.status = "completed";
     await onSuccess?.()
-    successNotification({ title: 'Status Updated Successfully!' })
+    successNotification({ title: t('notification.status_updated_successfully') })
   }
 
   const deleteById = async (
@@ -208,7 +208,7 @@ export default function () {
     }
 
     await onSuccess?.()
-    successNotification({ title: 'Deleted Successfully', message: `The contact has been deleted` })
+    successNotification({ title: 'Deleted Successfully', message: t('notification.deleted_contact_message') })
   }
 
   const reset = () => {

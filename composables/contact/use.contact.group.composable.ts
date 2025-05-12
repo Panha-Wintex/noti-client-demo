@@ -40,10 +40,10 @@ export default function () {
   
     formRules: {
       name: [
-        { required: true, min: 1, message: 'Contact group name is required', trigger: 'blur' }
+        { required: true, min: 1, message: t('validate.contact_group_name_required'), trigger: 'blur' }
       ],
       countryCodeUid: [
-        { required: true, min: 1, message: 'Code is required', trigger: 'blur' }
+        { required: true, min: 1, message: t('validate.code_required'), trigger: 'blur' }
       ]
     },
   
@@ -119,7 +119,7 @@ export default function () {
       state.contactGroup = data as ContactGroupDTO
 
       await onSuccess?.()
-      successNotification({ title: 'Created Successfully', message: 'A new contact group has been created!' })
+      successNotification({ title: t('notification.created_successfully'), message: 'A new contact group has been created!' })
     });
   };
 
@@ -177,7 +177,7 @@ export default function () {
 
     state.status = "completed";
     await onSuccess?.()
-    successNotification({ title: 'Status Updated Successfully!' })
+    successNotification({ title: t('notification.status_updated_successfully') })
   }
 
   const deleteById = async (

@@ -145,6 +145,7 @@
   "watch_data_grow": "Watch your data grow from anywhere with remote analytics.",
   "login_to_your_account": "Log in to your account",
   "welcome_please_enter_details": "Welcome ! Please enter your details.",
+  "not_selected": "Not selected",
 
   "profile":{
     "password_rules": "Password Rules",
@@ -344,7 +345,29 @@
     "company_name_is_required": "Company name is required",
     "category_required": "Category is required",
     "document_required": "Document is required",
-    "company_link_required": "Company link is required"
+    "company_link_required": "Company link is required",
+
+    "name_required": "Name is required",
+    "message_required": "Message is required",
+    "message_length": "Message should be between 1 and 160 characters",
+    "contact_group_name_required": "Contact group name is required",
+    "code_required": "Code is required",
+
+    "receiver_required": "Please enter at least one phone number",
+    "sender_id_required": "Sender ID is required",
+    "country_code_required": "Country code is required",
+    "schedule_date_required": "Schedule Date is required",
+    "schedule_time_required": "Schedule Time is required",
+    "timezone_required": "Timezone is required",
+    "file_required": "File is required",
+
+    "description_required": "Description is required",
+    "otp_length_required": "Length of OTP is required",
+    "expiration_period_required": "Expiration period is required",
+    "ref_code_length_required": "Length of ref code is required",
+    "at_least_1_syntax_character": "At least 1 syntax character",
+    "minimum_2_of_number": "Minimum 2 of number",
+    "password_must_be_the_same": "Password must be the same"
   },
 
   "notification":{
@@ -358,7 +381,21 @@
     "sender_created": "Sender has been created!",
     "sender_updated": "Sender has been updated!",
     "deleted_successfully": "Deleted Successfully",
-    "sender_deleted": "has been deleted"
+    "sender_deleted": "has been deleted",
+
+    "quick_send_created": "Quick send has been created!",
+    "campaign_created": "Campaign has been created!",
+    "otp_project_created": "OTP project has been created!",
+    "otp_project_updated": "OTP project has been updated!",
+    "file_not_found": "File not found!",
+    "profile_not_found": "Profile not found!",
+
+    "invalid_phone_number": "Invalid phone number",
+    "group_uid_not_found": "Group uid not found!",
+    "created_contact_message": "A new contact has been created!",
+    "updated_contact_message": "Contact has been updated!",
+    "status_updated_successfully": "Status Updated Successfully!",
+    "deleted_contact_message": "The contact has been deleted"
   }
 
 

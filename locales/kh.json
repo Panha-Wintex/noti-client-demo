@@ -145,6 +145,7 @@
     "watch_data_grow": "មើលទិន្នន័យរបស់អ្នកកើនឡើងពីគ្រប់ទីកន្លែងជាមួយវិភាគពីចម្ងាយ.",
     "login_to_your_account": "ចូលទៅគណនីរបស់អ្នក",
     "welcome_please_enter_details": "សូមស្វាគមន៍! សូមបញ្ចូលព័ត៌មានលម្អិតរបស់អ្នក.",
+    "not_selected": "មិនបានជ្រើសរើស",
 
     "profile": {
         "password_rules": "ច្បាប់ពាក្យសម្ងាត់",
@@ -338,7 +339,30 @@
         "company_name_is_required": "សូមបញ្ចូលឈ្មោះក្រុមហ៊ុន",
         "category_required": "សូមជ្រើសរើសប្រភេទ",
         "document_required": "សូមភ្ជាប់ឯកសារ",
-        "company_link_required": "សូមបញ្ចូលតំណរភ្ជាប់ក្រុមហ៊ុន"
+        "company_link_required": "សូមបញ្ចូលតំណរភ្ជាប់ក្រុមហ៊ុន",
+
+        "name_required": "ឈ្មោះត្រូវតែបំពេញ",
+        "message_required": "សារត្រូវតែបំពេញ",
+        "message_length": "សារត្រូវមានចន្លោះពី 1 ដល់ 160 តួអក្សរ",
+        "contact_group_name_required": "ឈ្មោះក្រុមទំនាក់ទំនងត្រូវការបំពេញ",
+        "code_required": "កូដត្រូវការបំពេញ",
+
+        "receiver_required": "សូមបញ្ចូលលេខទូរស័ព្ទយ៉ាងហោចណាស់មួយ",
+        "sender_id_required": "ត្រូវការបំពេញលេខអ្នកផ្ញើ",
+        "country_code_required": "ត្រូវការបំពេញលេខកូដប្រទេស",
+        "schedule_date_required": "ត្រូវការកាលបរិច្ឆេទរៀបចំផ្ញើ",
+        "schedule_time_required": "ត្រូវការពេលវេលារៀបចំផ្ញើ",
+        "timezone_required": "ត្រូវការលើកឡើងពីតំបន់ពេលវេលា",
+        "file_required": "ឯកសារ​ត្រូវ​ការ",
+
+        "description_required": "សូមបញ្ចូលការពិពណ៌នា",
+        "otp_length_required": "សូមបញ្ជាក់ប្រវែង OTP",
+        "expiration_period_required": "សូមបញ្ជាក់រយៈពេលផុតកំណត់",
+        "ref_code_length_required": "សូមបញ្ជាក់ប្រវែងលេខកូដយោង",
+        "at_least_1_syntax_character": "ត្រូវមានតួអក្សរពិសេសយ៉ាងហោចណាស់ ១ តួ",
+        "minimum_2_of_number": "ត្រូវមានលេខយ៉ាងហោចណាស់ ២ តួ",
+        "password_must_be_the_same": "ពាក្យសម្ងាត់ត្រូវតែដូចគ្នា"
+
     },
 
     "notification":{
@@ -352,7 +376,21 @@
         "sender_created": "អ្នកផ្ញើត្រូវបានបង្កើត!",
         "sender_updated": "អ្នកផ្ញើត្រូវបានធ្វើបច្ចុប្បន្នភាព!",
         "deleted_successfully": "លុបបានជោគជ័យ",
-        "sender_deleted": "ត្រូវបានលុប"
+        "sender_deleted": "ត្រូវបានលុប",
+
+        "quick_send_created": "ការផ្ញើរលឿនបានបង្កើតរួចរាល់!",
+        "campaign_created": "ផែនការផ្ញើបានបង្កើតរួចរាល់!",
+        "otp_project_created": "គម្រោង OTP ត្រូវបានបង្កើតដោយជោគជ័យ!",
+        "otp_project_updated": "គម្រោង OTP ត្រូវបានកែប្រែដោយជោគជ័យ!",
+        "file_not_found": "រកមិនឃើញឯកសារ!",
+        "profile_not_found": "រកមិនឃើញកម្រងព័ត៌មានប្រវត្តិរូប!",
+
+        "invalid_phone_number": "លេខទូរស័ព្ទមិនត្រឹមត្រូវ",
+        "group_uid_not_found": "រកមិនឃើញលេខសម្គាល់ក្រុមទេ!",
+        "created_contact_message": "ទំនាក់ទំនងថ្មីត្រូវបានបង្កើត!",
+        "updated_contact_message": "ទំនាក់ទំនងត្រូវបានធ្វើបច្ចុប្បន្នភាព!",
+        "status_updated_successfully": "ស្ថានភាពបានធ្វើបច្ចុប្បន្នភាពដោយជោគជ័យ!",
+        "deleted_contact_message": "ទំនាក់ទំនងត្រូវបានលុប!"
     }
 }
   

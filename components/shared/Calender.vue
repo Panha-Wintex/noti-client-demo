@@ -18,9 +18,9 @@
               <IconsRightArrow class="rotate-180" />
             </SharedButton>
             <div v-show="selectedRange.from || selectedRange.to" class="space-x-2 flex flex-col sm:flex-row items-center text-sm md:text-lg font-medium md:font-semibold">
-              <p class="md:text-nowrap">{{ selectedRange.from ? dayjs(selectedRange.from).format('DD MMMM YYYY') : 'Not Selected' }}</p>
+              <p class="md:text-nowrap">{{ selectedRange.from ? dayjs(selectedRange.from).format('DD MMMM YYYY') : $t('not_selected') }}</p>
               <p class="md:text-nowrap">to</p>
-              <p class="md:text-nowrap">{{ selectedRange.to ? dayjs(selectedRange.to).format('DD MMMM YYYY') : 'Not Selected' }}</p>
+              <p class="md:text-nowrap">{{ selectedRange.to ? dayjs(selectedRange.to).format('DD MMMM YYYY') : $t('not_selected') }}</p>
             </div>
             <div v-show="!selectedRange.from && !selectedRange.to">
               <p class="text-nowrap text-sm md:text-lg font-medium md:font-semibold">{{ dayjs(selectedDate).format('MMMM YYYY') }}</p>

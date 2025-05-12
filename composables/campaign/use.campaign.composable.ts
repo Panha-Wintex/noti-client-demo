@@ -56,29 +56,29 @@ export default function () {
   
     formRules: {
       name: [
-        { required: true, min: 1, message: 'Name is required', trigger: 'blur' }
+        { required: true, min: 1, message: t('validate.name_required'), trigger: 'blur' }
       ],
       senderId: [
-        { required: true, min: 1, message: 'Sender Id is required', trigger: 'blur' }
+        { required: true, min: 1, message: t('validate.sender_id_required'), trigger: 'blur' }
       ],
       contactGroup: [
         {
           validator: (rule, value, callback) => {
             Array.isArray(value) && value.length === 0
-              ? callback(new Error('Contact Group is required'))
+              ? callback(new Error(t('validate.contact_group_name_required')))
               : callback();
           },
           trigger: 'blur'
         }
       ],
       message: [
-        { required: true, min: 1, message: 'Message is required', trigger: 'blur' }
+        { required: true, min: 1, message: t('validate.message_required'), trigger: 'blur' }
       ],
       scheduleDate: [
         {
           validator: (rule, value, callback) => {
             state.form.schedule && !value
-              ? callback(new Error('Schedule Date is required'))
+              ? callback(new Error(t('validate.schedule_date_required')))
               : callback();
           },
           trigger: 'blur'
@@ -88,7 +88,7 @@ export default function () {
         {
           validator: (rule, value, callback) => {
             state.form.schedule && !value
-              ? callback(new Error('Schedule Time is required'))
+              ? callback(new Error(t('validate.schedule_time_required')))
               : callback();
           },
           trigger: 'blur'
@@ -98,7 +98,7 @@ export default function () {
         {
           validator: (rule, value, callback) => {
             state.form.schedule && !value
-              ? callback(new Error('Timezone is required'))
+              ? callback(new Error(t('validate.timezone_required')))
               : callback();
           },
           trigger: 'blur'
@@ -162,7 +162,7 @@ export default function () {
       }
 
       await onSuccess?.()
-      successNotification({ title: 'Created Successfully', message: 'Campaign has been created!' })
+      successNotification({ title: t('notification.created_successfully'), message: t('notification.campaign_created') })
     });
   };
 

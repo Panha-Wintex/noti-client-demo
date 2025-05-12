@@ -57,17 +57,17 @@ export default function () {
   
     formRules: {
       receiver: [
-        { required: true, message: 'Please enter at least one phone number' , trigger: 'blur' },
+        { required: true, message: t('validate.receiver_required'), trigger: 'blur' },
         { validator: receiverValidator, trigger:['blue', 'change']}
       ],
       senderId: [
-        { required: true, min: 1, message: 'Sender Id is required', trigger: 'blur' }
+        { required: true, min: 1, message: t('validate.sender_id_required'), trigger: 'blur' }
       ],
       message: [
-        { required: true, min: 1, message: 'Message is required', trigger: 'blur' }
+        { required: true, min: 1, message: t('validate.message_required'), trigger: 'blur' }
       ],
       countryCode: [
-        { required: true, min: 1, message: 'Country code is required', trigger: 'blur' }
+        { required: true, min: 1, message: t('validate.country_code_required'), trigger: 'blur' }
       ],
     }
   });
@@ -94,7 +94,7 @@ export default function () {
       }
 
       await onSuccess?.()
-      successNotification({ title: 'Created Successfully', message: 'Quick send has been created!'})
+      successNotification({ title: t('notification.created_successfully'), message: t('notification.quick_send_created')})
   };
 
   const reset = () => {
