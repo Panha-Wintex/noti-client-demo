@@ -13,7 +13,7 @@
     <div class="flex justify-center pt-3 items-center gap-1">
       <shared-typography tag="p" variant="body-small" :label="$t('dont_have_an_account')"
         class="text-secondary-500" />
-      <NuxtLink to='/'>
+      <NuxtLink :to='localePath("/")'>
         <shared-typography tag="p" variant="body-small" :label="$t('sign_in')"
           class="text-primary cursor-pointer hover:underline" />
       </NuxtLink>
@@ -27,5 +27,5 @@
 definePageMeta({
   layout: 'auth'
 })
-
+const localePath = useLocalePath();
 </script>
