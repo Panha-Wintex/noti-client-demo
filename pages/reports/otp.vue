@@ -2,32 +2,22 @@
   <div class="space-y-4">
     <div>
       <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 pt-4">
-        <HomeDashboardReportCard
-          v-for="send in sendReports"
-          :icon="send.icon"
-          :label="send.label"
-          :value="send.value"
-          class="w-full bg-white"
-        />
+        <HomeDashboardReportCard v-for="send in sendReports" :icon="send.icon" :label="send.label" :value="send.value"
+          class="w-full bg-white" />
       </div>
     </div>
 
     <SharedPanel>
-      <div
-        class="flex flex-col md:flex-row md:justify-end md:items-center pb-6"
-      >
+      <div class="flex flex-col md:flex-row md:justify-end md:items-center pb-6">
         <div class="flex">
-          <SharedInput
-            :prefixIcon="Search"
-            v-model="useOTPReport.query.value.q"
-          />
+          <SharedInput :prefixIcon="Search" v-model="useOTPReport.query.value.q" />
         </div>
       </div>
 
-      <ReportsOtpTable
-        :data="useOTPReport.senders.value"
-        :query="useOTPReport.query.value"
-      />
+      <ReportsOtpTable :data="useOTPReport.report.value.items" />
+      <SharedPagination v-model:currentPage="useOTPReport.query.value.page"
+        v-model:rows="useOTPReport.query.value.limit" :page-size="useOTPReport.query.value.limit"
+        :total="useOTPReport.report.value.total" />
     </SharedPanel>
   </div>
 </template>
@@ -41,8 +31,13 @@ import Success from "~/components/icons/report/Success.vue";
 import Search from "~/components/icons/Search.vue";
 import useOTPReportComposable from "~/composables/report/use.otp.composable";
 import useOTPCardComposable from "~/composables/report/use.otp.card.composable";
+import { useDebounceFn } from "@vueuse/core";
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
-const sendReports = reactive({
+const useOTPReport = useOTPReportComposable();
+const useOTPCard = useOTPCardComposable();
+
+const sendReports = {
   total_contact: {
     icon: Send,
     label: "Number of all contact",
@@ -63,16 +58,22 @@ const sendReports = reactive({
     label: "Fail",
     value: 200,
   },
-});
+};
 
-const useOTPReport = useOTPReportComposable();
-await useOTPReport.getData();
+const initializeCardData = () => {
+  sendReports.total_contact.value = useOTPCard.card.value.total_contact;
+  sendReports.total_success.value = useOTPCard.card.value.total_success;
+  sendReports.total_pending.value = useOTPCard.card.value.total_pending;
+  sendReports.total_fail.value = useOTPCard.card.value.total_fail;
+}
 
-const useOTPCard = useOTPCardComposable();
+await useOTPReport.get();
 await useOTPCard.getData();
+initializeCardData()
 
-sendReports.total_contact.value = useOTPCard.card.value.total_contact;
-sendReports.total_success.value = useOTPCard.card.value.total_success;
-sendReports.total_pending.value = useOTPCard.card.value.total_pending;
-sendReports.total_fail.value = useOTPCard.card.value.total_fail;
+watch(
+  () => useOTPReport.query,
+  useDebounceFn(async () => await useOTPReport.get(), DEFAULT_DEBOUNCE_MS),
+  { deep: true }
+);
 </script>
