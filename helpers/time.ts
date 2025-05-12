@@ -103,7 +103,11 @@ export function isNowLessThanInputDate(isoTime: string) {
 
 export function timeAsFormat(isoTime: string) {
   const { locale } = useI18n();
-  return dayjs(isoTime).locale(locale.value).format(`DD MMM YYYY, HH:mm`);
+  const date = dayjs(isoTime);
+  if (!date.isValid()) {
+    return "";
+  }
+  return date.locale(locale.value).format(`DD MMM YYYY, HH:mm`);
 }
 
 /**
