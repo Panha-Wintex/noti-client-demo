@@ -10,7 +10,7 @@
     <SharedInput readonly :value="props.recipients" class="col-span-3" />
 
     <SharedTypography tag="p" variant="body-small" :label="'Credit Use'" />
-    <SharedInput readonly :value="props.creditUse" class="col-span-3" />
+    <SharedInput readonly :value="creditUse" class="col-span-3" />
   </div>
 </template>
 
@@ -20,10 +20,13 @@ interface Props {
   characters: number
   total: number
   recipients: number
-  creditUse: number
 }
 
 const props = defineProps<Props>()
+
+const creditUse = computed(() => {
+  return props.recipients * props.total
+})
 
 </script>
 
