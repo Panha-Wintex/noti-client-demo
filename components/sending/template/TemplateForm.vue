@@ -17,7 +17,7 @@
       <ElFormItem prop="message">
         <div class="w-full flex justify-between">
           <div>
-            <SharedTypography tag="p" variant="body-small" label="Message" />
+            <SharedTypography tag="p" variant="body-small" :label="$t('sending.message')" />
           </div>
           <SharedTypography
             tag="p"

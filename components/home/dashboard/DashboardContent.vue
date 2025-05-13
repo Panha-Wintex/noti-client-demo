@@ -6,13 +6,13 @@
       <div class="w-full flex gap-3">
         <DatePicker
           v-model="selectedFrom"
-          label="From"
+          :label="$t('from')"
           placeholder="Pick a start date"
         />
 
         <DatePicker
           v-model="selectedTo"
-          label="To"
+          :label="$t('to')"
           placeholder="Pick an end date"
         />
       </div>
@@ -63,6 +63,7 @@ dayjs.extend(utc);
 dayjs.extend(timezone);
 dayjs.extend(utc);
 
+const { t } = useI18n();
 const useCreditReport = useCreditReportComposable();
 const selectedFrom = ref<Date>();
 const selectedTo = ref<Date>();
@@ -72,22 +73,22 @@ await useCreditReport.get();
 const creditReports = [
   {
     icon: Credit,
-    label: "Balance Credit",
+    label: t('home.balance_credit'),
     value: useCreditReport.report.value.balance_credit,
   },
   {
     icon: Use,
-    label: "Credit Use",
+    label: t('home.credit_use'),
     value: useCreditReport.report.value.credit_used,
   },
   {
     icon: Sending,
-    label: "Credit Sending",
+    label: t('home.credit_sending'),
     value: useCreditReport.report.value.credit_sending,
   },
   {
     icon: Pending,
-    label: "Cash Back",
+    label: t('home.cash_back'),
     value: useCreditReport.report.value.credit_cashback,
   },
 ];

@@ -86,7 +86,7 @@
           weight="medium"
           variant="body-small"
           class="text-secondary-800"
-          :label="'Cancel'"
+          :label="$t('cancel')"
         />
       </ElButton>
       <ElButton class="!bg-primary-300 !h-9">

@@ -63,7 +63,7 @@
               tag="p"
               variant="body-small"
               class="text-secondary-700"
-              label="Credit Balance"
+              label="$t('credit_balance')"
             />
             <div class="flex items-center gap-3">
               <IconsCoin />

@@ -100,6 +100,7 @@
     "payment_method": "វិធីសាស្ត្របង់ប្រាក់",
     "no_invoice_slip": "អ្នកមិនមានវិក្កយបត្រឡើយ.",
     "from": "ពី",
+    "to": "ទៅ",
     "branch_sent_id": "សម្គាល់សាខាដែលបានផ្ញើ",
     "number_of_recipients": "ចំនួនអ្នកទទួល",
     "close": "បិទ",
@@ -188,6 +189,20 @@
     "purchase": "ទិញ",
     "home_office_phone": "លេខទូរស័ព្ទ (ផ្ទះ/ការិយាល័យ)",
 
+    "///////////////////////////////////////":"///////////////////////////////////////",
+    "user_big_text": "អ្នកប្រើប្រាស់",
+    "group": "ក្រុម",
+    "add_subaccount": "បន្ថែមគណនីរង",
+    "add_subaccount_description": "អ្នកចង់បន្ថែមគណនីរងថ្មី.",
+    "full_name": "ឈ្មោះពេញ",
+    "full_name_placeholder": "បញ្ចូលឈ្មោះពេញរបស់អ្នក",
+    "email_placeholder": "បញ្ចូលអ៊ីមែលរបស់អ្នក",
+    "group_placeholder": "បញ្ចូលក្រុមរបស់អ្នក",
+    "receiver": "អ្នកទទួល",
+    "recipient": "អ្នកទទួល",
+    "expired_at": "ផុតកំណត់នៅ",
+    "delivered_at": "បានផ្ញើនៅ",
+
     "profile": {
         "password_rules": "ច្បាប់ពាក្យសម្ងាត់",
         "make_sure_these_requirements_are_met": "ប្រាកដថបានបំពេញលក្ខខណ្ឌទាំងនេះ",
@@ -223,6 +238,7 @@
         "sms": "SMS",
         "quick_send": "ផ្ញើរហ័ស",
         "make_campaign": "បង្កើតយុទ្ធនាការ",
+        "confirmation_make_campaign": "តើអ្នកប្រាកដជាចង់បង្កើតយុទ្ធនាការនេះឬទេ?",
         "send_with_file": "ផ្ញើជាមួយឯកសារ",
         "otp": "OTP",
         "reports": "របាយការណ៍",
@@ -253,7 +269,8 @@
         "sent_success": "បានផ្ញើជោគជ័យ",
         "sent": "បានផ្ញើ",
         "fail": "បរាជ័យ",
-
+        "cash_back": "ប្រាក់ត្រឡប់",
+        
         "current_plan": "ផែនការបច្ចុប្បន្ន",
         "you_don`t_have_any_plan_yet": "អ្នកមិនទាន់មានគម្រោងនៅឡើយទេ."
     },
@@ -491,6 +508,14 @@
         "october": "តុលា",
         "november": "វិច្ឆិកា",
         "december": "ធ្នូ"
+    },
+
+    "data_status": {
+        "active": "សកម្ម",
+        "pending": "រង់ចាំ",
+        "block": "បិទ",
+        "payment": "ការទូទាត់",
+        "expired": "ផុតកំណត់"
     },
     "10": "10",
     "25": "25",

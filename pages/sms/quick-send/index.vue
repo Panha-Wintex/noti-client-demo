@@ -50,7 +50,7 @@
         </div>
 
         <ElFormItem prop="message">
-          <ElInput type="text" placeholder="Enter a message..." />
+          <ElInput type="text" :placeholder="$t('sms.enter_a_message')" />
         </ElFormItem>
 
         <ElFormItem prop="senderId">
@@ -64,7 +64,7 @@
 
         <div>
           <div class="flex justify-between">
-            <SharedTypography tag="p" variant="body-small" :label="'Message'" />
+            <SharedTypography tag="p" variant="body-small" :label="$t('sending.message')" />
             <SharedTypography
               tag="p"
               variant="body-small"
@@ -76,7 +76,7 @@
               type="textarea"
               :rows="5"
               v-model="useQuickSend.form.value.message"
-              placeholder="Enter a message..."
+              :placeholder="$t('sms.enter_a_message')"
             />
           </ElFormItem>
         </div>

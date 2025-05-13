@@ -83,7 +83,7 @@
                 'text-secondary-500'
               }
             `"
-            :label="scope.row.status"
+            :label="$t('data_status.'.concat(String(scope.row.status).toLowerCase()))"
           />
         </div>
       </template>

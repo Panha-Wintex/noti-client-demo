@@ -68,7 +68,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800 text-nowrap"
-          :label="'Delivered at'"
+          :label="$t('delivered_at')"
         />
       </template>
       <template #default="scope">
@@ -87,7 +87,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800"
-          :label="'Status'"
+          :label="$t('status')"
         />
       </template>
       <template #default="scope">
@@ -126,7 +126,7 @@
             variant="body-extra-small"
             weight="medium"
             class="text-secondary-800 dark:text-secondary-250"
-            :label="'Actions'"
+            :label="$t('order.action')"
           />
         </div>
       </template>

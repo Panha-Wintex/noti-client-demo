@@ -19,7 +19,7 @@
               <SharedTypography
                 tag="p"
                 variant="body-small"
-                :label="'Phone : '"
+                :label="$t('profile.phone_num')"
               />
               <SharedTypography
                 tag="p"
@@ -34,7 +34,7 @@
             tag="p"
             class="text-secondary-650"
             variant="body-medium"
-            :label="'Credit Balance'"
+            :label="$t('credit_balance')"
           />
           <div class="flex gap-x-2 items-center">
             <img

@@ -12,7 +12,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800"
-          :label="'User'"
+          :label="$t('user')"
         />
       </template>
       <template #default="scope">
@@ -52,7 +52,7 @@
             variant="body-extra-small"
             weight="medium"
             class="text-secondary-800"
-            :label="'Created at'"
+            :label="$t('created_at')"
           />
         </div>
       </template>

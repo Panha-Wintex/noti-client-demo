@@ -100,6 +100,7 @@
   "payment_method": "Payment Method",
   "no_invoice_slip": "You don't have invoice slip yet.",
   "from": "From",
+  "to": "To",
   "branch_sent_id": "Branch Sent ID",
   "number_of_recipients": "No. Recipients",
   "close": "Close",
@@ -188,6 +189,20 @@
   "purchase": "Purchase",
   "home_office_phone": "Phone Number (Home/Office)",
 
+"///////////////////////////////////////":"///////////////////////////////////////",
+  "user_big_text": "USER",
+  "group": "Group",
+  "add_subaccount": "Add subaccount",
+  "add_subaccount_description": "You want to add new subaccount.",
+  "full_name": "Full Name",
+  "full_name_placeholder": "Enter your full Name",
+  "email_placeholder": "Enter your email",
+  "group_placeholder": "Enter your group",
+  "receiver": "Receiver",
+  "recipient": "Recipient",
+  "expired_at": "Expired at",
+  "delivered_at": "Delivered at",
+
   "profile":{
     "password_rules": "Password Rules",
     "make_sure_these_requirements_are_met": "Make sure these requirements are met",
@@ -223,6 +238,7 @@
     "sms": "SMS",
     "quick_send": "Quick Send",
     "make_campaign": "Make Campaign",
+    "confirmation_make_campaign": "Are you sure to make this campaign?",
     "send_with_file": "Send with File",
     "otp": "OTP",
     "reports": "Reports",
@@ -253,6 +269,7 @@
     "sent_success": "Sent Success",
     "sent": "Sent",
     "fail": "Fail",
+    "cash_back": "Cash Back",
 
     "current_plan": "Current Plan",
     "you_don`t_have_any_plan_yet": "You don't have any plan yet."
@@ -496,6 +513,14 @@
     "october": "October",
     "november": "November",
     "december": "December"
+  },
+
+  "data_status": {
+    "active": "ACTIVE",
+    "pending": "PENDING",
+    "block": "BLOCK",
+    "payment": "PAYMENT",
+    "expired": "EXPIRED"
   },
 
   "10": "10",

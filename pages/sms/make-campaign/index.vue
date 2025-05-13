@@ -5,7 +5,7 @@
         tag="p"
         variant="body-extra-medium"
         weight="medium"
-        :label="'Make Campaign'"
+        :label="$t('menu.make_campaign')"
       />
       <ElForm
         :ref="useCampaign.formRef"
@@ -15,8 +15,8 @@
         <ElFormItem prop="name">
           <SharedInput
             v-model="useCampaign.form.value.name"
-            label="Name Campaign"
-            placeholder="Name"
+            :label="$t('sms.name_campaign')"
+            :placeholder="$t('sms.name')"
           />
         </ElFormItem>
 
@@ -24,8 +24,8 @@
           <SharedSelect
             v-model="useCampaign.form.value.senderId"
             :items="senderOptions"
-            label="Sender ID"
-            placeholder="Select sender"
+            :label="$t('sms.send_id')"
+            :placeholder="$t('sms.select_sender')"
           />
         </ElFormItem>
 
@@ -33,16 +33,16 @@
           <SharedSelect
             v-model="useCampaign.form.value.contactGroup"
             :items="contactGroupOptions"
-            label="Contact Group"
+            :label="$t('sms.contact_group')"
             multiple
-            placeholder="Select contact group"
+            :placeholder="$t('sms.select_contact_group')"
             clearable
           />
         </ElFormItem>
 
         <div>
           <div class="flex justify-between">
-            <SharedTypography tag="p" variant="body-small" :label="'Message'" />
+            <SharedTypography tag="p" variant="body-small" :label="$t('sending.message')" />
             <SharedTypography
               tag="p"
               variant="body-small"
@@ -54,7 +54,7 @@
               type="textarea"
               v-model="useCampaign.form.value.message"
               :autosize="{ minRows: 8 }"
-              placeholder="Enter a message..."
+              :placeholder="$t('sms.enter_a_message')"
             />
           </ElFormItem>
         </div>
@@ -64,7 +64,7 @@
             <el-checkbox
               v-model="useCampaign.form.value.schedule"
               size="large"
-              label="Set Schedule"
+              :label="$t('sms.set_schedule')"
             />
           </ElFormItem>
 
@@ -75,7 +75,7 @@
             <ElFormItem prop="scheduleDate">
               <SharedDatePicker
                 v-model="useCampaign.form.value.scheduleDate"
-                :label="'Date'"
+                :label="$t('date')"
                 class="md:mb-1"
               />
             </ElFormItem>
@@ -83,7 +83,7 @@
             <ElFormItem prop="scheduleTime">
               <SharedTimeSelect
                 v-model="useCampaign.form.value.scheduleTime"
-                :label="'Time'"
+                :label="$t('time')"
                 class="!m-0"
               />
             </ElFormItem>
@@ -91,7 +91,7 @@
             <ElFormItem prop="timezone" class="md:col-span-2">
               <SharedSelect
                 v-model="useCampaign.form.value.timezone"
-                label="Time zones"
+                :label="$t('time_zone')"
                 :items="TIME_ZONES"
               />
             </ElFormItem>
@@ -121,14 +121,14 @@
               <SharedTypography
                 tag="p"
                 variant="body-small"
-                :label="'Set Schedule Message'"
+                :label="$t('set_schedule_message')"
               />
             </div>
             <div v-else class="flex items-center gap-2">
               <div>
                 <IconsPaperAirplane class="text-white" />
               </div>
-              <SharedTypography tag="p" variant="body-small" :label="'Start'" />
+              <SharedTypography tag="p" variant="body-small" :label="$t('start')" />
             </div>
           </ElButton>
         </div>
@@ -152,6 +152,7 @@ const useCampaign = useCampaignComposable();
 const useSenderId = useSendingComposable();
 const useContactGroup = useContactGroupComposable();
 const { count } = SmsCounter;
+const { t } = useI18n();
 
 useSenderId.query.value.limit = 0;
 useSenderId.query.value.status = ["ACTIVE"];
@@ -195,9 +196,9 @@ const handleSendClick = async () => {
 
     alertDialogStore.isAlertDialogOpen = true;
     alertDialogStore.confirmBtnLabel = "Start";
-    alertDialogStore.header.title = "Make Campaign";
+    alertDialogStore.header.title = t("sms.make_campaign");
     alertDialogStore.header.icon = PaperAirplane;
-    alertDialogStore.description = "Are you sure to make this campaign?";
+    alertDialogStore.description = t('menu.confirmation_make_campaign');
     alertDialogStore.onConfirm = async () => {
       await useCampaign.create();
     };

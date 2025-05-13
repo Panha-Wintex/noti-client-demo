@@ -23,7 +23,7 @@
                 <IconsPlus />
               </div>
               <SharedTypography
-                label="Add new"
+                :label="$t('add_new')"
                 weight="medium"
                 tag="p"
                 variant="body-small"
