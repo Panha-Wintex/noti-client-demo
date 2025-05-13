@@ -14,7 +14,7 @@
           <SharedInput readonly :value="profile?.fullname" class="col-span-2" :label="$t('first_name')" :placeholder="$t('placeholder.first_name')"/>
           <SharedInput readonly :value="profile?.address.tax_id" :label="$t('id_card_no')"/>
           <SharedInput readonly :value="profile?.email" :label="$t('email')" :placeholder="$t('placeholder.email')"/>
-          <SharedPhoneInput readonly :disabled-country-selection="true" :value="profile?.phone" :label="$t('mobile_phone')" :placeholder="$t('placeholder.phone')"/>
+          <SharedPhoneInput readonly :disabled-country-selection="true" :value="profile?.phone" :label="$t('phone')" :placeholder="$t('phone')"/>
           <SharedInput readonly :label="$t('home_office_phone')" placeholder="XXX XXX XXXX"/>
         </div>
       </div>
