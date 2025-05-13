@@ -5,26 +5,24 @@ import type {
   PaginatedQuery,
 } from "~/types/dto/pagination.dto";
 import { getQuickReportService } from "~/services/report/get.quick.service";
-import { useDebounceFn } from "@vueuse/core";
-import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import { errorNotification } from "~/helpers/notification";
 
 interface State extends Status {
   query: PaginatedQuery;
-  senders: PaginatedResult<QuickReport>;
+  report: PaginatedResult<QuickReport>;
 }
-
-const state = reactive<State>({
-  status: "pending",
-  senders: {} as PaginatedResult<QuickReport>,
-  query: {
-    limit: 10,
-    page: 1,
-  },
-});
 
 export default function () {
   const { t } = useI18n();
+
+  const state = reactive<State>({
+    status: "pending",
+    report: {} as PaginatedResult<QuickReport>,
+    query: {
+      limit: 10,
+      page: 1,
+    },
+  });
 
   const getData = async (
     onSuccess?: () => Promise<void>,
@@ -42,15 +40,9 @@ export default function () {
       return;
     }
 
-    state.senders = data as PaginatedResult<QuickReport>;
+    state.report = data as PaginatedResult<QuickReport>;
     await onSuccess?.();
   };
-
-  watch(
-    () => state.query,
-    useDebounceFn(async () => await getData(), DEFAULT_DEBOUNCE_MS),
-    { deep: true }
-  );
 
   return {
     ...toRefs(state),

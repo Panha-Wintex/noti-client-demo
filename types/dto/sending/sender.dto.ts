@@ -16,7 +16,6 @@ export interface SenderQuery extends PaginatedQuery, DateTimeQuery {
   category?: Array<'OTP' | 'MKT'>;
 }
 
-
 export interface SenderDTO {
   uid: string;
   sender_id: string;
@@ -26,4 +25,5 @@ export interface SenderDTO {
   text_snippet: string | null;
   category: string;
   company_name: string;
+  document_path?: string | null;
 }

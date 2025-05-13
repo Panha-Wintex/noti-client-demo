@@ -16,6 +16,7 @@ export interface PlanCurrency {
   uid: string
   format: string
   code: string
+  name: string
 }
 
 export interface PlanDTO {

@@ -62,7 +62,7 @@
         />
       </template>
     </el-table-column>
-    <el-table-column min-width="130px">
+    <el-table-column min-width="100px">
       <template #header>
         <shared-typography
           tag="span"
@@ -86,7 +86,7 @@
         </div>
       </template>
     </el-table-column>
-    <el-table-column min-width="100px">
+    <el-table-column min-width="120px">
       <template #header>
         <shared-typography
           tag="span"
@@ -97,15 +97,13 @@
         />
       </template>
       <template #default="scope">
-        <shared-typography
-          tag="span"
-          variant="body-small"
-          class="text-slate-600"
+        <SharedStatusBadge 
           :label="scope.row.status"
+          :variant="status[scope.row.status as OrderStatus] as BadgeStatus" 
         />
       </template>
     </el-table-column>
-    <el-table-column >
+    <el-table-column min-width="100px">
       <template #header>
         <div class="flex items-center justify-end">
           <shared-typography
@@ -135,8 +133,9 @@
 <script setup lang="ts">
 import { getPaymentIcon } from '~/helpers/payment';
 import { dateTimeAsFormat } from '~/helpers/time';
-import type { OrderDTO } from '~/types/dto/order/order.dto';
+import type { OrderDTO, OrderStatus } from '~/types/dto/order/order.dto';
 import type { SortValue } from '~/types/common/table.common';
+import type { BadgeStatus } from '~/types/common/status.badge.common';
 
 interface Props {
   data: OrderDTO[]
@@ -146,6 +145,14 @@ interface EmitEvents {
   (e: 'view', uid: string): void
   (e: 'cancel', uid: string): void
   (e: 'sortChange', value: SortValue): void
+}
+
+const status: Record<OrderStatus, BadgeStatus> = {
+  APPROVED: 'completed',
+  CANCELLED: 'cancelled',
+  PENDING: 'pending',
+  REFUNDED: 'expired',
+  REJECTED: 'error'
 }
 
 const emit = defineEmits<EmitEvents>()

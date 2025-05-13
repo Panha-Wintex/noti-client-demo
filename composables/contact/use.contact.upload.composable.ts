@@ -4,10 +4,11 @@ import { errorNotification, successNotification } from '~/helpers/notification';
 import { verifyUploadFileService } from '~/services/upload/verify.upload.file.service';
 import type { UploadContactDTO, VerifyFileDTO } from '~/types/dto/contact/contact.dto';
 import { uploadContactFileService } from '~/services/contact/upload.contact.file.service';
+import type { Item } from '~/types/common/select.common';
 
 interface State extends Status {
   document?: UploadUserFile[] | null;
-  verifiedResults: { label: string, value: number }[];
+  verifiedResults: Item<number>[];
 }
 
 export default function () {

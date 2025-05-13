@@ -10,7 +10,7 @@ export interface OTPQuery extends PaginatedQuery, DateTimeQuery {
   q?: string;
 }
 
-export interface OTPReport {
+export interface OTPReportDTO {
   from: string;
   to: string;
   otp: string;
@@ -18,6 +18,9 @@ export interface OTPReport {
   status_otp: string;
   otp_valid_time: Date;
   created_at: Date;
+  country_code: {
+    dialog_code: string
+  }
 }
 
 export interface QuickQuery extends PaginatedQuery, DateTimeQuery {
@@ -30,13 +33,15 @@ export interface QuickQuery extends PaginatedQuery, DateTimeQuery {
   q?: string;
 }
 
+export type StatusDR = "WAITING_DR"  | "DELIVERED" | "FAIL" | "BLOCK" | "EXPIRED" | "INVALIDMSN" | "PROCESS" | "DR_SUCCESS";
+export type QuickStatus = "SEND_SUCCESS" | "SEND_FAIL" | "DR_SUCCESS" | "DR_FAIL";
 export interface QuickReport {
   from: string;
   to: string;
   message: string;
   cost: number;
-  status: null | "SEND_SUCCESS" | "SEND_FAIL" | "DR_SUCCESS" | "DR_FAIL";
-  status_dr: string | null;
+  status: QuickStatus | null;
+  status_dr: StatusDR | null;
   created_at: Date;
 }
 

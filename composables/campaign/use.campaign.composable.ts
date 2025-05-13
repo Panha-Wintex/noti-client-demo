@@ -3,13 +3,12 @@ import { getCampaignService } from "~/services/campaign/get.campaign.service";
 import type { Status } from "~/types/common/state.common";
 import type { CampaignDTO, CreateCampaignDTO } from "~/types/dto/campaign/campaign.dto";
 import type { DateTimeQuery, PaginatedQuery, PaginatedResult } from "~/types/dto/pagination.dto";
-import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import type { FormInstance, FormRules } from "element-plus";
 import { createCampaignService } from "~/services/campaign/create.campaign.service";
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
+import { DEFAULT_LIMIT, DEFAULT_PAGE } from "~/utils/constants/page.constant";
 dayjs.extend(utc);
 dayjs.extend(timezone);
 dayjs.extend(utc);
@@ -40,9 +39,9 @@ export default function () {
 
   const state = reactive<State>({
     status: "pending",
-  
+
     formRef: null,
-  
+
     form: {
       name: '',
       senderId: "",
@@ -53,7 +52,7 @@ export default function () {
       scheduleTime: "",
       timezone: ""
     },
-  
+
     formRules: {
       name: [
         { required: true, min: 1, message: 'Name is required', trigger: 'blur' }
@@ -105,9 +104,12 @@ export default function () {
         }
       ]
     },
-  
+
     campaigns: {} as PaginatedResult<CampaignDTO>,
-    query: {}
+    query: {
+      limit: DEFAULT_LIMIT,
+      page: DEFAULT_PAGE,
+    }
   });
 
   const get = async (
@@ -134,43 +136,34 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    if (!state.formRef) return;
+    state.status = 'pending'
+    const payload: CreateCampaignDTO = {
+      campaign_name: state.form.name,
+      sender_id: state.form.senderId,
+      contact_groups: state.form.contactGroup,
+      message: state.form.message,
+    }
 
-    await state.formRef.validate(async (valid, fields) => {
-      if (!valid) return;
+    if (state.form.schedule) {
+      payload.schedule = state.form.schedule
+      payload.schedule_date = dayjs.tz(state.form.scheduleDate, 'UTC').format()
+      payload.schedule_time = state.form.scheduleTime
+      payload.timezone = state.form.timezone
+    }
 
-      state.status = 'pending'
-      const payload: CreateCampaignDTO = {
-        campaign_name: state.form.name,
-        sender_id: state.form.senderId,
-        contact_groups: state.form.contactGroup,
-        message: state.form.message,
-        schedule: state.form.schedule,
-        schedule_date: dayjs.tz(state.form.scheduleDate, 'UTC').format(),
-        schedule_time: state.form.scheduleTime,
-        timezone: state.form.timezone
-      }
+    const { status, message } = await createCampaignService({ payload })
 
-      const { status, message } = await createCampaignService({ payload })
+    state.status = "completed";
 
-      state.status = "completed";
+    if (status === "error") {
+      errorNotification({ title: t('something_wrong'), message: message as string })
+      await onError?.()
+      return
+    }
 
-      if (status === "error") {
-        errorNotification({ title: t('something_wrong'), message: message as string })
-        await onError?.()
-        return
-      }
-
-      await onSuccess?.()
-      successNotification({ title: 'Created Successfully', message: 'Campaign has been created!' })
-    });
+    await onSuccess?.()
+    successNotification({ title: 'Created Successfully', message: 'Campaign has been created!' })
   };
-
-  watch(
-    () => state.query,
-    useDebounceFn(async () => await get(), DEFAULT_DEBOUNCE_MS),
-    { deep: true }
-  );
 
   return {
     ...toRefs(state),

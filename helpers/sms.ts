@@ -6,6 +6,7 @@ export interface SmsCountResult {
   per_message: number;
   remaining: number;
   messages: number;
+  maximumLength: number;
 }
 
 export const SmsCounter = (() => {
@@ -43,6 +44,7 @@ export const SmsCounter = (() => {
   }
 
   function count(text: string): SmsCountResult {
+    let maximumLength = 0
     const encoding = detectEncoding(text);
     let length = text.replace(/\n/g, '__').length;
 
@@ -51,8 +53,10 @@ export const SmsCounter = (() => {
     }
 
     let per_message = messageLength[encoding];
+    maximumLength = messageLength[encoding]
     if (length > per_message) {
       per_message = multiMessageLength[encoding];
+      maximumLength = multiMessageLength[encoding]
     }
 
     const messages = Math.ceil(length / per_message);
@@ -68,6 +72,7 @@ export const SmsCounter = (() => {
       per_message,
       remaining,
       messages,
+      maximumLength
     };
   }
 

@@ -1,7 +1,7 @@
 <template>
-  <el-table :data="campaigns.items" header-cell-class-name="table-header"
-    :class="`w-100 ${campaigns.items.length > 0 && '!max-h-[762px] !overflow-auto'}`">
-    <el-table-column width="160">
+  <el-table :data="data" header-cell-class-name="table-header"
+    :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`">
+    <el-table-column min-width="160">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
           class="text-secondary-800 dark:text-secondary-600" :label="'Campaign name'" />
@@ -11,7 +11,7 @@
           :label="scope.row.campaign_name" />
       </template>
     </el-table-column>
-    <el-table-column label="Name" width="230">
+    <el-table-column label="Name" min-width="120">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
           class="text-secondary-800 dark:text-secondary-600 text-nowrap" :label="'Contacts'" />
@@ -21,36 +21,67 @@
           :label="scope.row.contact" />
       </template>
     </el-table-column>
-    <el-table-column min-width="130">
+    <el-table-column min-width="150">
       <template #header>
-        <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 text-nowrap" :label="'Upload type'" />
+        <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800 text-nowrap"
+          :label="'Upload type'" />
       </template>
       <template #default="scope">
-        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
-          :label="scope.row.upload_type" />
+        <shared-typography tag="span" variant="body-small" class="text-slate-600" :label="scope.row.upload_type" />
       </template>
     </el-table-column>
-    <el-table-column min-width="130">
+    <el-table-column min-width="200">
       <template #header>
-        <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800" :label="'Status'" />
+        <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800 text-nowrap"
+          :label="'Delivered at'" />
       </template>
       <template #default="scope">
-        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
-          :label="scope.row.status" />
+        <shared-typography tag="span" variant="body-small" class="text-slate-600"
+          :label="timeAsFormat(scope.row.delivery_at)" />
+      </template>
+    </el-table-column>
+    <el-table-column min-width="200">
+      <template #header>
+        <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800"
+          :label="'Status'" />
+      </template>
+      <template #default="scope">
+        <SharedStatusBadge 
+          :label="scope.row.status"
+          :variant="statusToBadge[scope.row.status as CampaignStatus] as BadgeStatus" 
+          class="w-[140px]"
+         />
       </template>
     </el-table-column>
 
-    <el-table-column min-width="120px">
+    <el-table-column min-width="180px">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
           class="text-secondary-800 dark:text-secondary-600" :label="'Success rate'" />
       </template>
       <template #default="scope">
-          <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
-            :label="scope.row.percent_success" />
-        </template>
+        <div class="my-4 w-full">
+          <el-progress :stroke-width="8" :percentage="scope.row.percent_success" />
+        </div>
+
+      </template>
+    </el-table-column>
+    <el-table-column min-width="140">
+      <template #header>
+        <div class="flex items-center justify-end">
+          <shared-typography tag="span" variant="body-extra-small" weight="medium"
+            class="text-secondary-800 dark:text-secondary-250" :label="'Actions'" />
+        </div>
+      </template>
+      <template #default="scope">
+        <div class="flex items-center justify-end gap-4 py-2">
+          <IconsEyeOpen @click="emit('view', scope.row.uid)" class="transition-all hover:scale-125 cursor-pointer" />
+          <IconsNo v-if="scope.row.status.toLocaleLowerCase() === 'scheduled'" @click="emit('cancel', scope.row.uid)"
+            class="w-[18px] h-[18px] transition-all hover:scale-125 cursor-pointer text-error" />
+          <IconsRefund @click="emit('refund', scope.row.uid)"
+            class="w-5 h-5 transition-all hover:scale-125 cursor-pointer" />
+        </div>
+      </template>
     </el-table-column>
     <template #empty>
       <div class="flex items-center justify-center pt-8">
@@ -58,23 +89,39 @@
       </div>
     </template>
   </el-table>
-  <div v-show="campaigns.items.length > 0"
-    class="flex flex-row justify-between items-center pt-4">
-    <div>
-      <SharedSelect v-model="query.limit" :items="PAGE_ROWS" class="!w-[75px]" />
-    </div>
-    <div> <el-pagination v-model:current-page="query.page" :pager-count="pagerCount" layout="prev, pager, next" :total="campaigns.total" /> </div>
-  </div>
 </template>
 
 <script setup lang="ts">
-import useCampaignComposable from '~/composables/campaign/use.campaign.composable';
-import usePagerCountComposable from '~/composables/table/use.pager.count.composable';
-import { PAGE_ROWS } from '~/utils/constants/page.constant';
-const { pagerCount } = usePagerCountComposable()
+import { timeAsFormat } from '~/helpers/time';
+import type { BadgeStatus } from '~/types/common/status.badge.common';
+import type { CampaignDTO, CampaignStatus } from '~/types/dto/campaign/campaign.dto';
 
-const {get, campaigns, query} = useCampaignComposable()
-await get()
+interface Props {
+  data: CampaignDTO[]
+}
 
+interface EmitEvents {
+  (e: 'view', uid: string): void
+  (e: 'cancel', uid: string): void
+  (e: 'refund', uid: string): void
+}
+
+const emit = defineEmits<EmitEvents>()
+
+const props = defineProps<Props>()
+
+const statusToBadge: Record<CampaignStatus, BadgeStatus> = {
+  DELIVERED: 'completed',
+  CANCELLED: 'cancelled',
+  PROCESSING: 'pending',
+  FAILED: 'error',
+  SCHEDULED: 'scheduled'
+}
 
 </script>
+
+<style scoped>
+:deep(.el-progress__text) {
+  font-size: 10px !important;
+}
+</style>

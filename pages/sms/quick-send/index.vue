@@ -55,7 +55,7 @@
           <SharedSelect
             v-model="useQuickSend.form.value.senderId"
             :items="senderOptions"
-            label="Send ID"
+            label="Sender ID"
             placeholder="Select Sender"
           />
         </ElFormItem>
@@ -66,7 +66,7 @@
             <SharedTypography
               tag="p"
               variant="body-small"
-              :label="`${messageCount.remaining}/${MAXIMUM_MESSAGE}`"
+              :label="`${messageCount.remaining}/${messageCount.maximumLength}`"
             />
           </div>
           <ElFormItem prop="message">
@@ -83,7 +83,6 @@
           :characters="messageCount.length"
           :total="messageCount.messages"
           :recipients="receiverCount"
-          :creditUse="messageCount.messages"
         />
 
         <div class="flex justify-end">
@@ -116,22 +115,16 @@ import PaperAirplane from "~/components/icons/PaperAirplane.vue";
 import useQuickSendComposable from "~/composables/quick-send/use.quick.send.composable";
 import useSendingComposable from "~/composables/sending/use.sending.composable";
 import { SmsCounter } from "~/helpers/sms";
-import {
-  MAXIMUM_MESSAGE,
-  MAXIMUM_RECEIVER,
-} from "~/utils/constants/sms.constant";
+import { MAXIMUM_RECEIVER } from "~/utils/constants/sms.constant";
 
 const delimiterPattern = /[,|. ]/;
 const useQuickSend = useQuickSendComposable();
 const useSenderId = useSendingComposable();
 const alertDialogStore = useAlertDialogStore();
 const { count } = SmsCounter;
+const router = useRouter();
 
 const messageCount = computed(() => count(useQuickSend.form.value.message));
-
-useSenderId.query.value.limit = 0;
-useSenderId.query.value.status = ["ACTIVE"];
-await useSenderId.get();
 
 const senderOptions = computed(() =>
   useSenderId.senders.value.items.map((sender) => ({
@@ -149,6 +142,13 @@ const receiverCount = computed(() => {
 
   return validPhones.length;
 });
+
+const getSenderIds = async () => {
+  useSenderId.query.value.limit = 0;
+  useSenderId.query.value.status = ["ACTIVE"];
+  useSenderId.query.value.category = ["MKT"];
+  await useSenderId.get();
+};
 
 //prevent user to input more delimiter if exceeded maximum receiver
 const handlePhoneKeydown = (e: KeyboardEvent) => {
@@ -176,9 +176,14 @@ const handleSendClick = async () => {
     alertDialogStore.header.icon = PaperAirplane;
     alertDialogStore.description =
       "Are you sure to send quick send now? This action cannot be undone, so please confirm your decision.";
-    alertDialogStore.onConfirm = async () => await useQuickSend.create();
+    alertDialogStore.onConfirm = async () => {
+      await useQuickSend.create();
+      router.push("/reports/quick");
+    };
   });
 };
+
+await getSenderIds();
 
 watch(
   () => useQuickSend.form.value.receiver,

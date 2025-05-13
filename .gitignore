@@ -26,3 +26,5 @@ logs
 docker-compose.yml
 /docker
 yarn.lock
+
+package-lock.json

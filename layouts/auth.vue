@@ -37,9 +37,15 @@
 </template>
 
 <script setup lang="ts">
+import { errorNotification } from '~/helpers/notification';
 import { getConfigService } from '~/services/default/get.config.service';
 
-const { data } = await getConfigService()
+const { data, message } = await getConfigService()
+
+if(message){
+  errorNotification({title: 'Error', message})
+}
+
 const configStore = useConfigStore()
 
 if (data) {
