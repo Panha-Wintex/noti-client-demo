@@ -40,7 +40,7 @@
           @click="handleCancelClick"
           class="w-full !h-[44px]"
         >
-          <SharedTypography tag="p" variant="body-small" class="text-black" :label="$t('close')"/>
+          <SharedTypography tag="p" variant="body-small" class="text-black" label="Close"/>
         </ElButton>
         <ElButton 
           type="primary" 

@@ -130,7 +130,7 @@ export default function () {
       },
       {
         uid: "-123",
-        descriptionEN: t('sms_api.eng_message_than_160_charathai_message_than_70_characterscters'),
+        descriptionEN: t('sms_api.thai_message_than_70_characters'),
         descriptionLocal:
           "Thai message length can not longer than 70 characters (Validate when userhader is submitted)",
       },
