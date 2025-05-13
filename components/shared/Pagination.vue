@@ -10,6 +10,7 @@
         :pager-count="pagerCount" 
         :page-size="pageSize"
         :total="total"
+        
         layout="prev, pager, next"
       />
     </div>
