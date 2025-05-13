@@ -1,8 +1,8 @@
 <template>
   <el-table
-    :data="data.items"
+    :data="data"
     header-cell-class-name="table-header"
-    :class="`w-100 ${data.items.length > 0 && '!max-h-[762px] !overflow-auto'}`"
+    :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`"
   >
     <el-table-column min-width="200">
       <template #header>
@@ -42,7 +42,26 @@
         />
       </template>
     </el-table-column>
-    <el-table-column min-width="80">
+    <el-table-column min-width="130">
+      <template #header>
+        <shared-typography
+          tag="span"
+          variant="body-extra-small"
+          weight="medium"
+          class="text-secondary-800 text-nowrap"
+          :label="'Recipient'"
+        />
+      </template>
+      <template #default="scope">
+        <shared-typography
+          tag="span"
+          variant="body-small"
+          class="text-slate-600 dark:text-white"
+          :label="scope.row.to"
+        />
+      </template>
+    </el-table-column>
+    <el-table-column min-width="100">
       <template #header>
         <shared-typography
           tag="span"
@@ -61,7 +80,7 @@
         />
       </template>
     </el-table-column>
-    <el-table-column min-width="120px">
+    <el-table-column min-width="180">
       <template #header>
         <shared-typography
           tag="span"
@@ -72,44 +91,14 @@
         />
       </template>
       <template #default="scope">
-        <shared-typography
-          v-if="!scope.row.status"
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="$t('send_pending')"
-        />
-        <shared-typography
-          v-else-if="scope.row.status === 'SEND_SUCCESS'"
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="$t('network_success')"
-        />
-        <shared-typography
-          v-else-if="scope.row.status === 'DR_SUCCESS'"
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="$t('send_success_dr')"
-        />
-        <shared-typography
-          v-else-if="scope.row.status === 'DR_FAIL'"
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="$t('send_fail_dr')"
-        />
-        <shared-typography
-          v-else-if="scope.row.status === 'SEND_FAIL'"
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="$t('network_fail')"
+        <SharedStatusBadge
+          :label="status[scope.row.status as QuickStatus]"
+          :variant="statusToBadge[scope.row.status as QuickStatus] as BadgeStatus"
+          class="w-[140px]"
         />
       </template>
     </el-table-column>
-    <el-table-column min-width="120px">
+    <el-table-column min-width="180">
       <template #header>
         <shared-typography
           tag="span"
@@ -120,101 +109,23 @@
         />
       </template>
       <template #default="scope">
-        <shared-typography
-          v-if="
-            scope.row.status_dr &&
-            scope.row.status_dr.toUpperCase() === 'PROCESS'
-          "
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="$t('send_pending')"
-        />
-        <shared-typography
-          v-else-if="scope.row.status === 'SEND_SUCCESS'"
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="$t('network_success')"
-        />
-        <shared-typography
-          v-else-if="
-            scope.row.status_dr &&
-            scope.row.status_dr.toUpperCase() === 'WAITING_DR'
-          "
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="$t('waitting_dr')"
-        />
-        <shared-typography
-          v-else-if="
-            scope.row.status_dr &&
-            scope.row.status_dr.toUpperCase() === 'DELIVERED'
-          "
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="$t('delivered')"
-        />
-        <shared-typography
-          v-else-if="
-            scope.row.status_dr &&
-            scope.row.status_dr.toUpperCase() === 'DR_SUCCESS'
-          "
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="$t('send_success_dr')"
-        />
-        <shared-typography
-          v-else-if="
-            scope.row.status_dr && scope.row.status_dr.toUpperCase() === 'FAIL'
-          "
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="$t('fail')"
-        />
-        <shared-typography
-          v-else-if="
-            scope.row.status_dr && scope.row.status_dr.toUpperCase() === 'BLOCK'
-          "
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="$t('block')"
-        />
-        <shared-typography
-          v-else-if="
-            scope.row.status_dr &&
-            scope.row.status_dr.toUpperCase() === 'INVALIDMSN'
-          "
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="$t('invalidMsn')"
+        <SharedStatusBadge
+          :label="drStatus[scope.row.status_dr as StatusDR]"
+          :variant="drStatusToBadge[scope.row.status_dr as StatusDR] as BadgeStatus"
+          class="w-[140px]"
         />
       </template>
     </el-table-column>
-    <!-- <el-table-column min-width="140px">
+    <!-- <el-table-column min-width="140">
       <template #header>
-        <div class="flex items-center">
-          <shared-typography
-            tag="span"
-            variant="body-extra-small"
-            weight="medium"
-            class="text-secondary-800 dark:text-secondary-250"
-            :label="'Actions'"
-          />
+        <div class="flex items-center justify-end">
+          <shared-typography tag="span" variant="body-extra-small" weight="medium"
+            class="text-secondary-800 dark:text-secondary-250" :label="'Actions'" />
         </div>
       </template>
       <template #default="scope">
-        <div class="flex items-center gap-5 py-2">
-          <IconsTrash
-            class="transition-all hover:scale-125 cursor-pointer"
-            @click="handleDeleteClick(scope.row.uid)"
-          />
+        <div class="flex items-center justify-end gap-4 py-2">
+          <IconsEyeOpen @click="emit('view', scope.row.uid)" class="transition-all hover:scale-125 cursor-pointer" />
         </div>
       </template>
     </el-table-column> -->
@@ -224,48 +135,60 @@
       </div>
     </template>
   </el-table>
-  <div
-    v-show="data.items.length > 0"
-    class="flex flex-row justify-between items-center pt-4"
-  >
-    <div>
-      <SharedSelect
-        v-model="query.limit"
-        :items="PAGE_ROWS"
-        class="!w-[75px]"
-      />
-    </div>
-    <div>
-      <el-pagination
-        v-model:current-page="query.page"
-        :pager-count="pagerCount"
-        layout="prev, pager, next"
-        :total="data.total"
-      />
-    </div>
-  </div>
 </template>
 
 <script setup lang="ts">
-import usePagerCountComposable from "~/composables/table/use.pager.count.composable";
-import type { QuickReport } from "~/types/dto/report";
-import type {
-  PaginatedResult,
-  PaginatedQuery,
-} from "~/types/dto/pagination.dto";
-import { PAGE_ROWS } from "~/utils/constants/page.constant";
 import { timeAsFormat } from "~/helpers/time";
+import type { BadgeStatus } from "~/types/common/status.badge.common";
+import type { QuickReport, QuickStatus, StatusDR } from '~/types/dto/report'
 
-const { pagerCount } = usePagerCountComposable();
+interface Props {
+  data: QuickReport[]
+}
 
-defineProps({
-  data: {
-    type: Object as PropType<PaginatedResult<QuickReport>>,
-    required: true,
-  },
-  query: {
-    type: Object as PropType<PaginatedQuery>,
-    required: true,
-  },
-});
+interface EmitEvents {
+  (e: 'view', uid: string): void
+}
+
+const emit = defineEmits<EmitEvents>()
+
+const props = defineProps<Props>()
+
+const drStatus: Record<StatusDR, string> = {
+  WAITING_DR: 'Waiting DR',
+  DELIVERED: 'Delivered',
+  FAIL: 'Fail',
+  BLOCK: 'Block',
+  EXPIRED: 'Expired',
+  INVALIDMSN: 'Invalid Number',
+  PROCESS: 'Sending',
+  DR_SUCCESS: 'DR Success'
+}
+
+const status: Record<QuickStatus, string> = {
+  SEND_SUCCESS : 'Send to network',
+  SEND_FAIL : 'Failed to network',
+  DR_SUCCESS : 'DR Success',
+  DR_FAIL : 'DR Fail'
+}
+
+const drStatusToBadge: Record<StatusDR, BadgeStatus> = {
+  WAITING_DR: 'pending',
+  DELIVERED: 'completed',
+  FAIL: 'error',
+  BLOCK: 'cancelled',
+  EXPIRED: 'expired',
+  INVALIDMSN: 'cancelled',
+  PROCESS: 'scheduled',
+  DR_SUCCESS : 'completed'
+}
+
+const statusToBadge: Record<QuickStatus, BadgeStatus> = {
+  SEND_SUCCESS : 'completed',
+  SEND_FAIL : 'error',
+  DR_SUCCESS : 'completed',
+  DR_FAIL : 'error'
+}
+
+
 </script>

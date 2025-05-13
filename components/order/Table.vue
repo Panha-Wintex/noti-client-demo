@@ -99,7 +99,7 @@
       <template #default="scope">
         <SharedStatusBadge 
           :label="scope.row.status"
-          :variant="status[scope.row.status as keyof typeof status] as BadgeStatus" 
+          :variant="status[scope.row.status as OrderStatus] as BadgeStatus" 
         />
       </template>
     </el-table-column>
@@ -133,7 +133,7 @@
 <script setup lang="ts">
 import { getPaymentIcon } from '~/helpers/payment';
 import { dateTimeAsFormat } from '~/helpers/time';
-import type { OrderDTO } from '~/types/dto/order/order.dto';
+import type { OrderDTO, OrderStatus } from '~/types/dto/order/order.dto';
 import type { SortValue } from '~/types/common/table.common';
 import type { BadgeStatus } from '~/types/common/status.badge.common';
 
@@ -147,14 +147,13 @@ interface EmitEvents {
   (e: 'sortChange', value: SortValue): void
 }
 
-const status = {
+const status: Record<OrderStatus, BadgeStatus> = {
   APPROVED: 'completed',
   CANCELLED: 'cancelled',
   PENDING: 'pending',
   REFUNDED: 'expired',
   REJECTED: 'error'
 }
-
 
 const emit = defineEmits<EmitEvents>()
 

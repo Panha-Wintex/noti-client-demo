@@ -2,31 +2,28 @@
   <div class="space-y-4">
     <div>
       <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 pt-4">
-        <HomeDashboardReportCard
-          v-for="send in sendReports"
-          :icon="send.icon"
-          :label="send.label"
-          :value="send.value"
-          class="w-full bg-white"
-        />
+        <HomeDashboardReportCard v-for="send in sendReports" :icon="send.icon" :label="send.label" :value="send.value"
+          class="w-full bg-white" />
       </div>
     </div>
 
     <SharedPanel>
-      <div
-        class="flex flex-col md:flex-row md:justify-end md:items-center pb-6"
-      >
+      <div class="flex flex-col md:flex-row md:justify-end md:items-center pb-6">
         <div class="flex">
-          <SharedInput
-            :prefixIcon="Search"
-            v-model="useQuickReport.query.value.q"
-          />
+          <SharedInput :prefixIcon="Search" v-model="useQuickReport.query.value.q" />
         </div>
       </div>
 
-      <ReportsQuickTable
-        :data="useQuickReport.senders.value"
-        :query="useQuickReport.query.value"
+      <ReportsQuickTable 
+        :data="useQuickReport.report.value.items" 
+        @view="handleViewClick"
+      />
+      <SharedPagination 
+        v-show="useQuickReport.report.value.items.length > 0" 
+        v-model:currentPage="useQuickReport.query.value.page"
+        v-model:rows="useQuickReport.query.value.limit" 
+        :page-size="useQuickReport.query.value.limit"
+        :total="useQuickReport.report.value.total"
       />
     </SharedPanel>
   </div>
@@ -40,38 +37,47 @@ import Success from "~/components/icons/report/Success.vue";
 import Search from "~/components/icons/Search.vue";
 import useQuickReportComposable from "~/composables/report/use.quick.composable";
 import useQuickCardComposable from "~/composables/report/use.quick.card.composable";
+import { useDebounceFn } from "@vueuse/core";
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
-const sendReports = reactive({
+const useQuickReport = useQuickReportComposable();
+const useQuickCard = useQuickCardComposable();
+const router = useRouter()
+
+const sendReports = computed(() => ({
   total_contact: {
     icon: Send,
     label: "Number of all contact",
-    value: 43000,
+    value: useQuickCard.card.value.total_contact,
   },
   total_success: {
     icon: Success,
     label: "Sent Success",
-    value: 4000,
+    value: useQuickCard.card.value.total_success,
   },
   total_pending: {
     icon: OpenedMail,
     label: "Sent",
-    value: 2900,
+    value: useQuickCard.card.value.total_pending,
   },
   total_fail: {
     icon: Fail,
     label: "Fail",
-    value: 200,
+    value: useQuickCard.card.value.total_fail,
   },
-});
+}));
 
-const useQuickReport = useQuickReportComposable();
+const handleViewClick = (uid: string) => {
+  router.push(`/sms/quick-send?uid=${uid}`)
+}
+
 await useQuickReport.getData();
-
-const useQuickCard = useQuickCardComposable();
 await useQuickCard.getData();
 
-sendReports.total_contact.value = useQuickCard.card.value.total_contact;
-sendReports.total_success.value = useQuickCard.card.value.total_success;
-sendReports.total_pending.value = useQuickCard.card.value.total_pending;
-sendReports.total_fail.value = useQuickCard.card.value.total_fail;
+watch(
+  () => useQuickReport.query,
+  useDebounceFn(async () => await useQuickReport.getData(), DEFAULT_DEBOUNCE_MS),
+  { deep: true }
+);
+
 </script>

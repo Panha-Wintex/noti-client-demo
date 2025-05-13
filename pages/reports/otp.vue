@@ -41,39 +41,31 @@ import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 const useOTPReport = useOTPReportComposable();
 const useOTPCard = useOTPCardComposable();
 
-const sendReports = {
+const sendReports = computed(() => ({
   total_contact: {
     icon: Send,
     label: "Number of all contact",
-    value: 43000,
+    value: useOTPCard.card.value.total_contact,
   },
   total_success: {
     icon: Success,
     label: "Sent Success",
-    value: 4000,
+    value: useOTPCard.card.value.total_success,
   },
   total_pending: {
     icon: OpenedMail,
     label: "Sent",
-    value: 2900,
+    value: useOTPCard.card.value.total_pending,
   },
   total_fail: {
     icon: Fail,
     label: "Fail",
-    value: 200,
+    value: useOTPCard.card.value.total_fail,
   },
-};
-
-const initializeCardData = () => {
-  sendReports.total_contact.value = useOTPCard.card.value.total_contact;
-  sendReports.total_success.value = useOTPCard.card.value.total_success;
-  sendReports.total_pending.value = useOTPCard.card.value.total_pending;
-  sendReports.total_fail.value = useOTPCard.card.value.total_fail;
-}
+}));
 
 await useOTPReport.get();
 await useOTPCard.getData();
-initializeCardData()
 
 watch(
   () => useOTPReport.query,
