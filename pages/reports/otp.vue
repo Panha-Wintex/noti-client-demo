@@ -23,7 +23,6 @@
           />
         </div>
       </div>
-
       <ReportsOtpTable
         :data="useOTPReport.senders.value"
         :query="useOTPReport.query.value"

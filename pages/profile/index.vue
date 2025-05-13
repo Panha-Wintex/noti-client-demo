@@ -2,167 +2,278 @@
   <div class="space-y-8">
     <SharedPanel>
       <div class="flex items-center justify-between">
-      <SharedTypography tag="h1" variant="headline-1" weight="medium" label="Profile" />
-      <SharedButton variants="outline" class="!border-secondary-300 !w-auto" @click="handleEditClick">
-        <div class="flex items-center gap-2">
-          <div class="pb-1">
-            <IconsPencil class="text-secondary-700" />
-          </div>
-          <SharedTypography tag="p" variant="body-small" class="text-secondary-700" label="Edit" />
-        </div>
-      </SharedButton>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-4">
-      <div class="flex gap-3">
-        <div class="w-[64px] h-[64px] rounded-full overflow-hidden">
-          <img :src="cacheBustedUrl(user.image?.signed_utl as string) || '/images/user.png'" alt="user avatar"
-            class="w-full h-full object-contain">
-        </div>
-        <div class="space-y-2">
-          <SharedTypography tag="p" weight="medium" variant="body-medium" :label="user.fullname" />
-          <SharedButton variants="outline" class="!border-secondary-300 !w-auto !h-[36px]"
-            @click="handlePasswordChangeClick">
-            <div class="flex items-center gap-1">
-              <IconsLock class="text-secondary-700"/>
-              <SharedTypography tag="p" variant="body-small" weight="medium" class="text-secondary-700"
-                label="Change Password" />
-            </div>
-          </SharedButton>
-          <SharedTypography tag="p" variant="body-small" class="text-secondary-700" label="Credit Balance" />
-          <div class="flex items-center gap-3">
-            <IconsCoin />
-            <SharedTypography tag="p" weight="medium" variant="body-medium" class="text-primary-300"
-              :label="String(user.credit)" />
-          </div>
-        </div>
-      </div>
-      <div class="space-y-2">
-        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`E-mail: ${user?.email || '--'}`" />
-        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`Mobile No: ${user?.phone || '--'}`" />
-        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`Member Type: ${user.type || '--'}`" />
-      </div>
-    </div>
-
-    <hr class="my-6">
-
-    <div>
-      <div class="flex justify-between items-center">
-        <SharedTypography tag="h1" variant="headline-1" weight="medium" label="Address" />
-        <SharedButton variants="outline" class="!border-secondary-300 !w-auto" @click="handleAddressEditClick">
+        <SharedTypography
+          tag="h1"
+          variant="headline-1"
+          weight="medium"
+          label="Profile"
+        />
+        <SharedButton
+          variants="outline"
+          class="!border-secondary-300 !w-auto"
+          @click="handleEditClick"
+        >
           <div class="flex items-center gap-2">
             <div class="pb-1">
               <IconsPencil class="text-secondary-700" />
             </div>
-            <SharedTypography tag="p" variant="body-small" class="text-secondary-700" label="Edit" />
+            <SharedTypography
+              tag="p"
+              variant="body-small"
+              class="text-secondary-700"
+              label="Edit"
+            />
           </div>
         </SharedButton>
       </div>
 
-      <div class="grid grid-cols-2 gap-2">
-        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`Company: ${user?.address?.fullname || '--'}`" />
-        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`Website: ${user?.address?.website || '--'}`" />
-        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`Tax Number: ${user?.address?.tax_id || '--'}`" />
-        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`Business: ${user?.address?.business_type || '--'}`" />
-        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700 col-span-2"
-          :label="`Address: ${user?.address?.line_1 || '--'}`" />
-        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`District: ${user?.address?.district || '--'}`" />
-        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`Province: ${user?.address?.province || '--'}`" />
-        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`Post Code: ${user?.address?.postal_code || '--'}`" />
-        <SharedTypography tag="p" variant="body-medium" class="text-secondary-700"
-          :label="`Country: ${user?.address?.country || '--'}`" />
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="flex gap-3">
+          <div class="w-[64px] h-[64px] rounded-full overflow-hidden">
+            <img
+              :src="cacheBustedUrl(user.image?.signed_utl as string) || '/images/user.png'"
+              alt="user avatar"
+              class="w-full h-full object-contain"
+            />
+          </div>
+          <div class="space-y-2">
+            <SharedTypography
+              tag="p"
+              weight="medium"
+              variant="body-medium"
+              :label="user.fullname"
+            />
+            <SharedButton
+              variants="outline"
+              class="!border-secondary-300 !w-auto !h-[36px]"
+              @click="handlePasswordChangeClick"
+            >
+              <div class="flex items-center gap-1">
+                <IconsLock class="text-secondary-700" />
+                <SharedTypography
+                  tag="p"
+                  variant="body-small"
+                  weight="medium"
+                  class="text-secondary-700"
+                  label="Change Password"
+                />
+              </div>
+            </SharedButton>
+            <SharedTypography
+              tag="p"
+              variant="body-small"
+              class="text-secondary-700"
+              label="Credit Balance"
+            />
+            <div class="flex items-center gap-3">
+              <IconsCoin />
+              <SharedTypography
+                tag="p"
+                weight="medium"
+                variant="body-medium"
+                class="text-primary-400"
+                :label="String(user.credit)"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <SharedTypography
+            tag="p"
+            variant="body-medium"
+            class="text-secondary-700"
+            :label="`E-mail: ${user?.email || '--'}`"
+          />
+          <SharedTypography
+            tag="p"
+            variant="body-medium"
+            class="text-secondary-700"
+            :label="`Mobile No: ${user?.phone || '--'}`"
+          />
+          <SharedTypography
+            tag="p"
+            variant="body-medium"
+            class="text-secondary-700"
+            :label="`Member Type: ${user.type || '--'}`"
+          />
+        </div>
       </div>
-    </div>
+
+      <hr class="my-6" />
+
+      <div>
+        <div class="flex justify-between items-center">
+          <SharedTypography
+            tag="h1"
+            variant="headline-1"
+            weight="medium"
+            label="Address"
+          />
+          <SharedButton
+            variants="outline"
+            class="!border-secondary-300 !w-auto"
+            @click="handleAddressEditClick"
+          >
+            <div class="flex items-center gap-2">
+              <div class="pb-1">
+                <IconsPencil class="text-secondary-700" />
+              </div>
+              <SharedTypography
+                tag="p"
+                variant="body-small"
+                class="text-secondary-700"
+                label="Edit"
+              />
+            </div>
+          </SharedButton>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <SharedTypography
+            tag="p"
+            variant="body-medium"
+            class="text-secondary-700"
+            :label="`Company: ${user?.address?.fullname || '--'}`"
+          />
+          <SharedTypography
+            tag="p"
+            variant="body-medium"
+            class="text-secondary-700"
+            :label="`Website: ${user?.address?.website || '--'}`"
+          />
+          <SharedTypography
+            tag="p"
+            variant="body-medium"
+            class="text-secondary-700"
+            :label="`Tax Number: ${user?.address?.tax_id || '--'}`"
+          />
+          <SharedTypography
+            tag="p"
+            variant="body-medium"
+            class="text-secondary-700"
+            :label="`Business: ${user?.address?.business_type || '--'}`"
+          />
+          <SharedTypography
+            tag="p"
+            variant="body-medium"
+            class="text-secondary-700 col-span-2"
+            :label="`Address: ${user?.address?.line_1 || '--'}`"
+          />
+          <SharedTypography
+            tag="p"
+            variant="body-medium"
+            class="text-secondary-700"
+            :label="`District: ${user?.address?.district || '--'}`"
+          />
+          <SharedTypography
+            tag="p"
+            variant="body-medium"
+            class="text-secondary-700"
+            :label="`Province: ${user?.address?.province || '--'}`"
+          />
+          <SharedTypography
+            tag="p"
+            variant="body-medium"
+            class="text-secondary-700"
+            :label="`Post Code: ${user?.address?.postal_code || '--'}`"
+          />
+          <SharedTypography
+            tag="p"
+            variant="body-medium"
+            class="text-secondary-700"
+            :label="`Country: ${user?.address?.country || '--'}`"
+          />
+        </div>
+      </div>
     </SharedPanel>
 
     <SharedPanel>
-      <SharedCurrentPlan :currentPlan="currentPlan"/>
+      <SharedCurrentPlan :currentPlan="currentPlan" />
     </SharedPanel>
   </div>
 </template>
 
 <script setup lang="ts">
-import Lock from '~/components/icons/Lock.vue';
-import Profile from '~/components/icons/Profile.vue';
-import usePlanRedeemComposable from '~/composables/plan-redeem/use.plan-redeem.composable';
-import useUserComposable from '~/composables/user/use.user.composable';
-import { cacheBustedUrl } from '~/helpers/image';
-import { errorNotification } from '~/helpers/notification';
+import Lock from "~/components/icons/Lock.vue";
+import Profile from "~/components/icons/Profile.vue";
+import usePlanRedeemComposable from "~/composables/plan-redeem/use.plan-redeem.composable";
+import useUserComposable from "~/composables/user/use.user.composable";
+import { cacheBustedUrl } from "~/helpers/image";
+import { errorNotification } from "~/helpers/notification";
 
-const ProfilePasswordForm = defineAsyncComponent(() => import('~/components/profile/ProfilePasswordForm.vue'))
-const ProfileAddressForm = defineAsyncComponent(() => import('~/components/profile/ProfileAddressForm.vue'))
-const ProfileForm = defineAsyncComponent(() => import('~/components/profile/ProfileForm.vue'))
+const ProfilePasswordForm = defineAsyncComponent(
+  () => import("~/components/profile/ProfilePasswordForm.vue")
+);
+const ProfileAddressForm = defineAsyncComponent(
+  () => import("~/components/profile/ProfileAddressForm.vue")
+);
+const ProfileForm = defineAsyncComponent(
+  () => import("~/components/profile/ProfileForm.vue")
+);
 
-const profileStore = useProfileStore()
-const { profile } = storeToRefs(profileStore)
-const { user, get } = await useUserComposable()
-const { getCurrentPlanRedeem, currentPlan } = usePlanRedeemComposable()
-const dialogStore = useDialogStore()
-const { isDialogOpen, header, isEdit, body, width } = storeToRefs(dialogStore)
+const profileStore = useProfileStore();
+const { profile } = storeToRefs(profileStore);
+const { user, get } = await useUserComposable();
+const { getCurrentPlanRedeem, currentPlan } = usePlanRedeemComposable();
+const dialogStore = useDialogStore();
+const { isDialogOpen, header, isEdit, body, width } = storeToRefs(dialogStore);
 const mounted = ref(false);
 
-if(profile.value){
-  user.value = profile.value
+if (profile.value) {
+  user.value = profile.value;
 } else {
-  errorNotification({title: 'Error', message: 'Profile not found!'})
+  errorNotification({ title: "Error", message: "Profile not found!" });
 }
 
-await getCurrentPlanRedeem()
+await getCurrentPlanRedeem();
 
-const onUpdateSuccess = async() => {
-  await get()
-  profile.value = user.value
-  isDialogOpen.value = false
-}
+const onUpdateSuccess = async () => {
+  await get();
+
+  profile.value = user.value;
+  isDialogOpen.value = false;
+};
 
 const handlePasswordChangeClick = () => {
-  width.value = '650px'
+  width.value = "650px";
 
-  header.value.title = 'Change Password'
-  header.value.icon = Lock
-  header.value.color = 'warning'
+  header.value.title = "Change Password";
+  header.value.icon = Lock;
+  header.value.color = "warning";
 
-  body.value = ProfilePasswordForm
-  isDialogOpen.value = true
-  isEdit.value = true
-}
+  body.value = ProfilePasswordForm;
+  isDialogOpen.value = true;
+  isEdit.value = true;
+};
 
 const handleEditClick = () => {
-  isDialogOpen.value = true
-  isEdit.value = true
+  isDialogOpen.value = true;
+  isEdit.value = true;
 
-  header.value.title = 'Edit Profile'
-  header.value.icon = Profile
-  header.value.color = 'warning'
+  header.value.title = "Edit Profile";
+  header.value.icon = Profile;
+  header.value.color = "warning";
 
-  body.value = h(ProfileForm, { data: user.value, onSuccess: onUpdateSuccess })
-}
+  body.value = h(ProfileForm, { data: user.value, onSuccess: onUpdateSuccess });
+};
 
 const handleAddressEditClick = () => {
-  isDialogOpen.value = true
-  isEdit.value = true
+  isDialogOpen.value = true;
+  isEdit.value = true;
 
-  header.value.title = 'Edit Address'
-  header.value.icon = Profile
-  header.value.color = 'warning'
+  header.value.title = "Edit Address";
+  header.value.icon = Profile;
+  header.value.color = "warning";
 
-  body.value = h(ProfileAddressForm, { data: user.value, onSuccess: onUpdateSuccess })
-}
+  body.value = h(ProfileAddressForm, {
+    data: user.value,
+    onSuccess: onUpdateSuccess,
+  });
+};
 
-onMounted(async() => {
+onMounted(async () => {
   mounted.value = true;
-}); 
-
+});
 </script>
 
 <style scoped></style>

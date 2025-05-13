@@ -2,7 +2,7 @@
   <div class="space-y-2">
     <ElButton
       type="primary"
-      class="!bg-primary-300 !h-10"
+      class="!bg-primary-400 !h-10"
       @click="handleUpgradeClick"
     >
       <div class="flex gap-1 items-center">

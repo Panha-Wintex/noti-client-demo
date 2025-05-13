@@ -1,32 +1,57 @@
 <template>
   <div>
-    <ElForm :ref="useContact.formRef" :model="useContact.form" :rules="useContact.formRules.value"
-      class="space-y-5">
+    <ElForm
+      :ref="useContact.formRef"
+      :model="useContact.form"
+      :rules="useContact.formRules.value"
+      class="space-y-5"
+    >
       <ElFormItem prop="phone">
-        <SharedInput v-model="useContact.form.value.phone" label="Phone"
-          placeholder="Phone number" />
+        <SharedInput
+          v-model="useContact.form.value.phone"
+          label="Phone"
+          placeholder="Phone number"
+        />
       </ElFormItem>
 
       <ElFormItem prop="status">
         <div class="flex gap-2 items-center">
           <el-switch v-model="useContact.form.value.isActive" />
           <div>
-            <shared-typography tag="span" variant="body-small" class="text-slate-600"
-              :label="useContact.form.value.isActive ? 'Active' : 'Inactive'" />
+            <shared-typography
+              tag="span"
+              variant="body-small"
+              class="text-slate-600"
+              :label="useContact.form.value.isActive ? 'Active' : 'Inactive'"
+            />
           </div>
         </div>
       </ElFormItem>
 
       <div class="flex flex-col-reverse md:flex-row gap-2">
         <div class="md:w-full">
-          <SharedButton @click="handleCancelClick" variants="outline" class="!text-secondary-600 !border-secondary-600">
+          <SharedButton
+            @click="handleCancelClick"
+            variants="outline"
+            class="!text-secondary-600 !border-secondary-600"
+          >
             <SharedTypography tag="p" variant="body-small" label="Cancel" />
           </SharedButton>
         </div>
         <div class="md:w-full">
           <ElFormItem>
-            <SharedButton :disabled="loading" :loading="loading" type="primary" @click="handleConfirmClick">
-              <SharedTypography tag="p" variant="body-small" type="primary" :label="`${data?.uid ? 'Update Now' : 'Create Now'}`" />
+            <SharedButton
+              :disabled="loading"
+              :loading="loading"
+              type="primary"
+              @click="handleConfirmClick"
+            >
+              <SharedTypography
+                tag="p"
+                variant="body-small"
+                type="primary"
+                :label="`${data?.uid ? 'Update Now' : 'Create Now'}`"
+              />
             </SharedButton>
           </ElFormItem>
         </div>
@@ -36,40 +61,39 @@
 </template>
 
 <script setup lang="ts">
-import useContactComposable from '~/composables/contact/use.contact.composable'
-import type { ContactDTO } from '~/types/dto/contact/contact.dto';
+import useContactComposable from "~/composables/contact/use.contact.composable";
+import type { ContactDTO } from "~/types/dto/contact/contact.dto";
 
 interface Props {
-  data?: ContactDTO
-  groupUid: string
+  data?: ContactDTO;
+  groupUid: string;
 }
 
 interface EmitEvents {
-  (e: 'success'): void
+  (e: "success"): void;
 }
 
-const emit = defineEmits<EmitEvents>()
-const { data, groupUid } = defineProps<Props>()
+const emit = defineEmits<EmitEvents>();
+const { data, groupUid } = defineProps<Props>();
 
-const useContact = useContactComposable()
-const dialogStore = useDialogStore()
-const { isDialogOpen } = storeToRefs(dialogStore)
-const loading = ref<boolean>(false)
+const useContact = useContactComposable();
+const dialogStore = useDialogStore();
+const { isDialogOpen } = storeToRefs(dialogStore);
+const loading = ref<boolean>(false);
 
-if(data?.uid){
-  useContact.setForm(data)
+if (data?.uid) {
+  useContact.setForm(data);
 }
 
 const handleConfirmClick = async () => {
-  loading.value = false
+  loading.value = false;
   data?.uid
-    ? await useContact.update(data.uid, groupUid, () => emit('success'))
-    : await useContact.create(groupUid, () => emit('success'))
-  loading.value = true
-}
+    ? await useContact.update(data.uid, groupUid, () => emit("success"))
+    : await useContact.create(groupUid, () => emit("success"));
+  loading.value = true;
+};
 
 const handleCancelClick = () => {
-  isDialogOpen.value = false
-}
-
+  isDialogOpen.value = false;
+};
 </script>

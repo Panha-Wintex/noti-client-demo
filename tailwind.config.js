@@ -15,18 +15,19 @@ module.exports = {
     extend: {
       keyframes: {
         shimmer: {
-          '100%': { transform: 'translateX(100%)' },
+          "100%": { transform: "translateX(100%)" },
         },
       },
       animation: {
-        shimmer: 'shimmer 1.5s infinite',
+        shimmer: "shimmer 1.5s infinite",
       },
       colors: {
         primary: {
-          DEFAULT: "rgba(var(--primary-200))",
+          DEFAULT: "rgba(var(--primary-300))",
           100: "rgba(var(--primary-100))",
           200: "rgba(var(--primary-200))",
           300: "rgba(var(--primary-300))",
+          400: "rgba(var(--primary-400))",
         },
         secondary: {
           100: "rgba(var(--secondary-100))",
@@ -48,6 +49,7 @@ module.exports = {
           850: "rgba(var(--secondary-850))",
           900: "rgba(var(--secondary-900))",
           950: "rgba(var(--secondary-950))",
+          1000: "rgba(var(--secondary-1000))",
         },
         red: {
           100: "rgba(var(--red-100))",

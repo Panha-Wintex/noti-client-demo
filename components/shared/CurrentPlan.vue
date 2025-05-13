@@ -31,19 +31,19 @@
                 <SharedTypography
                   tag="span"
                   variant="body-medium"
-                  class="text-primary-300"
+                  class="text-primary-400"
                   :label="formatNumberWithCommas(currentPlan.credit_current)"
                 />
                 <SharedTypography
                   tag="span"
                   variant="body-medium"
-                  class="text-primary-300"
+                  class="text-primary-400"
                   :label="'/'"
                 />
                 <SharedTypography
                   tag="span"
                   variant="body-medium"
-                  class="text-primary-300"
+                  class="text-primary-400"
                   :label="formatNumberWithCommas(currentPlan.credit_max)"
                 />
               </div>

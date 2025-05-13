@@ -189,7 +189,7 @@
 
 <script setup lang="ts">
 import usePagerCountComposable from "~/composables/table/use.pager.count.composable";
-import type { OTPReport, OTPQuery } from "~/types/dto/report";
+import type { OTPReport } from "~/types/dto/report";
 import type {
   PaginatedResult,
   PaginatedQuery,

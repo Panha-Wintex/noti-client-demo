@@ -1,16 +1,16 @@
 <template>
-  <ElForm 
-    :ref="useGoogleSignup.formRef" 
-    :model="useGoogleSignup.form.value.fields" 
+  <ElForm
+    :ref="useGoogleSignup.formRef"
+    :model="useGoogleSignup.form.value.fields"
     :rules="useGoogleSignup.form.value.rules"
-  > 
-    <el-form-item prop="member"> 
-      <SharedSelect 
-        v-model="useGoogleSignup.form.value.fields.type" 
-        label="Member Type" 
-        size="large" 
-        placeholder="Member type" 
-        :items="MEMBER_TYPE" 
+  >
+    <el-form-item prop="member">
+      <SharedSelect
+        v-model="useGoogleSignup.form.value.fields.type"
+        label="Member Type"
+        size="large"
+        placeholder="Member type"
+        :items="MEMBER_TYPE"
       />
     </el-form-item>
     <el-form-item prop="phone">
@@ -22,25 +22,32 @@
     </el-form-item>
 
     <el-form-item class="pt-2">
-      <ElButton type="primary" class="!bg-primary-300 w-full !h-[48px]" @click="useGoogleSignup.signUp">
-        <shared-typography tag="p" variant="body-medium" :label="'Create account'" />
+      <ElButton
+        type="primary"
+        class="!bg-primary-400 w-full !h-[48px]"
+        @click="useGoogleSignup.signUp"
+      >
+        <shared-typography
+          tag="p"
+          variant="body-medium"
+          :label="'Create account'"
+        />
       </ElButton>
     </el-form-item>
   </ElForm>
 </template>
 
 <script setup lang="ts">
-import useGoogleClientComposable from '~/composables/auth/use.google.client.composable';
-import useGoogleSignupComposable from '~/composables/auth/use.google.register.composable';
-import { MEMBER_TYPE } from '~/utils/constants/member-type.constant';
-const route = useRoute()
-const useGoogleSignup = useGoogleSignupComposable()
-const { config } = useConfigStore()
+import useGoogleClientComposable from "~/composables/auth/use.google.client.composable";
+import useGoogleSignupComposable from "~/composables/auth/use.google.register.composable";
+import { MEMBER_TYPE } from "~/utils/constants/member-type.constant";
+const route = useRoute();
+const useGoogleSignup = useGoogleSignupComposable();
+const { config } = useConfigStore();
 const useGoogleClient = useGoogleClientComposable();
 
 useGoogleClient.googleAccessToken.value = route.query.client_id as string;
 useGoogleSignup.clientId.value = route.query.client_id as string;
-useGoogleSignup.brandKey.value = config.brand_key
+useGoogleSignup.brandKey.value = config.brand_key;
 await useGoogleClient.getGoogleClient();
 </script>
-

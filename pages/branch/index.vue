@@ -1,0 +1,134 @@
+<template>
+  <div class="space-y-4 md:space-y-6">
+    <SharedPanel>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex gap-x-6 max-md:pb-4 max-md:border-b md:border-r">
+          <img
+            :src="cacheBustedUrl(profile?.image?.signed_utl as string) || '/images/user.png'"
+            alt="user"
+            class="max-w-[64px]"
+          />
+          <div class="flex flex-col justify-between">
+            <SharedTypography
+              tag="p"
+              variant="headline-1"
+              :weight="'bold'"
+              :label="`${profile?.fullname}`"
+            />
+            <div class="flex text-secondary-650 gap-x-2">
+              <SharedTypography
+                tag="p"
+                variant="body-small"
+                :label="'Phone : '"
+              />
+              <SharedTypography
+                tag="p"
+                variant="body-small"
+                :label="`${profile?.phone}`"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="flex md:flex-col justify-between max-md:items-center">
+          <SharedTypography
+            tag="p"
+            class="text-secondary-650"
+            variant="body-medium"
+            :label="'Credit Balance'"
+          />
+          <div class="flex gap-x-2 items-center">
+            <img
+              src="/images/coins.svg"
+              alt="user"
+              class="max-w-[64px] bg-primary-100 p-2 rounded-full"
+            />
+            <SharedTypography
+              tag="p"
+              class="text-primary-400"
+              variant="body-medium"
+              :weight="'semibold'"
+              :label="`${profile?.credit}`"
+            />
+          </div>
+        </div>
+      </div>
+    </SharedPanel>
+    <SharedPanel>
+      <BranchTab />
+
+      <div
+        class="flex flex-col md:flex-row md:justify-end md:items-center py-6"
+      >
+        <div class="flex gap-x-4">
+          <SharedInput
+            :prefixIcon="Search"
+            v-model="useSubaccount.query.value.q"
+          />
+
+          <BranchDialogCreateSubaccountDialog>
+            <SharedButton>
+              <div class="flex gap-2 items-center">
+                <IconsPlus />
+                <SharedTypography
+                  label="Add new"
+                  weight="medium"
+                  tag="p"
+                  variant="body-small"
+                />
+              </div>
+            </SharedButton>
+          </BranchDialogCreateSubaccountDialog>
+        </div>
+      </div>
+
+      <BranchSubaccountTable
+        :data="useSubaccount.account.value.data"
+        :query="useSubaccount.query.value"
+        @delete="handleDeleteClick"
+      />
+    </SharedPanel>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { cacheBustedUrl } from "~/helpers/image";
+import Search from "~/components/icons/Search.vue";
+import useSubaccountComposable from "~/composables/subaccount/use.subaccount.composable";
+import useDeleteComposable from "~/composables/subaccount/use.delete.composable";
+import { BranchSubaccountTable } from "#components";
+import Trash from "~/components/icons/Trash.vue";
+
+const profileStore = useProfileStore();
+const { profile } = storeToRefs(profileStore);
+
+useHead({ title: "Branch" });
+
+const alertDialogStore = useAlertDialogStore();
+const {
+  variants,
+  isAlertDialogOpen,
+  header: AlertDialogHeader,
+  description,
+  onConfirm,
+} = storeToRefs(alertDialogStore);
+
+const useDelete = useDeleteComposable();
+const useSubaccount = useSubaccountComposable();
+await useSubaccount.getData();
+
+const handleDeleteClick = async (uid: string) => {
+  isAlertDialogOpen.value = true;
+  variants.value = "delete";
+
+  AlertDialogHeader.value.title = "Delete this template forever?";
+  AlertDialogHeader.value.icon = Trash;
+
+  description.value =
+    "Are you sure to delete this template? This action cannot be undone, so please confirm your decision.";
+  onConfirm.value = async () => {
+    useDelete.uid.value = uid;
+    await useDelete.deleteSub();
+    await useSubaccount.getData();
+  };
+};
+</script>
