@@ -4,7 +4,14 @@
       <SharedSelect v-model="rows" :items="PAGE_ROWS" class="!w-[75px]" />
     </div>
     <div>
-      <el-pagination v-bind="$attrs" v-model:current-page="currentPage" :pager-count="pagerCount" layout="prev, pager, next"/>
+      <el-pagination 
+        v-bind="$attrs" 
+        v-model:current-page="currentPage" 
+        :pager-count="pagerCount" 
+        :page-size="pageSize"
+        :total="total"
+        layout="prev, pager, next"
+      />
     </div>
   </div>
 </template>
@@ -16,6 +23,16 @@ import { PAGE_ROWS } from '~/utils/constants/page.constant';
 const rows = defineModel<number | undefined>('rows', {required: true})
 const currentPage = defineModel<number | undefined>('currentPage', {required: true})
 
-const { pagerCount } = usePagerCountComposable()
+const props = defineProps({
+  pageSize: {
+    type: Number,
+    required: true
+  },
+  total: {
+    type: Number,
+    required: true
+  }
+})
 
+const { pagerCount } = usePagerCountComposable()
 </script>
