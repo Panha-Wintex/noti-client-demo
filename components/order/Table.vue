@@ -160,6 +160,4 @@ const emit = defineEmits<EmitEvents>()
 
 const props = defineProps<Props>()
 
-console.table(props.data)
-
 </script>

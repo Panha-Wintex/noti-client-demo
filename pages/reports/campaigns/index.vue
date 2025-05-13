@@ -42,6 +42,8 @@ import Search from '~/components/icons/Search.vue'
 import UploadFileNoBg from '~/components/icons/UploadFileNoBg.vue'
 import type { SelectedRange } from '~/components/shared/Calender.vue'
 import useCampaignComposable from '~/composables/campaign/use.campaign.composable'
+import { useDebounceFn } from '@vueuse/core';
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
 const useCampaign = useCampaignComposable()
 const selectedDate = ref<Date>()
@@ -49,7 +51,6 @@ const selectedRange = ref<SelectedRange>({
   from: null,
   to: null
 })
-
 
 const handleExportClick = async () => {
 
@@ -66,5 +67,11 @@ watch([selectedRange, selectedDate], async () => {
   useCampaign.query.value.from = selectedRange.value.from as string
   useCampaign.query.value.to = selectedRange.value.to as string
 }, { deep: true })
+
+watch(
+    () => useCampaign.query,
+    useDebounceFn(async () => await useCampaign.get(), DEFAULT_DEBOUNCE_MS),
+    { deep: true }
+  );
 
 </script>

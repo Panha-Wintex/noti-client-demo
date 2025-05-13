@@ -1,7 +1,7 @@
 <template>
   <el-table :data="data" header-cell-class-name="table-header"
     :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`">
-    <el-table-column width="160">
+    <el-table-column min-width="160">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
           class="text-secondary-800 dark:text-secondary-600" :label="'Campaign name'" />
@@ -11,7 +11,7 @@
           :label="scope.row.campaign_name" />
       </template>
     </el-table-column>
-    <el-table-column label="Name" width="100">
+    <el-table-column label="Name" min-width="120">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
           class="text-secondary-800 dark:text-secondary-600 text-nowrap" :label="'Contacts'" />
@@ -21,7 +21,7 @@
           :label="scope.row.contact" />
       </template>
     </el-table-column>
-    <el-table-column min-width="70">
+    <el-table-column min-width="150">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800 text-nowrap"
           :label="'Upload type'" />
@@ -30,7 +30,7 @@
         <shared-typography tag="span" variant="body-small" class="text-slate-600" :label="scope.row.upload_type" />
       </template>
     </el-table-column>
-    <el-table-column min-width="120">
+    <el-table-column min-width="200">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800 text-nowrap"
           :label="'Delivered at'" />
@@ -40,30 +40,30 @@
           :label="timeAsFormat(scope.row.delivery_at)" />
       </template>
     </el-table-column>
-    <el-table-column min-width="120">
+    <el-table-column min-width="200">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800"
           :label="'Status'" />
       </template>
       <template #default="scope">
         <SharedStatusBadge :label="scope.row.status"
-          :variant="status[scope.row.status as keyof typeof status] as BadgeStatus" />
+          :variant="status[scope.row.status as keyof typeof status] as BadgeStatus" class="w-[130px]" />
       </template>
     </el-table-column>
 
-    <el-table-column min-width="100px">
+    <el-table-column min-width="180px">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
           class="text-secondary-800 dark:text-secondary-600" :label="'Success rate'" />
       </template>
       <template #default="scope">
         <div class="my-4 w-full">
-          <el-progress :stroke-width="8" :percentage="scope.row.percent_success"/>
+          <el-progress :stroke-width="8" :percentage="scope.row.percent_success" />
         </div>
-        
+
       </template>
     </el-table-column>
-    <el-table-column>
+    <el-table-column min-width="140">
       <template #header>
         <div class="flex items-center justify-end">
           <shared-typography tag="span" variant="body-extra-small" weight="medium"
@@ -75,7 +75,8 @@
           <IconsEyeOpen @click="emit('view', scope.row.uid)" class="transition-all hover:scale-125 cursor-pointer" />
           <IconsNo v-if="scope.row.status.toLocaleLowerCase() === 'scheduled'" @click="emit('cancel', scope.row.uid)"
             class="w-[18px] h-[18px] transition-all hover:scale-125 cursor-pointer text-error" />
-          <IconsRefund @click="emit('refund', scope.row.uid)" class="w-5 h-5 transition-all hover:scale-125 cursor-pointer" />
+          <IconsRefund @click="emit('refund', scope.row.uid)"
+            class="w-5 h-5 transition-all hover:scale-125 cursor-pointer" />
         </div>
       </template>
     </el-table-column>
@@ -114,14 +115,10 @@ const status = {
   SCHEDULED: 'scheduled'
 }
 
-
 </script>
 
 <style scoped>
-
-:deep(.el-progress__text ){
+:deep(.el-progress__text) {
   font-size: 10px !important;
 }
-
-
 </style>
