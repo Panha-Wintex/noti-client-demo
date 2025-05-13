@@ -3,13 +3,12 @@ import { getCampaignService } from "~/services/campaign/get.campaign.service";
 import type { Status } from "~/types/common/state.common";
 import type { CampaignDTO, CreateCampaignDTO } from "~/types/dto/campaign/campaign.dto";
 import type { DateTimeQuery, PaginatedQuery, PaginatedResult } from "~/types/dto/pagination.dto";
-import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import type { FormInstance, FormRules } from "element-plus";
 import { createCampaignService } from "~/services/campaign/create.campaign.service";
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
+import { DEFAULT_LIMIT, DEFAULT_PAGE } from "~/utils/constants/page.constant";
 dayjs.extend(utc);
 dayjs.extend(timezone);
 dayjs.extend(utc);
@@ -107,7 +106,10 @@ export default function () {
     },
 
     campaigns: {} as PaginatedResult<CampaignDTO>,
-    query: {}
+    query: {
+      limit: DEFAULT_LIMIT,
+      page: DEFAULT_PAGE,
+    }
   });
 
   const get = async (
@@ -162,12 +164,6 @@ export default function () {
     await onSuccess?.()
     successNotification({ title: 'Created Successfully', message: 'Campaign has been created!' })
   };
-
-  watch(
-    () => state.query,
-    useDebounceFn(async () => await get(), DEFAULT_DEBOUNCE_MS),
-    { deep: true }
-  );
 
   return {
     ...toRefs(state),
