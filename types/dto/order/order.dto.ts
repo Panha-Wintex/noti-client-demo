@@ -13,6 +13,7 @@ export interface OrderDTO {
   actual_price: string;
   created_at: string;
   payment_method: PaymentMethod;
+  status: 'APPROVED' | 'PENDING' | 'REJECTED' | 'REFUNDED' | 'CANCELLED';
 }
 
 
