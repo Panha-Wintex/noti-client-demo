@@ -46,7 +46,7 @@
             <SharedTypography
               tag="p"
               variant="body-small"
-              :label="`${messageCount.remaining}/${MAXIMUM_MESSAGE}`"
+              :label="`${messageCount.remaining}`"
             />
           </div>
           <ElFormItem prop="message">
@@ -144,9 +144,7 @@ import PaperAirplane from "~/components/icons/PaperAirplane.vue";
 import useCampaignComposable from "~/composables/campaign/use.campaign.composable";
 import useContactGroupComposable from "~/composables/contact/use.contact.group.composable";
 import useSendingComposable from "~/composables/sending/use.sending.composable";
-import useTemplateComposable from "~/composables/template/use.template.composable";
 import { SmsCounter } from "~/helpers/sms";
-import { MAXIMUM_MESSAGE } from "~/utils/constants/sms.constant";
 import { TIME_ZONES } from "~/utils/constants/timezone.constant";
 
 const alertDialogStore = useAlertDialogStore();
@@ -165,8 +163,8 @@ useContactGroup.query.value.isEnable = true;
 const messageCount = computed(() => count(useCampaign.form.value.message));
 const totalRecipients = computed(() => {
   return useCampaign.form.value.contactGroup.reduce((acc: number, groupUid) => {
-    const group = useContactGroup.contactGroups.value.items.find(
-      (g) => g.uid === groupUid
+    const group: any = useContactGroup.contactGroups.value.items.find(
+      (g) => g.uid === group.uid
     );
     const recipientCount = group?.contact_amount ?? 0;
     return acc + recipientCount;
