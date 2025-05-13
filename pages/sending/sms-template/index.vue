@@ -1,7 +1,7 @@
 <template>
   <SharedPanel class="overflow-hidden">
     <div class="flex flex-col md:flex-row md:justify-between md:items-center pb-4">
-      <SharedTypography weight="medium" tag="h1" variant="body-extra-medium" label="Template"/>
+      <SharedTypography weight="medium" tag="h1" variant="body-extra-medium" :label="$t('sending.template')"/>
       <div class="flex flex-col gap-4 justify-start md:flex-row md:justify-end">
         <div class="w-full">
           <SharedInput :prefixIcon="Search" v-model="useTemplate.query.value.q" />
@@ -12,13 +12,13 @@
               <div>
                 <IconsPlus />
               </div>
-              <SharedTypography label="Add new" weight="medium" tag="p" variant="body-small" />
+              <SharedTypography :label="$t('add_new')" weight="medium" tag="p" variant="body-small" />
             </div>
           </SharedButton>
         </div>
       </div>
     </div>
-    <SendingTemplateTable 
+    <SendingTemplateTable  
       :data="useTemplate.templates.value.items"
       @statusChange="handleStatusChange"
       @edit="handleEditClick"
@@ -46,6 +46,7 @@ import Trash from '~/components/icons/Trash.vue';
 
 const TemplateForm = defineAsyncComponent(() => import('~/components/sending/template/TemplateForm.vue'))
 
+const { t } = useI18n()
 const useTemplate = useTemplateComposable()
 const DialogStore = useDialogStore()
 const alertDialogStore = useAlertDialogStore()
@@ -71,7 +72,7 @@ const handleSortChange = (value: SortValue) => {
 
 const handleAddClick = () => {
   header.value.icon = Template
-  header.value.title = 'Add New Template'
+  header.value.title = t('add_new_template')
   header.value.color = 'success'
 
   body.value = h(TemplateForm, {onSuccess: handleSubmitSuccess})
@@ -79,7 +80,7 @@ const handleAddClick = () => {
 }
 
 const handleEditClick = async (data: TemplateDTO) => {
-  header.value.title = 'Edit Template'
+  header.value.title = t('edit_template')
   header.value.icon = Template
   header.value.color = 'warning'
 
@@ -95,10 +96,10 @@ const handleDeleteClick = async (uid: string) => {
   isAlertDialogOpen.value = true
   variants.value = 'delete'
 
-  AlertDialogHeader.value.title = 'Delete this template forever?'
+  AlertDialogHeader.value.title = t('delete_template_forever')
   AlertDialogHeader.value.icon = Trash
 
-  description.value = 'Are you sure to delete this template? This action cannot be undone, so please confirm your decision.'
+  description.value = t('delete_template_confirmation')
   onConfirm.value = async () => {
     await useTemplate.deleteById(uid)
     await useTemplate.get()

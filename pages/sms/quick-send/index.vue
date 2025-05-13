@@ -5,7 +5,7 @@
         tag="p"
         variant="body-extra-medium"
         weight="medium"
-        :label="'Quick Send'"
+        :label="$t('menu.quick_send')"
       />
       <ElForm
         :ref="useQuickSend.formRef"
@@ -18,7 +18,7 @@
             <SharedPhoneInput
               v-model:select="useQuickSend.form.value.countryCode"
               v-model="useQuickSend.form.value.receiver"
-              label="Receiver"
+              :label="$t('sms.receiver')"
               placeholder="0XXXXXXXXXX, 855XXXXXXXX"
               @keydown="handlePhoneKeydown"
             />
@@ -33,7 +33,9 @@
                 tag="p"
                 variant="body-small"
                 class="text-secondary-600"
-                :label="'**Add Phone Number choose delimiter (, . | )'"
+                :label="
+                  $t('sms.add_phone_number_choose_delimiter') + '(, . | )'
+                "
               />
             </div>
             <div>
@@ -55,8 +57,8 @@
           <SharedSelect
             v-model="useQuickSend.form.value.senderId"
             :items="senderOptions"
-            label="Sender ID"
-            placeholder="Select Sender"
+            :label="$t('sms.send_id')"
+            :placeholder="$t('sms.select_sender')"
           />
         </ElFormItem>
 
@@ -98,7 +100,7 @@
               <SharedTypography
                 tag="p"
                 variant="body-small"
-                :label="'Send Now'"
+                :label="$t('sms.send_now')"
               />
             </div>
           </ElButton>

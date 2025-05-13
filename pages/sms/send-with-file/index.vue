@@ -5,7 +5,7 @@
         tag="p"
         variant="body-extra-medium"
         weight="medium"
-        :label="'Send With File'"
+        :label="$t('menu.send_with_file')"
       />
       <ElForm
         :ref="useSendWithFile.formRef"
@@ -16,8 +16,8 @@
         <ElFormItem prop="name">
           <SharedInput
             v-model="useSendWithFile.form.value.name"
-            label="Name Campaign"
-            placeholder="Name"
+            :label="$t('sms.name_campaign')"
+            :placeholder="$t('sms.name')"
           />
         </ElFormItem>
 
@@ -25,8 +25,8 @@
           <SharedSelect
             v-model="useSendWithFile.form.value.senderId"
             :items="senderOptions"
-            label="Sender ID"
-            placeholder="Select Sender"
+            :label="$t('sms.send_id')"
+            :placeholder="$t('sms.select_sender')"
           />
         </ElFormItem>
 
@@ -36,7 +36,9 @@
               v-model:file-list="useSendWithFile.form.value.document"
               :request-data="requestData"
               :limit="1"
-              remarks="File CSV, XLSX (Limit Phone No 200,000)"
+              :remarks="`${$t('file')} CSV, XLSX (${$t(
+                'limit_phone_no'
+              )} 200,000)`"
               class="w-full"
               accept=".xlsx,.csv,.txt"
             />
@@ -83,7 +85,7 @@
         <el-checkbox
           v-model="useSendWithFile.form.value.schedule"
           size="large"
-          label="Set Schedule"
+          :label="$t('sms.set_schedule')"
         />
 
         <div
@@ -93,8 +95,7 @@
           <ElFormItem prop="scheduleDate">
             <SharedDatePicker
               v-model="useSendWithFile.form.value.scheduleDate"
-              placeholder="Pick a date"
-              :label="'Date'"
+              :label="$t('date')"
               class="md:mb-1"
             />
           </ElFormItem>
@@ -102,7 +103,7 @@
           <ElFormItem prop="scheduleTime">
             <SharedTimeSelect
               v-model="useSendWithFile.form.value.scheduleTime"
-              :label="'Time'"
+              :label="$t('time')"
               class="!m-0"
             />
           </ElFormItem>
@@ -110,7 +111,7 @@
           <ElFormItem prop="timezone" class="md:col-span-2">
             <SharedSelect
               v-model="useSendWithFile.form.value.timezone"
-              label="Time zones"
+              :label="$t('time_zone')"
               :items="TIME_ZONES"
             />
           </ElFormItem>
@@ -139,7 +140,7 @@
               <SharedTypography
                 tag="p"
                 variant="body-small"
-                :label="'Set Schedule Message'"
+                :label="$t('set_schedule_message')"
               />
             </div>
             <div v-else class="flex items-center gap-2">

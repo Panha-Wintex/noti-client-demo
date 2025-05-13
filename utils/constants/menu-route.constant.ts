@@ -11,30 +11,30 @@ import type { Route } from "~/types/common/route.common";
 
 export const MENU_ROUTES: Route[] = [
   {
-    name: "Home",
+    name: "menu.home",
     icon: Home,
     path: "/home",
   },
   {
-    name: "Subscriptions",
+    name: "menu.subscriptions",
     icon: Cart,
     path: "/subscriptions",
   },
   {
-    name: "Order List",
+    name: "menu.order",
     icon: Table,
     path: "/order",
   },
   {
-    name: "Sending",
+    name: "menu.sending",
     icon: Briefcase,
     sub: [
       {
-        name: "Sender ID",
+        name: "menu.sender_id",
         path: "/sending/sender-id",
       },
       {
-        name: "SMS Template",
+        name: "menu.sms_template",
         path: "/sending/sms-template",
       },
       // {
@@ -44,43 +44,43 @@ export const MENU_ROUTES: Route[] = [
     ],
   },
   {
-    name: "Contact",
+    name: "menu.contact",
     icon: User,
     sub: [
       {
-        name: "Group Contact",
+        name: "menu.group_contact",
         path: "/contact/group",
       },
       {
-        name: "Blacklist",
+        name: "menu.blacklist",
         path: "/contact/blacklist",
       },
     ],
   },
   {
-    name: "SMS",
+    name: "menu.sms",
     icon: PaperAirplane,
     sub: [
       {
-        name: "Quick Send",
+        name: "menu.quick_send",
         path: "/sms/quick-send",
       },
       {
-        name: "Make Campaign",
+        name: "menu.make_campaign",
         path: "/sms/make-campaign",
       },
       {
-        name: "Send with File",
+        name: "menu.send_with_file",
         path: "/sms/send-with-file",
       },
       {
-        name: "OTP",
+        name: "menu.otp",
         path: "/sms/otp",
       },
     ],
   },
   {
-    name: "Reports",
+    name: "menu.reports",
     icon: Chart,
     sub: [
       // {
@@ -88,7 +88,7 @@ export const MENU_ROUTES: Route[] = [
       //   path: "/reports/all-messages",
       // },
       {
-        name: "Campaigns",
+        name: "menu.campaigns",
         path: "/reports/campaigns",
       },
       // {
@@ -108,13 +108,13 @@ export const MENU_ROUTES: Route[] = [
         path: "/reports/quick",
       },
       {
-        name: "OTP",
+        name: "menu.otp",
         path: "/reports/otp",
       },
     ],
   },
   {
-    name: "Branch",
+    name: "menu.branch",
     icon: Store,
     path: "/branch",
   },
@@ -124,7 +124,7 @@ export const MENU_ROUTES: Route[] = [
   //   path: '/course'
   // },
   {
-    name: "SMS API",
+    name: "menu.sms_api",
     icon: Plugin,
     path: "/sms-api",
   },
@@ -137,23 +137,23 @@ export const MENU_ROUTES: Route[] = [
 
 export const OTHER_ACCESSIBLE_ROUTES: Route[] = [
   {
-    name: "Cart",
+    name: "menu.cart",
     path: "/cart",
   },
   {
-    name: "Profile",
+    name: "menu.profile",
     path: "/profile",
   },
   {
-    name: "Contact",
+    name: "menu.contact",
     path: "/contact/group/:slug",
   },
   {
-    name: "Order Information",
+    name: "menu.order_information",
     path: "/order/:slug",
   },
   {
-    name: "Make OTP Project",
+    name: "menu.make_otp_project",
     path: "/sms/otp/create",
   },
 ];

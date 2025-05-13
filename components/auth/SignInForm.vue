@@ -7,7 +7,7 @@
     <el-form-item prop="email">
       <SharedInput
         v-model="useSignin.form.value.email"
-        label="Email / Phone number"
+        :label="t('email_phone_number')"
         placeholder="oliverjack@droitlab.com"
         :prefixIcon="User"
       />
@@ -16,7 +16,7 @@
       <SharedInput
         v-model="useSignin.form.value.password"
         type="password"
-        label="Password"
+        :label="t('password')"
         placeholder="* * * * * *"
         :prefixIcon="Lock"
         showPassword
@@ -26,21 +26,21 @@
       <shared-typography
         tag="span"
         variant="body-small"
-        :label="'Forgot Password?'"
+        :label="t('forgot_password')"
         class="text-primary cursor-pointer hover:underline"
       />
     </NuxtLink>
     <el-form-item class="pt-2">
       <ElButton
         type="primary"
-        class="!bg-primary-400 w-full !h-[48px]"
+        class="!bg-primary-300 w-full !h-[48px]"
         @click="useSignin.signIn"
       >
         <shared-typography
           class="!py-10"
           tag="span"
           variant="body-medium"
-          :label="'Log in'"
+          :label="t('log_in')"
         />
       </ElButton>
     </el-form-item>
@@ -54,6 +54,7 @@ import useSigninComposable from "~/composables/auth/use.signin.composable";
 
 const { config } = useConfigStore();
 const useSignin = useSigninComposable();
+const { t } = useI18n();
 
 useSignin.brand_key.value = config.brand_key;
 </script>

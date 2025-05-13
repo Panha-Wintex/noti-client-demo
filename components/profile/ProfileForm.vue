@@ -2,18 +2,18 @@
   <div>
     <ElForm :ref="useUser.formRef" :model="useUser.form" :rules="useUser.formRules.value" class="space-y-5">
       <ElFormItem prop="fullname">
-        <SharedInput v-model="useUser.form.value.fullname" label="Full name" placeholder="Full name" />
+        <SharedInput v-model="useUser.form.value.fullname" :label="$t('profile.full_name')" :placeholder="$t('profile.full_name')"  />
       </ElFormItem>
       
       <ElFormItem prop="email">
-        <SharedInput v-model="useUser.form.value.email" label="Email" placeholder="Email" />
+        <SharedInput v-model="useUser.form.value.email" :label="$t('email')" :placeholder="$t('email')" />
       </ElFormItem>
 
       <ElFormItem prop="phone">
         <SharedPhoneInput 
           v-model:select="useUser.form.value.country" 
           v-model="useUser.form.value.phone"
-          label="Phone"
+          :label="$t('phone')" 
         />
       </ElFormItem>
 
@@ -21,14 +21,14 @@
         <SharedSelect 
           :items="MEMBER_TYPE" 
           v-model="useUser.form.value.type" 
-          label="Member Type"
-          placeholder="Member type" 
+          :label="$t('member_type')"
+          :placeholder="$t('member_type')"
         />
       </ElFormItem>
 
       <div>
         <label>
-          <SharedTypography tag="p" variant="body-small" label="Avatar" />
+          <SharedTypography tag="p" variant="body-small" :label="$t('avatar')" />
         </label>
         <ElFormItem prop="document">
           <SharedUpload 
@@ -36,7 +36,7 @@
             type="avatar"
             :request-data="requestData"
             :limit="1" 
-            remarks='For successful import of supported files: .jpg, .png, .jpeg'
+            :remarks="$t('for_successful_import_of_supported_files') + ': .jpg, .png, .jpeg'"
             class="w-full" 
             :before-upload="beforeUploadImage"
             accept=".jpg,.png,.jpeg"
@@ -48,14 +48,14 @@
       <div class="flex flex-col-reverse md:flex-row gap-2">
         <div class="md:w-full">
           <SharedButton @click="handleCancelClick" variants="outline" class="!text-secondary-600 !border-secondary-600">
-            <SharedTypography  tag="p" variant="body-small" label="Cancel" />
+            <SharedTypography  tag="p" variant="body-small" :label="$t('cancel')" />
 
           </SharedButton>
         </div>
         <div class="md:w-full">
           <ElFormItem>
             <SharedButton :disabled="loading" :loading="loading" type="primary" @click="handleConfirmClick">
-              <SharedTypography tag="p" variant="body-small" type="primary" label="Update Now" />
+              <SharedTypography tag="p" variant="body-small" type="primary" :label="$t('update_now')"/>
             </SharedButton>
           </ElFormItem>
         </div>

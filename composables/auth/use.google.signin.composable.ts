@@ -18,6 +18,7 @@ export default function () {
 
   const signIn = async () => {
     state.status = "loading";
+    const localePath = useLocalePath();
 
     const { data, status } = await googleSignInService({
       payload: {
@@ -29,14 +30,14 @@ export default function () {
     state.status = "completed";
 
     if (status !== "success") {
-      await navigateTo(`/`, {
+      await navigateTo(localePath(`/`), {
         external: true,
       });
       return;
     }
 
     if (!data?.access_token) {
-      await navigateTo(`/signup/callback/?client_uid=${state.clientId}`, {
+      await navigateTo(localePath(`/signup/callback/?client_uid=${state.clientId}`), {
         external: true,
       });
       return;
@@ -44,7 +45,7 @@ export default function () {
 
     const accessToken = useCookie("$auth");
     accessToken.value = data.access_token;
-    await navigateTo(`/home`, {
+    await navigateTo(localePath(`/home`), {
       external: true,
     });
 

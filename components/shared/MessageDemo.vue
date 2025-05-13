@@ -6,7 +6,7 @@
         variant="body-extra-medium"
         weight="medium"
         class="text-white"
-        :label="'Example Message'"
+        :label="$t('sms.example_message')"
       />
     </div>
     <div class="px-4 py-6 bg-white min-h-[410px] h-auto rounded-b-xl">

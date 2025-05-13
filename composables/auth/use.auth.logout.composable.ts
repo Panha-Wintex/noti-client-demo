@@ -5,6 +5,7 @@ interface State extends Status {}
 
 export default function (){
   const { t } = useI18n()
+  const localePath = useLocalePath();
   const state = reactive<State>({
     status: "pending",
   });
@@ -15,7 +16,7 @@ export default function (){
       if (status === "success") {
         const $auth = useCookie("$auth");
         $auth.value = null
-        navigateTo(`/`, {
+        navigateTo(localePath(`/`), {
           external: true,
         });
       } else if (status === "error") {

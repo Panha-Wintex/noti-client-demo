@@ -5,7 +5,7 @@
     </div>
     <div>
       <div class="flex flex-col md:flex-row md:justify-between md:items-center pb-4">
-        <SharedTypography weight="medium" tag="h1" variant="body-extra-medium" label="Campaigns" />
+        <SharedTypography weight="medium" tag="h1" variant="body-extra-medium" :label="$t('menu.campaigns')" />
         <div class="flex flex-col gap-4 justify-start md:flex-row md:justify-end">
           <div class="w-full">
             <SharedInput :prefixIcon="Search" v-model="useCampaign.query.value.q" />
@@ -16,7 +16,7 @@
                 <div class="pb-1">
                   <UploadFileNoBg />
                 </div>
-                <SharedTypography label="Export" weight="medium" tag="p" variant="body-small" />
+                <SharedTypography :label="$t('export')" weight="medium" tag="p" variant="body-small" />
               </div>
             </SharedButton>
           </div>

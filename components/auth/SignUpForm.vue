@@ -7,13 +7,13 @@
     <el-form-item prop="username">
       <SharedInput
         v-model="useSignup.form.value.fields.username"
-        label="Username"
+        :label="t('username')"
       />
     </el-form-item>
     <el-form-item prop="email">
       <SharedInput
         v-model="useSignup.form.value.fields.email"
-        label="Email Address"
+        :label="t('email_address')"
         placeholder="oliverjack@droitlab.com"
         :prefixIcon="Mail"
       />
@@ -22,14 +22,14 @@
       <SharedPhoneInput
         v-model="useSignup.form.value.fields.phone"
         v-model:select="useSignup.form.value.fields.country"
-        label="Phone Number"
+        :label="t('phone_number')"
       />
     </el-form-item>
     <el-form-item prop="password">
       <SharedInput
         v-model="useSignup.form.value.fields.password"
         type="password"
-        label="Password"
+        :label="t('password')"
         :prefixIcon="Lock"
         showPassword
       />
@@ -38,7 +38,7 @@
       <SharedInput
         v-model="useSignup.form.value.fields.confirmPassword"
         type="password"
-        label="Confirm Password"
+        :label="t('confirm_password')"
         :prefixIcon="Lock"
         showPassword
       />
@@ -46,26 +46,30 @@
     <el-form-item prop="type">
       <SharedSelect
         v-model="useSignup.form.value.fields.type"
-        label="Member Type"
+        :label="t('member_type')"
         size="large"
-        placeholder="Member type"
+        :placeholder="t('member_type')"
         :items="MEMBER_TYPE"
       />
     </el-form-item>
     <el-form-item prop="referralCode">
       <SharedInput
         v-model="useSignup.form.value.fields.referralCode"
-        label="Referral Code (Optional)"
+        :label="t('referral_code')"
         :prefixIcon="GiftBox"
       />
     </el-form-item>
     <el-form-item class="pt-2">
       <ElButton
         type="primary"
-        class="!bg-primary-400 w-full !h-[48px]"
+        class="!bg-primary-300 w-full !h-[48px]"
         @click="useSignup.signUp"
       >
-        <shared-typography tag="p" variant="body-medium" :label="'Register'" />
+        <shared-typography
+          tag="p"
+          variant="body-medium"
+          :label="t('register')"
+        />
       </ElButton>
     </el-form-item>
   </ElForm>
@@ -77,6 +81,8 @@ import useSignupComposable from "~/composables/auth/use.signup.composable";
 import GiftBox from "../icons/GiftBox.vue";
 import Mail from "../icons/Mail.vue";
 import { MEMBER_TYPE } from "~/utils/constants/member-type.constant";
+import { useI18n } from "vue-i18n";
 
+const { t } = useI18n();
 const useSignup = useSignupComposable();
 </script>

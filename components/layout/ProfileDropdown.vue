@@ -16,7 +16,7 @@
                 <IconsStackCoin/>
               </div>
               <div>
-                <SharedTypography tag="p" variant="body-small" :label="'Balance Credit'"/>
+                <SharedTypography tag="p" variant="body-small" :label="$t('home.balance_credit')"/>
                 <SharedTypography tag="p" variant="body-small" :label="profile?.credit?.toString() || ''"/>
               </div>
             </div>
@@ -24,19 +24,19 @@
           <el-dropdown-item divided @click="handleProfileClick">
             <div class="flex gap-2 items-center">
               <IconsProfile/>
-              <p>Profile</p>
+              <p>{{ $t('menu.profile') }}</p>
             </div>
           </el-dropdown-item>
           <el-dropdown-item @click="handleSubscriptionsClick">
             <div class="flex gap-2 items-center">
               <IconsShoppingCart class="text-black w-[14px] h-[14px] "/>
-              <p>Subscription</p>
+              <p>{{ $t('menu.subscriptions') }}</p>
             </div>
           </el-dropdown-item>
           <el-dropdown-item divided @click="useAuthLogout.logout">
             <div class="flex gap-2 items-center">
               <IconsLogout/>
-              <p>Logout</p>
+              <p>{{ $t('logout') }}</p>
             </div>
           </el-dropdown-item>
         </div>
@@ -48,18 +48,18 @@
 <script lang="ts" setup>
 import useAuthLogoutComposable from '~/composables/auth/use.auth.logout.composable';
 import { cacheBustedUrl } from '~/helpers/image';
-
+const localePath = useLocalePath();
 const router = useRouter()
 const useAuthLogout = useAuthLogoutComposable()
 const profileStore = useProfileStore()
 const { profile } = storeToRefs(profileStore)
 
 const handleProfileClick = () => {
-  router.push('/profile')
+  router.push(localePath('/profile'))
 }
 
 const handleSubscriptionsClick = () => {
-  router.push('/subscriptions')
+  router.push(localePath('/subscriptions'))
 }
 </script>
 

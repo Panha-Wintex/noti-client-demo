@@ -95,7 +95,7 @@
             tag="p"
             variant="body-medium"
             weight="medium"
-            label="Buy Package"
+            :label="$t('buy_package')"
           />
         </div>
       </ElButton>
@@ -117,11 +117,11 @@ const props = withDefaults(defineProps<Props>(), {
   plan: null,
   buyButtonVisible: true,
 });
-
+const localePath = useLocalePath();
 const router = useRouter();
 
 const handleBuyPackageClick = () => {
-  router.push(`/cart?plan-uid=${props?.plan?.uid}`);
+  router.push(localePath(`/cart?plan-uid=${props?.plan?.uid}`));
 };
 </script>
 

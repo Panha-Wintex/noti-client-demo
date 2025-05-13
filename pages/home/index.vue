@@ -28,17 +28,18 @@ type Tabs = "dashboard" | "payment-history" | "package-detail" | "preferences";
 
 const router = useRouter();
 const route = useRoute();
+const { t } = useI18n();
 const activeTab = ref<Tabs>((route.query.tab as Tabs) || "dashboard");
 
 const tabs = [
-  { label: "Dashboard", name: "dashboard", content: DashboardContent },
+  { label: t("menu.dashboard"), name: "dashboard", content: DashboardContent },
   {
-    label: "Payment History",
+    label: t("home.payment_history"),
     name: "payment-history",
     content: PaymentHistoryContent,
   },
   {
-    label: "Package Detail",
+    label: t("home.package_detail"),
     name: "package-detail",
     content: PackageDetailContent,
   },

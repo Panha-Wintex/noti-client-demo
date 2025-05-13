@@ -2,7 +2,7 @@
   <div class="space-y-4">
     <SharedReportCard
       :icon="Group"
-      label="Number of all contact"
+      :label="$t('report.number_of_all_contact')"
       :value="useContactGroup.contactGroups.value.total || 0"
       class="bg-white w-full md:w-[352px]"
     />
@@ -14,7 +14,7 @@
           weight="medium"
           tag="h1"
           variant="body-extra-medium"
-          label="Group Contact"
+          :label="$t('menu.group_contact')"
         />
         <div
           class="flex flex-col gap-4 justify-start md:flex-row md:justify-end"
@@ -32,7 +32,7 @@
                   <IconsUploadFileNoBg />
                 </div>
                 <SharedTypography
-                  label="Import"
+                  :label="$t('import')"
                   weight="medium"
                   tag="p"
                   variant="body-small"
@@ -45,7 +45,7 @@
                   <IconsPlus />
                 </div>
                 <SharedTypography
-                  label="Add new"
+                  :label="$t('add_new')"
                   weight="medium"
                   tag="p"
                   variant="body-small"
@@ -85,6 +85,8 @@ import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import type { SortValue } from "~/types/common/table.common";
 import UploadFile from "~/components/icons/UploadFile.vue";
 
+const { t } = useI18n();
+
 const ContactGroupForm = defineAsyncComponent(
   () => import("~/components/contact/group/ContactGroupForm.vue")
 );
@@ -119,9 +121,9 @@ const handleSortChange = (value: SortValue) => {
   useContactGroup.query.value.sort =
     value.order === "descending" ? "desc" : "asc";
 };
-
-const handleViewClick = (uid: string) => {
-  router.push(`/contact/group/${uid}`);
+const localePath = useLocalePath();
+const handleContactGroupClick = (uid: string) => {
+  router.push(localePath(`/contact/group/${uid}`));
 };
 
 const handleEditClick = async (data: ContactGroupDTO) => {
@@ -130,7 +132,7 @@ const handleEditClick = async (data: ContactGroupDTO) => {
     onSuccess: handleSubmitSuccess,
   });
 
-  header.value.title = "Edit Contact Group";
+  header.value.title = t("edit_contact_group");
   header.value.icon = Group3;
   header.value.color = "warning";
 
@@ -142,11 +144,12 @@ const handleDeleteClick = async (uid: string) => {
   isAlertDialogOpen.value = true;
   variants.value = "delete";
 
-  AlertDialogHeader.value.title = "Delete this contact group forever?";
+  AlertDialogHeader.value.title = t(
+    "notification.delete_contact_group_forever"
+  );
   AlertDialogHeader.value.icon = Trash;
 
-  description.value =
-    "Are you sure to delete this contact group? This action cannot be undone, so please confirm your decision.";
+  description.value = t("notification.delete_contact_group_confirmation");
 
   onConfirm.value = async () => {
     await useContactGroup.deleteById(uid);
@@ -160,7 +163,7 @@ const handleStatusChange = useDebounceFn((uid: string, status: boolean) => {
 
 const handleAddClick = () => {
   header.value.icon = Group3;
-  header.value.title = "Add New Contact Group";
+  header.value.title = t("add_new_contact_group");
   header.value.color = "success";
   body.value = h(ContactGroupForm, { onSuccess: handleSubmitSuccess });
   isDialogOpen.value = true;
@@ -168,7 +171,7 @@ const handleAddClick = () => {
 
 const handleImportClick = () => {
   header.value.icon = UploadFile;
-  header.value.title = "Import Contact Group";
+  header.value.title = t("import_contact_group");
   header.value.color = "info";
   body.value = h(ContactGroupUploadForm, { onSuccess: handleSubmitSuccess });
   isDialogOpen.value = true;

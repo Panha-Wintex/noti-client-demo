@@ -13,7 +13,7 @@
       </div>
       <SharedTypography
         tag="h1"
-        :label="title"
+        :label="t(title)"
         variant="headline-1"
         weight="semibold"
       />
@@ -72,15 +72,22 @@ const { title } = storeToRefs(pageStore);
 const sidebarStore = useSidebarStore();
 const { isOpen } = storeToRefs(sidebarStore);
 
+const localePath = useLocalePath();
 const router = useRouter();
 const { locale, locales } = useI18n();
+
 const switchLocalePath = useSwitchLocalePath();
 
 const handleCartClick = () => {
-  router.push("/subscriptions");
+  router.push(localePath("/subscriptions"));
 };
 
 const handleSidebarToggle = () => {
   isOpen.value = !isOpen.value;
 };
+
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
+
 </script>

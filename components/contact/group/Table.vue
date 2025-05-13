@@ -7,7 +7,7 @@
     <el-table-column prop="name" min-width="150" sortable>
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600" :label="'Name'" />
+          class="text-secondary-800 dark:text-secondary-600" :label="$t('sms.name')" />
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" :label="scope.row.name" />
@@ -16,7 +16,7 @@
     <el-table-column prop="contact" min-width="180">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600 text-nowrap" :label="'Contact'" />
+          class="text-secondary-800 dark:text-secondary-600 text-nowrap" :label="$t('menu.contact')" />
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
@@ -26,7 +26,7 @@
     <el-table-column prop="created_at" min-width="150px">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800 text-nowrap"
-          :label="'Created At'" />
+          :label="$t('created_at')" />
       </template>
       <template #default="scope">
         <div class="flex items-center gap-2">
@@ -38,7 +38,7 @@
     <el-table-column prop="is_enabled" min-width="150px">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800 text-nowrap"
-          :label="'Status'" />
+          :label="$t('status')" />
       </template>
       <template #default="scope">
         <div class="flex gap-2 items-center">
@@ -48,7 +48,7 @@
           />
           <div>
             <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
-              :label="scope.row.is_enabled ? 'Active' : 'Inactive'" />
+              :label="scope.row.is_enabled ? $t('active') : $t('inactive')" />
           </div>
         </div>
       </template>
@@ -57,7 +57,7 @@
       <template #header>
         <div class="flex items-center">
           <shared-typography tag="span" variant="body-extra-small" weight="medium"
-            class="text-secondary-800 dark:text-secondary-250" :label="'Actions'" />
+            class="text-secondary-800 dark:text-secondary-250" :label="$t('order.action')" />
         </div>
       </template>
       <template #default="scope">

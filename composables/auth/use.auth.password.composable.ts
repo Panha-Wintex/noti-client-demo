@@ -38,12 +38,12 @@ export default function () {
   const state = reactive<State>({
     status: "completed",
     passwordRules: {
-      minLength: { name: "Minimum 8 Characters", isValid: false },
-      hasUppercase: { name: "At least 1 uppercase letter", isValid: false },
-      hasLowercase: { name: "At least 1 lowercase letter", isValid: false },
-      hasSymbol: { name: "At least 1 syntax character", isValid: false },
-      hasTwoDigits: { name: "Minimum 2 of number", isValid: false },
-      isConfirmed: { name: "Password must be the same", isValid: false },
+      minLength: { name: t('profile.min_8_characters'), isValid: false },
+      hasUppercase: { name: t('profile.at_least_1_uppercase'), isValid: false },
+      hasLowercase: { name: t('profile.at_least_1_lowercase'), isValid: false },
+      hasSymbol: { name: t('profile.at_least_1_special_char'), isValid: false },
+      hasTwoDigits: { name: t('profile.min_2_numbers'), isValid: false },
+      isConfirmed: { name: t('profile.passwords_must_match'), isValid: false },
     },
     formRef: null,
     form: {
@@ -57,7 +57,7 @@ export default function () {
           {
             required: true,
             min: 1,
-            message: "Old password is required",
+            message: t("validate.old_password_is_required"),
             trigger: "blur",
           },
         ],
@@ -95,7 +95,7 @@ export default function () {
     );
 
     if (failed) {
-      callback(new Error(`Password rule not met: ${failed[1].name}`));
+      callback(new Error(`${t("validate.password_rule_not_met")} ${failed[1].name}`));
     } else {
       callback();
     }
@@ -106,7 +106,7 @@ export default function () {
     state.passwordRules.isConfirmed.isValid = isMatch;
 
     if (!isMatch) {
-      callback(new Error("Passwords do not match"));
+      callback(new Error(t("validate.passwords_must_match")));
     } else {
       callback();
     }
@@ -122,8 +122,8 @@ export default function () {
 
       if(!state.form.fields.oldPassword){
         errorNotification({
-          title: "Password Requirement",
-          message: 'Old password is required',
+          title: t("notification.requirement"),
+          message: t("validate.old_password_is_required"),
         });
         return
       }
@@ -132,7 +132,7 @@ export default function () {
         const failedRule = Object.values(state.passwordRules).find(rule => !rule.isValid);
         if (failedRule) {
           errorNotification({
-            title: "Password Requirement",
+            title: t("notification.requirement"),
             message: failedRule.name,
           });
         }
@@ -158,8 +158,8 @@ export default function () {
   
       await onSuccess?.();
       successNotification({
-        title: "Updated Successfully",
-        message: "Password has been reset!",
+        title: t("notification.updated_successfully"),
+        message: t("notification.password_reset_success"),
       });
     });
   };

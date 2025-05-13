@@ -33,10 +33,10 @@ export default function (){
 
     formRules: {
       email: [
-        { required: true, min: 1, type: 'email', message: 'Please enter a valid email', trigger: 'blur' }
+        { required: true, min: 1, type: 'email', message: t("validate.email_required"), trigger: 'blur' }
       ],
       password: [
-        { required: true, min: 8, message: 'Password must be at least 8 characters', trigger: 'blur' }
+        { required: true, min: 8, message: t("validate.password_min_length"), trigger: 'blur' }
       ]
     }
   });
@@ -62,13 +62,13 @@ export default function (){
         password: state.form.password,
         brand_key: state.brand_key
       }
-
+      const localePath = useLocalePath();
       const { data, status, message } = await signInService({ payload })
 
       if (status === "success") {
         const accessToken = useCookie("$auth");
         accessToken.value = data?.access_token;
-        await navigateTo(`/home`, {
+        await navigateTo(localePath(`/home`), {
           external: true,
         });
       } else if (status === "error") {

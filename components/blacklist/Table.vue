@@ -8,7 +8,7 @@
       <el-table-column prop="phone" min-width="150" sortable>
         <template #header>
           <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800"
-            :label="'Phone'" />
+            :label="t('phone')" />
         </template>
         <template #default="scope">
           <shared-typography tag="span" variant="body-small" class="text-slate-600" :label="scope.row.phone" />
@@ -17,7 +17,7 @@
       <el-table-column prop="reason" min-width="180"> 
         <template #header>
           <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800"
-            :label="'Reason'" />
+            :label="t('reason')" />
         </template>
         <template #default="scope">
           <shared-typography tag="span" variant="body-small" class="text-slate-600" :label="scope.row.reason" />
@@ -47,5 +47,9 @@ interface EmitEvents {
 const emit = defineEmits<EmitEvents>()
 
 const props = defineProps<Props>()
+
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 
 </script>

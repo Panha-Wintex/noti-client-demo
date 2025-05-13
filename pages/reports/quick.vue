@@ -2,26 +2,36 @@
   <div class="space-y-4">
     <div>
       <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 pt-4">
-        <HomeDashboardReportCard v-for="send in sendReports" :icon="send.icon" :label="send.label" :value="send.value"
-          class="w-full bg-white" />
+        <HomeDashboardReportCard
+          v-for="send in sendReports"
+          :icon="send.icon"
+          :label="send.label"
+          :value="send.value"
+          class="w-full bg-white"
+        />
       </div>
     </div>
 
     <SharedPanel>
-      <div class="flex flex-col md:flex-row md:justify-end md:items-center pb-6">
+      <div
+        class="flex flex-col md:flex-row md:justify-end md:items-center pb-6"
+      >
         <div class="flex">
-          <SharedInput :prefixIcon="Search" v-model="useQuickReport.query.value.q" />
+          <SharedInput
+            :prefixIcon="Search"
+            v-model="useQuickReport.query.value.q"
+          />
         </div>
       </div>
 
-      <ReportsQuickTable 
-        :data="useQuickReport.report.value.items" 
+      <ReportsQuickTable
+        :data="useQuickReport.report.value.items"
         @view="handleViewClick"
       />
-      <SharedPagination 
-        v-show="useQuickReport.report.value.items.length > 0" 
+      <SharedPagination
+        v-show="useQuickReport.report.value.items.length > 0"
         v-model:currentPage="useQuickReport.query.value.page"
-        v-model:rows="useQuickReport.query.value.limit" 
+        v-model:rows="useQuickReport.query.value.limit"
         :page-size="useQuickReport.query.value.limit"
         :total="useQuickReport.report.value.total"
       />
@@ -42,7 +52,7 @@ import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
 const useQuickReport = useQuickReportComposable();
 const useQuickCard = useQuickCardComposable();
-const router = useRouter()
+const router = useRouter();
 
 const sendReports = computed(() => ({
   total_contact: {
@@ -68,16 +78,18 @@ const sendReports = computed(() => ({
 }));
 
 const handleViewClick = (uid: string) => {
-  router.push(`/sms/quick-send?uid=${uid}`)
-}
+  router.push(`/sms/quick-send?uid=${uid}`);
+};
 
 await useQuickReport.getData();
 await useQuickCard.getData();
 
 watch(
   () => useQuickReport.query,
-  useDebounceFn(async () => await useQuickReport.getData(), DEFAULT_DEBOUNCE_MS),
+  useDebounceFn(
+    async () => await useQuickReport.getData(),
+    DEFAULT_DEBOUNCE_MS
+  ),
   { deep: true }
 );
-
 </script>

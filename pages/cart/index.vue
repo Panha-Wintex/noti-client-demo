@@ -43,10 +43,10 @@ const calculatedTotal = computed(() => {
   const total = calculatedVAT.value + Number(plan.current_price)
   return total
 })
-
+const localePath = useLocalePath();
 watch(() => route, () => {
   if (!planUid) {
-    router.push('/subscriptions')
+    router.push(localePath('/subscriptions'))
   }
 }, { deep: true, immediate: true })
 

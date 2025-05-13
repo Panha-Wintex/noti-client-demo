@@ -12,7 +12,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800 dark:text-secondary-600"
-          :label="'Sender ID'"
+          :label="$t('menu.sender_id')"
         />
       </template>
       <template #default="scope">
@@ -31,7 +31,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800 dark:text-secondary-600 text-nowrap"
-          :label="'Status'"
+          :label="$t('status')"
         />
       </template>
       <template #default="scope">
@@ -95,7 +95,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800 text-nowrap"
-          :label="'Category'"
+          :label="$t('sending.category')"
         />
       </template>
       <template #default="scope">
@@ -117,7 +117,7 @@
             variant="body-extra-small"
             weight="medium"
             class="text-secondary-800 dark:text-secondary-250"
-            :label="'Actions'"
+            :label="$t('order.action')"
           />
         </div>
       </template>

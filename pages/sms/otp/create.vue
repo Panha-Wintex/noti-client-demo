@@ -10,7 +10,7 @@
           tag="p"
           variant="body-extra-medium"
           weight="medium"
-          :label="'Make Project OTP'"
+          :label="$t('make_project_otp')"
         />
       </div>
       <ElForm
@@ -21,8 +21,8 @@
         <ElFormItem prop="name">
           <SharedInput
             v-model="useOTPProject.form.value.name"
-            label="Name"
-            placeholder="Name"
+            :label="$t('sms.name')"
+            :placeholder="$t('sms.name')"
           />
         </ElFormItem>
 
@@ -30,8 +30,8 @@
           <SharedSelect
             v-model="useOTPProject.form.value.senderId"
             :items="senderOptions"
-            label="Sender ID"
-            placeholder="Select sender"
+            :label="$t('sms.send_id')"
+            :placeholder="$t('sms.select_sender')"
           />
         </ElFormItem>
 
@@ -39,16 +39,16 @@
           <SharedSelect
             :items="countryCodeOptions"
             v-model="useOTPProject.form.value.countryCodeUid"
-            label="Country Code"
-            placeholder="Select country code"
+            :label="$t('country_code')"
+            :placeholder="$t('select_country_code')"
           />
         </ElFormItem>
 
         <ElFormItem prop="description">
           <SharedInput
             v-model="useOTPProject.form.value.description"
-            label="Description"
-            placeholder="Description..."
+            :label="$t('description')"
+            :placeholder="`${$t('description')}...`"
           />
         </ElFormItem>
 
@@ -56,8 +56,8 @@
           <SharedSelect
             v-model="useOTPProject.form.value.otpLength"
             :items="otpLengthOptions"
-            label="Length of OTP"
-            placeholder="Select length"
+            :label="$t('length_of_otp')"
+            :placeholder="$t('select_length')"
           />
         </ElFormItem>
 
@@ -65,8 +65,8 @@
           <SharedSelect
             v-model="useOTPProject.form.value.expirationPeriod"
             :items="expirationPeriodOptions"
-            label="Expiration Period"
-            placeholder="Select expiration period"
+            :label="$t('expiration_period')"
+            :placeholder="$t('select_expiration_period')"
           />
         </ElFormItem>
 
@@ -74,19 +74,23 @@
           <SharedSelect
             v-model="useOTPProject.form.value.refCodeLength"
             :items="refCodeLengthOptions"
-            label="Length of Ref Code"
-            placeholder="Select length"
+            :label="$t('length_of_ref_code')"
+            :placeholder="$t('select_length')"
           />
         </ElFormItem>
 
         <div class="pb-3">
-          <SharedTypography tag="p" variant="body-small" label="Template" />
+          <SharedTypography
+            tag="p"
+            variant="body-small"
+            :label="$t('sending.template')"
+          />
           <el-radio-group
             class="flex"
             v-model="useOTPProject.form.value.isDefault"
           >
-            <el-radio :value="true" label="Default Template" />
-            <el-radio :value="false" label="Customize Template" />
+            <el-radio :value="true" :label="$t('default_template')" />
+            <el-radio :value="false" :label="$t('costomize_template')" />
           </el-radio-group>
         </div>
 
@@ -95,20 +99,22 @@
             <SharedTypography
               tag="p"
               variant="body-small"
-              label="Template Message"
+              :label="$t('template_message')"
             />
             <SharedTypography
               tag="p"
               variant="body-small"
               class="text-secondary-600"
-              :label="`${messageCount.length} Characters | ${messageCount.messages} Credit`"
+              :label="`${messageCount.length} ${$t('character')} | ${
+                messageCount.messages
+              } ${$t('credit')}`"
             />
           </div>
           <ElFormItem prop="message">
             <SharedSelect
               v-model="useOTPProject.form.value.message"
               :items="templateOptions"
-              placeholder="Select template"
+              :placeholder="$t('select_template')"
             />
           </ElFormItem>
         </div>
@@ -118,12 +124,18 @@
           class="space-y-3 mb-3"
         >
           <div class="flex justify-between items-center">
-            <SharedTypography tag="p" variant="body-small" :label="'Message'" />
+            <SharedTypography
+              tag="p"
+              variant="body-small"
+              :label="$t('sending.message')"
+            />
             <SharedTypography
               tag="p"
               variant="body-small"
               class="text-secondary-600"
-              :label="`${messageCount.length} Characters | ${messageCount.messages} Credit`"
+              :label="`${messageCount.length} ${$t('character')} | ${
+                messageCount.messages
+              } ${$t('credit')}`"
             />
           </div>
 
@@ -147,17 +159,17 @@
               type="textarea"
               v-model="useOTPProject.form.value.message"
               :autosize="{ minRows: 8 }"
-              placeholder="Enter a message..."
+              :placeholder="$t('sms.enter_a_message')"
             />
           </ElFormItem>
         </div>
 
         <ElFormItem>
           <SharedInputTag
-            :label="'IP Whitelist'"
+            :label="$t('ip_whitelist')"
             v-model="useOTPProject.form.value.ipWhiteList"
             clearable
-            placeholder="IP Whitelist v4/v6"
+            :placeholder="`${$t('ip_whitelist')} v4/v6`"
           />
         </ElFormItem>
 
@@ -172,7 +184,7 @@
               <SharedTypography
                 tag="p"
                 variant="body-small"
-                :label="'Save Template'"
+                :label="$t('save_template')"
               />
             </div>
           </ElButton>
@@ -267,7 +279,7 @@ const handleAutoFillClick = (value: string) => {
     value
   );
 };
-
+const localePath = useLocalePath();
 const handleSaveClick = async () => {
   if (!useOTPProject.formRef.value) return;
 
@@ -285,21 +297,14 @@ const handleSaveClick = async () => {
 
     alertDialogStore.onConfirm = async () => {
       isUpdate ? await useOTPProject.update(uid) : await useOTPProject.create();
-      router.push("/sms/otp");
+      router.push(localePath("/sms/otp"));
     };
   });
 };
 
 const handleBackClick = () => {
-  router.push("/sms/otp");
+  router.push(localePath("/sms/otp"));
 };
-
-function generateOptions(start: number, end: number) {
-  return Array.from({ length: end - start + 1 }, (_, i) => ({
-    label: (i + start).toString(),
-    value: (i + start).toString(),
-  }));
-}
 
 useSenderId.query.value.limit = 0;
 useSenderId.query.value.category = ["MKT"];

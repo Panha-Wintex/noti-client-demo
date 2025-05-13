@@ -9,7 +9,7 @@
       <ElFormItem prop="phone">
         <SharedInput
           v-model="useContact.form.value.phone"
-          label="Phone"
+          :label="t('phone')"
           placeholder="Phone number"
         />
       </ElFormItem>
@@ -22,7 +22,9 @@
               tag="span"
               variant="body-small"
               class="text-slate-600"
-              :label="useContact.form.value.isActive ? 'Active' : 'Inactive'"
+              :label="
+                useContact.form.value.isActive ? $t('active') : $t('inactive')
+              "
             />
           </div>
         </div>
@@ -35,7 +37,11 @@
             variants="outline"
             class="!text-secondary-600 !border-secondary-600"
           >
-            <SharedTypography tag="p" variant="body-small" label="Cancel" />
+            <SharedTypography
+              tag="p"
+              variant="body-small"
+              :label="t('cancel')"
+            />
           </SharedButton>
         </div>
         <div class="md:w-full">
@@ -50,7 +56,7 @@
                 tag="p"
                 variant="body-small"
                 type="primary"
-                :label="`${data?.uid ? 'Update Now' : 'Create Now'}`"
+                :label="`${data?.uid ? t('update_now') : t('create_now')}`"
               />
             </SharedButton>
           </ElFormItem>
@@ -96,4 +102,6 @@ const handleConfirmClick = async () => {
 const handleCancelClick = () => {
   isDialogOpen.value = false;
 };
+
+const { t } = useI18n();
 </script>

@@ -12,7 +12,7 @@
           weight="medium"
           variant="body-small"
           class="text-white"
-          :label="'Upgrade Package'"
+          :label="$t('upgrade_package')"
         />
       </div>
     </ElButton>
@@ -26,7 +26,7 @@
         tag="h1"
         variant="headline-1"
         weight="medium"
-        label="Details"
+        :label="$t('details')"
       />
       <hr class="my-8" />
       <div class="grid grid-cols-2 border border-secondary-200 rounded-lg">
@@ -122,12 +122,12 @@
 import ShoppingCart from "~/components/icons/ShoppingCart.vue";
 import usePlanRedeemComposable from "~/composables/plan-redeem/use.plan-redeem.composable";
 import { formatNumberWithCommas } from "~/helpers/number";
-
+const localePath = useLocalePath();
 const router = useRouter();
 const { getCurrentPlanRedeem, currentPlan } = usePlanRedeemComposable();
 
 const handleUpgradeClick = () => {
-  router.push("/subscriptions");
+  router.push(localePath("/subscriptions"));
 };
 
 await getCurrentPlanRedeem();

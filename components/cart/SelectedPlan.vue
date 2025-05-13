@@ -6,12 +6,12 @@
           tag="p"
           variant="body-extra-medium"
           weight="medium"
-          label="Selected Plan"
+          :label="t('selected_plan')"
         />
         <SharedTypography
           tag="p"
           variant="body-small"
-          label="Manage your personal information"
+          :label="t('manage_your_personal_information')"
           class="line-clamp-1"
         />
       </div>
@@ -25,7 +25,11 @@
 
     <div class="bg-secondary-150 rounded-lg p-5 space-y-2">
       <div class="flex justify-between">
-        <SharedTypography tag="p" variant="body-small" label="Sub Total" />
+        <SharedTypography
+          tag="p"
+          variant="body-small"
+          :label="t('sub_total')"
+        />
         <SharedTypography
           tag="p"
           variant="body-small"
@@ -41,14 +45,14 @@
         <SharedTypography tag="p" variant="body-small" :label="`${vat}`" />
       </div>
       <div
-        class="border-[1px] border-primary-400 bg-white rounded-lg flex justify-center items-center !h-[52px]"
+        class="border-[1px] border-primary-300 bg-white rounded-lg flex justify-center items-center !h-[52px]"
       >
         <SharedTypography
           tag="p"
           variant="body-medium"
           weight="medium"
           :label="`Total ${applyCurrencyFormat(plan?.currency.format as string, grandTotal as number)}`"
-          class="text-primary-400"
+          class="text-primary-300"
         />
       </div>
     </div>
@@ -59,8 +63,8 @@
           tag="p"
           weight="medium"
           variant="body-small"
-          :label="`Remarks`"
-          class="text-primary-400"
+          :label="t('remarks')"
+          class="text-primary-300"
         />
         <div>
           <IconsInfo />
@@ -69,13 +73,13 @@
       <SharedTypography
         tag="p"
         variant="body-small"
-        :label="`The company will send the tax invoice to the address specified during the order process. This will only be done after receiving the withholding tax certificate, a copy of the company certificate, and a VAT registration certificate (Por.Por.20).`"
+        :label="t('remarks_description')"
         class="text-secondary-600"
       />
       <SharedTypography
         tag="p"
         variant="body-small"
-        :label="`Please send the documents to: Accounting Department `"
+        :label="t('please_send_the_documents_to')"
         class="text-secondary-600"
       />
     </div>
@@ -96,4 +100,6 @@ interface Props {
 const runTimeConfig = useRuntimeConfig();
 const { plan } = defineProps<Props>();
 const { config } = useConfigStore();
+
+const { t } = useI18n();
 </script>

@@ -1,50 +1,50 @@
 export const MONTHS = [
   {
-    label: 'January',
+    label: 'month.january',
     value: 0
   },
   {
-    label: 'February',
+    label: 'month.february',
     value: 1
   },
   {
-    label: 'March',
+    label: 'month.march',
     value: 2
   },
   {
-    label: 'April',
+    label: 'month.april',
     value: 3
   },
   {
-    label: 'May',
+    label: 'month.may',
     value: 4
   },
   {
-    label: 'June',
+    label: 'month.june',
     value: 5
   },
   {
-    label: 'July',
+    label: 'month.july',
     value: 6
   },
   {
-    label: 'August',
+    label: 'month.august',
     value: 7
   },
   {
-    label: 'September',
+    label: 'month.september',
     value: 8
   },
   {
-    label: 'October',
+    label: 'month.october',
     value: 9
   },
   {
-    label: 'November',
+    label: 'month.november',
     value: 10
   },
   {
-    label: 'December',
+    label: 'month.december',
     value: 11
   }
 ]

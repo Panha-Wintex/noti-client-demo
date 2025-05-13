@@ -30,13 +30,13 @@
         </div>
       </div>
 
-      <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 py-3">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 py-3">
         <SubscriptionsPlanCard
           v-for="plan in plans"
           :key="plan.uid"
           :plan="plan"
         />
-        <SubscriptionsCouponCard />
+        <!-- <SubscriptionsCouponCard /> -->
       </div>
     </div>
   </SharedPanel>

@@ -55,28 +55,28 @@ export default function () {
 
     formRules: {
       name: [
-        { required: true, min: 1, message: 'Name is required', trigger: 'blur' }
+        { required: true, min: 1, message: t('validate.name_required'),  trigger: 'blur' }
       ],
       senderId: [
-        { required: true, min: 1, message: 'Sender Id is required', trigger: 'blur' }
+        { required: true, min: 1, message: t('validate.sender_id_required'), trigger: 'blur' }
       ],
       description: [
-        { required: true, min: 1, message: 'Description is required', trigger: 'blur' }
+        { required: true, min: 1, message: t('validate.description_required'), trigger: 'blur' }
       ],
       otpLength: [
-        { required: true, min: 1, message: 'Length of OTP is required', trigger: 'blur' }
+        { required: true, min: 1, message: t('validate.otp_length_required'), trigger: 'blur' }
       ],
       expirationPeriod: [
-        { required: true, min: 1, message: 'Expiration period is required', trigger: 'blur' }
+        { required: true, min: 1, message: t('validate.expiration_period_required'), trigger: 'blur' }
       ],
       refCodeLength: [
-        { required: true, min: 1, message: 'Length of ref code is required', trigger: 'blur' }
+        { required: true, min: 1, message: t('validate.ref_code_length_required'), trigger: 'blur' }
       ],
       message: [
-        { required: true, min: 1, message: 'Message is required', trigger: 'blur' }
+        { required: true, min: 1, message: t('validate.message_required'), trigger: 'blur' }
       ],
       countryCodeUid: [
-        { required: true, min: 1, message: 'Country code is required', trigger: 'blur' }
+        { required: true, min: 1, message: t('validate.country_code_required'), trigger: 'blur' }
       ]
     },
 
@@ -157,7 +157,7 @@ export default function () {
 
     state.otpProject = data as OTPProjectDetailDTO
     await onSuccess?.()
-    successNotification({ title: 'Created Successfully', message: 'Otp project has been created!' })
+    successNotification({ title: t('notification.created_successfully'), message: t('notification.otp_project_created') })
   };
 
   const update = async (
@@ -196,7 +196,7 @@ export default function () {
 
       state.otpProject = data as OTPProjectDetailDTO
       await onSuccess?.()
-      successNotification({ title: 'Updated Successfully', message: `OTP project has been updated!` })
+      successNotification({ title: t('notification.updated_successfully'), message: t('notification.otp_project_updated') })
     });
   }
 
@@ -221,7 +221,7 @@ export default function () {
     state.otpProject = data as OTPProjectDetailDTO
     state.status = "completed";
     await onSuccess?.()
-    successNotification({ title: 'Status Updated Successfully!' })
+    successNotification({ title: t('notification.status_updated_successfully') })
   }
 
   const deleteById = async (
@@ -240,7 +240,7 @@ export default function () {
     }
 
     await onSuccess?.()
-    successNotification({ title: 'Deleted Successfully', message: `${data?.name} has been deleted` })
+    successNotification({ title: t('notification.deleted_successfully'), message: `${data?.name} has been deleted` })
   }
 
   const setForm = (data: CreateOTPProjectDTO) => {

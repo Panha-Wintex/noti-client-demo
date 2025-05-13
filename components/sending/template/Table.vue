@@ -8,7 +8,7 @@
       <el-table-column prop="name" min-width="150" sortable>
         <template #header>
           <shared-typography tag="span" variant="body-extra-small" weight="medium"
-            class="text-secondary-800" :label="'Template Name'" />
+            class="text-secondary-800" :label="$t('sending.template_name')" />
         </template>
         <template #default="scope">
           <shared-typography tag="span" variant="body-small" class="text-slate-600"
@@ -18,7 +18,7 @@
       <el-table-column prop="message" min-width="180">
         <template #header>
           <shared-typography tag="span" variant="body-extra-small" weight="medium"
-            class="text-secondary-800" :label="'Message'" />
+            class="text-secondary-800" :label="$t('sending.message')" />
         </template>
         <template #default="scope">
           <shared-typography tag="span" variant="body-small" class="text-slate-600"
@@ -32,7 +32,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800 dark:text-secondary-600"
-          :label="'Status'"
+          :label="$t('status')"
         />
       </template>
       <template #default="scope">
@@ -46,7 +46,7 @@
               tag="span"
               variant="body-small"
               class="text-slate-600 dark:text-white"
-              :label="scope.row.status === true ? 'Active' : 'Inactive'"
+              :label="scope.row.status === true ? $t('active') : $t('inactive')"
             />
           </div>
         </div>
@@ -56,7 +56,7 @@
         <template #header>
           <div class="flex items-center">
             <shared-typography tag="span" variant="body-extra-small" weight="medium"
-              class="text-secondary-800 dark:text-secondary-250" :label="'Actions'" />
+              class="text-secondary-800 dark:text-secondary-250" :label="$t('order.action')" />
           </div>
         </template>
         <template #default="scope">

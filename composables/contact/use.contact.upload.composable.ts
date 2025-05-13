@@ -28,7 +28,7 @@ export default function () {
   ) => {
 
     if (!state.document || state.document.length <= 0) {
-      errorNotification({ title: t('something_wrong'), message: 'File not found!' })
+      errorNotification({ title: t('something_wrong'), message: t('notification.file_not_found') })
       await onError?.()
       return
     }
@@ -61,7 +61,7 @@ export default function () {
   ) => {
 
     if (!state.document || state.document.length <= 0) {
-      errorNotification({ title: t('something_wrong'), message: 'File not found!' })
+      errorNotification({ title: t('something_wrong'), message: t('notification.file_not_found') })
       await onError?.()
       return
     }

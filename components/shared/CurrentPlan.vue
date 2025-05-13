@@ -5,7 +5,7 @@
         tag="h1"
         variant="headline-1"
         weight="medium"
-        label="Current Plan"
+        :label="$t('home.current_plan')"
       />
       <hr />
       <div v-if="currentPlan?.uid">
@@ -15,7 +15,7 @@
               tag="p"
               variant="body-medium"
               class="text-secondary-700"
-              :label="'Your Current Plan Has Started'"
+              :label="$t('your_current_plan_has_started')"
             />
           </div>
           <div class="hidden md:block" />
@@ -69,7 +69,7 @@
               tag="p"
               variant="body-medium"
               class="text-secondary-700"
-              :label="'We will send notification upon subscription expiration'"
+              :label="$t('we_will_send_notification_upon_subscription_expiration')"
             />
           </div>
           <ElButton
@@ -91,7 +91,7 @@
         <SharedTypography
           tag="p"
           variant="body-medium"
-          label="You don't have any plan yet."
+          :label="$t('home.you_don`t_have_any_plan_yet')"
         />
       </div>
     </div>
@@ -127,13 +127,13 @@ const currentPlanStatuses: Record<
   ENDED: { label: "Ended", style: "!bg-error/70 !border-error" },
   RENEW: { label: "Renew", style: "!bg-purple-600/70 !border-purple-600" },
 };
-
+const localePath = useLocalePath();
 const handlePaymentVerify = async () => {
   if (currentPlan?.status === "ENDED") {
-    return router.push("/subscriptions");
+    return router.push(localePath("/subscriptions"));
   }
 
-  router.push(`/order/${currentPlan?.invoice_uid}`);
+  router.push(localePath(`/order/${currentPlan?.invoice_uid}`));
 };
 </script>
 

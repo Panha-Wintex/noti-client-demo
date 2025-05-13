@@ -7,23 +7,27 @@
         <div class="flex flex-col md:flex-row items-center gap-2">
           <div class="w-full">
             <SharedButton
-              class="!bg-primary-400 !h-[40px]"
+              class="!bg-primary-300 !h-[40px]"
               size="small"
               @click="handleDateChange('today')"
             >
-              <SharedTypography tag="p" variant="body-small" :label="'Today'" />
+              <SharedTypography
+                tag="p"
+                variant="body-small"
+                :label="$t('today')"
+              />
             </SharedButton>
           </div>
           <div class="w-full">
             <SharedButton
-              class="!h-[40px] md:!w-auto !bg-primary-400"
+              class="!h-[40px] md:!w-auto !bg-primary-300"
               @click="handleResetClick()"
             >
               <SharedTypography
                 tag="p"
                 variant="body-small"
                 class="text-white"
-                :label="'Reset'"
+                :label="$t('reset')"
               />
             </SharedButton>
           </div>
@@ -45,7 +49,7 @@
                 {{
                   selectedRange.from
                     ? dayjs(selectedRange.from).format("DD MMMM YYYY")
-                    : "Not Selected"
+                    : $t("not_selected")
                 }}
               </p>
               <p class="md:text-nowrap">to</p>
@@ -53,7 +57,7 @@
                 {{
                   selectedRange.to
                     ? dayjs(selectedRange.to).format("DD MMMM YYYY")
-                    : "Not Selected"
+                    : $t("not_selected")
                 }}
               </p>
             </div>

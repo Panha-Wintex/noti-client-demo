@@ -1,7 +1,7 @@
 <template>
   <SharedPanel>
     <div class="flex flex-col md:flex-row md:justify-between md:items-center pb-4">
-      <SharedTypography label="Order List" weight="medium" tag="h1" variant="body-extra-medium" />
+      <SharedTypography :label="$t('menu.order')" weight="medium" tag="h1" variant="body-extra-medium" />
       <div class="flex md:justify-end">
         <SharedInput :prefixIcon="Search" v-model="useOrder.query.value.q" class="!w-[280px]" />
       </div>
@@ -27,7 +27,9 @@ import useOrderComposable from '~/composables/order/use.order.composable';
 import { useDebounceFn } from '@vueuse/core';
 import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 
+const { t } = useI18n();
 const useOrder = useOrderComposable()
+const localePath = useLocalePath();
 const router = useRouter()
 const useAlertDialog = useAlertDialogStore()
 const { variants, header: alertDialogHeader, onConfirm, isAlertDialogOpen, confirmBtnLabel } = storeToRefs(useAlertDialog)
@@ -35,12 +37,12 @@ const { variants, header: alertDialogHeader, onConfirm, isAlertDialogOpen, confi
 await useOrder.get()
 
 const handleViewClick = (uid: string) => {
-  router.push(`/order/${uid}`)
+  router.push(localePath(`/order/${uid}`))
 }
 
 const handleCancelClick = (uid: string) => {
   variants.value = 'delete'
-  alertDialogHeader.value.title = 'Are you sure you want to cancel this order?'
+  alertDialogHeader.value.title = t('notification.cancel_order')
   alertDialogHeader.value.icon = No
   onConfirm.value = async () => await useOrder.cancel(uid, async () => await useOrder.get())
   confirmBtnLabel.value = 'Cancel'

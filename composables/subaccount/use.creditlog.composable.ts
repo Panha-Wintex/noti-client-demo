@@ -2,9 +2,7 @@ import type { Status } from "~/types/common/state.common";
 import type { IGetCreditLog, SubacountQeury } from "~/types/dto/subaccount";
 import type { PaginatedResult } from "~/types/dto/pagination.dto";
 import { getCreditLogService } from "~/services/subaccount/get.creditlog.service";
-import { useDebounceFn } from "@vueuse/core";
 import { errorNotification } from "~/helpers/notification";
-import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
 interface State extends Status {
   query: SubacountQeury;
@@ -28,7 +26,7 @@ export default function () {
     onSuccess: Function = () => {},
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const { data, status, message } = await getCreditLogService({
       query: state.query,
     });

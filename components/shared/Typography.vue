@@ -41,54 +41,54 @@ defineProps({
 
 <style scoped>
 .headline-6 {
-  font-family: "IBM Plex Sans Thai", sans-serif;
+  font-family: "Battambang", sans-serif;
   font-size: 24px;
   vertical-align: middle;
 }
 
 .headline-4 {
-  font-family: "IBM Plex Sans Thai", sans-serif;
+  font-family: "Battambang", sans-serif;
   font-size: 30px;
   vertical-align: middle;
 }
 
 .headline-2 {
-  font-family: "IBM Plex Sans Thai", sans-serif;
+  font-family: "Battambang", sans-serif;
   font-size: 48px;
   vertical-align: middle;
 }
 .headline-1 {
-  font-family: "IBM Plex Sans Thai", sans-serif;
+  font-family: "Battambang", sans-serif;
   font-size: 20px;
   vertical-align: middle;
 }
 
 .body-extra-medium {
-  font-family: "IBM Plex Sans Thai", sans-serif;
+  font-family: "Battambang", sans-serif;
   font-size: 18px;
   vertical-align: middle;
 }
 
 .body-medium {
-  font-family: "IBM Plex Sans Thai", sans-serif;
+  font-family: "Battambang", sans-serif;
   font-size: 16px;
   vertical-align: middle;
 }
 
 .body-small {
-  font-family: "IBM Plex Sans Thai", sans-serif;
+  font-family: "Battambang", sans-serif;
   font-size: 14px;
   vertical-align: middle;
 }
 
 .body-extra-small {
-  font-family: "IBM Plex Sans Thai", sans-serif;
+  font-family: "Battambang", sans-serif;
   font-size: 12px;
   vertical-align: middle;
 }
 
 .mini {
-  font-family: "IBM Plex Sans Thai", sans-serif;
+  font-family: "Battambang", sans-serif;
   font-size: 10px;
   vertical-align: middle;
 }

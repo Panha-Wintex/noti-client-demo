@@ -5,13 +5,13 @@
         tag="h1"
         variant="body-extra-medium"
         weight="semibold"
-        label="Password Rules"
+        :label="$t('profile.password_rules')"
       />
       <SharedTypography
         tag="p"
         variant="body-medium"
         weight="medium"
-        label="Make sure these requirements are met"
+        :label="$t('profile.make_sure_these_requirements_are_met')"
         class="mb-3"
       />
 
@@ -46,8 +46,8 @@
         <SharedInput
           v-model="useAuthPassword.form.value.fields.oldPassword"
           type="password"
-          label="Old Password"
-          placeholder="Old Password"
+          :label="$t('profile.old_password')"
+          :placeholder="$t('profile.old_password')"
         />
       </ElFormItem>
 
@@ -55,8 +55,8 @@
         <SharedInput
           v-model="useAuthPassword.form.value.fields.newPassword"
           type="password"
-          label="New Password"
-          placeholder="New Password"
+          :label="$t('profile.new_password')"
+          :placeholder="$t('profile.new_password')"
         />
       </ElFormItem>
 
@@ -64,8 +64,8 @@
         <SharedInput
           v-model="useAuthPassword.form.value.fields.confirmPassword"
           type="password"
-          label="Confirm Password"
-          placeholder="Confirm Password"
+          :label="$t('profile.passwords_must_match')"
+          :placeholder="$t('profile.passwords_must_match')"
         />
       </ElFormItem>
 
@@ -76,7 +76,11 @@
             variants="outline"
             class="!text-secondary-600 !border-secondary-600"
           >
-            <SharedTypography tag="p" variant="body-small" label="Cancel" />
+            <SharedTypography
+              tag="p"
+              variant="body-small"
+              :label="$t('cancel')"
+            />
           </SharedButton>
         </div>
         <div class="md:w-full">
@@ -91,7 +95,7 @@
                 tag="p"
                 variant="body-small"
                 type="primary"
-                label="Update Now"
+                :label="$t('update_now')"
               />
               <IconsLoader v-show="confirmButtonDisabled" class="text-white" />
             </SharedButton>

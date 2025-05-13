@@ -21,7 +21,7 @@
     <div class="space-y-4 pt-4">
       <div>
         <SharedTypography
-          :label="'Credit Reports'"
+          :label="$t('home.credit_reports')"
           weight="medium"
           tag="p"
           variant="body-medium"
@@ -105,27 +105,4 @@ watch([selectedFrom, selectedTo], async () => {
 
   await useCreditReport.get();
 });
-
-// const sendReports = [
-//   {
-//     icon: Send,
-//     label: 'SMS Send',
-//     value: 43000
-//   },
-//   {
-//     icon: Success,
-//     label: 'Sent Success',
-//     value: 4000
-//   },
-//   {
-//     icon: OpenedMail,
-//     label: 'Sent',
-//     value: 2900
-//   },
-//   {
-//     icon: Fail,
-//     label: 'Fail',
-//     value: 200
-//   }
-// ]
 </script>

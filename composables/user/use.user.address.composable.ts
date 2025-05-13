@@ -41,28 +41,28 @@ export default function () {
     },
     formRules: {
       address: [
-        { required: true, min: 1, message: 'Address is required', trigger: 'blur' }
+        { required: true, min: 1, message: t("validate.address_required"), trigger: 'blur' }
       ],
       district: [
-        { required: true, min: 1, message: 'District is required', trigger: 'blur' }
+        { required: true, min: 1, message: t("validate.district_required"), trigger: 'blur' }
       ],
       province: [
-        { required: true, min: 1, message: 'Province is required', trigger: 'blur' }
+        { required: true, min: 1, message: t("validate.province_required"), trigger: 'blur' }
       ],
       postalCode: [
-        { required: true, min: 1, message: 'Postal Code is required', trigger: 'blur' }
+        { required: true, min: 1, message: t("validate.postal_code_required"), trigger: 'blur' }
       ],
       country: [
-        { required: true, min: 1, message: 'Country is required', trigger: 'blur' }
+        { required: true, min: 1, message: t("validate.country_required"), trigger: 'blur' }
       ],
       taxNumber: [
-        { required: true, min: 1, message: 'Tax Number is required', trigger: 'blur' }
+        { required: true, min: 1, message: t("validate.tax_number_required"), trigger: 'blur' }
       ],
       businessType: [
-        { required: true, min: 1, message: 'Business Type is required', trigger: 'blur' }
+        { required: true, min: 1, message: t("validate.business_type_required"), trigger: 'blur' }
       ],
       company: [
-        { required: true, min: 1, message: 'Company is required', trigger: 'blur' }
+        { required: true, min: 1, message: t("validate.company_required"), trigger: 'blur' }
       ]
     }
   });
@@ -112,7 +112,7 @@ export default function () {
         }
   
         await onSuccess?.()
-        successNotification({ title: 'Updated Successfully', message: 'Address has been updated!'})
+        successNotification({ title: t("notification.updated_successfully"), message: t("notification.address_updated")})
       });
     }
 

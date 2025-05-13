@@ -1,13 +1,13 @@
 <template>
   <SharedPanel>
     <div class="flex flex-col md:flex-row md:justify-between md:items-center pb-4">
-      <SharedTypography label="OTP Listing" weight="medium" tag="h1" variant="body-extra-medium" />
+      <SharedTypography :label="$t('sms.otp_listing')" weight="medium" tag="h1" variant="body-extra-medium" />
       <div class="flex md:justify-end gap-4">
         <SharedInput :prefixIcon="Search" v-model="useOTPProject.query.value.q" class="!w-[280px]" />
         <SharedButton @click="handleAddClick">
           <div class="flex gap-2 items-center">
             <IconsPlus/>
-            <SharedTypography label="Add new"  weight="medium" tag="p" variant="body-small" />
+            <SharedTypography :label="$t('add_new')"  weight="medium" tag="p" variant="body-small" />
           </div>
         </SharedButton>
       </div>
@@ -42,13 +42,13 @@ const useAlertDialog = useAlertDialogStore()
 const { variants, header: alertDialogHeader, onConfirm, isAlertDialogOpen, confirmBtnLabel } = storeToRefs(useAlertDialog)
 
 await useOTPProject.get()
-
+const localePath = useLocalePath();
 const handleAddClick = () => {
-  router.push(`/sms/otp/create`)
+  router.push(localePath(`/sms/otp/create`))
 }
 
 const handleEditClick = (uid: string) => {
-  router.push(`/sms/otp/create?uid=${uid}`)
+  router.push(localePath(`/sms/otp/create?uid=${uid}`))
 }
 
 const handleStatusChange = useDebounceFn((uid: string, status: boolean) => {

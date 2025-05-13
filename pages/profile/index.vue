@@ -21,7 +21,7 @@
               tag="p"
               variant="body-small"
               class="text-secondary-700"
-              label="Edit"
+              :label="$t('edit')"
             />
           </div>
         </SharedButton>
@@ -218,11 +218,15 @@ const { getCurrentPlanRedeem, currentPlan } = usePlanRedeemComposable();
 const dialogStore = useDialogStore();
 const { isDialogOpen, header, isEdit, body, width } = storeToRefs(dialogStore);
 const mounted = ref(false);
+const { t } = useI18n();
 
 if (profile.value) {
   user.value = profile.value;
 } else {
-  errorNotification({ title: "Error", message: "Profile not found!" });
+  errorNotification({
+    title: "Error",
+    message: t("notification.profile_not_found"),
+  });
 }
 
 await getCurrentPlanRedeem();
@@ -237,7 +241,7 @@ const onUpdateSuccess = async () => {
 const handlePasswordChangeClick = () => {
   width.value = "650px";
 
-  header.value.title = "Change Password";
+  header.value.title = t("change_password");
   header.value.icon = Lock;
   header.value.color = "warning";
 
@@ -250,7 +254,7 @@ const handleEditClick = () => {
   isDialogOpen.value = true;
   isEdit.value = true;
 
-  header.value.title = "Edit Profile";
+  header.value.title = t("profile.edit_profile");
   header.value.icon = Profile;
   header.value.color = "warning";
 
@@ -261,7 +265,7 @@ const handleAddressEditClick = () => {
   isDialogOpen.value = true;
   isEdit.value = true;
 
-  header.value.title = "Edit Address";
+  header.value.title = t("edit_address");
   header.value.icon = Profile;
   header.value.color = "warning";
 
