@@ -446,7 +446,8 @@
     "contact_group_deleted": "The contact group has been deleted",
     "delete_contact_group_forever": "Delete this contact group forever?",
     "delete_contact_group_confirmation": "Are you sure to delete this contact group? This action cannot be undone, so please confirm your decision.",
-    "are_you_sure_to_purchase_this_plan": "Are you sure to purchase this plan?"
+    "are_you_sure_to_purchase_this_plan": "Are you sure to purchase this plan?",
+    "cancel_order": "Are you sure you want to cancel this order?"
   },
 
   "timezone": {

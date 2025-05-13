@@ -84,6 +84,7 @@ const usePaymentMethod = usePaymentMethodComposable()
 const plan = ref<PlanDTO>()
 const router = useRouter()
 const route = useRoute()
+const { t } = useI18n();
 
 if (route.params.slug) {
   uid.value = route.params.slug
@@ -113,7 +114,7 @@ const handleReuploadClick = () => {
 
 const handleCancelClick = () => {
   variants.value = 'delete'
-  alertDialogHeader.value.title = 'Are you sure you want to cancel this order?'
+  alertDialogHeader.value.title = t('notification.cancel_order')
   alertDialogHeader.value.icon = No
   onConfirm.value = async () => await cancel(uid.value, onSuccess)
   confirmBtnLabel.value = 'Cancel'

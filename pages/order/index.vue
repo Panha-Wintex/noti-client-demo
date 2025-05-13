@@ -27,6 +27,7 @@ import useOrderComposable from '~/composables/order/use.order.composable';
 import { useDebounceFn } from '@vueuse/core';
 import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 
+const { t } = useI18n();
 const useOrder = useOrderComposable()
 const localePath = useLocalePath();
 const router = useRouter()
@@ -41,7 +42,7 @@ const handleViewClick = (uid: string) => {
 
 const handleCancelClick = (uid: string) => {
   variants.value = 'delete'
-  alertDialogHeader.value.title = 'Are you sure you want to cancel this order?'
+  alertDialogHeader.value.title = t('notification.cancel_order')
   alertDialogHeader.value.icon = No
   onConfirm.value = async () => await useOrder.cancel(uid, async () => await useOrder.get())
   confirmBtnLabel.value = 'Cancel'
