@@ -132,10 +132,12 @@
       </template>
       <template #default="scope">
         <div class="flex items-center justify-end gap-4 py-2">
-          <IconsEyeOpen
-            @click="emit('view', scope.row.uid)"
-            class="transition-all hover:scale-125 cursor-pointer"
-          />
+          <nuxt-link :to="localPath(`/reports/campaigns/${scope.row.uid}`)">
+            <IconsEyeOpen
+              class="transition-all hover:scale-125 cursor-pointer"
+            />
+          </nuxt-link>
+
           <IconsNo
             v-if="scope.row.status.toLocaleLowerCase() === 'scheduled'"
             @click="emit('cancel', scope.row.uid)"
@@ -185,6 +187,8 @@ const statusToBadge: Record<CampaignStatus, BadgeStatus> = {
   FAILED: "error",
   SCHEDULED: "scheduled",
 };
+
+const localPath = useLocalePath();
 </script>
 
 <style scoped>

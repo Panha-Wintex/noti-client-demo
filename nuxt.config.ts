@@ -10,12 +10,12 @@ export default defineNuxtConfig({
   nitro: {
     preset: "cloudflare-pages",
   },
-  googleFonts: {
-    display: "swap",
-    families: {
-      Battambang: true,
-    },
-  },
+  // googleFonts: {
+  //   display: "swap",
+  //   families: {
+  //     Battambang: true,
+  //   },
+  // },
   modules: [
     "@nuxtjs/i18n",
     "@element-plus/nuxt",
@@ -56,6 +56,7 @@ export default defineNuxtConfig({
     "~/assets/css/main.css",
     "~/assets/css/font.css",
     "~/assets/css/element.css",
+    "~/assets/css/apex.css",
   ],
   postcss: {
     plugins: {

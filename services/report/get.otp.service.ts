@@ -1,5 +1,5 @@
 import type { PaginatedResult } from "~/types/dto/pagination.dto";
-import type { OTPReport, OTPQuery } from "~/types/dto/report";
+import type { OTPReportDTO, OTPQuery } from "~/types/dto/report";
 import type {
   RequestService,
   ResponseService,
@@ -7,12 +7,12 @@ import type {
 
 export const getOTPReportService = async (
   request: RequestService<undefined, OTPQuery>
-): Promise<ResponseService<PaginatedResult<OTPReport>>> => {
+): Promise<ResponseService<PaginatedResult<OTPReportDTO>>> => {
   const { $axios } = useNuxtApp();
   const endpoint = "/report/otp";
 
   try {
-    const { data } = await $axios.get<PaginatedResult<OTPReport>>(endpoint, {
+    const { data } = await $axios.get<PaginatedResult<OTPReportDTO>>(endpoint, {
       params: request?.query,
     });
     return {

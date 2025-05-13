@@ -67,6 +67,7 @@
 
     <div class="flex items-center mt-3">
       <SharedButton
+        :loading="useUpdateCredit.status.value == 'loading'"
         :disabled="
           !useUpdateCredit.uid.value ||
           !useUpdateCredit.form.value.credit ||
@@ -85,7 +86,13 @@
         :variants="action == 'ADD' ? 'default' : 'danger'"
       >
         <SharedTypography
-          label="Add Credit"
+          :label="
+            action != 'ADD'
+              ? action == 'REMOVE'
+                ? 'Delete Credit'
+                : 'Delete Credit All'
+              : 'Add Credit'
+          "
           weight="medium"
           tag="p"
           variant="body-small"

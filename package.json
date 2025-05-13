@@ -23,7 +23,9 @@
     "unhead": "^1.11.18",
     "vue": "latest",
     "vue-router": "latest",
-    "xlsx": "^0.18.5"
+    "xlsx": "^0.18.5",
+    "apexcharts": "^4.4.0",
+    "vue3-apexcharts": "^1.8.0"
   },
   "devDependencies": {
     "@element-plus/nuxt": "^1.0.10",
