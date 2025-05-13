@@ -15,18 +15,19 @@ module.exports = {
     extend: {
       keyframes: {
         shimmer: {
-          '100%': { transform: 'translateX(100%)' },
+          "100%": { transform: "translateX(100%)" },
         },
       },
       animation: {
-        shimmer: 'shimmer 1.5s infinite',
+        shimmer: "shimmer 1.5s infinite",
       },
       colors: {
         primary: {
-          DEFAULT: "rgba(var(--primary-200))",
+          DEFAULT: "rgba(var(--primary-300))",
           100: "rgba(var(--primary-100))",
           200: "rgba(var(--primary-200))",
           300: "rgba(var(--primary-300))",
+          400: "rgba(var(--primary-400))",
         },
         secondary: {
           100: "rgba(var(--secondary-100))",
@@ -48,6 +49,7 @@ module.exports = {
           850: "rgba(var(--secondary-850))",
           900: "rgba(var(--secondary-900))",
           950: "rgba(var(--secondary-950))",
+          1000: "rgba(var(--secondary-1000))",
         },
         red: {
           100: "rgba(var(--red-100))",
@@ -72,14 +74,14 @@ module.exports = {
           700: "rgba(var(--green-700))",
         },
         purple: {
-          100: "rgba(var(--purple-100))",
-          200: "rgba(var(--purple-200))",
-          300: "rgba(var(--purple-300))",
-          400: "rgba(var(--purple-400))",
-          500: "rgba(var(--purple-500))",
-          600: "rgba(var(--purple-600))",
-          700: "rgba(var(--purple-700))",
-          800: "rgba(var(--purple-800))",
+          100: "rgb(var(--purple-100) / <alpha-value>)",
+          200: "rgb(var(--purple-200) / <alpha-value>)",
+          300: "rgb(var(--purple-300) / <alpha-value>)",
+          400: "rgb(var(--purple-400) / <alpha-value>)",
+          500: "rgb(var(--purple-500) / <alpha-value>)",
+          600: "rgb(var(--purple-600) / <alpha-value>)",
+          700: "rgb(var(--purple-700) / <alpha-value>)",
+          800: "rgb(var(--purple-800) / <alpha-value>)",
         },
         yellow: {
           100: "rgba(var(--yellow-100))",

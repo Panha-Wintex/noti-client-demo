@@ -1,32 +1,30 @@
 import type { Status } from "~/types/common/state.common";
-import type { OTPQuery, OTPReport } from "~/types/dto/report";
+import type { OTPReportDTO } from "~/types/dto/report";
 import type {
   PaginatedResult,
   PaginatedQuery,
 } from "~/types/dto/pagination.dto";
 import { getOTPReportService } from "~/services/report/get.otp.service";
-import { useDebounceFn } from "@vueuse/core";
 import { errorNotification } from "~/helpers/notification";
-import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
 interface State extends Status {
   query: PaginatedQuery;
-  senders: PaginatedResult<OTPReport>;
+  report: PaginatedResult<OTPReportDTO>;
 }
-
-const state = reactive<State>({
-  status: "pending",
-  senders: {} as PaginatedResult<OTPReport>,
-  query: {
-    limit: 10,
-    page: 1,
-  },
-});
 
 export default function () {
   const { t } = useI18n();
 
-  const getData = async (
+  const state = reactive<State>({
+    status: "pending",
+    report: {} as PaginatedResult<OTPReportDTO>,
+    query: {
+      limit: 10,
+      page: 1,
+    },
+  });
+
+  const get = async (
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
@@ -42,18 +40,12 @@ export default function () {
       return;
     }
 
-    state.senders = data as PaginatedResult<OTPReport>;
+    state.report = data as PaginatedResult<OTPReportDTO>;
     await onSuccess?.();
   };
 
-  watch(
-    () => state.query,
-    useDebounceFn(async () => await getData(), DEFAULT_DEBOUNCE_MS),
-    { deep: true }
-  );
-
   return {
     ...toRefs(state),
-    getData,
+    get,
   };
 }

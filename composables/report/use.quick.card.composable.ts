@@ -7,13 +7,18 @@ interface State extends Status {
   card: CardReport;
 }
 
-const state = reactive<State>({
-  status: "pending",
-  card: {} as CardReport,
-});
-
 export default function () {
   const { t } = useI18n();
+
+  const state = reactive<State>({
+    status: "pending",
+    card: {
+      total_contact: 0,
+      total_success: 0,
+      total_fail: 0,
+      total_pending: 0
+    } as CardReport,
+  });
 
   const getData = async (
     onSuccess?: () => Promise<void>,

@@ -1,4 +1,5 @@
 import type { PaymentMethodType } from "../payment/payment.dto";
+import type { PlanCurrency } from "../plan/plan.dto";
 import type { UserAddressDTO } from "../user/user.dto";
 
 export interface PaymentMethod {
@@ -12,7 +13,10 @@ export interface OrderDTO {
   actual_price: string;
   created_at: string;
   payment_method: PaymentMethod;
+  status: OrderStatus;
 }
+
+export type OrderStatus = 'APPROVED' | 'PENDING' | 'REJECTED' | 'REFUNDED' | 'CANCELLED'
 
 
 export interface CompanyLogo {
@@ -22,6 +26,7 @@ export interface CompanyLogo {
 
 export interface OrderItem {
   uid: string;
+  currency: PlanCurrency
   price: string;
   credit: string;
   name: string;

@@ -24,9 +24,13 @@
         </div>
       </div>
 
-      <ReportsOtpTable
-        :data="useOTPReport.senders.value"
-        :query="useOTPReport.query.value"
+      <ReportsOtpTable :data="useOTPReport.report.value.items" />
+      <SharedPagination
+        v-show="useOTPReport.report.value.items.length > 0"
+        v-model:currentPage="useOTPReport.query.value.page"
+        v-model:rows="useOTPReport.query.value.limit"
+        :page-size="useOTPReport.query.value.limit"
+        :total="useOTPReport.report.value.total"
       />
     </SharedPanel>
   </div>
@@ -41,39 +45,41 @@ import Success from "~/components/icons/report/Success.vue";
 import Search from "~/components/icons/Search.vue";
 import useOTPReportComposable from "~/composables/report/use.otp.composable";
 import useOTPCardComposable from "~/composables/report/use.otp.card.composable";
+import { useDebounceFn } from "@vueuse/core";
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
-const { t } = useI18n();
-const sendReports = reactive({
+const useOTPReport = useOTPReportComposable();
+const useOTPCard = useOTPCardComposable();
+
+const sendReports = computed(() => ({
   total_contact: {
     icon: Send,
-    label: t('report.number_of_all_contact'),
-    value: 43000,
+    label: "Number of all contact",
+    value: useOTPCard.card.value.total_contact,
   },
   total_success: {
     icon: Success,
-    label: t('home.sent_success'),
-    value: 4000,
+    label: "Sent Success",
+    value: useOTPCard.card.value.total_success,
   },
   total_pending: {
     icon: OpenedMail,
-    label: t('home.sent'),
-    value: 2900,
+    label: "Sent",
+    value: useOTPCard.card.value.total_pending,
   },
   total_fail: {
     icon: Fail,
-    label: t('home.fail'),
-    value: 200,
+    label: "Fail",
+    value: useOTPCard.card.value.total_fail,
   },
-});
+}));
 
-const useOTPReport = useOTPReportComposable();
-await useOTPReport.getData();
-
-const useOTPCard = useOTPCardComposable();
+await useOTPReport.get();
 await useOTPCard.getData();
 
-sendReports.total_contact.value = useOTPCard.card.value.total_contact;
-sendReports.total_success.value = useOTPCard.card.value.total_success;
-sendReports.total_pending.value = useOTPCard.card.value.total_pending;
-sendReports.total_fail.value = useOTPCard.card.value.total_fail;
+watch(
+  () => useOTPReport.query,
+  useDebounceFn(async () => await useOTPReport.get(), DEFAULT_DEBOUNCE_MS),
+  { deep: true }
+);
 </script>

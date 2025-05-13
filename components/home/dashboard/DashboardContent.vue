@@ -1,109 +1,108 @@
 <template>
   <div>
-    <div class="flex flex-col md:flex-row gap-4 bg-secondary-100 p-4 rounded-lg">
-      <div class="w-full">
-        <SharedSelect :placeholder="$t('type')" :items="items" />
-      </div>
-      <div class="w-full">
-        <SharedSelect :placeholder="$t('sender')" :items="items" />
-      </div>
-      <div class="w-full flex gap-3 ">
-        <el-date-picker v-model="value1" type="date" :placeholder="$t('date')" class="!w-full !h-[46px]" />
-        <ElButton type="primary" class="!bg-primary-300 !h-[44px]">
-          {{ $t('today') }}
-        </ElButton>
+    <div
+      class="flex flex-col md:flex-row gap-4 bg-secondary-100 p-4 rounded-lg"
+    >
+      <div class="w-full flex gap-3">
+        <DatePicker
+          v-model="selectedFrom"
+          label="From"
+          placeholder="Pick a start date"
+        />
+
+        <DatePicker
+          v-model="selectedTo"
+          label="To"
+          placeholder="Pick an end date"
+        />
       </div>
     </div>
 
     <div class="space-y-4 pt-4">
       <div>
-        <SharedTypography :label="$t('home.credit_reports')" weight="medium" tag="p" variant="body-medium"/>
+        <SharedTypography
+          :label="$t('home.credit_reports')"
+          weight="medium"
+          tag="p"
+          variant="body-medium"
+        />
       </div>
 
       <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        <HomeDashboardReportCard v-for="credit in creditReports" :icon="credit.icon" :label="credit.label"
-          :value="credit.value" />
+        <HomeDashboardReportCard
+          v-for="credit in creditReports"
+          :icon="credit.icon"
+          :label="credit.label"
+          :value="credit.value"
+        />
       </div>
 
-      <div>
-        <SharedTypography :label="$t('home.report_send')" weight="medium" tag="p" variant="body-medium"/>
+      <!-- <div>
+        <SharedTypography :label="'Report Send'" weight="medium" tag="p" variant="body-medium"/>
       </div>
 
       <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         <HomeDashboardReportCard v-for="send in sendReports" :icon="send.icon" :label="send.label" :value="send.value"
           class="w-full" />
-      </div>
+      </div> -->
     </div>
   </div>
-
 </template>
 
 <script setup lang="ts">
-import Credit from '../../icons/report/Credit.vue';
-import Fail from '../../icons/report/Fail.vue';
-import OpenedMail from '../../icons/report/OpenedMail.vue';
-import Pending from '../../icons/report/Pending.vue';
-import Send from '../../icons/report/Send.vue';
-import Sending from '../../icons/report/Sending.vue';
-import Success from '../../icons/report/Success.vue';
-import Use from '../../icons/report/Use.vue';
+import useCreditReportComposable from "~/composables/home/use.credit.report.composable";
+import Credit from "../../icons/report/Credit.vue";
+import Pending from "../../icons/report/Pending.vue";
+import Sending from "../../icons/report/Sending.vue";
+import Use from "../../icons/report/Use.vue";
+import DatePicker from "~/components/shared/DatePicker.vue";
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
+dayjs.extend(utc);
+dayjs.extend(timezone);
+dayjs.extend(utc);
 
+const useCreditReport = useCreditReportComposable();
+const selectedFrom = ref<Date>();
+const selectedTo = ref<Date>();
 
-const value1 = ref('')
-const { t } = useI18n();
-
-const items = [
-  {
-    label: 'item1',
-    value: '1'
-  }
-]
+await useCreditReport.get();
 
 const creditReports = [
   {
     icon: Credit,
-    label: t('home.balance_credit'),
-    value: 43000
+    label: "Balance Credit",
+    value: useCreditReport.report.value.balance_credit,
   },
   {
     icon: Use,
-    label: t('home.credit_use'),
-    value: 4000
+    label: "Credit Use",
+    value: useCreditReport.report.value.credit_used,
   },
   {
     icon: Sending,
-    label: t('home.credit_sending'),
-    value: 2900
+    label: "Credit Sending",
+    value: useCreditReport.report.value.credit_sending,
   },
   {
     icon: Pending,
-    label: t('home.credit_pending'),
-    value: 200
+    label: "Cash Back",
+    value: useCreditReport.report.value.credit_cashback,
+  },
+];
+
+watch([selectedFrom, selectedTo], async () => {
+  if (selectedFrom.value) {
+    useCreditReport.query.value.from = dayjs
+      .tz(selectedFrom.value, "UTC")
+      .format();
   }
-]
 
-const sendReports = [
-  {
-    icon: Send,
-    label: t('home.sms_send'),
-    value: 43000
-  },
-  {
-    icon: Success,
-    label: t('home.sent_success'),
-    value: 4000
-  },
-  {
-    icon: OpenedMail,
-    label: t('home.sent'),
-    value: 2900
-  },
-  {
-    icon: Fail,
-    label: t('home.fail'),
-    value: 200
+  if (selectedTo.value) {
+    useCreditReport.query.value.to = dayjs.tz(selectedTo.value, "UTC").format();
   }
-]
 
-
+  await useCreditReport.get();
+});
 </script>

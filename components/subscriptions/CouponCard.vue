@@ -8,8 +8,8 @@
     />
 
     <div class="flex items-center gap-4 py-3">
-      <SharedInput placeholder="Coupon Code"/>
-      <ElButton class="!h-[44px] !bg-primary-300">
+      <SharedInput placeholder="Coupon Code" />
+      <ElButton class="!h-[44px] !bg-primary-400">
         <SharedTypography
           tag="p"
           variant="body-medium"
@@ -22,17 +22,13 @@
     <div class="pt-2 pb-8 space-y-3">
       <div class="flex items-start gap-3">
         <div>
-          <IconsGreenCheck/>
+          <IconsGreenCheck />
         </div>
-        <SharedTypography
-          tag="p"
-          variant="body-medium"
-          label="Package - "
-        />
+        <SharedTypography tag="p" variant="body-medium" label="Package - " />
       </div>
       <div class="flex items-start gap-3">
         <div>
-          <IconsGreenCheck/>
+          <IconsGreenCheck />
         </div>
         <SharedTypography
           tag="p"
@@ -42,7 +38,7 @@
       </div>
       <div class="flex items-start gap-3">
         <div>
-          <IconsGreenCheck/>
+          <IconsGreenCheck />
         </div>
         <SharedTypography
           tag="p"
@@ -53,7 +49,7 @@
 
       <div class="flex items-start gap-3">
         <div>
-          <IconsGreenCheck/>
+          <IconsGreenCheck />
         </div>
         <SharedTypography
           tag="p"
@@ -62,10 +58,9 @@
         />
       </div>
     </div>
-   
 
     <div>
-      <ElButton class="!w-full !h-[52px] !bg-primary-300 !text-white">
+      <ElButton class="!w-full !h-[52px] !bg-primary-400 !text-white">
         <SharedTypography
           tag="p"
           variant="body-medium"
@@ -74,14 +69,9 @@
         />
       </ElButton>
     </div>
-
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts"></script>
 
-</script>
-
-<style scoped>
-
-</style>
+<style scoped></style>

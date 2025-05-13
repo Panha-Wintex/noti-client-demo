@@ -3,14 +3,12 @@ import type { Status } from '~/types/common/state.common';
 import type { PaginatedQuery, PaginatedResult } from '~/types/dto/pagination.dto';
 import { errorNotification, successNotification } from '~/helpers/notification';
 import { getTemplateByIdService } from '~/services/template/get.template.by.id.service';
-import type { CreateTemplateDTO, TemplateDTO } from '~/types/dto/template/template.dto';
+import type { CreateTemplateDTO, TemplateDTO, TemplateQuery } from '~/types/dto/template/template.dto';
 import { getTemplateService } from '~/services/template/get.template.service';
 import { createTemplateService } from '~/services/template/create.template.service';
 import { updateTemplateService } from '~/services/template/update.template.service';
 import { deleteTemplateByIdService } from '~/services/template/delete.template.by.id.service';
-import { useDebounceFn } from '@vueuse/core';
 import { updateTemplateStatusService } from '~/services/template/update.template.status.service';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 
 interface FormFields {
   name: string;
@@ -24,7 +22,7 @@ interface State extends Status {
   formRules: FormRules<FormFields>
   template: TemplateDTO
   templates: PaginatedResult<TemplateDTO>
-  query: PaginatedQuery
+  query: TemplateQuery
 }
 
 export default function () {

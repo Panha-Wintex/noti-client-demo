@@ -8,7 +8,7 @@
         <SharedTypography weight="medium" tag="h1" variant="body-extra-medium" :label="$t('menu.campaigns')" />
         <div class="flex flex-col gap-4 justify-start md:flex-row md:justify-end">
           <div class="w-full">
-            <SharedInput :prefixIcon="Search" v-model="query.q" />
+            <SharedInput :prefixIcon="Search" v-model="useCampaign.query.value.q" />
           </div>
           <div>
             <SharedButton variants="outline" @click="handleExportClick">
@@ -23,7 +23,16 @@
         </div>
       </div>
 
-      <ReportsCampaignsTable />
+      <ReportsCampaignsTable 
+        :data="useCampaign.campaigns.value.items"
+      />
+      <SharedPagination 
+        v-show="useCampaign.campaigns.value.items.length > 0" 
+        v-model:currentPage="useCampaign.query.value.page"
+        v-model:rows="useCampaign.query.value.limit" 
+        :page-size="useCampaign.query.value.limit"
+        :total="useCampaign.campaigns.value.total" 
+      />
     </div>
   </SharedPanel>
 </template>
@@ -33,30 +42,36 @@ import Search from '~/components/icons/Search.vue'
 import UploadFileNoBg from '~/components/icons/UploadFileNoBg.vue'
 import type { SelectedRange } from '~/components/shared/Calender.vue'
 import useCampaignComposable from '~/composables/campaign/use.campaign.composable'
+import { useDebounceFn } from '@vueuse/core';
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
-const { query } = useCampaignComposable()
+const useCampaign = useCampaignComposable()
 const selectedDate = ref<Date>()
 const selectedRange = ref<SelectedRange>({
   from: null,
   to: null
 })
 
-
 const handleExportClick = async () => {
 
 }
 
+await useCampaign.get()
 
 watch([selectedRange, selectedDate], async () => {
   if (!selectedRange.value.from && !selectedRange.value.to) {
-    query.value.from = selectedDate.value?.toISOString()
-    query.value.to = null
+    useCampaign.query.value.from = selectedDate.value?.toISOString()
+    useCampaign.query.value.to = null
     return
   }
-  query.value.from = selectedRange.value.from as string
-  query.value.to = selectedRange.value.to as string
+  useCampaign.query.value.from = selectedRange.value.from as string
+  useCampaign.query.value.to = selectedRange.value.to as string
 }, { deep: true })
 
-</script>
+watch(
+    () => useCampaign.query,
+    useDebounceFn(async () => await useCampaign.get(), DEFAULT_DEBOUNCE_MS),
+    { deep: true }
+  );
 
-<style scoped></style>
+</script>

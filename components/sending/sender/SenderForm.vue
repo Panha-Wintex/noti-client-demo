@@ -23,7 +23,13 @@
           <el-radio :value='false'>{{ $t('company_document') }}</el-radio>
           <div v-show="!useSending.form.value.enabledUrl" class="w-full">
             <ElFormItem prop="document">
-              <SharedUpload v-model:file-list="useSending.form.value.document" :limit="1" class="w-full" />
+              <SharedUpload 
+                v-model:file-list="useSending.form.value.document" 
+                :file-url="useSending.form.value?.documentUrl ?? ''" 
+                :limit="1" 
+                class="w-full"
+                accept=".pdf,.docx,.doc,.xlsx,.xls,.jpg,.png,.jpeg"
+               />
             </ElFormItem>
           </div>
           <!-- works when <2.6.0, deprecated act as value when >=3.0.0 -->
@@ -88,6 +94,7 @@ const { isDialogOpen } = storeToRefs(dialogStore)
 const loading = ref<boolean>(false)
 
 if(data){
+  useSending.sender.value = data
   useSending.setForm(data)
   useSending.form.value.enabledUrl = data?.document ? false : true
 }
@@ -103,5 +110,20 @@ const handleConfirmClick = async () => {
 const handleCancelClick = () => {
   isDialogOpen.value = false
 }
+
+watch(() => useSending.form.value.enabledUrl, () => {
+  if(useSending.form.value.enabledUrl) {
+    useSending.form.value.companyLink = useSending.sender.value.url_link_text
+
+    useSending.form.value.document = []
+    useSending.form.value.documentUrl = null
+    useSending.form.value.documentPath = null
+  } else {
+    useSending.form.value.companyLink = null
+
+    useSending.form.value.documentUrl = useSending.sender.value.document
+    useSending.form.value.documentPath = useSending.sender.value.document_path
+  }
+}, {deep: true, immediate: true})
 
 </script>

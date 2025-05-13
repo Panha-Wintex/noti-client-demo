@@ -1,22 +1,30 @@
 export default defineNuxtConfig({
   compatibilityDate: "2024-11-01",
+  app: {
+    head: {
+      title: "SMS2FLY",
+    },
+  },
   devtools: { enabled: true },
   ssr: false,
   nitro: {
     preset: "cloudflare-pages",
   },
   googleFonts: {
-    display: 'swap',
+    display: "swap",
     families: {
-      Battambang: true
+      Battambang: true,
     },
   },
-  modules: ["@nuxtjs/i18n", "@element-plus/nuxt", "@pinia/nuxt",'@nuxtjs/google-fonts'],
+  modules: [
+    "@nuxtjs/i18n",
+    "@element-plus/nuxt",
+    "@pinia/nuxt",
+    "@nuxtjs/google-fonts",
+  ],
   runtimeConfig: {
     public: {
       api: process.env.NUXT_PUBLIC_API_URL,
-      currencyUnit: process.env.NUXT_PUBLIC_CURRENCY_UNIT,
-      domain: process.env.NUXT_PUBLIC_DOMAIN
     },
   },
   i18n: {

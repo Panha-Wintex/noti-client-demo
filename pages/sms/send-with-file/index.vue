@@ -1,183 +1,276 @@
 <template>
   <div class="flex flex-col md:flex-row gap-4">
     <SharedPanel class="w-full">
-      <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="$t('menu.send_with_file')" />
-      <ElForm :ref="useSendWithFile.formRef" :model="useSendWithFile.form" :rules="useSendWithFile.formRules.value"
-        class="space-y-4 pt-4">
+      <SharedTypography
+        tag="p"
+        variant="body-extra-medium"
+        weight="medium"
+        :label="$t('menu.send_with_file')"
+      />
+      <ElForm
+        :ref="useSendWithFile.formRef"
+        :model="useSendWithFile.form"
+        :rules="useSendWithFile.formRules.value"
+        class="space-y-4 pt-4"
+      >
         <ElFormItem prop="name">
-          <SharedInput v-model="useSendWithFile.form.value.name" :label="$t('sms.name_campaign')" :placeholder="$t('sms.name')" />
+          <SharedInput
+            v-model="useSendWithFile.form.value.name"
+            :label="$t('sms.name_campaign')"
+            :placeholder="$t('sms.name')"
+          />
         </ElFormItem>
 
         <ElFormItem prop="senderId">
-          <SharedSelect v-model="useSendWithFile.form.value.senderId" :items="senderOptions" :label="$t('sms.send_id')"
-            :placeholder="$t('sms.select_sender')" />
+          <SharedSelect
+            v-model="useSendWithFile.form.value.senderId"
+            :items="senderOptions"
+            :label="$t('sms.send_id')"
+            :placeholder="$t('sms.select_sender')"
+          />
         </ElFormItem>
 
         <div>
           <ElFormItem prop="document">
-            <SharedUpload v-model:file-list="useSendWithFile.form.value.document" :request-data="requestData" :limit="1"
-            :remarks="`${$t('file')} CSV, XLSX (${$t('limit_phone_no')} 200,000)`" class="w-full" accept=".xlsx,.csv,.txt" />
+            <SharedUpload
+              v-model:file-list="useSendWithFile.form.value.document"
+              :request-data="requestData"
+              :limit="1"
+              :remarks="`${$t('file')} CSV, XLSX (${$t(
+                'limit_phone_no'
+              )} 200,000)`"
+              class="w-full"
+              accept=".xlsx,.csv,.txt"
+            />
           </ElFormItem>
           <div class="flex flex-col md:flex-row gap-3">
             <div>
-              <ElButton class="!border-primary-300" @click="handleDownloadExample('example', 'csv')">
+              <ElButton
+                class="!border-primary-400"
+                @click="handleDownloadExample('example', 'csv')"
+              >
                 <div class="flex gap-1 items-center justify-center">
-                  <CSV class="text-primary-300" />
-                  <SharedTypography tag="p" variant="body-extra-small" weight="medium" class="text-primary-300"
-                    :label="`${$t('download_example')}(CSV)`" />
+                  <CSV class="text-primary-400" />
+                  <SharedTypography
+                    tag="p"
+                    variant="body-extra-small"
+                    weight="medium"
+                    class="text-primary-400"
+                    label="Download Example (CSV)"
+                  />
                 </div>
               </ElButton>
             </div>
 
             <div>
-              <ElButton class="!border-primary-300" @click="handleDownloadExample('example', 'xlsx')">
+              <ElButton
+                class="!border-primary-400"
+                @click="handleDownloadExample('example', 'xlsx')"
+              >
                 <div class="flex gap-1 items-center justify-center">
-                  <XLS class="text-primary-300" />
-                  <SharedTypography tag="p" variant="body-extra-small" weight="medium" class="text-primary-300"
-                  :label="`${$t('download_example')}(XLS)`" />
+                  <XLS class="text-primary-400" />
+                  <SharedTypography
+                    tag="p"
+                    variant="body-extra-small"
+                    weight="medium"
+                    class="text-primary-400"
+                    label="Download Example (XLS)"
+                  />
                 </div>
               </ElButton>
             </div>
           </div>
         </div>
 
-        <el-checkbox v-model="useSendWithFile.form.value.schedule" size="large" :label="$t('sms.set_schedule')" />
+        <el-checkbox
+          v-model="useSendWithFile.form.value.schedule"
+          size="large"
+          :label="$t('sms.set_schedule')"
+        />
 
-        <div v-show="useSendWithFile.form.value.schedule"
-          class="grid grid-cols-1 md:grid-cols-2 items-center justify-center md:gap-x-6">
+        <div
+          v-show="useSendWithFile.form.value.schedule"
+          class="grid grid-cols-1 md:grid-cols-2 items-center justify-center md:gap-x-6"
+        >
           <ElFormItem prop="scheduleDate">
-            <SharedDatePicker v-model="useSendWithFile.form.value.scheduleDate" :label="$t('date')" class="md:mb-1" />
+            <SharedDatePicker
+              v-model="useSendWithFile.form.value.scheduleDate"
+              :label="$t('date')"
+              class="md:mb-1"
+            />
           </ElFormItem>
 
           <ElFormItem prop="scheduleTime">
-            <SharedTimeSelect v-model="useSendWithFile.form.value.scheduleTime" :label="$t('time')" class="!m-0" />
+            <SharedTimeSelect
+              v-model="useSendWithFile.form.value.scheduleTime"
+              :label="$t('time')"
+              class="!m-0"
+            />
           </ElFormItem>
 
           <ElFormItem prop="timezone" class="md:col-span-2">
-            <SharedSelect v-model="useSendWithFile.form.value.timezone" :label="$t('time_zone')" :items="TIME_ZONES" />
+            <SharedSelect
+              v-model="useSendWithFile.form.value.timezone"
+              :label="$t('time_zone')"
+              :items="TIME_ZONES"
+            />
           </ElFormItem>
         </div>
 
-        <div
-          v-show="verified"
-          class="grid grid-cols-1 md:grid-cols-4 items-center bg-secondary-150 rounded-lg py-8 px-4 md:gap-x-4 gap-y-4">
-          <div v-for="(result, index) in useSendWithFile.verifiedResults.value" :key="index" class="col-span-2">
-            <SharedTypography tag="p" variant="body-small" :label="result.label" />
-            <SharedInput readonly :value="result.value" class="" />
-          </div>
+        <div v-show="verified">
+          <SharedContactVerification
+            :verified-results="useSendWithFile.verifiedResults.value"
+          />
         </div>
 
         <div class="flex justify-end">
-          <SharedButton v-show="verified" type="primary" class="!bg-primary-300 !h-[40px] !w-auto" @click="handleSendClick">
-            <div v-if="useSendWithFile.form.value.schedule" class="flex items-center gap-2">
+          <SharedButton
+            v-show="verified"
+            type="primary"
+            class="!bg-primary-400 !h-[40px] !w-auto"
+            @click="handleSendClick"
+          >
+            <div
+              v-if="useSendWithFile.form.value.schedule"
+              class="flex items-center gap-2"
+            >
               <div>
                 <IconsSchedule />
               </div>
-              <SharedTypography tag="p" variant="body-small" :label="$t('set_schedule_message')" />
+              <SharedTypography
+                tag="p"
+                variant="body-small"
+                :label="$t('set_schedule_message')"
+              />
             </div>
             <div v-else class="flex items-center gap-2">
               <div>
                 <IconsPaperAirplane class="text-white" />
               </div>
-              <SharedTypography tag="p" variant="body-small" :label="$t('sms.send_now')" />
+              <SharedTypography
+                tag="p"
+                variant="body-small"
+                :label="'Send Now'"
+              />
             </div>
           </SharedButton>
-          <SharedButton v-show="!verified" type="primary" class="!bg-primary-300 !h-[40px] !w-auto" @click="handleVerifyClick">
-            <SharedTypography tag="p" variant="body-small" :label="$t('verify')" />
+          <SharedButton
+            v-show="!verified"
+            type="primary"
+            class="!bg-primary-400 !h-[40px] !w-auto"
+            @click="handleVerifyClick"
+          >
+            <SharedTypography tag="p" variant="body-small" :label="'Verify'" />
           </SharedButton>
         </div>
       </ElForm>
     </SharedPanel>
-
   </div>
 </template>
 
 <script setup lang="ts">
-import CSV from '~/components/icons/CSV.vue'
-import PaperAirplane from '~/components/icons/PaperAirplane.vue';
-import XLS from '~/components/icons/XLS.vue'
-import useSendWithFileComposable from '~/composables/send-with-file/use.send.with.file.composable';
-import useSendingComposable from '~/composables/sending/use.sending.composable';
-import useUploadVerifyComposable from '~/composables/upload/use.upload.verify.composable';
-import { exportData } from '~/helpers/file';
-import type { DocumentUploadType } from '~/types/common/document.common';
-import { TIME_ZONES } from '~/utils/constants/timezone.constant';
+import CSV from "~/components/icons/CSV.vue";
+import PaperAirplane from "~/components/icons/PaperAirplane.vue";
+import XLS from "~/components/icons/XLS.vue";
+import useSendWithFileComposable from "~/composables/send-with-file/use.send.with.file.composable";
+import useSendingComposable from "~/composables/sending/use.sending.composable";
+import useUploadVerifyComposable from "~/composables/upload/use.upload.verify.composable";
+import { exportData } from "~/helpers/file";
+import type { DocumentUploadType } from "~/types/common/document.common";
+import { TIME_ZONES } from "~/utils/constants/timezone.constant";
 
-const useSendWithFile = useSendWithFileComposable()
-const useSenderId = useSendingComposable()
-const alertDialogStore = useAlertDialogStore()
-const { verifyUploadFile } = useUploadVerifyComposable()
-const verified = ref<boolean>(false)
+const useSendWithFile = useSendWithFileComposable();
+const useSenderId = useSendingComposable();
+const alertDialogStore = useAlertDialogStore();
+const { verifyUploadFile } = useUploadVerifyComposable();
+const verified = ref<boolean>(false);
+const router = useRouter();
 
 const exampleMessages = [
   {
     "Phone Number": 85566999999999,
-    "Message": 'Hello John'
+    Message: "Hello John",
   },
   {
     "Phone Number": 85566999999998,
-    "Message": 'Hello Jane'
-  }
+    Message: "Hello Jane",
+  },
 ];
 
-useSenderId.query.value.limit = 0
-useSenderId.query.value.status = ["ACTIVE"]
-
-await useSenderId.get()
+const getSenderId = async () => {
+  useSenderId.query.value.limit = 0;
+  useSenderId.query.value.category = ["MKT"];
+  useSenderId.query.value.status = ["ACTIVE"];
+  await useSenderId.get();
+};
 
 const requestData = {
-  type: 'campaign' as DocumentUploadType
-}
+  type: "campaign" as DocumentUploadType,
+};
 
 const senderOptions = computed(() =>
-  useSenderId.senders.value.items.map((sender) => ({ label: sender.sender_id, value: sender.sender_id }))
+  useSenderId.senders.value.items.map((sender) => ({
+    label: sender.sender_id,
+    value: sender.sender_id,
+  }))
 );
 
-const handleDownloadExample = (fileName: string, fileType: 'xlsx' | 'csv') => {
-  exportData(exampleMessages, { fileName, fileType })
-}
+const handleDownloadExample = (fileName: string, fileType: "xlsx" | "csv") => {
+  exportData(exampleMessages, { fileName, fileType });
+};
 
 const handleVerifyClick = async () => {
   if (!useSendWithFile.formRef.value) return;
 
   await useSendWithFile.formRef.value.validate(async (valid, fields) => {
     if (!valid) {
-      return
+      return;
     }
     useSendWithFile.verifiedResults.value = await verifyUploadFile(
       useSendWithFile.form.value.document || null,
-      () => { verified.value = true }
-    )
+      () => {
+        verified.value = true;
+      }
+    );
   });
-}
+};
 
 const handleSendClick = async () => {
   if (!useSendWithFile.formRef.value) return;
 
   await useSendWithFile.formRef.value.validate(async (valid, fields) => {
     if (!valid) {
-      return
+      return;
     }
 
     if (!verified) {
-      useSendWithFile.verifiedResults.value = await verifyUploadFile(useSendWithFile.form.value.document || null)
-      return
+      useSendWithFile.verifiedResults.value = await verifyUploadFile(
+        useSendWithFile.form.value.document || null
+      );
+      return;
     }
 
-    alertDialogStore.isAlertDialogOpen = true
-    alertDialogStore.confirmBtnLabel = 'Send'
-    alertDialogStore.header.title = 'Quick Send'
-    alertDialogStore.header.icon = PaperAirplane
-    alertDialogStore.description = 'Are you sure to make this campaign?'
-    alertDialogStore.onConfirm = async () => await useSendWithFile.create()
+    alertDialogStore.isAlertDialogOpen = true;
+    alertDialogStore.confirmBtnLabel = "Start";
+    alertDialogStore.header.title = "Make Campaign";
+    alertDialogStore.header.icon = PaperAirplane;
+    alertDialogStore.description = "Are you sure to make this campaign?";
+    alertDialogStore.onConfirm = async () => {
+      await useSendWithFile.create();
+      router.push("/reports/campaigns");
+    };
   });
+};
 
-}
+await getSenderId();
 
-watch(() => useSendWithFile.form.value.document, () => {
-  if(useSendWithFile.form.value.document?.length === 0) verified.value = false
-})
-
+watch(
+  () => useSendWithFile.form.value.document,
+  () => {
+    if (useSendWithFile.form.value.document?.length === 0)
+      verified.value = false;
+  }
+);
 </script>
 
 <style scoped></style>

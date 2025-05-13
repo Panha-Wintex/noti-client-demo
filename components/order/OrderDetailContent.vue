@@ -125,6 +125,12 @@ const initializePlan = async () => {
   await getById()
   plan.value = {
     uid: order.value.uid,
+    currency: {
+      uid: order.value.list_items[0].currency.uid,
+      format: order.value.list_items[0].currency.format,
+      code: order.value.list_items[0].currency.code,
+      name: order.value.list_items[0].currency.name,
+    },
     currency_uid: '',
     current_price: Number(order.value.actual_price),
     name: order.value.list_items[0].name,

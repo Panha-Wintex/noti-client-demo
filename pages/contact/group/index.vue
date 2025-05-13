@@ -57,7 +57,7 @@
       </div>
       <ContactGroupTable
         :data="useContactGroup.contactGroups.value.items || []"
-        @contactGroupClick="handleContactGroupClick"
+        @view="handleViewClick"
         @edit="handleEditClick"
         @statusChange="handleStatusChange"
         @delete="handleDeleteClick"
@@ -144,11 +144,12 @@ const handleDeleteClick = async (uid: string) => {
   isAlertDialogOpen.value = true;
   variants.value = "delete";
 
-  AlertDialogHeader.value.title = t('notification.delete_contact_group_forever');
+  AlertDialogHeader.value.title = t(
+    "notification.delete_contact_group_forever"
+  );
   AlertDialogHeader.value.icon = Trash;
 
-  description.value =
-    t('notification.delete_contact_group_confirmation');
+  description.value = t("notification.delete_contact_group_confirmation");
 
   onConfirm.value = async () => {
     await useContactGroup.deleteById(uid);
@@ -162,7 +163,7 @@ const handleStatusChange = useDebounceFn((uid: string, status: boolean) => {
 
 const handleAddClick = () => {
   header.value.icon = Group3;
-  header.value.title = t('add_new_contact_group');
+  header.value.title = t("add_new_contact_group");
   header.value.color = "success";
   body.value = h(ContactGroupForm, { onSuccess: handleSubmitSuccess });
   isDialogOpen.value = true;
@@ -170,7 +171,7 @@ const handleAddClick = () => {
 
 const handleImportClick = () => {
   header.value.icon = UploadFile;
-  header.value.title = t('import_contact_group');
+  header.value.title = t("import_contact_group");
   header.value.color = "info";
   body.value = h(ContactGroupUploadForm, { onSuccess: handleSubmitSuccess });
   isDialogOpen.value = true;
