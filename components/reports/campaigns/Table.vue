@@ -46,8 +46,11 @@
           :label="'Status'" />
       </template>
       <template #default="scope">
-        <SharedStatusBadge :label="scope.row.status"
-          :variant="status[scope.row.status as keyof typeof status] as BadgeStatus" class="w-[130px]" />
+        <SharedStatusBadge 
+          :label="scope.row.status"
+          :variant="statusToBadge[scope.row.status as CampaignStatus] as BadgeStatus" 
+          class="w-[140px]"
+         />
       </template>
     </el-table-column>
 
@@ -91,7 +94,7 @@
 <script setup lang="ts">
 import { timeAsFormat } from '~/helpers/time';
 import type { BadgeStatus } from '~/types/common/status.badge.common';
-import type { CampaignDTO } from '~/types/dto/campaign/campaign.dto';
+import type { CampaignDTO, CampaignStatus } from '~/types/dto/campaign/campaign.dto';
 
 interface Props {
   data: CampaignDTO[]
@@ -107,7 +110,7 @@ const emit = defineEmits<EmitEvents>()
 
 const props = defineProps<Props>()
 
-const status = {
+const statusToBadge: Record<CampaignStatus, BadgeStatus> = {
   DELIVERED: 'completed',
   CANCELLED: 'cancelled',
   PROCESSING: 'pending',

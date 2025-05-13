@@ -1,5 +1,5 @@
 <template>
-  <div :class="`flex justify-center gap-1 items-center rounded-full py-1 px-2 my-1 w-full outline ${variantStyle.class}`">
+  <div v-if="variantStyle" :class="`flex justify-center gap-1 items-center rounded-full py-1 px-2 my-1 w-full outline ${variantStyle.class}`">
     <div>
       <component :is="variantStyle.icon" class="w-3.5 h-3.5"/>
     </div>
@@ -27,7 +27,7 @@ const variantStyles = {
     icon: RoundCheckMark
   },
   error: {
-    class: 'bg-error/70 text-white',
+    class: 'bg-error/70 text-white outline-error/90',
     icon: Warning
   },
   pending: {
@@ -49,7 +49,7 @@ const variantStyles = {
 }
 
 const variantStyle = computed(() => {
-  return variantStyles[props.variant]
+  return variantStyles[props.variant] || null
 })
 
 </script>

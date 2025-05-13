@@ -1,5 +1,10 @@
 export default defineNuxtConfig({
   compatibilityDate: "2024-11-01",
+  app: {
+    head: {
+      title: 'SMS2FLY'
+    }
+  },
   devtools: { enabled: true },
   ssr: false,
   nitro: {

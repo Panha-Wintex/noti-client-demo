@@ -33,13 +33,15 @@ export interface QuickQuery extends PaginatedQuery, DateTimeQuery {
   q?: string;
 }
 
+export type StatusDR = "WAITING_DR"  | "DELIVERED" | "FAIL" | "BLOCK" | "EXPIRED" | "INVALIDMSN" | "PROCESS" | "DR_SUCCESS";
+export type QuickStatus = "SEND_SUCCESS" | "SEND_FAIL" | "DR_SUCCESS" | "DR_FAIL";
 export interface QuickReport {
   from: string;
   to: string;
   message: string;
   cost: number;
-  status: null | "SEND_SUCCESS" | "SEND_FAIL" | "DR_SUCCESS" | "DR_FAIL";
-  status_dr: string | null;
+  status: QuickStatus | null;
+  status_dr: StatusDR | null;
   created_at: Date;
 }
 
