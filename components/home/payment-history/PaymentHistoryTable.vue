@@ -1,16 +1,6 @@
 <template>
   <el-table :data="data" header-cell-class-name="table-header"
     :class="`${data.length > 0 && '!max-h-[762px] !overflow-auto'}`">
-    <el-table-column width="160">
-      <template #header>
-        <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600" :label="$t('user')" />
-      </template>
-      <template #default="scope">
-        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
-          :label="scope.row.customer.fullname" />
-      </template>
-    </el-table-column>
     <el-table-column label="Name" width="230">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
@@ -24,21 +14,21 @@
     <el-table-column>
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
-          class="text-secondary-800 dark:text-secondary-600" :label="$t('amount')" />
-      </template>
-      <template #default="scope">
-        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
-          :label="scope.row.amount" />
-      </template>
-    </el-table-column>
-    <el-table-column>
-      <template #header>
-        <shared-typography tag="span" variant="body-extra-small" weight="medium"
           class="text-secondary-800 dark:text-secondary-600" :label="$t('before')" />
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
           :label="scope.row.before" />
+      </template>
+    </el-table-column>
+    <el-table-column>
+      <template #header>
+        <shared-typography tag="span" variant="body-extra-small" weight="medium"
+          class="text-secondary-800 dark:text-secondary-600" :label="$t('amount')" />
+      </template>
+      <template #default="scope">
+        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
+          :label="scope.row.amount" />
       </template>
     </el-table-column>
     <el-table-column min-width="120px">
