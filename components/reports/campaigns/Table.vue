@@ -2,6 +2,7 @@
   <el-table
     :data="data"
     header-cell-class-name="table-header"
+    v-loading="loading === 'loading'"
     :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`"
   >
     <el-table-column min-width="160">
@@ -168,6 +169,7 @@ import type {
 
 interface Props {
   data: CampaignDTO[];
+  loading:  "pending" | "loading" | "completed";
 }
 
 interface EmitEvents {

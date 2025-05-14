@@ -14,7 +14,7 @@
     <SharedPagination 
       v-model:currentPage="useOrder.query.value.page" 
       v-model:rows="useOrder.query.value.limit"
-      :page-size="useOrder.query.value.limit" 
+      :pageSize="useOrder.query.value.limit" 
       :total="useOrder.orders.value.total"
     />
   </SharedPanel>

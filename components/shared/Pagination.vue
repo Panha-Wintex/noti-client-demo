@@ -8,7 +8,7 @@
         v-bind="$attrs" 
         v-model:current-page="currentPage" 
         :pager-count="pagerCount" 
-        :page-size="pageSize"
+        :pageSize="pageSize"
         :total="total"
         
         layout="prev, pager, next"
@@ -27,7 +27,8 @@ const currentPage = defineModel<number | undefined>('currentPage', {required: tr
 const props = defineProps({
   pageSize: {
     type: Number,
-    required: true
+    required: true,
+    default: 10
   },
   total: {
     type: Number,

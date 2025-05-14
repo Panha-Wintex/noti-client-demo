@@ -45,7 +45,7 @@ export default function () {
   const { t } = useI18n();
 
   const state = reactive<State>({
-    status: "pending",
+    status: "loading",
 
     formRef: null,
 
@@ -138,7 +138,7 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const { data, status, message } = await getCampaignService({
       query: state.query,
     });
@@ -163,7 +163,7 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const payload: CreateCampaignDTO = {
       campaign_name: state.form.name,
       sender_id: state.form.senderId,

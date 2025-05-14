@@ -29,7 +29,7 @@
         v-show="useOTPReport.report.value.items.length > 0"
         v-model:currentPage="useOTPReport.query.value.page"
         v-model:rows="useOTPReport.query.value.limit"
-        :page-size="useOTPReport.query.value.limit"
+        :pageSize="useOTPReport.query.value.limit"
         :total="useOTPReport.report.value.total"
       />
     </SharedPanel>

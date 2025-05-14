@@ -22,7 +22,7 @@
     <SharedPagination 
       v-model:currentPage="useOTPProject.query.value.page" 
       v-model:rows="useOTPProject.query.value.limit"
-      :page-size="useOTPProject.query.value.limit" 
+      :pageSize="useOTPProject.query.value.limit" 
       :total="useOTPProject.otpProjects.value.total"
     />
   </SharedPanel>

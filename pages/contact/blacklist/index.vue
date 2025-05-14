@@ -20,7 +20,7 @@
       v-show="blacklist.items.length > 0"
       v-model:current-page="query.page"
       v-model:rows="query.limit"
-      :page-size="query.limit"
+      :pageSize="query.limit"
       :total="blacklist.total"
     />
   </SharedPanel>

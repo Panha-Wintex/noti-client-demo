@@ -8,7 +8,7 @@
     </div>
     <PaymentHistoryTable :data="creditLogs.items"/>
     <SharedPagination v-show="creditLogs.items.length > 0" v-model:current-page="query.page" v-model:rows="query.limit"
-      :page-size="creditLogs.limit" :total="creditLogs.total" />
+      :pageSize="creditLogs.limit" :total="creditLogs.total" />
   </div>
 </template>
 

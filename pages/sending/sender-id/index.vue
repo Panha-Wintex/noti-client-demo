@@ -42,7 +42,7 @@
     <SharedPagination
       v-model:currentPage="useSenderId.query.value.page"
       v-model:rows="useSenderId.query.value.limit"
-      :page-size="useSenderId.query.value.limit"
+      :pageSize="useSenderId.query.value.limit"
       :total="useSenderId.senders.value.total"
     />
   </SharedPanel>
