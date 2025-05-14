@@ -241,6 +241,7 @@
   },
 
   "home": {
+    "overview": "Overviews",
     "payment_history": "Payment History",
     "package_detail": "Package Detail",
     "credit_reports": "Credit Reports",
@@ -253,9 +254,13 @@
     "sent_success": "Sent Success",
     "sent": "Sent",
     "fail": "Fail",
-
     "current_plan": "Current Plan",
     "you_don`t_have_any_plan_yet": "You don't have any plan yet."
+  },
+
+  "filter": {
+    "start_date": "Start date",
+    "end_date": "End date"
   },
 
   "sub": {
@@ -282,7 +287,7 @@
     "add_phone_number_choose_delimiter": "**Add Phone Number choose delimiter",
     "select_sender": "Select Sender",
     "enter_a_message": "Enter a message...",
-    "send_id": "Send ID",
+    "sender_id": "Sender ID",
     "select_contact_group": "Select contact group",
 
     "characters": "Characters",
@@ -297,7 +302,8 @@
     "set_schedule": "Set Schedule",
 
     "otp_listing": "OTP Listing",
-    "project_id": "Project ID"
+    "project_id": "Project ID",
+    "enter_message": "Enter message"
   },
 
   "report": {
@@ -502,5 +508,11 @@
   "25": "25",
   "50": "50",
   "100": "100",
-  "item1": "Item1"
+  "item1": "Item1",
+  "card": {
+    "total_campaign": "Total campaigns",
+    "total_quicksend": "Total quick send",
+    "total_send_fail": "Total send failed",
+    "total_send_success": "Total send success"
+  }
 }

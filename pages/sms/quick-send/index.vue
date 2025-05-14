@@ -4,14 +4,14 @@
       <SharedTypography
         tag="p"
         variant="body-extra-medium"
-        weight="medium"
+        weight="bold"
         :label="$t('menu.quick_send')"
       />
       <ElForm
         :ref="useQuickSend.formRef"
         :model="useQuickSend.form"
         :rules="useQuickSend.formRules.value"
-        class="space-y-5"
+        class="space-y-4 pt-4"
       >
         <div class="space-y-1">
           <ElFormItem prop="receiver">
@@ -49,37 +49,19 @@
           </div>
         </div>
 
-        <ElFormItem prop="message">
-          <ElInput type="text" placeholder="Enter a message..." />
-        </ElFormItem>
-
         <ElFormItem prop="senderId">
           <SharedSelect
             v-model="useQuickSend.form.value.senderId"
             :items="senderOptions"
-            :label="$t('sms.send_id')"
+            :label="$t('sms.sender_id')"
             :placeholder="$t('sms.select_sender')"
           />
         </ElFormItem>
 
-        <div>
-          <div class="flex justify-between">
-            <SharedTypography tag="p" variant="body-small" :label="'Message'" />
-            <SharedTypography
-              tag="p"
-              variant="body-small"
-              :label="`${messageCount.remaining}/${messageCount.maximumLength}`"
-            />
-          </div>
-          <ElFormItem prop="message">
-            <ElInput
-              type="textarea"
-              :rows="5"
-              v-model="useQuickSend.form.value.message"
-              placeholder="Enter a message..."
-            />
-          </ElFormItem>
-        </div>
+        <SendingMessage
+          :messageCount="messageCount"
+          v-model="useQuickSend.form.value.message"
+          :placeholder="$t('sms.enter_message')"/>
 
         <SharedSMSSummary
           :characters="messageCount.length"

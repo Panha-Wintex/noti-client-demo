@@ -65,7 +65,7 @@
       />
       <SharedPagination
         v-model:rows="useContactGroup.query.value.limit"
-        :page-size="useContactGroup.query.value.limit"
+        :pageSize="useContactGroup.query.value.limit"
         v-model:currentPage="useContactGroup.query.value.page"
         :total="useContactGroup.contactGroups.value.total"
       />

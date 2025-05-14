@@ -25,8 +25,8 @@ export default defineNuxtConfig({
         name: "English",
       },
       {
-        code: "kh",
-        file: "locales/kh.json",
+        code: "km",
+        file: "locales/km.json",
         name: "ភាសាខ្មែរ",
       },
     ],

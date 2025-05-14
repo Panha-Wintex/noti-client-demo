@@ -43,12 +43,15 @@
         </div>
       </div>
 
-      <ReportsCampaignsTable :data="useCampaign.campaigns.value.items" />
+      <ReportsCampaignsTable
+        :loading="useCampaign.status.value"
+        :data="useCampaign.campaigns.value.items"
+      />
       <SharedPagination
         v-show="useCampaign.campaigns.value.items.length > 0"
         v-model:currentPage="useCampaign.query.value.page"
         v-model:rows="useCampaign.query.value.limit"
-        :page-size="useCampaign.query.value.limit"
+        :pageSize="useCampaign.query.value.limit"
         :total="useCampaign.campaigns.value.total"
       />
     </div>

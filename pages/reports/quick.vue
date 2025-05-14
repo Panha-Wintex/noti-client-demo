@@ -32,7 +32,7 @@
         v-show="useQuickReport.report.value.items.length > 0"
         v-model:currentPage="useQuickReport.query.value.page"
         v-model:rows="useQuickReport.query.value.limit"
-        :page-size="useQuickReport.query.value.limit"
+        :pageSize="useQuickReport.query.value.limit"
         :total="useQuickReport.report.value.total"
       />
     </SharedPanel>

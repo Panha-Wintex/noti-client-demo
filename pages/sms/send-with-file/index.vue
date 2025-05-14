@@ -4,7 +4,7 @@
       <SharedTypography
         tag="p"
         variant="body-extra-medium"
-        weight="medium"
+        weight="bold"
         :label="$t('menu.send_with_file')"
       />
       <ElForm
@@ -25,7 +25,7 @@
           <SharedSelect
             v-model="useSendWithFile.form.value.senderId"
             :items="senderOptions"
-            :label="$t('sms.send_id')"
+            :label="$t('sms.sender_id')"
             :placeholder="$t('sms.select_sender')"
           />
         </ElFormItem>
