@@ -107,7 +107,7 @@
 
   "your_current_plan_has_started": "Your Current Plan Has Started",
   "we_will_send_notification_upon_subscription_expiration": "We will send notification upon subscription expiration",
-  "something_went_wrong": "Something went wrong, but we'll get you back on track.",
+  "something_went_wrong": "'Something went wrong', but we'll get you back on track.",
   "return_to_dashboard": "Return to dashboard",
 
   "import_contact_group": "Import Contact Group",

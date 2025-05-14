@@ -123,7 +123,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      errorNotification({ title: t("something_wrong"), message: message });
+      errorNotification({ title: "Something went wrong", message: message });
       await onError?.();
       return;
     }
@@ -143,7 +143,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      errorNotification({ title: t("something_wrong"), message: message });
+      errorNotification({ title: "Something went wrong", message: message });
       await onError?.();
       return;
     }
@@ -185,7 +185,7 @@ export default function () {
       state.status = "completed";
 
       if (status === "error") {
-        errorNotification({ title: t("something_wrong"), message: message });
+        errorNotification({ title: "Something went wrong", message: message });
         await onError?.();
         return;
       }
@@ -236,7 +236,7 @@ export default function () {
       state.status = "completed";
 
       if (status === "error") {
-        errorNotification({ title: t("something_wrong"), message: message });
+        errorNotification({ title: "Something went wrong", message: message });
         await onError?.();
         return;
       }
@@ -262,7 +262,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      errorNotification({ title: t("something_wrong"), message: message });
+      errorNotification({ title: "Something went wrong", message: message });
       await onError?.();
       return;
     }

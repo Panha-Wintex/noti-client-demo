@@ -5,16 +5,16 @@ import type { Status } from "~/types/common/state.common";
 import type { CountryDTO } from "~/types/dto/country/country.dto";
 
 interface IGoogleSignUpFields {
-  country: CountryDTO | null
-  phone: string
-  type: 'PEOPLE' | 'COMPANY'
+  country: CountryDTO | null;
+  phone: string;
+  type: "PEOPLE" | "COMPANY";
 }
 
 interface State extends Status {
-  clientId: string
-  brandKey: string
-  formRef: FormInstance
-  form: IForm<IGoogleSignUpFields>
+  clientId: string;
+  brandKey: string;
+  formRef: FormInstance;
+  form: IForm<IGoogleSignUpFields>;
 }
 
 export default function () {
@@ -22,24 +22,28 @@ export default function () {
   const localePath = useLocalePath();
   const state = reactive<State>({
     status: "pending",
-    clientId: '',
-    brandKey: '',
+    clientId: "",
+    brandKey: "",
     formRef: {} as FormInstance,
     form: {
       fields: {
         country: null,
-        phone: '',
-        type: 'PEOPLE'
+        phone: "",
+        type: "PEOPLE",
       },
       rules: {
         phone: [
-          { required: true, message: 'Please enter a phone number', trigger: 'blur' }
+          {
+            required: true,
+            message: "Please enter a phone number",
+            trigger: "blur",
+          },
         ],
         type: [
-          { required: true, message: 'Please select a type', trigger: 'blur' }
-        ]
-      }
-    }
+          { required: true, message: "Please select a type", trigger: "blur" },
+        ],
+      },
+    },
   });
 
   const signUp = async () => {
@@ -47,7 +51,7 @@ export default function () {
     state.status = "loading";
     await state.formRef.validate(async (valid, fields) => {
       if (!valid) {
-        return
+        return;
       }
 
       const { data, message, status } = await googleRegisterService({
@@ -56,7 +60,7 @@ export default function () {
           clientId: state.clientId,
           country_code_uid: state.form.fields.country?.uid as string,
           phone: state.form.fields.phone,
-          type: state.form.fields.type
+          type: state.form.fields.type,
         },
       });
 
@@ -68,7 +72,7 @@ export default function () {
         });
       } else if (status === "error") {
         ElNotification({
-          title: t("something_wrong"),
+          title: "Something went wrong",
           message: message,
           type: "error",
         });
@@ -78,7 +82,7 @@ export default function () {
   };
 
   async function resetForm() {
-    state.clientId = ''
+    state.clientId = "";
     state.form.fields = {
       country: null,
       phone: "",

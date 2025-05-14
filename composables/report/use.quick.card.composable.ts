@@ -16,7 +16,7 @@ export default function () {
       total_contact: 0,
       total_success: 0,
       total_fail: 0,
-      total_pending: 0
+      total_pending: 0,
     } as CardReport,
   });
 
@@ -29,7 +29,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      errorNotification({ title: t("something_wrong"), message: message });
+      errorNotification({ title: "Something went wrong", message: message });
       await onError?.();
       return;
     }
