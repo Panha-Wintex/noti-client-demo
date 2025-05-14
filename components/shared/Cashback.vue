@@ -3,33 +3,23 @@
     v-if="props.status && cashback"
     :loading="useCashback.status.value == 'loading'"
     @click="
-      useCashback.cashBack(async () => {
-        cashback = false;
-        emit('success');
-      })
+      () => {
+        useCashback.uid.value = props.uid;
+        useCashback.cashBack(async () => {
+          cashback = false;
+          emit('success');
+        });
+      }
     "
   >
-    <div class="flex gap-2 items-center">
-      <SharedTypography
-        :label="'Cashback'"
-        weight="medium"
-        tag="p"
-        variant="body-small"
-      />
+    <div class="flex items-center justify-center">
+      <IconsCoinNoBG />
+      <SharedTypography :label="'Cashback'" weight="medium" tag="p" variant="body-small" />
     </div>
   </SharedButton>
-  <div
-    v-else
-    class="py-3 px-2 flex items-center justify-center space-x-2 rounded-lg border border-1 border-secondary-200"
-  >
+  <div v-else class="py-3 px-2 flex items-center justify-center space-x-2 rounded-lg border border-1 border-secondary-200 w-full">
     <el-icon color="#98A2B3" :size="20"><CircleCheck /></el-icon>
-    <shared-typography
-      tag="span"
-      variant="body-small"
-      weight="semibold"
-      :label="'Refunded'"
-      class="text-secondary-550"
-    />
+    <shared-typography tag="span" variant="body-small" weight="semibold" :label="'Refunded'" class="text-secondary-550" />
   </div>
 </template>
 <script setup lang="ts">
@@ -48,8 +38,7 @@ const props = defineProps({
 });
 const emit = defineEmits(["success"]);
 const cashback = ref<boolean>(true);
+cashback.value = props.status;
 
 const useCashback = useCashbackComposable();
-cashback.value = props.status;
-useCashback.uid.value = props.uid;
 </script>

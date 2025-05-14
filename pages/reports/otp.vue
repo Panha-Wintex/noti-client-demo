@@ -7,7 +7,13 @@
     </div>
 
     <SharedPanel>
-      <div class="flex flex-col md:flex-row md:justify-end md:items-center pb-6">
+      <div class="flex flex-col md:flex-row md:justify-between md:items-center pb-6">
+        <SharedTypography
+          weight="bold"
+          tag="h1"
+          variant="body-extra-medium"
+          :label="$t('menu.otp')"
+        />
         <div class="flex">
           <SharedInput :prefixIcon="Search" v-model="useOTPReport.query.value.q" />
         </div>

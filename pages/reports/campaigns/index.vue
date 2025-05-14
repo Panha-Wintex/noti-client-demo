@@ -11,7 +11,7 @@
         class="flex flex-col md:flex-row md:justify-between md:items-center pb-4"
       >
         <SharedTypography
-          weight="medium"
+          weight="bold"
           tag="h1"
           variant="body-extra-medium"
           :label="$t('menu.campaigns')"

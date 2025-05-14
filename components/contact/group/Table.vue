@@ -6,34 +6,6 @@
     header-cell-class-name="table-header"
     :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`"
   >
-    <el-table-column prop="name" min-width="150" sortable>
-      <template #header>
-        <shared-typography
-          tag="span"
-          variant="body-extra-small"
-          weight="medium"
-          class="text-secondary-800 dark:text-secondary-600"
-          :label="$t('sms.name')"
-        />
-      </template>
-      <template #default="scope">
-        <shared-typography tag="span" variant="body-small" :label="scope.row.name" />
-      </template>
-    </el-table-column>
-    <el-table-column prop="contact" min-width="180">
-      <template #header>
-        <shared-typography
-          tag="span"
-          variant="body-extra-small"
-          weight="medium"
-          class="text-secondary-800 dark:text-secondary-600 text-nowrap"
-          :label="$t('menu.contact')"
-        />
-      </template>
-      <template #default="scope">
-        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white" :label="scope.row.contact_amount" />
-      </template>
-    </el-table-column>
     <el-table-column prop="created_at" min-width="150px">
       <template #header>
         <shared-typography
@@ -49,10 +21,38 @@
           <shared-typography
             tag="p"
             variant="body-small"
-            class="text-slate-600 dark:text-white text-nowrap"
+            class="text-secondary-800 dark:text-white text-nowrap"
             :label="dateTimeAsFormat(scope.row.created_at)"
           />
         </div>
+      </template>
+    </el-table-column>
+    <el-table-column prop="name" min-width="150" sortable>
+      <template #header>
+        <shared-typography
+          tag="span"
+          variant="body-extra-small"
+          weight="medium"
+          class="text-slate-600 dark:text-secondary-600"
+          :label="$t('sms.name')"
+        />
+      </template>
+      <template #default="scope">
+        <shared-typography class="text-slate-600 dark:text-white" tag="span" variant="body-small" weight="semibold" :label="scope.row.name" />
+      </template>
+    </el-table-column>
+    <el-table-column prop="contact" min-width="180">
+      <template #header>
+        <shared-typography
+          tag="span"
+          variant="body-extra-small"
+          weight="medium"
+          class="text-secondary-800 dark:text-secondary-600 text-nowrap"
+          :label="$t('menu.contact')"
+        />
+      </template>
+      <template #default="scope">
+        <shared-typography tag="span" variant="body-small" class="text-secondary-800 dark:text-white" :label="scope.row.contact_amount" />
       </template>
     </el-table-column>
     <el-table-column prop="is_enabled" min-width="150px">
@@ -73,7 +73,7 @@
         </div>
       </template>
     </el-table-column>
-    <el-table-column min-width="140px">
+    <el-table-column min-width="100px">
       <template #header>
         <div class="flex items-center">
           <shared-typography
@@ -87,15 +87,9 @@
       </template>
       <template #default="scope">
         <div class="flex items-center gap-5 py-2">
-          <IconsEyeOpen 
-            @click="emit('view', scope.row.uid)" 
-            class="transition-all hover:scale-125 cursor-pointer" />
-          <IconsPencil 
-            class="transition-all hover:scale-125 cursor-pointer" 
-            @click="emit('edit', scope.row)" />
-          <IconsTrash 
-            class="transition-all hover:scale-125 cursor-pointer" 
-            @click="emit('delete', scope.row.uid)" />
+          <IconsEyeOpen @click="emit('view', scope.row.uid)" class="transition-all hover:scale-125 cursor-pointer" />
+          <IconsPencil class="transition-all hover:scale-125 cursor-pointer" @click="emit('edit', scope.row)" />
+          <IconsTrash class="transition-all hover:scale-125 cursor-pointer" @click="emit('delete', scope.row.uid)" />
         </div>
       </template>
     </el-table-column>
