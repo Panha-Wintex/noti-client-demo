@@ -104,7 +104,7 @@ export default function () {
         return;
       }
 
-      state.status = "pending";
+      state.status = "loading";
 
       const payload: CreateSignUpDTO = {
         brandKey: config.brand_key,

@@ -55,6 +55,7 @@
         </div>
       </div>
       <ContactTable
+        :loading="useContact.status.value"
         :data="useContact.contacts.value.items"
         @edit="handleEditClick"
         @delete="handleDeleteClick"

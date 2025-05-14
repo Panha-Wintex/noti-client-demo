@@ -23,7 +23,7 @@ export default function () {
 
   const state = reactive<State>({
     uid: '',
-    status: "pending",
+    status: "loading",
     orders: {} as PaginatedResult<OrderDTO>,
     order: {} as OrderDetailDTO,
     query: {
@@ -43,7 +43,7 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = 'pending'
+    state.status = 'loading'
     const { data, status, message } = await getOrderService({ query: state.query })
     state.status = "completed";
 
@@ -65,7 +65,7 @@ export default function () {
     onError?: () => Promise<void>
   ) => {
     state.order = {} as OrderDetailDTO
-    state.status = 'pending'
+    state.status = 'loading'
     const { data, status, message } = await getOrderByIdService({ path: { uid: state.uid } })
     state.status = "completed";
 
@@ -97,7 +97,7 @@ export default function () {
       return
     }
 
-    state.status = 'pending'
+    state.status = 'loading'
     const payload: UpdateSlipDTO = {
       //@ts-ignore
       slip_image: state.document[0]?.response?.data[0]?.filePath as string,
@@ -123,7 +123,7 @@ export default function () {
     onError?: () => Promise<void>
   ) => {
 
-    state.status = 'pending'
+    state.status = 'loading'
     const { status, message } = await cancelOrderService({ path: { uid }})
     state.status = "completed";
 

@@ -6,7 +6,7 @@
         <SharedInput :prefixIcon="Search" v-model="query.q" class="!w-[280px]"/>
       </div>
     </div>
-    <PaymentHistoryTable :data="creditLogs.items"/>
+    <PaymentHistoryTable :status="status" :data="creditLogs.items"/>
     <SharedPagination v-show="creditLogs.items.length > 0" v-model:current-page="query.page" v-model:rows="query.limit"
       :pageSize="creditLogs.limit" :total="creditLogs.total" />
   </div>
@@ -19,7 +19,7 @@ import useCreditLogComposable from '~/composables/payment/use.credit.log.composa
 import { useDebounceFn } from '@vueuse/core';
 import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 
-const { creditLogs, query, get } = useCreditLogComposable()
+const { status, creditLogs, query, get } = useCreditLogComposable()
 await get()
 
 watch(

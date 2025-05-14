@@ -1,5 +1,6 @@
 <template>
   <el-table
+    v-loading="loading === 'loading'"
     :data="data"
     header-cell-class-name="table-header"
     :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`"
@@ -144,6 +145,7 @@ import type { QuickReport, QuickStatus, StatusDR } from '~/types/dto/report'
 
 interface Props {
   data: QuickReport[]
+  loading: 'pending' | 'loading' | 'completed'
 }
 
 interface EmitEvents {

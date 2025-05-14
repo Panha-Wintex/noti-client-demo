@@ -102,13 +102,13 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
-    const payload: CreateQuickSendDTO = {
-      recipient: state.form.receiver,
-      sender_id: state.form.senderId,
-      message: state.form.message,
-      country_code_uid: state.form.countryCode.uid,
-    };
+    state.status = 'loading'
+      const payload: CreateQuickSendDTO = {
+        recipient: state.form.receiver,
+        sender_id: state.form.senderId,
+        message: state.form.message,
+        country_code_uid: state.form.countryCode.uid
+      }
 
     const { data, status, message } = await createQuickSendService({ payload });
     state.status = "completed";

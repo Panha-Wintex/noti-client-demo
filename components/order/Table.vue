@@ -1,6 +1,7 @@
 <template>
   <el-table 
-    :data="data" 
+    :data="data"
+    v-loading="loading === 'loading'" 
     v-on:sort-change="(value: SortValue) => emit('sortChange', value)"
     header-cell-class-name="table-header" 
     :class="`w-100 ${ data.length > 0 && '!max-h-[762px] !overflow-auto' }`"
@@ -139,6 +140,7 @@ import type { BadgeStatus } from '~/types/common/status.badge.common';
 
 interface Props {
   data: OrderDTO[]
+  loading: 'pending' | 'loading' | 'completed'
 }
 
 interface EmitEvents {

@@ -41,7 +41,7 @@
           />
         </ElFormItem>
 
-        <SendingMessage
+        <SmsMessage
           :messageCount="messageCount"
           v-model="useCampaign.form.value.message"
           :placeholder="$t('sms.enter_message')"/>

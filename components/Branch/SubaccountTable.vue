@@ -1,5 +1,6 @@
 <template>
   <el-table
+    v-loading="loading === 'loading'"
     :data="data.items"
     header-cell-class-name="table-header"
     :class="`w-100 ${data.items.length > 0 && '!max-h-[762px] !overflow-auto'}`"
@@ -166,26 +167,6 @@
       </template>
     </el-table-column>
   </el-table>
-  <div
-    v-show="data.items.length > 0"
-    class="flex flex-row justify-between items-center pt-4"
-  >
-    <div>
-      <SharedSelect
-        v-model="query.limit"
-        :items="PAGE_ROWS"
-        class="!w-[75px]"
-      />
-    </div>
-    <div>
-      <el-pagination
-        v-model:current-page="query.page"
-        :pager-count="pagerCount"
-        layout="prev, pager, next"
-        :total="data.total"
-      />
-    </div>
-  </div>
 </template>
 
 <script setup lang="ts">
@@ -197,9 +178,6 @@ import type {
   PaginatedResult,
   PaginatedQuery,
 } from "~/types/dto/pagination.dto";
-import { PAGE_ROWS } from "~/utils/constants/page.constant";
-
-const { pagerCount } = usePagerCountComposable();
 
 defineProps({
   data: {
@@ -209,6 +187,10 @@ defineProps({
   query: {
     type: Object as PropType<PaginatedQuery>,
     required: true,
+  },
+  loading: {
+    type: String as PropType<"pending" | "loading" | "completed">,
+    default: "loading",
   },
 });
 

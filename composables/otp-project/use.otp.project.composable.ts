@@ -138,7 +138,7 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const { data, status, message } = await getOTPService({
       query: state.query,
     });
@@ -159,7 +159,7 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const { data, status, message } = await getOTPByIdService({
       path: { uid },
     });
@@ -179,7 +179,7 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const payload: CreateOTPProjectDTO = {
       name: state.form.name,
       description: state.form.description,
@@ -226,7 +226,7 @@ export default function () {
     await state.formRef.validate(async (valid, fields) => {
       if (!valid) return;
 
-      state.status = "pending";
+      state.status = "loading";
       const payload: CreateOTPProjectDTO = {
         name: state.form.name,
         description: state.form.description,
@@ -267,7 +267,7 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const {
       data,
       status: updateError,
@@ -299,7 +299,7 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const { data, status, message } = await deleteOTPService({ path: { uid } });
     state.status = "completed";
 

@@ -119,11 +119,18 @@
           "
         />
       </div>
-
       <BranchTableCredit
+        :loading="useCreditLog.status.value"
         :data="useCreditLog.credit.value"
         :action="richmenu"
         :status="useCreditLog.status.value"
+      />
+      <SharedPagination
+        v-show="useCreditLog.credit.value.items.length > 0"
+        v-model:currentPage="useCreditLog.query.value.page"
+        v-model:rows="useCreditLog.query.value.limit"
+        :pageSize="useCreditLog.query.value.limit"
+        :total="useCreditLog.credit.value.total"
       />
     </SharedPanel>
   </div>
@@ -133,6 +140,8 @@
 import { cacheBustedUrl } from "~/helpers/image";
 import useCreditLogComposable from "~/composables/subaccount/use.creditlog.composable";
 import useUserComposable from "~/composables/user/use.user.composable";
+import { useDebounceFn } from "@vueuse/core";
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
 const profileStore = useProfileStore();
 const { profile } = storeToRefs(profileStore);
@@ -150,7 +159,14 @@ watch(
   async () => {
     useCreditLog.query.value.action =
       richmenu.value == "REMOVE ALL" ? "REMOVE" : richmenu.value;
+    useCreditLog.query.value.page = 1;
+    useCreditLog.query.value.limit = 10;
     await useCreditLog.getData();
   }
+);
+watch(
+  () => useCreditLog.query,
+  useDebounceFn(async () => await useCreditLog.getData(), DEFAULT_DEBOUNCE_MS),
+  { deep: true }
 );
 </script>

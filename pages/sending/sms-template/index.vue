@@ -18,7 +18,8 @@
         </div>
       </div>
     </div>
-    <SendingTemplateTable  
+    <SendingTemplateTable
+      :loading="useTemplate.status.value"
       :data="useTemplate.templates.value.items"
       @statusChange="handleStatusChange"
       @edit="handleEditClick"

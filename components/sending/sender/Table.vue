@@ -1,5 +1,6 @@
 <template>
   <el-table
+    v-loading="loading === 'loading'"
     :data="data"
     v-on:sort-change="(value: SortValue) => emit('sortChange', value)"
     header-cell-class-name="table-header"
@@ -123,7 +124,7 @@
       </template>
       <template #default="scope">
         <div class="flex items-center gap-5 py-2">
-          <IconsPencil
+          <IconsEyeOpen
             class="transition-all hover:scale-125 cursor-pointer"
             @click="emit('edit', scope.row)"
           />
@@ -148,6 +149,7 @@ import type { SenderDTO } from "~/types/dto/sending/sender.dto";
 
 interface Props {
   data: SenderDTO[];
+  loading: 'pending' | 'loading' | 'completed'
 }
 
 interface EmitEvents {

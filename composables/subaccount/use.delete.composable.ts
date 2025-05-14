@@ -18,7 +18,7 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const { status, message } = await deleteSubAccount({
       path: { uid: state.uid },
     });

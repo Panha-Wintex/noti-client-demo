@@ -14,7 +14,7 @@ export default function () {
   const { t } = useI18n()
 
   const state = reactive<State>({
-    status: "pending",
+    status: "loading",
     creditLogs: {} as PaginatedResult<CreditLogDTO>,
     query: {
       limit: 10,
@@ -26,7 +26,7 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = 'pending'
+    state.status = 'loading'
     const { data, status, message } = await getCreditLogService({ query: state.query })
     state.status = "completed";
 

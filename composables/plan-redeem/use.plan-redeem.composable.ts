@@ -40,7 +40,7 @@ export default function () {
     onSuccess?: (invoiceId: string) => Promise<void> | void,
     onError?: () => Promise<void> | void
   ) => {
-    state.status = "pending";
+    state.status = "loading";
 
     if (!state.uid) {
       errorNotification({

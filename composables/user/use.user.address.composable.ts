@@ -128,7 +128,7 @@ export default function () {
     await state.formRef.validate(async (valid, fields) => {
       if (!valid) return;
 
-      state.status = "pending";
+      state.status = "loading";
       const payload: UserAddressDTO = {
         line_1: state.form.address,
         district: state.form.district,

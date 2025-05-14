@@ -51,23 +51,6 @@
           <ElInput v-model="useSending.form.value.example" type="textarea" :rows="3" :placeholder="$t('sms.enter_a_message')" />
         </ElFormItem>
       </div>
-
-
-      <div class="flex flex-col-reverse md:flex-row gap-2">
-        <div class="md:w-full">
-          <SharedButton @click="handleCancelClick" variants="outline" class="!text-secondary-600 !border-secondary-600">
-            <SharedTypography  tag="p" variant="body-small" :label="$t('cancel')" />
-
-          </SharedButton>
-        </div>
-        <div class="md:w-full">
-          <ElFormItem>
-            <SharedButton :disabled="loading" :loading="loading" type="primary" @click="handleConfirmClick">
-              <SharedTypography tag="p" variant="body-small" type="primary" :label="`${data?.uid ? $t('update_now') : $t('create_now')}`" />
-            </SharedButton>
-          </ElFormItem>
-        </div>
-      </div>
     </ElForm>
   </div>
 </template>
