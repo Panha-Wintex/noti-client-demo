@@ -99,9 +99,9 @@ const handleAddClick = () => {
 };
 
 const handleEditClick = async (data: SenderDTO) => {
-  header.value.title = t("edit_senderId");
+  header.value.title = t("preview_senderId");
   header.value.icon = Template;
-  header.value.color = "warning";
+  header.value.color = "info";
 
   body.value = h(SenderForm, { data, onSuccess: handleSubmitSuccess });
   isDialogOpen.value = true;

@@ -124,7 +124,7 @@
       </template>
       <template #default="scope">
         <div class="flex items-center gap-5 py-2">
-          <IconsPencil
+          <IconsEyeOpen
             class="transition-all hover:scale-125 cursor-pointer"
             @click="emit('edit', scope.row)"
           />

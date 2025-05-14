@@ -170,7 +170,7 @@
   "login_to_your_account": "Log in to your account",
   "welcome_please_enter_details": "Welcome ! Please enter your details.",
   "not_selected": "Not selected",
-  "edit_senderId": "Edit Sender ID",
+  "preview_senderId": "Preview Sender ID",
   "delete_template_forever": "Delete this template forever?",
   "delete_template_confirmation": "Are you sure to delete this template? This action cannot be undone, so please confirm your decision.",
   "edit_template": "Edit Template",
