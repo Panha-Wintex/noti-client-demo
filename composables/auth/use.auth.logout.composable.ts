@@ -1,7 +1,7 @@
 import { logoutService } from "~/services/auth/logout.service";
 import type { Status } from "~/types/common/state.common";
 
-interface State extends Status {}
+interface State extends Status { }
 
 export default function () {
   const { t } = useI18n();
@@ -11,6 +11,7 @@ export default function () {
   });
 
   const logout = async () => {
+    state.status = "loading";
     const { status, message } = await logoutService();
 
     if (status === "success") {

@@ -145,7 +145,7 @@ export default function () {
       }
       // Check password rule violations (show only the first failed one)
 
-      state.status = "pending";
+      state.status = "loading";
       const payload: CreateResetPasswordDTO = {
         oldPassword: state.form.fields.oldPassword,
         newPassword: state.form.fields.newPassword,

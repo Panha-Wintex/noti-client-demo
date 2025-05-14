@@ -80,7 +80,7 @@ export default async function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const { data, status, message } = await getUserService();
     state.status = "completed";
 
@@ -119,7 +119,7 @@ export default async function () {
     await state.formRef.validate(async (valid, fields) => {
       if (!valid) return;
 
-      state.status = "pending";
+      state.status = "loading";
       const payload: UpdateUserDTO = {
         email: state.form.email,
         fullname: state.form.fullname,
