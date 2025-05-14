@@ -21,7 +21,7 @@
           <shared-typography
             tag="p"
             variant="body-medium"
-            :label="useGetOvervew.item.value.data.campaign_name"
+            :label="useGetOvervew.item.value.campaign_name"
             class="col-span-3 xl:col-span-4"
           />
         </div>
@@ -36,7 +36,7 @@
           <shared-typography
             tag="p"
             variant="body-medium"
-            :label="useGetOvervew.item.value.data.uid"
+            :label="useGetOvervew.item.value.uid"
             class="col-span-3 xl:col-span-4"
           />
         </div>
@@ -51,7 +51,7 @@
           <shared-typography
             tag="p"
             variant="body-medium"
-            :label="useGetOvervew.item.value.data.email"
+            :label="useGetOvervew.item.value.email"
             class="col-span-3 xl:col-span-4"
           />
         </div>
@@ -66,7 +66,7 @@
           <shared-typography
             tag="p"
             variant="body-medium"
-            :label="dateAsFormat(useGetOvervew.item.value.data.delivery_at)"
+            :label="dateAsFormat(useGetOvervew.item.value.delivery_at)"
             class="col-span-3 xl:col-span-4"
           />
         </div>
@@ -81,7 +81,7 @@
           <shared-typography
             tag="p"
             variant="body-medium"
-            :label="useGetOvervew.item.value.data.status"
+            :label="useGetOvervew.item.value.status"
             class="col-span-3 xl:col-span-4"
           />
         </div>
@@ -100,14 +100,14 @@
               variant="headline-6"
               weight="normal"
               class="!text-[60px]/[50px]"
-              :label="useGetOvervew.item.value.data.percent_success"
-            />
+              :label="`${useGetOvervew.item.value.percent_success}`"
+            />`
           </div>
         </div>
         <div class="relative w-[100px] h-[110px]">
           <div class="absolute top-[-22px] left-[-40px]">
             <SharedChartsRadial
-              :percentage="useGetOvervew.item.value.data.percent_success"
+              :percentage="useGetOvervew.item.value.percent_success"
             />
           </div>
         </div>
@@ -127,7 +127,7 @@
             variant="body-extra-medium"
             weight="normal"
             class="!text-[40px]/[40px]"
-            :label="useGetOvervew.item.value.data.cache.contact_count"
+            :label="`${useGetOvervew.item.value.cache.contact_count}`"
           />
           <shared-typography
             tag="p"
@@ -139,7 +139,7 @@
       </SharedPanel>
 
       <SharedPanel
-        class="relative flex flex-col justify-between h-[380px] md:h-[335px]"
+        class="relative flex flex-col justify-between h-[380px] md:h-[345px]"
       >
         <shared-typography
           tag="h1"
@@ -150,36 +150,36 @@
         <div class="2xl:pt-5">
           <SharedCashback
             :uid="slug"
-            :status="!useGetOvervew.item.value.data.cashback_at"
+            :status="!useGetOvervew.item.value.cashback_at"
           />
         </div>
 
         <div class="absolute top-[90px] right-0 left-0">
           <shared-charts-donut
             :series="[
-              useGetOvervew.item.value.data.cache.dr_fail_count,
-              useGetOvervew.item.value.data.cache.dr_blocklist_count,
-              useGetOvervew.item.value.data.cache.dr_expired_count,
-              useGetOvervew.item.value.data.cache.dr_invalid_msn_count,
-              useGetOvervew.item.value.data.cache.delivered_count -
-                (useGetOvervew.item.value.data.cache.dr_delivered_count +
-                  useGetOvervew.item.value.data.cache.dr_blocklist_count +
-                  useGetOvervew.item.value.data.cache.dr_expired_count +
-                  useGetOvervew.item.value.data.cache.dr_fail_count +
-                  useGetOvervew.item.value.data.cache.dr_invalid_msn_count),
+              useGetOvervew.item.value.cache.dr_fail_count,
+              useGetOvervew.item.value.cache.dr_blocklist_count,
+              useGetOvervew.item.value.cache.dr_expired_count,
+              useGetOvervew.item.value.cache.dr_invalid_msn_count,
+              useGetOvervew.item.value.cache.delivered_count -
+                (useGetOvervew.item.value.cache.dr_delivered_count +
+                  useGetOvervew.item.value.cache.dr_blocklist_count +
+                  useGetOvervew.item.value.cache.dr_expired_count +
+                  useGetOvervew.item.value.cache.dr_fail_count +
+                  useGetOvervew.item.value.cache.dr_invalid_msn_count),
             ]"
             :labels="[
-              `Total Failed : ${useGetOvervew.item.value.data.cache.dr_fail_count}`,
-              `Total Blocked : ${useGetOvervew.item.value.data.cache.dr_blocklist_count}`,
-              `Total Expired : ${useGetOvervew.item.value.data.cache.dr_expired_count}`,
-              `Total Invalid SMS : ${useGetOvervew.item.value.data.cache.dr_invalid_msn_count}`,
+              `Total Failed : ${useGetOvervew.item.value.cache.dr_fail_count}`,
+              `Total Blocked : ${useGetOvervew.item.value.cache.dr_blocklist_count}`,
+              `Total Expired : ${useGetOvervew.item.value.cache.dr_expired_count}`,
+              `Total Invalid SMS : ${useGetOvervew.item.value.cache.dr_invalid_msn_count}`,
               `Total Waiting DR : ${
-                useGetOvervew.item.value.data.cache.delivered_count -
-                (useGetOvervew.item.value.data.cache.dr_delivered_count +
-                  useGetOvervew.item.value.data.cache.dr_blocklist_count +
-                  useGetOvervew.item.value.data.cache.dr_expired_count +
-                  useGetOvervew.item.value.data.cache.dr_fail_count +
-                  useGetOvervew.item.value.data.cache.dr_invalid_msn_count)
+                useGetOvervew.item.value.cache.delivered_count -
+                (useGetOvervew.item.value.cache.dr_delivered_count +
+                  useGetOvervew.item.value.cache.dr_blocklist_count +
+                  useGetOvervew.item.value.cache.dr_expired_count +
+                  useGetOvervew.item.value.cache.dr_fail_count +
+                  useGetOvervew.item.value.cache.dr_invalid_msn_count)
               }`,
             ]"
             :colors="['#D92D20', '#DC6803', '#F79009', '#FEC84B', '#FEDF89']"

@@ -91,4 +91,6 @@ export interface IGetOverview {
     dr_fail_count: number;
     dr_invalid_msn_count: number;
   };
+  delivery_at: string;
+  email: string;
 }

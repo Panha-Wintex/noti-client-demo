@@ -121,7 +121,7 @@
       </div>
 
       <BranchTableCredit
-        :data="useCreditLog.credit.value.data"
+        :data="useCreditLog.credit.value"
         :action="richmenu"
         :status="useCreditLog.status.value"
       />
@@ -150,7 +150,6 @@ watch(
   async () => {
     useCreditLog.query.value.action =
       richmenu.value == "REMOVE ALL" ? "REMOVE" : richmenu.value;
-
     await useCreditLog.getData();
   }
 );
