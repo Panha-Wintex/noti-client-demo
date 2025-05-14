@@ -146,7 +146,7 @@ export default function () {
 
     if (status === "error") {
       errorNotification({
-        title: t("something_wrong"),
+        title: "Something went wrong",
         message: message as string,
       });
       await onError?.();
@@ -184,7 +184,7 @@ export default function () {
 
     if (status === "error") {
       errorNotification({
-        title: t("something_wrong"),
+        title: "Something went wrong",
         message: message as string,
       });
       await onError?.();

@@ -24,7 +24,7 @@
   "description": "Description",
   "code": "Code",
   "copied_successfully": "Copied successfully",
-  "blacklist":"Blacklist",
+  "blacklist": "Blacklist",
 
   "create_new_account": "Create a new account",
   "sign_up_and_start_your_free_trail": "Sign up and start your free trail.",
@@ -107,7 +107,7 @@
 
   "your_current_plan_has_started": "Your Current Plan Has Started",
   "we_will_send_notification_upon_subscription_expiration": "We will send notification upon subscription expiration",
-  "something_went_wrong": "Something went wrong, but we'll get you back on track.",
+  "something_went_wrong": "'Something went wrong', but we'll get you back on track.",
   "return_to_dashboard": "Return to dashboard",
 
   "import_contact_group": "Import Contact Group",
@@ -188,7 +188,7 @@
   "purchase": "Purchase",
   "home_office_phone": "Phone Number (Home/Office)",
 
-  "profile":{
+  "profile": {
     "password_rules": "Password Rules",
     "make_sure_these_requirements_are_met": "Make sure these requirements are met",
     "min_8_characters": "Minimum 8 characters",
@@ -240,7 +240,7 @@
     "settings": "Settings"
   },
 
-  "home":{
+  "home": {
     "payment_history": "Payment History",
     "package_detail": "Package Detail",
     "credit_reports": "Credit Reports",
@@ -277,7 +277,7 @@
     "message": "Message"
   },
 
-  "sms":{
+  "sms": {
     "receiver": "Receiver",
     "add_phone_number_choose_delimiter": "**Add Phone Number choose delimiter",
     "select_sender": "Select Sender",
@@ -312,7 +312,7 @@
     "ref_code": "Ref Code"
   },
 
-  "sms_api":{
+  "sms_api": {
     "api_endpoint": "API Endpoint :",
     "api_key": "API Key :",
     "success": "Success",
@@ -358,7 +358,7 @@
     "database_is_not_ready": "Database is not ready"
   },
 
-  "validate":{
+  "validate": {
     "old_password_is_required": "Old password is required",
     "password_rule_not_met": "Password rule not met:",
     "passwords_must_match": "Passwords do not match",
@@ -411,7 +411,7 @@
     "password_must_be_the_same": "Password must be the same"
   },
 
-  "notification":{
+  "notification": {
     "requirement": "Password Requirement",
     "updated_successfully": "Updated Successfully",
     "password_reset_success": "Password has been reset!",

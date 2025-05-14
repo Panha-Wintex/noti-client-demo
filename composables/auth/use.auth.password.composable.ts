@@ -38,12 +38,12 @@ export default function () {
   const state = reactive<State>({
     status: "completed",
     passwordRules: {
-      minLength: { name: t('profile.min_8_characters'), isValid: false },
-      hasUppercase: { name: t('profile.at_least_1_uppercase'), isValid: false },
-      hasLowercase: { name: t('profile.at_least_1_lowercase'), isValid: false },
-      hasSymbol: { name: t('profile.at_least_1_special_char'), isValid: false },
-      hasTwoDigits: { name: t('profile.min_2_numbers'), isValid: false },
-      isConfirmed: { name: t('profile.passwords_must_match'), isValid: false },
+      minLength: { name: t("profile.min_8_characters"), isValid: false },
+      hasUppercase: { name: t("profile.at_least_1_uppercase"), isValid: false },
+      hasLowercase: { name: t("profile.at_least_1_lowercase"), isValid: false },
+      hasSymbol: { name: t("profile.at_least_1_special_char"), isValid: false },
+      hasTwoDigits: { name: t("profile.min_2_numbers"), isValid: false },
+      isConfirmed: { name: t("profile.passwords_must_match"), isValid: false },
     },
     formRef: null,
     form: {
@@ -84,10 +84,12 @@ export default function () {
     state.passwordRules.hasUppercase.isValid = /[A-Z]/.test(value);
     state.passwordRules.hasLowercase.isValid = /[a-z]/.test(value);
     state.passwordRules.hasSymbol.isValid = /[^A-Za-z0-9]/.test(value);
-    state.passwordRules.hasTwoDigits.isValid = (value.match(/\d/g) || []).length >= 2;
+    state.passwordRules.hasTwoDigits.isValid =
+      (value.match(/\d/g) || []).length >= 2;
 
     // Also check confirm password match
-    const isConfirmed = state.form.fields.confirmPassword === value && value !== "";
+    const isConfirmed =
+      state.form.fields.confirmPassword === value && value !== "";
     state.passwordRules.isConfirmed.isValid = isConfirmed;
 
     const failed = Object.entries(state.passwordRules).find(
@@ -95,7 +97,9 @@ export default function () {
     );
 
     if (failed) {
-      callback(new Error(`${t("validate.password_rule_not_met")} ${failed[1].name}`));
+      callback(
+        new Error(`${t("validate.password_rule_not_met")} ${failed[1].name}`)
+      );
     } else {
       callback();
     }
@@ -117,19 +121,20 @@ export default function () {
     onError?: () => Promise<void>
   ) => {
     if (!state.formRef) return;
-  
-    await state.formRef.validate(async (valid) => {
 
-      if(!state.form.fields.oldPassword){
+    await state.formRef.validate(async (valid) => {
+      if (!state.form.fields.oldPassword) {
         errorNotification({
           title: t("notification.requirement"),
           message: t("validate.old_password_is_required"),
         });
-        return
+        return;
       }
 
       if (!valid) {
-        const failedRule = Object.values(state.passwordRules).find(rule => !rule.isValid);
+        const failedRule = Object.values(state.passwordRules).find(
+          (rule) => !rule.isValid
+        );
         if (failedRule) {
           errorNotification({
             title: t("notification.requirement"),
@@ -137,25 +142,25 @@ export default function () {
           });
         }
         return;
-      };
+      }
       // Check password rule violations (show only the first failed one)
-  
+
       state.status = "pending";
       const payload: CreateResetPasswordDTO = {
         oldPassword: state.form.fields.oldPassword,
         newPassword: state.form.fields.newPassword,
         confirmPassword: state.form.fields.confirmPassword,
       };
-  
+
       const { status, message } = await resetPasswordService({ payload });
       state.status = "completed";
-  
+
       if (status === "error") {
-        errorNotification({ title: t("something_wrong"), message });
+        errorNotification({ title: "Something went wrong", message });
         await onError?.();
         return;
       }
-  
+
       await onSuccess?.();
       successNotification({
         title: t("notification.updated_successfully"),
@@ -163,7 +168,6 @@ export default function () {
       });
     });
   };
-  
 
   return {
     ...toRefs(state),
