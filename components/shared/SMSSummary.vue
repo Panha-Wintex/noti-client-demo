@@ -29,7 +29,7 @@
       variant="body-small"
       :label="$t('home.credit_use')"
     />
-    <SharedInput readonly :value="props.creditUse" class="col-span-3" />
+    <SharedInput readonly :value="creditUse" class="col-span-3" />
   </div>
 </template>
 

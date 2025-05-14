@@ -284,7 +284,7 @@
     "add_phone_number_choose_delimiter": "**បញ្ចូលលេខទូរស័ព្ទ ដោយជ្រើសរើសសញ្ញាចែក",
     "select_sender": "ជ្រើសរើសអ្នកផ្ញើ",
     "enter_a_message": "បញ្ចូលសារ...",
-    "send_id": "ផ្ញើលេខសម្គាល់",
+    "sender_id": "ឈ្មោះអ្នកផ្ញើសារ",
     "select_contact_group": "ជ្រើសរើសក្រុមទំនាក់ទំនង",
 
     "characters": "តួអក្សរ",
@@ -299,7 +299,8 @@
     "set_schedule": "កំណត់កាលវិភាគ",
 
     "otp_listing": "បញ្ជី OTP",
-    "project_id": "លេខសម្គាល់គម្រោង"
+    "project_id": "លេខសម្គាល់គម្រោង",
+    "enter_message": "បញ្ចូលសារ"
   },
   "report": {
     "campaign_name": "ឈ្មោះយុទ្ធនាការ",

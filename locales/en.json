@@ -282,7 +282,7 @@
     "add_phone_number_choose_delimiter": "**Add Phone Number choose delimiter",
     "select_sender": "Select Sender",
     "enter_a_message": "Enter a message...",
-    "send_id": "Send ID",
+    "sender_id": "Sender ID",
     "select_contact_group": "Select contact group",
 
     "characters": "Characters",
@@ -297,7 +297,8 @@
     "set_schedule": "Set Schedule",
 
     "otp_listing": "OTP Listing",
-    "project_id": "Project ID"
+    "project_id": "Project ID",
+    "enter_message": "Enter message"
   },
 
   "report": {

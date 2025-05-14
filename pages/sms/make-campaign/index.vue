@@ -4,13 +4,14 @@
       <SharedTypography
         tag="p"
         variant="body-extra-medium"
-        weight="medium"
+        weight="bold"
         :label="'Make Campaign'"
       />
       <ElForm
         :ref="useCampaign.formRef"
         :model="useCampaign.form"
         :rules="useCampaign.formRules.value"
+        class="space-y-4 pt-4"
       >
         <ElFormItem prop="name">
           <SharedInput
@@ -40,24 +41,10 @@
           />
         </ElFormItem>
 
-        <div>
-          <div class="flex justify-between">
-            <SharedTypography tag="p" variant="body-small" :label="'Message'" />
-            <SharedTypography
-              tag="p"
-              variant="body-small"
-              :label="`${messageCount.remaining}`"
-            />
-          </div>
-          <ElFormItem prop="message">
-            <ElInput
-              type="textarea"
-              v-model="useCampaign.form.value.message"
-              :autosize="{ minRows: 8 }"
-              placeholder="Enter a message..."
-            />
-          </ElFormItem>
-        </div>
+        <SendingMessage
+          :messageCount="messageCount"
+          v-model="useCampaign.form.value.message"
+          :placeholder="$t('sms.enter_message')"/>
 
         <div class="flex flex-col">
           <ElFormItem prop="schedule">
