@@ -34,6 +34,7 @@
       </div>
     </div>
     <SendingSenderTable
+      :loading="useSenderId.status.value"
       :data="useSenderId.senders.value.items"
       @edit="handleEditClick"
       @delete="handleDeleteClick"

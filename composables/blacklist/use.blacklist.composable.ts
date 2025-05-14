@@ -14,7 +14,7 @@ export default function useBlacklistComposable() {
   const { t } = useI18n()
 
   const state = reactive<State>({
-    status: "pending",
+    status: "loading",
     blacklist: {} as PaginatedResult<BlackListDTO>,
     query: {
       limit: 10,
@@ -27,7 +27,7 @@ export default function useBlacklistComposable() {
     onSuccess?: () => Promise<void>, 
     onError?: () => Promise<void>
   ) => {
-    state.status = 'pending'
+    state.status = 'loading'
     const { data, status, message } = await getBlacklistService({ query: state.query })
     state.status = "completed";
 

@@ -1,5 +1,7 @@
 <template>
-  <el-table :data="data" header-cell-class-name="table-header"
+  <el-table 
+  v-loading="status === 'loading'"
+  :data="data" header-cell-class-name="table-header"
     :class="`${data.length > 0 && '!max-h-[762px] !overflow-auto'}`">
     <el-table-column label="Name" width="230">
       <template #header>
@@ -72,9 +74,9 @@
 <script setup lang="ts">
 import { dateTimeAsFormat } from '~/helpers/time';
 import type { CreditLogDTO } from '~/types/dto/payment/payment.dto'
+import type { Status } from "~/types/common/state.common";
 
-
-interface Props {
+interface Props extends Status {
   data: CreditLogDTO[]
 }
 

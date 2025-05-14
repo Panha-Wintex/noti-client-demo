@@ -2,29 +2,18 @@
   <div class="space-y-4">
     <div>
       <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 pt-4">
-        <HomeDashboardReportCard
-          v-for="send in sendReports"
-          :icon="send.icon"
-          :label="send.label"
-          :value="send.value"
-          class="w-full bg-white"
-        />
+        <HomeDashboardReportCard v-for="send in sendReports" :icon="send.icon" :label="send.label" :value="send.value" class="w-full bg-white" />
       </div>
     </div>
 
     <SharedPanel>
-      <div
-        class="flex flex-col md:flex-row md:justify-end md:items-center pb-6"
-      >
+      <div class="flex flex-col md:flex-row md:justify-end md:items-center pb-6">
         <div class="flex">
-          <SharedInput
-            :prefixIcon="Search"
-            v-model="useOTPReport.query.value.q"
-          />
+          <SharedInput :prefixIcon="Search" v-model="useOTPReport.query.value.q" />
         </div>
       </div>
 
-      <ReportsOtpTable :data="useOTPReport.report.value.items" />
+      <ReportsOtpTable :loading="useOTPReport.status.value" :data="useOTPReport.report.value.items" />
       <SharedPagination
         v-show="useOTPReport.report.value.items.length > 0"
         v-model:currentPage="useOTPReport.query.value.page"

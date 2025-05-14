@@ -58,7 +58,7 @@
           />
         </ElFormItem>
 
-        <SendingMessage
+        <SmsMessage
           :messageCount="messageCount"
           v-model="useQuickSend.form.value.message"
           :placeholder="$t('sms.enter_message')"/>

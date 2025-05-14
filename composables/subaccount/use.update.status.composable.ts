@@ -21,7 +21,7 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const { status, message } = await updateStatus({
       payload: state.form,
       path: { uid: state.uid },
@@ -31,6 +31,7 @@ export default function () {
     if (status === "error") {
       errorNotification({ title: t("something_wrong"), message: message });
       await onError?.();
+      state.status = "completed";
       return;
     }
 

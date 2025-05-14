@@ -1,5 +1,6 @@
 <template>
   <el-table 
+    v-loading="loading === 'loading'"
     :data="data" 
     v-on:sort-change="(value: SortValue) => emit('sortChange', value)"  
     header-cell-class-name="table-header"
@@ -106,6 +107,7 @@ import type { SortValue } from '~/types/common/table.common'
 
 interface Props {
   data: ContactDTO[]
+  loading: 'pending' | 'loading' | 'completed'
 }
 
 interface EmitEvents {

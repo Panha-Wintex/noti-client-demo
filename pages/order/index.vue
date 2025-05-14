@@ -6,7 +6,8 @@
         <SharedInput :prefixIcon="Search" v-model="useOrder.query.value.q" class="!w-[280px]" />
       </div>
     </div>
-    <OrderTable 
+    <OrderTable
+      :loading="useOrder.status.value"
       :data="useOrder.orders.value.items" 
       @view="handleViewClick" 
       @cancel="handleCancelClick"

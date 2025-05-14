@@ -28,7 +28,7 @@ export default function () {
   const { t } = useI18n()
 
   const state = reactive<State>({
-    status: "pending",
+    status: "loading",
   
     formRef: null,
   
@@ -59,7 +59,7 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = 'pending'
+    state.status = 'loading'
     const { data, status, message } = await getContactGroupService({ query: state.query })
     state.status = "completed";
 
@@ -78,7 +78,7 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = 'pending'
+    state.status = 'loading'
     const { data, status, message } = await getContactGroupByIdService({ path: { uid } })
     state.status = "completed";
 
@@ -101,7 +101,7 @@ export default function () {
     await state.formRef.validate(async (valid, fields) => {
       if (!valid) return;
 
-      state.status = 'pending'
+      state.status = 'loading'
       const payload: CreateContactGroupDTO = {
         name: state.form.name,
         country_code_uid: state.form.countryCodeUid,
@@ -133,7 +133,7 @@ export default function () {
     await state.formRef.validate(async (valid, fields) => {
       if (!valid) return;
 
-      state.status = 'pending'
+      state.status = 'loading'
       const payload: CreateContactGroupDTO = {
         name: state.form.name,
         country_code_uid: state.form.countryCodeUid,
@@ -163,7 +163,7 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = 'pending'
+    state.status = 'loading'
     const { status: updateError, message } = await updateContactGroupStatusService({
       query: { status },
       path: { uid }
@@ -185,7 +185,7 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const { status, message } = await deleteContactGroupByIdService({ path: { uid } })
     state.status = "completed";
 

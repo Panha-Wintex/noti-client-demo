@@ -30,7 +30,7 @@ export default function () {
   const { t } = useI18n()
 
   const state = reactive<State>({
-    status: "pending",
+    status: "loading",
   
     groupUid: '',
   
@@ -65,7 +65,7 @@ export default function () {
       return
     }
 
-    state.status = 'pending'
+    state.status = 'loading'
     const { data, status, message } = await getContactService({
       path: { group_uid: state.groupUid },
       query: state.query
@@ -98,7 +98,7 @@ export default function () {
     await state.formRef.validate(async (valid, fields) => {
       if (!valid) return;
 
-      state.status = 'pending'
+      state.status = 'loading'
       const payload: CreateContactDTO = {
         phone: state.form.phone,
         is_enabled: state.form.isActive
@@ -139,7 +139,7 @@ export default function () {
     await state.formRef.validate(async (valid, fields) => {
       if (!valid) return;
 
-      state.status = 'pending'
+      state.status = 'loading'
       const payload: CreateContactDTO = {
         phone: state.form.phone,
         is_enabled: state.form.isActive
@@ -172,7 +172,7 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = 'pending'
+    state.status = 'loading'
 
     const { status: updateError, message } = await updateContactStatusService({
       query: { status },
@@ -195,7 +195,7 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const { status, message } = await deleteContactByIdService({ 
       path: {  group_uid: state.groupUid, uid } 
     })

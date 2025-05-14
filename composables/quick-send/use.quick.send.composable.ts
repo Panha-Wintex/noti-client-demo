@@ -44,7 +44,7 @@ export default function () {
   const { t } = useI18n()
 
   const state = reactive<State>({
-    status: "pending",
+    status: "loading",
   
     formRef: null,
   
@@ -76,7 +76,7 @@ export default function () {
     onSuccess?: () => Promise<void>, 
     onError?: () => Promise<void>
   ) => {
-    state.status = 'pending'
+    state.status = 'loading'
       const payload: CreateQuickSendDTO = {
         recipient: state.form.receiver,
         sender_id: state.form.senderId,

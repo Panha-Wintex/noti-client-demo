@@ -25,6 +25,7 @@
       </div>
 
       <ReportsQuickTable
+        :loading="useQuickReport.status.value"
         :data="useQuickReport.report.value.items"
         @view="handleViewClick"
       />
