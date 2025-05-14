@@ -6,14 +6,12 @@
       <div class="w-full flex gap-3">
         <DatePicker
           v-model="selectedFrom"
-          label="From"
-          placeholder="Pick a start date"
+          :placeholder="$t('filter.start_date')"
         />
 
         <DatePicker
           v-model="selectedTo"
-          label="To"
-          placeholder="Pick an end date"
+          :placeholder="$t('filter.end_date')"
         />
       </div>
     </div>
@@ -21,8 +19,8 @@
     <div class="space-y-4 pt-4">
       <div>
         <SharedTypography
-          :label="$t('home.credit_reports')"
-          weight="medium"
+          :label="$t('home.overview')"
+          weight="bold"
           tag="p"
           variant="body-medium"
         />
@@ -30,10 +28,10 @@
 
       <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         <HomeDashboardReportCard
-          v-for="credit in creditReports"
-          :icon="credit.icon"
-          :label="credit.label"
-          :value="credit.value"
+          v-for="card in dashboardCards"
+          :icon="card.icon"
+          :label="card.label"
+          :value="card.value"
         />
       </div>
 
@@ -50,59 +48,60 @@
 </template>
 
 <script setup lang="ts">
-import useCreditReportComposable from "~/composables/home/use.credit.report.composable";
-import Credit from "../../icons/report/Credit.vue";
-import Pending from "../../icons/report/Pending.vue";
-import Sending from "../../icons/report/Sending.vue";
-import Use from "../../icons/report/Use.vue";
+import useDashboardCardComposable from "~/composables/home/use.dashboard.card.composable";
 import DatePicker from "~/components/shared/DatePicker.vue";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
+import OpenedMail from "~/components/icons/report/OpenedMail.vue";
+import Success from "~/components/icons/report/Success.vue";
+import Fail from "~/components/icons/report/Fail.vue";
+import Send from "~/components/icons/report/Send.vue";
 dayjs.extend(utc);
 dayjs.extend(timezone);
 dayjs.extend(utc);
 
-const useCreditReport = useCreditReportComposable();
+const useDashboardCard = useDashboardCardComposable();
+const { t } = useI18n();
 const selectedFrom = ref<Date>();
 const selectedTo = ref<Date>();
 
-await useCreditReport.get();
+await useDashboardCard.get();
 
-const creditReports = [
+const dashboardCards = [
   {
-    icon: Credit,
-    label: "Balance Credit",
-    value: useCreditReport.report.value.balance_credit,
+    icon: Send,
+    label: t("card.total_campaign"),
+    value: useDashboardCard.report.value.total_campaign.total ?? 0,
   },
   {
-    icon: Use,
-    label: "Credit Use",
-    value: useCreditReport.report.value.credit_used,
+    icon: Success,
+    label: t("card.total_quicksend"),
+    value: useDashboardCard.report.value.total_quicksend.total ?? 0,
   },
   {
-    icon: Sending,
-    label: "Credit Sending",
-    value: useCreditReport.report.value.credit_sending,
+    icon: OpenedMail,
+    label: t("card.total_send_success"),
+    value: useDashboardCard.report.value.total_send_success.total ?? 0,
   },
   {
-    icon: Pending,
-    label: "Cash Back",
-    value: useCreditReport.report.value.credit_cashback,
+    icon: Fail,
+    label: t("card.total_send_fail"),
+    value: useDashboardCard.report.value.total_send_fail.total ?? 0,
   },
 ];
 
 watch([selectedFrom, selectedTo], async () => {
   if (selectedFrom.value) {
-    useCreditReport.query.value.from = dayjs
+    useDashboardCard.query.value.from = dayjs
       .tz(selectedFrom.value, "UTC")
       .format();
   }
 
   if (selectedTo.value) {
-    useCreditReport.query.value.to = dayjs.tz(selectedTo.value, "UTC").format();
+    useDashboardCard.query.value.to = dayjs.tz(selectedTo.value, "UTC").format();
   }
 
-  await useCreditReport.get();
+  await useDashboardCard.get();
 });
 </script>
