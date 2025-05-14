@@ -140,9 +140,6 @@ const useSenderId = useSendingComposable();
 const useContactGroup = useContactGroupComposable();
 const { count } = SmsCounter;
 
-useSenderId.query.value.limit = 0;
-useSenderId.query.value.status = ["ACTIVE"];
-
 useContactGroup.query.value.limit = 0;
 useContactGroup.query.value.isEnable = true;
 
@@ -191,6 +188,13 @@ const handleSendClick = async () => {
   });
 };
 
-await useSenderId.get();
+const getSenderIds = async () => {
+  useSenderId.query.value.limit = 0;
+  useSenderId.query.value.status = ["ACTIVE"];
+  useSenderId.query.value.category = ["MKT"];
+  await useSenderId.get();
+};
+
+await getSenderIds();
 await useContactGroup.get();
 </script>
