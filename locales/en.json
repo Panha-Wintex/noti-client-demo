@@ -24,7 +24,7 @@
   "description": "Description",
   "code": "Code",
   "copied_successfully": "Copied successfully",
-  "blacklist":"Blacklist",
+  "blacklist": "Blacklist",
 
   "create_new_account": "Create a new account",
   "sign_up_and_start_your_free_trail": "Sign up and start your free trail.",
@@ -188,7 +188,7 @@
   "purchase": "Purchase",
   "home_office_phone": "Phone Number (Home/Office)",
 
-  "profile":{
+  "profile": {
     "password_rules": "Password Rules",
     "make_sure_these_requirements_are_met": "Make sure these requirements are met",
     "min_8_characters": "Minimum 8 characters",
@@ -240,7 +240,8 @@
     "settings": "Settings"
   },
 
-  "home":{
+  "home": {
+    "overview": "Overviews",
     "payment_history": "Payment History",
     "package_detail": "Package Detail",
     "credit_reports": "Credit Reports",
@@ -253,9 +254,13 @@
     "sent_success": "Sent Success",
     "sent": "Sent",
     "fail": "Fail",
-
     "current_plan": "Current Plan",
     "you_don`t_have_any_plan_yet": "You don't have any plan yet."
+  },
+
+  "filter": {
+    "start_date": "Start date",
+    "end_date": "End date"
   },
 
   "sub": {
@@ -277,7 +282,7 @@
     "message": "Message"
   },
 
-  "sms":{
+  "sms": {
     "receiver": "Receiver",
     "add_phone_number_choose_delimiter": "**Add Phone Number choose delimiter",
     "select_sender": "Select Sender",
@@ -312,7 +317,7 @@
     "ref_code": "Ref Code"
   },
 
-  "sms_api":{
+  "sms_api": {
     "api_endpoint": "API Endpoint :",
     "api_key": "API Key :",
     "success": "Success",
@@ -358,7 +363,7 @@
     "database_is_not_ready": "Database is not ready"
   },
 
-  "validate":{
+  "validate": {
     "old_password_is_required": "Old password is required",
     "password_rule_not_met": "Password rule not met:",
     "passwords_must_match": "Passwords do not match",
@@ -411,7 +416,7 @@
     "password_must_be_the_same": "Password must be the same"
   },
 
-  "notification":{
+  "notification": {
     "requirement": "Password Requirement",
     "updated_successfully": "Updated Successfully",
     "password_reset_success": "Password has been reset!",
@@ -502,5 +507,11 @@
   "25": "25",
   "50": "50",
   "100": "100",
-  "item1": "Item1"
+  "item1": "Item1",
+  "card": {
+    "total_campaign": "Total campaigns",
+    "total_quicksend": "Total quick send",
+    "total_send_fail": "Total send failed",
+    "total_send_success": "Total send success"
+  }
 }
