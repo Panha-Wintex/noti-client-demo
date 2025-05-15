@@ -136,6 +136,20 @@
             :label="'Contact count'"
           />
         </div>
+
+        <ReportsCampaignsDialogSMSDetails>
+          <SharedButton>
+            <div class="flex gap-2 items-center">
+              <IconsPlus />
+              <SharedTypography
+                label="Add new"
+                weight="medium"
+                tag="p"
+                variant="body-small"
+              />
+            </div>
+          </SharedButton>
+        </ReportsCampaignsDialogSMSDetails>
       </SharedPanel>
 
       <SharedPanel
@@ -244,6 +258,7 @@
 </template>
 <script setup lang="ts">
 import useGetOvervewComposable from "~/composables/report/use.overview.composable";
+import useSMSComposable from "~/composables/report/use.sms.details.composable";
 
 const route = useRoute();
 import { dateAsFormat } from "~/helpers/time";
@@ -253,4 +268,8 @@ const slug = route.params.slug as string;
 const useGetOvervew = useGetOvervewComposable();
 useGetOvervew.uid.value = slug;
 await useGetOvervew.getData();
+
+const useSMS = useSMSComposable();
+useSMS.uid.value = slug;
+await useSMS.getData();
 </script>

@@ -94,3 +94,12 @@ export interface IGetOverview {
   delivery_at: string;
   email: string;
 }
+
+export interface IGetContactInfo {
+  from: string;
+  to: string;
+  cost: number;
+  status: null | "SEND_SUCCESS" | "SEND_FAIL" | "DR_SUCCESS" | "DR_FAIL";
+  status_dr: string | null;
+  created_at: Date;
+}
