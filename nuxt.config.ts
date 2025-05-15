@@ -11,7 +11,7 @@ export default defineNuxtConfig({
     preset: "cloudflare-pages",
   },
 
-  modules: ["@nuxtjs/i18n", "@element-plus/nuxt", "@pinia/nuxt"],
+  modules: ["@nuxtjs/i18n", "@element-plus/nuxt", "@pinia/nuxt", "nuxt-swiper"],
   runtimeConfig: {
     public: {
       api: process.env.NUXT_PUBLIC_API_URL,
