@@ -29,7 +29,6 @@
   },
   "devDependencies": {
     "@element-plus/nuxt": "^1.0.10",
-    "@nuxtjs/google-fonts": "^3.2.0",
     "@nuxtjs/i18n": "^8.5.3",
     "element-plus": "^2.8.3"
   }

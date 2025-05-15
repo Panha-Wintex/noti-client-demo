@@ -39,7 +39,7 @@ export default function () {
   const { t } = useI18n();
 
   const state = reactive<State>({
-    status: "pending",
+    status: "loading",
 
     formRef: null,
 
@@ -116,14 +116,14 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const { data, status, message } = await getSenderByIdService({
       path: { uid },
     });
     state.status = "completed";
 
     if (status === "error") {
-      errorNotification({ title: t("something_wrong"), message: message });
+      errorNotification({ title: "Something went wrong", message: message });
       await onError?.();
       return;
     }
@@ -136,14 +136,14 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const { data, status, message } = await getSenderService({
       query: state.query,
     });
     state.status = "completed";
 
     if (status === "error") {
-      errorNotification({ title: t("something_wrong"), message: message });
+      errorNotification({ title: "Something went wrong", message: message });
       await onError?.();
       return;
     }
@@ -163,7 +163,7 @@ export default function () {
         return;
       }
 
-      state.status = "pending";
+      state.status = "loading";
       const payload: CreateSenderDTO = {
         sender_id: state.form.sender,
         company_name: state.form.company,
@@ -185,7 +185,7 @@ export default function () {
       state.status = "completed";
 
       if (status === "error") {
-        errorNotification({ title: t("something_wrong"), message: message });
+        errorNotification({ title: "Something went wrong", message: message });
         await onError?.();
         return;
       }
@@ -209,7 +209,7 @@ export default function () {
     await state.formRef.validate(async (valid, fields) => {
       if (!valid) return;
 
-      state.status = "pending";
+      state.status = "loading";
       const payload: CreateSenderDTO = {
         sender_id: state.form.sender,
         company_name: state.form.company,
@@ -236,7 +236,7 @@ export default function () {
       state.status = "completed";
 
       if (status === "error") {
-        errorNotification({ title: t("something_wrong"), message: message });
+        errorNotification({ title: "Something went wrong", message: message });
         await onError?.();
         return;
       }
@@ -255,14 +255,14 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const { data, status, message } = await deleteSenderByIdService({
       path: { uid },
     });
     state.status = "completed";
 
     if (status === "error") {
-      errorNotification({ title: t("something_wrong"), message: message });
+      errorNotification({ title: "Something went wrong", message: message });
       await onError?.();
       return;
     }

@@ -56,6 +56,7 @@
         </div>
       </div>
       <ContactGroupTable
+        :loading="useContactGroup.status.value"
         :data="useContactGroup.contactGroups.value.items || []"
         @view="handleViewClick"
         @edit="handleEditClick"
@@ -65,7 +66,7 @@
       />
       <SharedPagination
         v-model:rows="useContactGroup.query.value.limit"
-        :page-size="useContactGroup.query.value.limit"
+        :pageSize="useContactGroup.query.value.limit"
         v-model:currentPage="useContactGroup.query.value.page"
         :total="useContactGroup.contactGroups.value.total"
       />
@@ -122,7 +123,7 @@ const handleSortChange = (value: SortValue) => {
     value.order === "descending" ? "desc" : "asc";
 };
 const localePath = useLocalePath();
-const handleContactGroupClick = (uid: string) => {
+const handleViewClick = (uid: string) => {
   router.push(localePath(`/contact/group/${uid}`));
 };
 

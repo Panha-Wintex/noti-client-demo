@@ -1,6 +1,7 @@
 <template>
   <el-table 
-    :data="data" 
+    :data="data"
+    v-loading="loading === 'loading'" 
     v-on:sort-change="(value: SortValue) => emit('sortChange', value)"
     header-cell-class-name="table-header" 
     :class="`w-100 ${ data.length > 0 && '!max-h-[762px] !overflow-auto' }`"
@@ -97,10 +98,18 @@
         />
       </template>
       <template #default="scope">
-        <SharedStatusBadge 
-          :label="scope.row.status"
-          :variant="status[scope.row.status as OrderStatus] as BadgeStatus" 
-        />
+        <SharedTagsSuccessTag
+          v-if="scope.row.status.toLocaleLowerCase() === 'approved'"
+          :text="scope.row.status.toLocaleLowerCase()"/>
+        <SharedTagsDangerTag
+          v-else-if="scope.row.status.toLocaleLowerCase() === 'rejected'"
+          :text="scope.row.status.toLocaleLowerCase()"/>
+        <SharedTagsDangerTag
+          v-else-if="scope.row.status.toLocaleLowerCase() === 'cancelled'"
+          :text="scope.row.status.toLocaleLowerCase()"/>
+        <SharedTagsPendingTag
+          v-else-if="scope.row.status.toLocaleLowerCase() === 'pending'"
+          :text="scope.row.status.toLocaleLowerCase()"/>
       </template>
     </el-table-column>
     <el-table-column min-width="100px">
@@ -139,6 +148,7 @@ import type { BadgeStatus } from '~/types/common/status.badge.common';
 
 interface Props {
   data: OrderDTO[]
+  loading: 'pending' | 'loading' | 'completed'
 }
 
 interface EmitEvents {

@@ -1,19 +1,13 @@
 <template>
   <el-table
+    v-loading="loading === 'loading'"
     :data="data.items"
     header-cell-class-name="table-header"
-    v-loading="status === 'loading'"
     :class="`w-100 ${data.items.length > 0 && '!max-h-[762px] !overflow-auto'}`"
   >
     <el-table-column min-width="300px">
       <template #header>
-        <shared-typography
-          tag="span"
-          variant="body-extra-small"
-          weight="medium"
-          class="text-secondary-800"
-          :label="'User'"
-        />
+        <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="'User'" />
       </template>
       <template #default="scope">
         <div class="flex items-center gap-4">
@@ -28,18 +22,9 @@
               variant="body-small"
               weight="medium"
               class="text-slate-600"
-              :label="
-                scope.row.customer.fullname.split(' ')[0] +
-                ' ' +
-                scope.row.customer.fullname.split(' ')[1]
-              "
+              :label="scope.row.customer.fullname.split(' ')[0] + ' ' + scope.row.customer.fullname.split(' ')[1]"
             />
-            <shared-typography
-              tag="span"
-              variant="body-small"
-              class="text-secondary-800"
-              :label="scope.row.customer.email"
-            />
+            <shared-typography tag="span" variant="body-small" class="text-secondary-800" :label="scope.row.customer.email" />
           </div>
         </div>
       </template>
@@ -47,13 +32,7 @@
     <el-table-column min-width="140px">
       <template #header>
         <div class="flex items-center">
-          <shared-typography
-            tag="span"
-            variant="body-extra-small"
-            weight="medium"
-            class="text-secondary-800"
-            :label="'Created at'"
-          />
+          <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="'Created at'" />
         </div>
       </template>
       <template #default="scope">
@@ -73,13 +52,7 @@
     <el-table-column min-width="90px">
       <template #header>
         <div class="flex items-center">
-          <shared-typography
-            tag="span"
-            variant="body-extra-small"
-            weight="medium"
-            class="text-secondary-800"
-            :label="'Amount'"
-          />
+          <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="'Amount'" />
         </div>
       </template>
       <template #default="scope">
@@ -99,25 +72,13 @@
     <el-table-column min-width="90px">
       <template #header>
         <div class="flex items-center">
-          <shared-typography
-            tag="span"
-            variant="body-extra-small"
-            weight="medium"
-            class="text-secondary-800"
-            :label="'Before'"
-          />
+          <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="'Before'" />
         </div>
       </template>
       <template #default="scope">
         <div class="flex items-center">
           <div class="flex items-center">
-            <shared-typography
-              tag="span"
-              variant="body-small"
-              weight="medium"
-              class="text-slate-600"
-              :label="`${scope.row.before}`"
-            />
+            <shared-typography tag="span" variant="body-small" weight="medium" class="text-slate-600" :label="`${scope.row.before}`" />
           </div>
         </div>
       </template>
@@ -125,72 +86,36 @@
     <el-table-column min-width="80px">
       <template #header>
         <div class="flex items-center">
-          <shared-typography
-            tag="span"
-            variant="body-extra-small"
-            weight="medium"
-            class="text-secondary-800"
-            :label="'After'"
-          />
+          <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="'After'" />
         </div>
       </template>
       <template #default="scope">
         <div class="flex items-center">
-          <shared-typography
-            tag="span"
-            variant="body-small"
-            weight="medium"
-            class="text-slate-600"
-            :label="`${scope.row.after}`"
-          />
+          <shared-typography tag="span" variant="body-small" weight="medium" class="text-slate-600" :label="`${scope.row.after}`" />
         </div>
       </template>
     </el-table-column>
     <el-table-column min-width="300px">
       <template #header>
         <div class="w-full text-center">
-          <shared-typography
-            tag="span"
-            variant="body-extra-small"
-            weight="medium"
-            class="text-secondary-800"
-            :label="'Type'"
-          />
+          <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="'Type'" />
         </div>
       </template>
       <template #default="scope">
         <div class="w-full text-center">
-          <shared-typography
-            tag="span"
-            variant="body-small"
-            weight="medium"
-            class="text-slate-600"
-            :label="scope.row.type"
-          />
+          <shared-typography tag="span" variant="body-small" weight="medium" class="text-slate-600" :label="scope.row.type" />
         </div>
       </template>
     </el-table-column>
     <el-table-column min-width="300px">
       <template #header>
         <div class="w-full text-center">
-          <shared-typography
-            tag="span"
-            variant="body-extra-small"
-            weight="medium"
-            class="text-secondary-800"
-            :label="$t('description')"
-          />
+          <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="$t('description')" />
         </div>
       </template>
       <template #default="scope">
         <div class="w-full text-center">
-          <shared-typography
-            tag="span"
-            variant="body-small"
-            weight="medium"
-            class="text-slate-600"
-            :label="scope.row.description"
-          />
+          <shared-typography tag="span" variant="body-small" weight="medium" class="text-slate-600" :label="scope.row.description" />
         </div>
       </template>
     </el-table-column>
@@ -211,7 +136,7 @@ defineProps({
     type: String as PropType<"ADD" | "REMOVE" | "REMOVE ALL">,
     required: true,
   },
-  status: {
+  loading: {
     type: String as PropType<"pending" | "loading" | "completed">,
     required: true,
   },

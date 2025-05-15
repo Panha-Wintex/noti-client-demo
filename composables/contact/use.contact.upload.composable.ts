@@ -15,7 +15,7 @@ export default function () {
   const { t } = useI18n()
 
   const state = reactive<State>({
-    status: "pending",
+    status: "loading",
     document: [] as UploadUserFile[],
     verifiedResults: [],
   });
@@ -37,7 +37,7 @@ export default function () {
       //@ts-ignore 
       filePath: state.document[0].response.data[0].filePath as string,
     }
-    state.status = 'pending'
+    state.status = 'loading'
     const { data, message, status } = await uploadContactFileService({
       payload, path: {
         group_uid: groupUid
@@ -72,7 +72,7 @@ export default function () {
       type: 'contact'
     }
 
-    state.status = 'pending'
+    state.status = 'loading'
     const { data, message, status } = await verifyUploadFileService({ payload })
     state.status = "completed";
 

@@ -18,14 +18,14 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const { status, message } = await deleteSubAccount({
       path: { uid: state.uid },
     });
     state.status = "completed";
 
     if (status === "error") {
-      errorNotification({ title: t("something_wrong"), message: message });
+      errorNotification({ title: "Something went wrong", message: message });
       await onError?.();
       return;
     }

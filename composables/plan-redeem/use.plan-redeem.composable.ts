@@ -1,31 +1,34 @@
-import { errorNotification, successNotification } from '~/helpers/notification';
-import { createCurrentPlanRedeemPurchase } from '~/services/plan-redeem/create.current.plan.redeem.purchase.service';
-import { getCurrentPlanRedeemService } from '~/services/plan-redeem/get.current.plan-redeem.service';
-import type { Status } from '~/types/common/state.common';
-import type { CreatePlanRedeemPurchaseDTO, CurrentPlanRedeemDTO } from '~/types/dto/plan-redeem/plan-redeem.dto';
+import { errorNotification, successNotification } from "~/helpers/notification";
+import { createCurrentPlanRedeemPurchase } from "~/services/plan-redeem/create.current.plan.redeem.purchase.service";
+import { getCurrentPlanRedeemService } from "~/services/plan-redeem/get.current.plan-redeem.service";
+import type { Status } from "~/types/common/state.common";
+import type {
+  CreatePlanRedeemPurchaseDTO,
+  CurrentPlanRedeemDTO,
+} from "~/types/dto/plan-redeem/plan-redeem.dto";
 
 interface State extends Status {
-  currentPlan: CurrentPlanRedeemDTO | null
-  uid: string
+  currentPlan: CurrentPlanRedeemDTO | null;
+  uid: string;
 }
 
 const state = reactive<State>({
   status: "pending",
   currentPlan: null,
-  uid: '',
+  uid: "",
 });
 
 export default function () {
-  const { t } = useI18n()
+  const { t } = useI18n();
 
   const getCurrentPlanRedeem = async () => {
-    const { data, status, message } = await getCurrentPlanRedeemService()
+    const { data, status, message } = await getCurrentPlanRedeemService();
 
     if (status === "success") {
-      state.currentPlan = data as CurrentPlanRedeemDTO
+      state.currentPlan = data as CurrentPlanRedeemDTO;
     } else if (status === "error") {
       ElNotification({
-        title: t("something_wrong"),
+        title: "Something went wrong",
         message: message,
         type: "error",
       });
@@ -37,33 +40,38 @@ export default function () {
     onSuccess?: (invoiceId: string) => Promise<void> | void,
     onError?: () => Promise<void> | void
   ) => {
-    state.status = 'pending'
+    state.status = "loading";
 
-    if(!state.uid){
-      errorNotification({ title: t("something_wrong"), message: 'Missing plan uid!' })
-      return
+    if (!state.uid) {
+      errorNotification({
+        title: "Something went wrong",
+        message: "Missing plan uid!",
+      });
+      return;
     }
 
     const payload: CreatePlanRedeemPurchaseDTO = {
-      plan_uid: state.uid
-    }
+      plan_uid: state.uid,
+    };
 
-    const { data, status, message } = await createCurrentPlanRedeemPurchase({ payload })
+    const { data, status, message } = await createCurrentPlanRedeemPurchase({
+      payload,
+    });
     state.status = "completed";
 
     if (status === "error") {
-      errorNotification({ title: t("something_wrong"), message: message })
-      await onError?.()
-      return
+      errorNotification({ title: "Something went wrong", message: message });
+      await onError?.();
+      return;
     }
 
-    await onSuccess?.(data?.invoice_uid as string)
-    successNotification({ title: 'Purchased Successfully' })
+    await onSuccess?.(data?.invoice_uid as string);
+    successNotification({ title: "Purchased Successfully" });
   };
 
   return {
     ...toRefs(state),
     getCurrentPlanRedeem,
-    create
+    create,
   };
 }

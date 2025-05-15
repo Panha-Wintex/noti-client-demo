@@ -4,13 +4,14 @@
       <SharedTypography
         tag="p"
         variant="body-extra-medium"
-        weight="medium"
+        weight="bold"
         :label="'Make Campaign'"
       />
       <ElForm
         :ref="useCampaign.formRef"
         :model="useCampaign.form"
         :rules="useCampaign.formRules.value"
+        class="space-y-4 pt-4"
       >
         <ElFormItem prop="name">
           <SharedInput
@@ -40,24 +41,10 @@
           />
         </ElFormItem>
 
-        <div>
-          <div class="flex justify-between">
-            <SharedTypography tag="p" variant="body-small" :label="'Message'" />
-            <SharedTypography
-              tag="p"
-              variant="body-small"
-              :label="`${messageCount.remaining}`"
-            />
-          </div>
-          <ElFormItem prop="message">
-            <ElInput
-              type="textarea"
-              v-model="useCampaign.form.value.message"
-              :autosize="{ minRows: 8 }"
-              placeholder="Enter a message..."
-            />
-          </ElFormItem>
-        </div>
+        <SmsMessage
+          :messageCount="messageCount"
+          v-model="useCampaign.form.value.message"
+          :placeholder="$t('sms.enter_message')"/>
 
         <div class="flex flex-col">
           <ElFormItem prop="schedule">
@@ -153,9 +140,6 @@ const useSenderId = useSendingComposable();
 const useContactGroup = useContactGroupComposable();
 const { count } = SmsCounter;
 
-useSenderId.query.value.limit = 0;
-useSenderId.query.value.status = ["ACTIVE"];
-
 useContactGroup.query.value.limit = 0;
 useContactGroup.query.value.isEnable = true;
 
@@ -204,6 +188,13 @@ const handleSendClick = async () => {
   });
 };
 
-await useSenderId.get();
+const getSenderIds = async () => {
+  useSenderId.query.value.limit = 0;
+  useSenderId.query.value.status = ["ACTIVE"];
+  useSenderId.query.value.category = ["MKT"];
+  await useSenderId.get();
+};
+
+await getSenderIds();
 await useContactGroup.get();
 </script>

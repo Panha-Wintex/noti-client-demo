@@ -2,7 +2,7 @@ import type {
   RequestService,
   ResponseService,
 } from "~/types/http/service.http";
-import type { IGetOverview, OTPQuery } from "~/types/dto/report";
+import type { IGetOverview } from "~/types/dto/report";
 
 export const getOverview = async (
   request: RequestService
@@ -11,10 +11,10 @@ export const getOverview = async (
   const endpoint = `/report/campaign/${request.path?.uid}/overview`;
 
   try {
-    const { data } = await $axios.get<IGetOverview>(endpoint);
+    const { data } = await $axios.get(endpoint);
     return {
       status: "success",
-      data: data,
+      data: data.data,
     };
   } catch (e: any) {
     return {

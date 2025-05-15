@@ -10,18 +10,8 @@ export default defineNuxtConfig({
   nitro: {
     preset: "cloudflare-pages",
   },
-  // googleFonts: {
-  //   display: "swap",
-  //   families: {
-  //     Battambang: true,
-  //   },
-  // },
-  modules: [
-    "@nuxtjs/i18n",
-    "@element-plus/nuxt",
-    "@pinia/nuxt",
-    "@nuxtjs/google-fonts",
-  ],
+
+  modules: ["@nuxtjs/i18n", "@element-plus/nuxt", "@pinia/nuxt"],
   runtimeConfig: {
     public: {
       api: process.env.NUXT_PUBLIC_API_URL,
@@ -35,8 +25,8 @@ export default defineNuxtConfig({
         name: "English",
       },
       {
-        code: "kh",
-        file: "locales/kh.json",
+        code: "km",
+        file: "locales/km.json",
         name: "ភាសាខ្មែរ",
       },
     ],

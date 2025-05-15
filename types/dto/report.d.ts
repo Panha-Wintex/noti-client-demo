@@ -91,4 +91,15 @@ export interface IGetOverview {
     dr_fail_count: number;
     dr_invalid_msn_count: number;
   };
+  delivery_at: string;
+  email: string;
+}
+
+export interface IGetContactInfo {
+  from: string;
+  to: string;
+  cost: number;
+  status: null | "SEND_SUCCESS" | "SEND_FAIL" | "DR_SUCCESS" | "DR_FAIL";
+  status_dr: string | null;
+  created_at: Date;
 }
