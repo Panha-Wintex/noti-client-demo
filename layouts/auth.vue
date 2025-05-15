@@ -79,14 +79,14 @@ if (message) {
 }
 
 const configStore = useConfigStore();
+const banner = ref<boolean>(false);
 
 if (data) {
   Object.assign(configStore.config, data);
 }
 
 onMounted(() => {
-  console.log(configStore.config.banner);
-
+  banner.value = true;
   const config = useRuntimeConfig();
   const domain = config.public.domain;
 
