@@ -136,5 +136,5 @@ export function convertUCT(isoTime: string) {
 export const dateTimeAsFormat = (date: string) => {
   const { locale } = useI18n();
 
-  return dayjs(date).locale(locale.value).format('DD MMMM YYYY, HH:mm:ss');
+  return dayjs(date).locale(locale.value).format('DD MMM YYYY, HH:mm:ss');
 }

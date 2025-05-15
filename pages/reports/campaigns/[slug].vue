@@ -8,16 +8,23 @@
           tag="h1"
           variant="headline-6"
           weight="semibold"
-          :label="'Campaign'"
+          :label="'Campaign Information'"
         />
         <div class="grid grid-cols-5 xl:gap-x-2">
-          <shared-typography
-            tag="p"
-            variant="body-medium"
-            :label="'Campaign Name'"
-            class="text-secondary-700 col-span-2 xl:col-span-1"
-          />
-
+          <div class="col-span-2 xl:col-span-1 flex justify-between">
+            <shared-typography
+              tag="p"
+              variant="body-medium"
+              :label="'campaign name'"
+              class="text-secondary-700"
+            />
+            <shared-typography
+              tag="p"
+              variant="body-medium"
+              :label="':'"
+              class="text-secondary-700"
+            />
+          </div>
           <shared-typography
             tag="p"
             variant="body-medium"
@@ -26,12 +33,20 @@
           />
         </div>
         <div class="grid grid-cols-5 xl:gap-x-2">
-          <shared-typography
-            tag="p"
-            variant="body-medium"
-            :label="'Campaign ID'"
-            class="text-secondary-700 col-span-2 xl:col-span-1"
-          />
+          <div class="col-span-2 xl:col-span-1 flex justify-between">
+            <shared-typography
+              tag="p"
+              variant="body-medium"
+              :label="'campaign id'"
+              class="text-secondary-700"
+            />
+            <shared-typography
+              tag="p"
+              variant="body-medium"
+              :label="':'"
+              class="text-secondary-700"
+            />
+          </div>
 
           <shared-typography
             tag="p"
@@ -41,12 +56,20 @@
           />
         </div>
         <div class="grid grid-cols-5 xl:gap-x-2">
-          <shared-typography
-            tag="p"
-            variant="body-medium"
-            :label="'Email'"
-            class="text-secondary-700 col-span-2 xl:col-span-1"
-          />
+          <div class="col-span-2 xl:col-span-1 flex justify-between">
+            <shared-typography
+              tag="p"
+              variant="body-medium"
+              :label="'email'"
+              class="text-secondary-700"
+            />
+            <shared-typography
+              tag="p"
+              variant="body-medium"
+              :label="':'"
+              class="text-secondary-700"
+            />
+          </div>
 
           <shared-typography
             tag="p"
@@ -56,12 +79,20 @@
           />
         </div>
         <div class="grid grid-cols-5 xl:gap-x-2">
-          <shared-typography
-            tag="p"
-            variant="body-medium"
-            :label="'Delivery At'"
-            class="text-secondary-700 col-span-2 xl:col-span-1"
-          />
+          <div class="col-span-2 xl:col-span-1 flex justify-between">
+            <shared-typography
+              tag="p"
+              variant="body-medium"
+              :label="'delivery at'"
+              class="text-secondary-700"
+            />
+            <shared-typography
+              tag="p"
+              variant="body-medium"
+              :label="':'"
+              class="text-secondary-700"
+            />
+          </div>
 
           <shared-typography
             tag="p"
@@ -71,13 +102,20 @@
           />
         </div>
         <div class="grid grid-cols-5 xl:gap-x-2">
-          <shared-typography
-            tag="p"
-            variant="body-medium"
-            :label="'Status'"
-            class="text-secondary-700 col-span-2 xl:col-span-1"
-          />
-
+          <div class="col-span-2 xl:col-span-1 flex justify-between">
+            <shared-typography
+              tag="p"
+              variant="body-medium"
+              :label="'status'"
+              class="text-secondary-700"
+            />
+            <shared-typography
+              tag="p"
+              variant="body-medium"
+              :label="':'"
+              class="text-secondary-700"
+            />
+          </div>
           <shared-typography
             tag="p"
             variant="body-medium"

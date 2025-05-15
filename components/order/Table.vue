@@ -98,10 +98,18 @@
         />
       </template>
       <template #default="scope">
-        <SharedStatusBadge 
-          :label="scope.row.status"
-          :variant="status[scope.row.status as OrderStatus] as BadgeStatus" 
-        />
+        <SharedTagsSuccessTag
+          v-if="scope.row.status.toLocaleLowerCase() === 'approved'"
+          :text="scope.row.status.toLocaleLowerCase()"/>
+        <SharedTagsDangerTag
+          v-else-if="scope.row.status.toLocaleLowerCase() === 'rejected'"
+          :text="scope.row.status.toLocaleLowerCase()"/>
+        <SharedTagsDangerTag
+          v-else-if="scope.row.status.toLocaleLowerCase() === 'cancelled'"
+          :text="scope.row.status.toLocaleLowerCase()"/>
+        <SharedTagsPendingTag
+          v-else-if="scope.row.status.toLocaleLowerCase() === 'pending'"
+          :text="scope.row.status.toLocaleLowerCase()"/>
       </template>
     </el-table-column>
     <el-table-column min-width="100px">

@@ -92,11 +92,11 @@
         />
       </template>
       <template #default="scope">
-        <SharedStatusBadge
-          :label="status[scope.row.status as QuickStatus]"
-          :variant="statusToBadge[scope.row.status as QuickStatus] as BadgeStatus"
-          class="w-[140px]"
-        />
+        <SharedTagsPendingTag v-if="scope.row.status === null" :text="$t('report.status.sending')" />
+        <SharedTagsSuccessTag v-else-if="scope.row.status.toLocaleLowerCase() === 'send_success'" :text="$t('report.status.' + scope.row.status.toLocaleLowerCase())" />
+        <SharedTagsSuccessTag v-else-if="scope.row.status.toLocaleLowerCase() === 'dr_success'" :text="$t('report.status.' + scope.row.status.toLocaleLowerCase())" />
+        <SharedTagsSuccessTag v-else-if="scope.row.status.toLocaleLowerCase() === 'dr_fail'" :text="$t('report.status.' + scope.row.status.toLocaleLowerCase())" />
+        <SharedTagsDangerTag v-else-if="scope.row.status.toLocaleLowerCase() === 'send_fail'" :text="$t('report.status.' + scope.row.status.toLocaleLowerCase())" />
       </template>
     </el-table-column>
     <el-table-column min-width="180">
@@ -110,11 +110,9 @@
         />
       </template>
       <template #default="scope">
-        <SharedStatusBadge
-          :label="drStatus[scope.row.status_dr as StatusDR]"
-          :variant="drStatusToBadge[scope.row.status_dr as StatusDR] as BadgeStatus"
-          class="w-[140px]"
-        />
+        <SharedTagsPendingTag v-if="scope.row.status_dr === null" :text="$t('report.status.waiting_dr')" />
+        <SharedTagsSuccessTag v-else-if="scope.row.status_dr.toLocaleLowerCase() === 'delivered'" :text="$t('report.status.' + scope.row.status_dr.toLocaleLowerCase())" />
+        <SharedTagsDangerTag v-else :text="$t('report.status.' + scope.row.status_dr.toLocaleLowerCase())" />
       </template>
     </el-table-column>
     <!-- <el-table-column min-width="140">

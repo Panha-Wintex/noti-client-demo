@@ -70,8 +70,7 @@
         :loading="useUpdateCredit.status.value == 'loading'"
         :disabled="
           !useUpdateCredit.uid.value ||
-          !useUpdateCredit.form.value.credit ||
-          !useUpdateCredit.form.value.description
+          !useUpdateCredit.form.value.credit
         "
         @click="
           () => {

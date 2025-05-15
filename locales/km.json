@@ -309,9 +309,21 @@
 
     "number_of_all_contact": "ចំនួនទំនាក់ទំនងសរុប",
     "dr_status": "ស្ថានភាព DR",
-
+    "refund": "សងប្រាក់វិញ។",
     "otp_code": "លេខកូដ OTP",
-    "ref_code": "លេខកូដយោង"
+    "ref_code": "លេខកូដយោង",
+    "status": {
+      "send_success": "បានផ្ញើដោយជោគជ័យ",
+      "send_fail": "បរាជ័យក្នុងការផ្ញើទៅកាន់បណ្តាញ",
+      "dr_success": "បានផ្ញើដោយជោគជ័យ",
+      "dr_fail": "បានផ្ញើដោយជោគជ័យ",
+      "delivered": "បាន​ប្រគល់",
+      "blocked": "បាន​បិទ",
+      "invalid_number": "លេខមិនត្រឹមត្រូវ",
+      "expired": "ផុតកំណត់",
+      "failed": "បរាជ័យ",
+      "waiting_dr": "កំពុងរង់ចាំ DR"
+    }
   },
   "sms_api": {
     "api_endpoint": "ចំណុចចូល API :",

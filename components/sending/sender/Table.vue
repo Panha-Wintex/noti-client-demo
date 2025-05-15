@@ -17,76 +17,7 @@
         />
       </template>
       <template #default="scope">
-        <shared-typography
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="scope.row.sender_id"
-        />
-      </template>
-    </el-table-column>
-    <el-table-column prop="status" min-width="180">
-      <template #header>
-        <shared-typography
-          tag="span"
-          variant="body-extra-small"
-          weight="medium"
-          class="text-secondary-800 dark:text-secondary-600 text-nowrap"
-          :label="$t('status')"
-        />
-      </template>
-      <template #default="scope">
-        <div class="flex items-center gap-2">
-          <div
-            :class="`
-              w-1.5 h-1.5 rounded-full mb-0.5
-              ${
-                scope.row.status.toLocaleLowerCase() === 'active' &&
-                'bg-success'
-              }
-              ${
-                scope.row.status.toLocaleLowerCase() === 'pending' &&
-                'bg-warning'
-              }
-              ${scope.row.status.toLocaleLowerCase() === 'block' && 'bg-error'}
-              ${
-                scope.row.status.toLocaleLowerCase().includes('payment') &&
-                'bg-primary'
-              }
-              ${
-                scope.row.status.toLocaleLowerCase() === 'expired' &&
-                'bg-secondary-500'
-              }
-            `"
-          />
-          <shared-typography
-            tag="span"
-            variant="body-small"
-            :class="`
-            capitalize
-              ${
-                scope.row.status.toLocaleLowerCase() === 'active' &&
-                'text-success'
-              }
-              ${
-                scope.row.status.toLocaleLowerCase() === 'pending' &&
-                'text-warning'
-              }
-              ${
-                scope.row.status.toLocaleLowerCase() === 'block' && 'text-error'
-              }
-              ${
-                scope.row.status.toLocaleLowerCase().includes('payment') &&
-                'text-primary'
-              }
-              ${
-                scope.row.status.toLocaleLowerCase() === 'expired' &&
-                'text-secondary-500'
-              }
-            `"
-            :label="scope.row.status"
-          />
-        </div>
+        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white" :label="scope.row.sender_id" />
       </template>
     </el-table-column>
     <el-table-column prop="usageType" min-width="150px">
@@ -101,16 +32,30 @@
       </template>
       <template #default="scope">
         <div class="flex items-center gap-2">
-          <shared-typography
-            tag="p"
-            variant="body-small"
-            class="text-slate-600 dark:text-white text-nowrap"
-            :label="scope.row.category"
-          />
+          <shared-typography tag="p" variant="body-small" class="text-slate-600 dark:text-white text-nowrap" :label="scope.row.category === 'MKT' ? 'Marketing' : 'OTP'" />
         </div>
       </template>
     </el-table-column>
-    <el-table-column min-width="140px">
+    <el-table-column prop="status" min-width="180">
+      <template #header>
+        <shared-typography
+          tag="span"
+          variant="body-extra-small"
+          weight="medium"
+          class="text-secondary-800 dark:text-secondary-600 text-nowrap"
+          :label="$t('status')"
+        />
+      </template>
+      <template #default="scope">
+        <div class="flex items-center gap-2">
+          <SharedTagsSuccessTag v-if="scope.row.status.toLocaleLowerCase() === 'active'" :text="scope.row.status.toLocaleLowerCase()" />
+          <SharedTagsPendingTag v-else-if="scope.row.status.toLocaleLowerCase() === 'pending'" :text="scope.row.status.toLocaleLowerCase()" />
+          <SharedTagsDangerTag v-else-if="scope.row.status.toLocaleLowerCase() === 'block'" :text="scope.row.status.toLocaleLowerCase()" />
+          <SharedTagsDangerTag v-else-if="scope.row.status.toLocaleLowerCase() === 'expired'" :text="scope.row.status.toLocaleLowerCase()" />
+        </div>
+      </template>
+    </el-table-column>
+    <el-table-column min-width="60px">
       <template #header>
         <div class="flex items-center">
           <shared-typography
@@ -124,14 +69,8 @@
       </template>
       <template #default="scope">
         <div class="flex items-center gap-5 py-2">
-          <IconsEyeOpen
-            class="transition-all hover:scale-125 cursor-pointer"
-            @click="emit('edit', scope.row)"
-          />
-          <IconsTrash
-            class="transition-all hover:scale-125 cursor-pointer"
-            @click="emit('delete', scope.row.uid)"
-          />
+          <IconsEyeOpen class="transition-all hover:scale-125 cursor-pointer" @click="emit('edit', scope.row)" />
+          <IconsTrash class="transition-all hover:scale-125 cursor-pointer" @click="emit('delete', scope.row.uid)" />
         </div>
       </template>
     </el-table-column>
@@ -149,7 +88,7 @@ import type { SenderDTO } from "~/types/dto/sending/sender.dto";
 
 interface Props {
   data: SenderDTO[];
-  loading: 'pending' | 'loading' | 'completed'
+  loading: "pending" | "loading" | "completed";
 }
 
 interface EmitEvents {

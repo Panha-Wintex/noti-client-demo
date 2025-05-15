@@ -5,7 +5,7 @@
     >
       <SharedTypography
         label="Sender ID"
-        weight="medium"
+        weight="bold"
         tag="h1"
         variant="body-extra-medium"
       />

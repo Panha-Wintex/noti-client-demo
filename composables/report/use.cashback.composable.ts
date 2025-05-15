@@ -6,7 +6,7 @@ interface State extends Status {
   uid: string;
 }
 
-const state = reactive<State>({
+const state = ref<State>({
   status: "pending",
   uid: "" as string,
 });
@@ -18,24 +18,24 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = "loading";
+    state.value.status = "loading";
     const { status, message } = await cashback({
-      path: { uid: state.uid },
+      path: { uid: state.value.uid },
     });
 
     if (status === "error") {
-      state.status = "completed";
+      state.value.status = "completed";
       errorNotification({ title: "Something went wrong", message: message });
       await onError?.();
       return;
     }
-    state.status = "completed";
+    state.value.status = "completed";
     ElNotification({ title: "Success", type: "success" });
     await onSuccess?.();
   };
 
   return {
-    ...toRefs(state),
+    ...toRefs(state.value),
     cashBack,
   };
 }

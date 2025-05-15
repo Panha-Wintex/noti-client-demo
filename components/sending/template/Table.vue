@@ -53,7 +53,7 @@
         </div>
       </template>
     </el-table-column>
-      <el-table-column min-width="140px">
+      <el-table-column min-width="60px">
         <template #header>
           <div class="flex items-center">
             <shared-typography tag="span" variant="body-extra-small" weight="medium"

@@ -31,7 +31,9 @@ interface FormFields {
   timezone: string;
 }
 
-interface CampaignQuery extends PaginatedQuery, DateTimeQuery {}
+interface CampaignQuery extends PaginatedQuery, DateTimeQuery {
+
+}
 
 interface State extends Status {
   formRef: FormInstance | null;

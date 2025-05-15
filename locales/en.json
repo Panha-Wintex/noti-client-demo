@@ -313,9 +313,22 @@
 
     "number_of_all_contact": "Number of all contact",
     "dr_status": "DR Status",
-
+    "refund": "Refund",
     "otp_code": "OTP Code",
-    "ref_code": "Ref Code"
+    "ref_code": "Ref Code",
+    "status": {
+      "sending": "Sending",
+      "send_success" : "Successfully sent",
+      "send_fail" : "Fail to send to network",
+      "dr_success" : "Successfully sent",
+      "dr_fail" : "Successfully sent",
+      "delivered" : "Delivered",
+      "blocked" : "Blocked",
+      "invalid_number" : "Invalid Number",
+      "expired" : "Expired",
+      "failed" : "Failed",
+      "waiting_dr" : "Waiting DR"
+    }
   },
 
   "sms_api": {

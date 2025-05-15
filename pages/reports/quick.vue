@@ -14,8 +14,13 @@
 
     <SharedPanel>
       <div
-        class="flex flex-col md:flex-row md:justify-end md:items-center pb-6"
-      >
+        class="flex flex-col md:flex-row md:justify-between md:items-center pb-6"
+      ><SharedTypography
+          weight="bold"
+          tag="h1"
+          variant="body-extra-medium"
+          :label="$t('menu.quick_send')"
+        />
         <div class="flex">
           <SharedInput
             :prefixIcon="Search"
