@@ -1,8 +1,9 @@
 <template>
   <div
-    class="px-1 flex items-center space-x-1 bg-green-200 rounded-lg border border-1 border-green-100 dark:border-green-500 dark:bg-green-800"
+    class="bg-green-200 flex items-center px-2 py-1 space-x-1 border border-1 border-green-100 rounded-lg"
   >
     <svg
+      v-if="icon"
       width="13"
       height="13"
       viewBox="0 0 12 12"
@@ -31,6 +32,10 @@ defineProps({
   text: {
     type: String,
     default: "",
+  },
+  icon: {
+    type: Boolean,
+    default: true,
   },
   size: {
     type: String as PropType<

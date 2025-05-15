@@ -147,7 +147,7 @@
       </template>
       <template #default="scope">
         <div class="w-full flex items-center justify-center">
-          <shared-pending-tag
+          <SharedTagsProcessingTag
             v-if="
               !scope.row.status_dr ||
               scope.row.status_dr.toUpperCase() === 'PROCESS'
@@ -160,7 +160,7 @@
           />
           <SharedTagsSuccessTag
             v-else-if="scope.row.status_dr.toUpperCase() === 'DR_SUCCESS'"
-            :text="$t('DR Success')"
+            :text="'DR Success'"
           />
           <SharedTagsDangerTag
             v-else-if="scope.row.status_dr.toUpperCase() === 'FAIL'"

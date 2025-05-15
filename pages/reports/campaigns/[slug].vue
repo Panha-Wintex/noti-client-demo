@@ -1,129 +1,136 @@
 <template>
-  <div class="grid grid-cols-1 md:grid-cols-9 lg:grid-cols-5 gap-2">
-    <div class="flex flex-col md:col-span-5 lg:col-span-3 gap-2">
-      <SharedPanel
-        class="h-[300px] flex flex-col justify-between row-span-2 space-y-2"
-      >
+  <div class="grid grid-cols-1 md:grid-cols-9 lg:grid-cols-9 gap-2">
+    <div class="flex flex-col md:col-span-5 lg:col-span-3 xl:col-span-4 gap-2">
+      <!-- Campaign Information -->
+      <SharedPanel class="row-span-2 space-y-2">
         <shared-typography
           tag="h1"
           variant="headline-6"
           weight="semibold"
           :label="'Campaign Information'"
         />
-        <div class="grid grid-cols-5 xl:gap-x-2">
-          <div class="col-span-2 xl:col-span-1 flex justify-between">
+        <div class="h-[205px] flex flex-col md:gap-2 justify-between">
+          <div class="flex gap-x-2">
             <shared-typography
               tag="p"
               variant="body-medium"
-              :label="'campaign name'"
-              class="text-secondary-700"
+              weight="bold"
+              :label="'campaign name :'"
             />
             <shared-typography
               tag="p"
               variant="body-medium"
-              :label="':'"
-              class="text-secondary-700"
-            />
-          </div>
-          <shared-typography
-            tag="p"
-            variant="body-medium"
-            :label="useGetOvervew.item.value.campaign_name"
-            class="col-span-3 xl:col-span-4"
-          />
-        </div>
-        <div class="grid grid-cols-5 xl:gap-x-2">
-          <div class="col-span-2 xl:col-span-1 flex justify-between">
-            <shared-typography
-              tag="p"
-              variant="body-medium"
-              :label="'campaign id'"
-              class="text-secondary-700"
-            />
-            <shared-typography
-              tag="p"
-              variant="body-medium"
-              :label="':'"
-              class="text-secondary-700"
+              :label="useGetOvervew.item.value.campaign_name"
+              class="col-span-3 xl:col-span-4"
             />
           </div>
+          <div class="flex gap-x-2">
+            <shared-typography
+              tag="p"
+              variant="body-medium"
+              weight="bold"
+              :label="'Campaign ID :'"
+            />
 
-          <shared-typography
-            tag="p"
-            variant="body-medium"
-            :label="useGetOvervew.item.value.uid"
-            class="col-span-3 xl:col-span-4"
-          />
-        </div>
-        <div class="grid grid-cols-5 xl:gap-x-2">
-          <div class="col-span-2 xl:col-span-1 flex justify-between">
             <shared-typography
               tag="p"
               variant="body-medium"
-              :label="'email'"
-              class="text-secondary-700"
-            />
-            <shared-typography
-              tag="p"
-              variant="body-medium"
-              :label="':'"
-              class="text-secondary-700"
+              :label="useGetOvervew.item.value.uid"
+              class="col-span-3 xl:col-span-4"
             />
           </div>
+          <div class="flex gap-x-2">
+            <shared-typography
+              tag="p"
+              variant="body-medium"
+              weight="bold"
+              :label="'email :'"
+            />
 
-          <shared-typography
-            tag="p"
-            variant="body-medium"
-            :label="useGetOvervew.item.value.email"
-            class="col-span-3 xl:col-span-4"
-          />
-        </div>
-        <div class="grid grid-cols-5 xl:gap-x-2">
-          <div class="col-span-2 xl:col-span-1 flex justify-between">
             <shared-typography
               tag="p"
               variant="body-medium"
-              :label="'delivery at'"
-              class="text-secondary-700"
-            />
-            <shared-typography
-              tag="p"
-              variant="body-medium"
-              :label="':'"
-              class="text-secondary-700"
+              :label="useGetOvervew.item.value.email"
+              class="col-span-3 xl:col-span-4"
             />
           </div>
+          <div class="flex gap-x-2">
+            <shared-typography
+              tag="p"
+              variant="body-medium"
+              weight="bold"
+              :label="'delivery at :'"
+            />
 
-          <shared-typography
-            tag="p"
-            variant="body-medium"
-            :label="dateAsFormat(useGetOvervew.item.value.delivery_at)"
-            class="col-span-3 xl:col-span-4"
-          />
-        </div>
-        <div class="grid grid-cols-5 xl:gap-x-2">
-          <div class="col-span-2 xl:col-span-1 flex justify-between">
             <shared-typography
               tag="p"
               variant="body-medium"
-              :label="'status'"
-              class="text-secondary-700"
-            />
-            <shared-typography
-              tag="p"
-              variant="body-medium"
-              :label="':'"
-              class="text-secondary-700"
+              :label="dateAsFormat(useGetOvervew.item.value.delivery_at)"
+              class="col-span-3 xl:col-span-4"
             />
           </div>
-          <shared-typography
-            tag="p"
-            variant="body-medium"
-            :label="useGetOvervew.item.value.status"
-            class="col-span-3 xl:col-span-4"
-          />
+          <div class="flex gap-x-2">
+            <shared-typography
+              tag="p"
+              variant="body-medium"
+              weight="bold"
+              :label="'Campaign type :'"
+            />
+            <div class="max-h-[33px]">
+              <SharedTagsProcessingTag
+                v-if="useGetOvervew.item.value.upload_type == 'NORMAL'"
+                :icon="false"
+                :text="'Normal'"
+              />
+              <SharedTagsPendingTag
+                v-else-if="useGetOvervew.item.value.upload_type == 'FILE'"
+                :icon="false"
+                :text="'File'"
+              />
+            </div>
+          </div>
+          <div class="flex gap-x-2">
+            <shared-typography
+              tag="p"
+              variant="body-medium"
+              weight="bold"
+              :label="'status :'"
+            />
+            <div class="max-h-[33px]">
+              <SharedTagsProcessingTag
+                v-if="
+                  handleStatus(useGetOvervew.item.value.status) == 'Sending'
+                "
+                :icon="false"
+                :text="'Sending'"
+              />
+              <SharedTagsSuccessTag
+                v-else-if="
+                  handleStatus(useGetOvervew.item.value.status) == 'Success'
+                "
+                :icon="false"
+                :text="'Success'"
+              />
+              <SharedTagsDangerTag
+                v-else-if="
+                  handleStatus(useGetOvervew.item.value.status) == 'Failed'
+                "
+                :icon="false"
+                :text="'Failed'"
+              />
+              <SharedTagsPendingTag
+                v-else-if="
+                  handleStatus(useGetOvervew.item.value.status) == 'Schedule'
+                "
+                :icon="false"
+                :text="'Schedule'"
+              />
+            </div>
+          </div>
         </div>
       </SharedPanel>
+
+      <!-- Success SMS -->
       <SharedPanel class="flex justify-between space-y-2">
         <div>
           <shared-typography
@@ -151,7 +158,8 @@
         </div>
       </SharedPanel>
     </div>
-    <div class="flex flex-col gap-2 md:col-span-4 lg:col-span-2">
+    <div class="flex flex-col gap-2 md:col-span-4 lg:col-span-2 xl:col-span-5">
+      <!-- Recipient -->
       <SharedPanel class="flex flex-col space-y-2">
         <shared-typography
           tag="h1"
@@ -195,6 +203,7 @@
         </div>
       </SharedPanel>
 
+      <!-- Failed SMS -->
       <SharedPanel
         class="relative flex flex-col justify-between h-[450px] md:h-[345px]"
       >
@@ -246,6 +255,7 @@
     </div>
   </div>
 
+  <!-- Remark -->
   <SharedPanel class="flex flex-col row-span-2 space-y-2 mt-2">
     <shared-typography
       tag="h1"
@@ -312,5 +322,18 @@ const useGetOvervew = useGetOvervewComposable();
 useGetOvervew.uid.value = slug;
 await useGetOvervew.getData();
 
-const handleStatusSMS = () => {};
+const sending = ["NEW", "PROCESSING", "QUEUED", "SENDING"];
+const failed = ["PAUSED", "FAILED", "CANCELLED"];
+
+const handleStatus = (status: string) => {
+  if (sending.includes(status)) {
+    return "Sending";
+  } else if (status === "DELIVERED") {
+    return "Success";
+  } else if (failed.includes(status)) {
+    return "Failed";
+  } else {
+    return "Schedule";
+  }
+};
 </script>

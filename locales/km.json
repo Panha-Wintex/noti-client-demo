@@ -326,8 +326,8 @@
     }
   },
   "sms_api": {
-    "api_endpoint": "ចំណុចចូល API :",
-    "api_key": "លេខសោ API :",
+    "api_endpoint": "ចំណុចចូល API",
+    "api_key": "លេខសោ API",
     "success": "ជោគជ័យ",
     "system_is_not_ready_please_try_again_later": "ប្រព័ន្ធមិនទាន់រួចរាល់ទេ. សូមសាកល្បងម្តងទៀតក្រោយមក",
     "invalid_cp_status": "ស្ថានភាព CP មិនត្រឹមត្រូវ",
