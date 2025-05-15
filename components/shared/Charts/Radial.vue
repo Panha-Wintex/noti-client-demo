@@ -2,7 +2,7 @@
   <ClientOnly>
     <VueApexCharts
       type="radialBar"
-      width="180"
+      width="310"
       :options="options"
       :series="[percentage]"
     />

@@ -142,8 +142,8 @@
             />`
           </div>
         </div>
-        <div class="relative w-[100px] h-[110px]">
-          <div class="absolute top-[-22px] left-[-40px]">
+        <div class="relative w-[100px] h-[175px]">
+          <div class="absolute top-[-46px] left-[-140px]">
             <SharedChartsRadial
               :percentage="useGetOvervew.item.value.percent_success"
             />
@@ -159,7 +159,7 @@
           weight="semibold"
           :label="'Recipient'"
         />
-        <div class="flex items-end">
+        <div class="flex items-end gap-x-1">
           <shared-typography
             tag="p"
             variant="body-extra-medium"
@@ -174,24 +174,29 @@
             :label="'Contact count'"
           />
         </div>
-
-        <ReportsCampaignsDialogSMSDetails>
-          <SharedButton>
-            <div class="flex gap-2 items-center">
-              <IconsPlus />
-              <SharedTypography
-                label="Add new"
-                weight="medium"
-                tag="p"
-                variant="body-small"
-              />
-            </div>
-          </SharedButton>
-        </ReportsCampaignsDialogSMSDetails>
+        <div class="flex justify-end">
+          <ReportsCampaignsDialogSMSDetails @status="(s:any)=> loadingSMS = s">
+            <SharedButton
+              variants="outline"
+              class="max-w-[150px]"
+              :loading="loadingSMS == 'loading'"
+            >
+              <div class="flex gap-2 items-center">
+                <el-icon><DataBoard /></el-icon>
+                <SharedTypography
+                  label="SMS Details"
+                  weight="medium"
+                  tag="p"
+                  variant="body-small"
+                />
+              </div>
+            </SharedButton>
+          </ReportsCampaignsDialogSMSDetails>
+        </div>
       </SharedPanel>
 
       <SharedPanel
-        class="relative flex flex-col justify-between h-[380px] md:h-[345px]"
+        class="relative flex flex-col justify-between h-[450px] md:h-[345px]"
       >
         <shared-typography
           tag="h1"
@@ -296,18 +301,16 @@
 </template>
 <script setup lang="ts">
 import useGetOvervewComposable from "~/composables/report/use.overview.composable";
-import useSMSComposable from "~/composables/report/use.sms.details.composable";
+import { DataBoard } from "@element-plus/icons-vue";
 
 const route = useRoute();
 import { dateAsFormat } from "~/helpers/time";
 
 const slug = route.params.slug as string;
-
+const loadingSMS = ref<"pending" | "loading" | "completed">("pending");
 const useGetOvervew = useGetOvervewComposable();
 useGetOvervew.uid.value = slug;
 await useGetOvervew.getData();
 
-const useSMS = useSMSComposable();
-useSMS.uid.value = slug;
-await useSMS.getData();
+const handleStatusSMS = () => {};
 </script>

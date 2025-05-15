@@ -32,15 +32,16 @@ export default function () {
       path: { uid: state.uid },
       query: state.query,
     });
-    state.status = "completed";
 
     if (status === "error") {
+      state.status = "completed";
       errorNotification({ title: "Something went wrong", message: message });
       await onError?.();
       return;
     }
 
     state.sms = data as PaginatedResult<IGetContactInfo>;
+    state.status = "completed";
     await onSuccess?.();
   };
 
