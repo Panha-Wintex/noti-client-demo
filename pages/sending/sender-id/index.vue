@@ -41,6 +41,7 @@
       @sortChange="handleSortChange"
     />
     <SharedPagination
+      v-show="useSenderId.senders.value.items.length > 0"
       v-model:currentPage="useSenderId.query.value.page"
       v-model:rows="useSenderId.query.value.limit"
       :pageSize="useSenderId.query.value.limit"

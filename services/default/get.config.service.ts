@@ -1,7 +1,7 @@
 import type { ConfigDTO } from "~/types/dto/default/config.dto";
 import type { ResponseService } from "~/types/http/service.http";
 
-export const getConfigService = async() => {
+export const getConfigService = async(): Promise<ResponseService<ConfigDTO>> => {
   const { $axios } = useNuxtApp()
 
   try {

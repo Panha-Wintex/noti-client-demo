@@ -20,6 +20,7 @@
       @sort-change="handleSortChange"
     />
     <SharedPagination 
+      v-show="useOTPProject.otpProjects.value.items.length > 0"
       v-model:currentPage="useOTPProject.query.value.page" 
       v-model:rows="useOTPProject.query.value.limit"
       :pageSize="useOTPProject.query.value.limit" 

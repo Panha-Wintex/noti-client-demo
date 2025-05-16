@@ -16,12 +16,13 @@
 <script setup lang="ts">
 import OrderDetailForm from '~/components/order/OrderDetailForm.vue';
 import usePlanComposable from '~/composables/plan/use.plan.composable';
+import { useWebConfigComposable } from '~/composables/web-config/use.web.config.composable';
 import type { PlanDTO } from '~/types/dto/plan/plan.dto';
 
 const route = useRoute()
 const router = useRouter()
 const { plans, getPlans, query } = usePlanComposable()
-const { config } = useConfigStore()
+const { config } = await useWebConfigComposable()
 
 query.value.limit = 0
 query.value.sort= 'asc'

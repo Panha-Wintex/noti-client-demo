@@ -69,21 +69,8 @@
 </template>
 
 <script setup lang="ts">
-import { errorNotification } from "~/helpers/notification";
-import { getConfigService } from "~/services/default/get.config.service";
 
-const { data, message } = await getConfigService();
-
-if (message) {
-  errorNotification({ title: "Error", message });
-}
-
-const configStore = useConfigStore();
 const banner = ref<boolean>(false);
-
-if (data) {
-  Object.assign(configStore.config, data);
-}
 
 onMounted(() => {
   banner.value = true;
