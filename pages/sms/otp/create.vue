@@ -260,6 +260,14 @@ const autoFills = [
   },
 ];
 
+const generateOptions = (start: number, end: number) => {
+  const options = [];
+  for (let i = start; i <= end; i++) {
+    options.push({ label: i.toString(), value: i });
+  }
+  return options;
+};
+
 const otpLengthOptions = generateOptions(4, 8);
 const expirationPeriodOptions = generateOptions(5, 30);
 const refCodeLengthOptions = generateOptions(4, 6);
