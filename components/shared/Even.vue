@@ -15,7 +15,7 @@
         }"
       >
         <swiper-slide
-          v-for="(slide, idx) in configStore.config.banner"
+          v-for="(slide, idx) in config.banner"
           :key="idx"
           :class="{
             'max-md:min-w-[300px] max-lg:min-w-[500px] lg:h-auto':
@@ -55,14 +55,16 @@
 </template>
 
 <script lang="ts" setup>
+import { useWebConfigComposable } from '~/composables/web-config/use.web.config.composable';
+
 const { locale } = useI18n();
 
 const dialogTableVisible = ref(true);
 const containerRef = ref(null);
-const configStore = useConfigStore();
+const { config } = await useWebConfigComposable()
 
 onMounted(() => {
-  dialogTableVisible.value = configStore.config.banner.length > 0;
+  dialogTableVisible.value = config.banner.length > 0;
 });
 </script>
 

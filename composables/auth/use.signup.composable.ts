@@ -10,6 +10,7 @@ import {
   validateConfirmPassword,
   validateNewPassword,
 } from "~/helpers/el.form.validator";
+import { useWebConfigComposable } from "../web-config/use.web.config.composable";
 
 interface FormFields {
   username: string;
@@ -27,9 +28,9 @@ interface State extends Status {
   form: IForm<FormFields>;
 }
 
-export default function () {
+export default async function () {
   const socialIcons = [Google];
-  const { config } = useConfigStore();
+  const { config } = await useWebConfigComposable()
   const { t } = useI18n();
 
   const state = reactive<State>({

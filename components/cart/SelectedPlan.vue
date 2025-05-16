@@ -87,6 +87,7 @@
 </template>
 
 <script setup lang="ts">
+import { useWebConfigComposable } from "~/composables/web-config/use.web.config.composable";
 import { applyCurrencyFormat } from "~/helpers/currency";
 import type { PlanDTO } from "~/types/dto/plan/plan.dto";
 
@@ -97,9 +98,8 @@ interface Props {
   grandTotal: number | string;
 }
 
-const runTimeConfig = useRuntimeConfig();
 const { plan } = defineProps<Props>();
-const { config } = useConfigStore();
+const { config } = await useWebConfigComposable()
 
 const { t } = useI18n();
 </script>

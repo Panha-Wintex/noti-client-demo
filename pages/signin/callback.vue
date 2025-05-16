@@ -6,13 +6,12 @@
 
 <script setup lang="ts">
 import useGoogleSignInComposable from "~/composables/auth/use.google.signin.composable";
+import { useWebConfigComposable } from "~/composables/web-config/use.web.config.composable";
 
 definePageMeta({ layout: "auth" });
 
 const route = useRoute();
-const { t } = useI18n();
-useHead({ title: t("sign_in") });
-const { config } = useConfigStore()
+const { config } = await useWebConfigComposable()
 const useGoogleSignIn = useGoogleSignInComposable();
 
 useGoogleSignIn.clientId.value = route.query.client_id as string;
