@@ -16,9 +16,9 @@
       { '!bg-red-600 !border-red-600 !text-white': variants === 'danger' },
     ]"
     :disabled="disabled"
+    :loading="loading"
   >
     <div class="flex gap-3 items-center justify-center">
-      <IconsLoader v-show="loading" class="text-white" />
       <slot />
     </div>
   </ElButton>

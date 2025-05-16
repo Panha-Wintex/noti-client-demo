@@ -82,9 +82,17 @@
       </div>
 
       <BranchSubaccountTable
-        :data="useSubaccount.account.value.data"
+        :loading="useSubaccount.status.value"
+        :data="useSubaccount.account.value"
         :query="useSubaccount.query.value"
         @delete="handleDeleteClick"
+      />
+      <SharedPagination
+        v-show="useSubaccount.account.value.items.length > 0"
+        v-model:currentPage="useSubaccount.query.value.page"
+        v-model:rows="useSubaccount.query.value.limit"
+        :pageSize="useSubaccount.query.value.limit"
+        :total="useSubaccount.account.value.total"
       />
     </SharedPanel>
   </div>
@@ -97,6 +105,8 @@ import useSubaccountComposable from "~/composables/subaccount/use.subaccount.com
 import useDeleteComposable from "~/composables/subaccount/use.delete.composable";
 import { BranchSubaccountTable } from "#components";
 import Trash from "~/components/icons/Trash.vue";
+import { useDebounceFn } from "@vueuse/core";
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
 const profileStore = useProfileStore();
 const { profile } = storeToRefs(profileStore);
@@ -131,4 +141,9 @@ const handleDeleteClick = async (uid: string) => {
     await useSubaccount.getData();
   };
 };
+watch(
+  () => useSubaccount.query,
+  useDebounceFn(async () => await useSubaccount.getData(), DEFAULT_DEBOUNCE_MS),
+  { deep: true }
+);
 </script>

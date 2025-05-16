@@ -1,14 +1,29 @@
 <template>
   <SharedPanel class="space-y-4">
     <div>
-      <SharedCalender v-model:selected-range="selectedRange" v-model:selected-date="selectedDate" />
+      <SharedCalender
+        v-model:selected-range="selectedRange"
+        v-model:selected-date="selectedDate"
+      />
     </div>
     <div>
-      <div class="flex flex-col md:flex-row md:justify-between md:items-center pb-4">
-        <SharedTypography weight="medium" tag="h1" variant="body-extra-medium" :label="$t('menu.campaigns')" />
-        <div class="flex flex-col gap-4 justify-start md:flex-row md:justify-end">
+      <div
+        class="flex flex-col md:flex-row md:justify-between md:items-center pb-4"
+      >
+        <SharedTypography
+          weight="bold"
+          tag="h1"
+          variant="body-extra-medium"
+          :label="$t('menu.campaigns')"
+        />
+        <div
+          class="flex flex-col gap-4 justify-start md:flex-row md:justify-end"
+        >
           <div class="w-full">
-            <SharedInput :prefixIcon="Search" v-model="useCampaign.query.value.q" />
+            <SharedInput
+              :prefixIcon="Search"
+              v-model="useCampaign.query.value.q"
+            />
           </div>
           <div>
             <SharedButton variants="outline" @click="handleExportClick">
@@ -16,62 +31,69 @@
                 <div class="pb-1">
                   <UploadFileNoBg />
                 </div>
-                <SharedTypography :label="$t('export')" weight="medium" tag="p" variant="body-small" />
+                <SharedTypography
+                  :label="$t('export')"
+                  weight="medium"
+                  tag="p"
+                  variant="body-small"
+                />
               </div>
             </SharedButton>
           </div>
         </div>
       </div>
 
-      <ReportsCampaignsTable 
+      <ReportsCampaignsTable
+        :loading="useCampaign.status.value"
         :data="useCampaign.campaigns.value.items"
       />
-      <SharedPagination 
-        v-show="useCampaign.campaigns.value.items.length > 0" 
+      <SharedPagination
+        v-show="useCampaign.campaigns.value.items.length > 0"
         v-model:currentPage="useCampaign.query.value.page"
-        v-model:rows="useCampaign.query.value.limit" 
-        :page-size="useCampaign.query.value.limit"
-        :total="useCampaign.campaigns.value.total" 
+        v-model:rows="useCampaign.query.value.limit"
+        :pageSize="useCampaign.query.value.limit"
+        :total="useCampaign.campaigns.value.total"
       />
     </div>
   </SharedPanel>
 </template>
 
 <script setup lang="ts">
-import Search from '~/components/icons/Search.vue'
-import UploadFileNoBg from '~/components/icons/UploadFileNoBg.vue'
-import type { SelectedRange } from '~/components/shared/Calender.vue'
-import useCampaignComposable from '~/composables/campaign/use.campaign.composable'
-import { useDebounceFn } from '@vueuse/core';
+import Search from "~/components/icons/Search.vue";
+import UploadFileNoBg from "~/components/icons/UploadFileNoBg.vue";
+import type { SelectedRange } from "~/components/shared/Calender.vue";
+import useCampaignComposable from "~/composables/campaign/use.campaign.composable";
+import { useDebounceFn } from "@vueuse/core";
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
-const useCampaign = useCampaignComposable()
-const selectedDate = ref<Date>()
+const useCampaign = useCampaignComposable();
+const selectedDate = ref<Date>();
 const selectedRange = ref<SelectedRange>({
   from: null,
-  to: null
-})
+  to: null,
+});
 
-const handleExportClick = async () => {
+const handleExportClick = async () => {};
 
-}
-
-await useCampaign.get()
-
-watch([selectedRange, selectedDate], async () => {
-  if (!selectedRange.value.from && !selectedRange.value.to) {
-    useCampaign.query.value.from = selectedDate.value?.toISOString()
-    useCampaign.query.value.to = null
-    return
-  }
-  useCampaign.query.value.from = selectedRange.value.from as string
-  useCampaign.query.value.to = selectedRange.value.to as string
-}, { deep: true })
+await useCampaign.get();
 
 watch(
-    () => useCampaign.query,
-    useDebounceFn(async () => await useCampaign.get(), DEFAULT_DEBOUNCE_MS),
-    { deep: true }
-  );
+  [selectedRange, selectedDate],
+  async () => {
+    if (!selectedRange.value.from && !selectedRange.value.to) {
+      useCampaign.query.value.from = selectedDate.value?.toISOString();
+      useCampaign.query.value.to = null;
+      return;
+    }
+    useCampaign.query.value.from = selectedRange.value.from as string;
+    useCampaign.query.value.to = selectedRange.value.to as string;
+  },
+  { deep: true }
+);
 
+watch(
+  () => useCampaign.query,
+  useDebounceFn(async () => await useCampaign.get(), DEFAULT_DEBOUNCE_MS),
+  { deep: true }
+);
 </script>

@@ -28,14 +28,14 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const { data, status, message } = await getQuickReportService({
       query: state.query,
     });
     state.status = "completed";
 
     if (status === "error") {
-      errorNotification({ title: t("something_wrong"), message: message });
+      errorNotification({ title: "Something went wrong", message: message });
       await onError?.();
       return;
     }

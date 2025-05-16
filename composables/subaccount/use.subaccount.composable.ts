@@ -30,19 +30,19 @@ export default function () {
     onSuccess: Function = () => {},
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const { data, status, message } = await getSubAccountService({
       query: state.query,
     });
     state.status = "completed";
 
     if (status === "error") {
-      errorNotification({ title: t("something_wrong"), message: message });
+      errorNotification({ title: "Something went wrong", message: message });
       await onError?.();
       return;
     }
     state.account = data as PaginatedResult<IGetSubacount>;
-    onSuccess(state.account.data.items);
+    onSuccess(state.account.items);
   };
 
   watch(

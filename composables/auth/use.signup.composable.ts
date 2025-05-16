@@ -1,12 +1,15 @@
-import Google from '~/components/icons/Google.vue';
-import type { FormInstance } from 'element-plus';
-import { signUpService } from '~/services/auth/signup.service';
-import type { IForm } from '~/types/common/form.common';
-import type { Status } from '~/types/common/state.common';
-import type { CreateSignUpDTO } from '~/types/dto/auth/signup.dto';
-import type { CountryDTO } from '~/types/dto/country/country.dto';
-import { signInService } from '~/services/auth/signin.service';
-import { validateConfirmPassword, validateNewPassword } from '~/helpers/el.form.validator';
+import Google from "~/components/icons/Google.vue";
+import type { FormInstance } from "element-plus";
+import { signUpService } from "~/services/auth/signup.service";
+import type { IForm } from "~/types/common/form.common";
+import type { Status } from "~/types/common/state.common";
+import type { CreateSignUpDTO } from "~/types/dto/auth/signup.dto";
+import type { CountryDTO } from "~/types/dto/country/country.dto";
+import { signInService } from "~/services/auth/signin.service";
+import {
+  validateConfirmPassword,
+  validateNewPassword,
+} from "~/helpers/el.form.validator";
 
 interface FormFields {
   username: string;
@@ -20,14 +23,14 @@ interface FormFields {
 }
 
 interface State extends Status {
-  formRef: FormInstance | null,
-  form: IForm<FormFields>
+  formRef: FormInstance | null;
+  form: IForm<FormFields>;
 }
 
-export default function (){
+export default function () {
   const socialIcons = [Google];
-  const { config } = useConfigStore()
-  const { t } = useI18n()
+  const { config } = useConfigStore();
+  const { t } = useI18n();
 
   const state = reactive<State>({
     status: "pending",
@@ -36,49 +39,73 @@ export default function (){
 
     form: {
       fields: {
-        username: '',
-        email: '',
-        password: '',
+        username: "",
+        email: "",
+        password: "",
         country: {} as CountryDTO,
-        phone: '',
-        confirmPassword: '',
-        type: '',
-        referralCode: ''
+        phone: "",
+        confirmPassword: "",
+        type: "",
+        referralCode: "",
       },
 
       rules: {
         username: [
-          { required: true, message: t('validate.username_required'), trigger: 'blur' }
+          {
+            required: true,
+            message: t("validate.username_required"),
+            trigger: "blur",
+          },
         ],
         email: [
-          { required: true, type: 'email', message: t('validate.email_required'), trigger: 'blur' }
+          {
+            required: true,
+            type: "email",
+            message: t("validate.email_required"),
+            trigger: "blur",
+          },
         ],
         phone: [
-          { required: true, message: t('validate.phone_required'), trigger: 'blur' }
+          {
+            required: true,
+            message: t("validate.phone_required"),
+            trigger: "blur",
+          },
         ],
-        confirmPassword: [ 
-          { validator: (rule, value, callback): void => validateConfirmPassword(rule, value, callback, state.form.fields.password), trigger: 'blur' }
+        confirmPassword: [
+          {
+            validator: (rule, value, callback): void =>
+              validateConfirmPassword(
+                rule,
+                value,
+                callback,
+                state.form.fields.password
+              ),
+            trigger: "blur",
+          },
         ],
-        password: [
-          { validator: validateNewPassword, trigger: "blur" }
-        ],
+        password: [{ validator: validateNewPassword, trigger: "blur" }],
         type: [
-          { required: true,  message: t('validate.type_required'), trigger: 'blur' }
-        ]
-      }
+          {
+            required: true,
+            message: t("validate.type_required"),
+            trigger: "blur",
+          },
+        ],
+      },
     },
   });
 
   const signUp = async () => {
     if (!state.formRef) return;
-    
-    await state.formRef.validate(async(valid, fields) => {
+
+    await state.formRef.validate(async (valid, fields) => {
       if (!valid) {
-        return
+        return;
       }
 
-      state.status = "pending";
-      
+      state.status = "loading";
+
       const payload: CreateSignUpDTO = {
         brandKey: config.brand_key,
         email: state.form.fields.email,
@@ -87,36 +114,41 @@ export default function (){
         country_code_uid: state.form.fields.country.uid,
         fullName: state.form.fields.username,
         phone: state.form.fields.phone,
-        type: state.form.fields.type
-      }
+        type: state.form.fields.type,
+      };
 
-      const { message: SignUpMessage, status: SignUpStatus } = await signUpService({payload})
+      const { message: SignUpMessage, status: SignUpStatus } =
+        await signUpService({ payload });
 
-      if(SignUpStatus === 'error'){
+      if (SignUpStatus === "error") {
         ElNotification({
-          title: t("something_wrong"),
+          title: "Something went wrong",
           message: SignUpMessage,
           type: "error",
         });
-        return
+        return;
       }
 
       const signInPayload = {
         brand_key: config.brand_key,
         username: state.form.fields.email,
-        password: state.form.fields.password
-      }
+        password: state.form.fields.password,
+      };
 
-      const { data: SignInData, message: SignInMessage, status: SignInStatus } = await signInService({payload: signInPayload})
+      const {
+        data: SignInData,
+        message: SignInMessage,
+        status: SignInStatus,
+      } = await signInService({ payload: signInPayload });
       state.status = "completed";
 
-      if(SignInStatus === 'error'){
+      if (SignInStatus === "error") {
         ElNotification({
-          title: t("something_wrong"),
+          title: "Something went wrong",
           message: SignInMessage,
           type: "error",
         });
-        return
+        return;
       }
 
       if (SignInStatus === "success" && SignInData?.access_token) {
@@ -126,7 +158,7 @@ export default function (){
         await navigateTo(localePath(`/home`), {
           external: true,
         });
-      } 
+      }
     });
   };
 

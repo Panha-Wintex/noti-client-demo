@@ -29,7 +29,7 @@ export default function () {
   const { t } = useI18n()
 
   const state = reactive<State>({
-    status: "pending",
+    status: "loading",
     formRef: null,
     form: {
       name: '',
@@ -56,7 +56,7 @@ export default function () {
     onSuccess?: () => Promise<void>, 
     onError?: () => Promise<void>
   ) => {
-    state.status = 'pending'
+    state.status = 'loading'
     const { data, status, message } = await getTemplateByIdService({ path: { uid } })
     state.status = "completed";
 
@@ -73,7 +73,7 @@ export default function () {
     onSuccess?: () => Promise<void>, 
     onError?: () => Promise<void>
   ) => {
-    state.status = 'pending'
+    state.status = 'loading'
     const { data, status, message } = await getTemplateService({ query: state.query })
     state.status = "completed";
 
@@ -96,7 +96,7 @@ export default function () {
     await state.formRef.validate(async (valid, fields) => {
       if (!valid) return;
 
-      state.status = 'pending'
+      state.status = 'loading'
       const payload: CreateTemplateDTO = state.form
       const { data, status, message } = await createTemplateService({ payload })
       state.status = "completed";
@@ -123,7 +123,7 @@ export default function () {
     await state.formRef.validate(async (valid, fields) => {
       if (!valid) return;
 
-      state.status = 'pending'
+      state.status = 'loading'
       const payload: CreateTemplateDTO = state.form
       const { data, status, message } = await updateTemplateService({ 
         path: { uid }, 
@@ -149,7 +149,7 @@ export default function () {
     onSuccess?: () => Promise<void>, 
     onError?: () => Promise<void>
   ) => {
-    state.status = 'pending'
+    state.status = 'loading'
     const { status: updateError , message } = await updateTemplateStatusService({
       query: { status }, 
       path: { uid }
@@ -171,7 +171,7 @@ export default function () {
     onSuccess?: () => Promise<void>, 
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const { status, message } = await deleteTemplateByIdService({ path: { uid } })
     state.status = "completed";
 

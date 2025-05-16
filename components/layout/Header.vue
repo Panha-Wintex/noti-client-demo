@@ -29,7 +29,7 @@
           />
         </div>
 
-        <div v-if="locale == 'kh'">
+        <div v-if="locale == 'km'">
           <img
             src="https://flagcdn.com/kh.svg"
             alt="ភាសាខ្មែរ"

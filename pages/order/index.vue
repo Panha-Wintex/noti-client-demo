@@ -6,7 +6,8 @@
         <SharedInput :prefixIcon="Search" v-model="useOrder.query.value.q" class="!w-[280px]" />
       </div>
     </div>
-    <OrderTable 
+    <OrderTable
+      :loading="useOrder.status.value"
       :data="useOrder.orders.value.items" 
       @view="handleViewClick" 
       @cancel="handleCancelClick"
@@ -14,7 +15,7 @@
     <SharedPagination 
       v-model:currentPage="useOrder.query.value.page" 
       v-model:rows="useOrder.query.value.limit"
-      :page-size="useOrder.query.value.limit" 
+      :pageSize="useOrder.query.value.limit" 
       :total="useOrder.orders.value.total"
     />
   </SharedPanel>

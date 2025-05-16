@@ -21,7 +21,7 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const { status, message } = await updateCredit({
       payload: {
         credit: parseInt(`${state.form.credit}`),
@@ -32,7 +32,7 @@ export default function () {
     state.status = "completed";
 
     if (status === "error") {
-      errorNotification({ title: t("something_wrong"), message: message });
+      errorNotification({ title: "Something went wrong", message: message });
       await onError?.();
       return;
     }

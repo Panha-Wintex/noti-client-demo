@@ -55,16 +55,23 @@
       </ElFormItem>
 
       <ElFormItem prop="province">
-        <!-- <SharedInput 
+        <SharedInput
           v-model="useUserAddress.form.value.province"
-          label="Province"
-          placeholder="Province" 
-        /> -->
+          :label="'Province'"
+          :placeholder="'province'"
+        />
+      </ElFormItem>
 
+      <ElFormItem prop="country">
         <SharedSelect
-          :items="PROVINCES_KH"
+          :items="
+            useCountry.items.value.map((country) => ({
+              label: country.name,
+              value: country.name,
+            }))
+          "
           label="Province"
-          v-model="useUserAddress.form.value.province"
+          v-model="useUserAddress.form.value.country"
           placeholder="Province"
         />
       </ElFormItem>
@@ -74,26 +81,6 @@
           v-model="useUserAddress.form.value.postalCode"
           :label="$t('post_code')"
           :placeholder="$t('post_code')"
-        />
-      </ElFormItem>
-
-      <ElFormItem prop="country">
-        <!-- <SharedInput
-          v-model="useUserAddress.form.value.country" 
-          label="Country"
-          placeholder="Country" 
-        /> -->
-
-        <SharedSelect
-          :items="
-            countries.map((country) => ({
-              label: country.name,
-              value: country.name,
-            }))
-          "
-          :label="$t('province')"
-          v-model="useUserAddress.form.value.country"
-          :placeholder="$t('province')"
         />
       </ElFormItem>
 
@@ -136,10 +123,9 @@
 </template>
 
 <script setup lang="ts">
-import { useCountryComposable } from "~/composables/country/use.country.composable";
 import useUserAddressComposable from "~/composables/user/use.user.address.composable";
 import type { UserDTO } from "~/types/dto/user/user.dto";
-import { PROVINCES_KH } from "~/utils/constants/province.constant";
+import useCountryComposable from "~/composables/shared/use-country";
 
 interface Props {
   data: UserDTO | null;
@@ -155,7 +141,7 @@ const props = defineProps<Props>();
 const dialogStore = useDialogStore();
 const { isDialogOpen } = storeToRefs(dialogStore);
 const useUserAddress = useUserAddressComposable();
-const { countries } = await useCountryComposable();
+const useCountry = useCountryComposable();
 const loading = ref<boolean>(false);
 
 useUserAddress.setForm(props.data);

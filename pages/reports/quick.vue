@@ -14,8 +14,13 @@
 
     <SharedPanel>
       <div
-        class="flex flex-col md:flex-row md:justify-end md:items-center pb-6"
-      >
+        class="flex flex-col md:flex-row md:justify-between md:items-center pb-6"
+      ><SharedTypography
+          weight="bold"
+          tag="h1"
+          variant="body-extra-medium"
+          :label="$t('menu.quick_send')"
+        />
         <div class="flex">
           <SharedInput
             :prefixIcon="Search"
@@ -25,6 +30,7 @@
       </div>
 
       <ReportsQuickTable
+        :loading="useQuickReport.status.value"
         :data="useQuickReport.report.value.items"
         @view="handleViewClick"
       />
@@ -32,7 +38,7 @@
         v-show="useQuickReport.report.value.items.length > 0"
         v-model:currentPage="useQuickReport.query.value.page"
         v-model:rows="useQuickReport.query.value.limit"
-        :page-size="useQuickReport.query.value.limit"
+        :pageSize="useQuickReport.query.value.limit"
         :total="useQuickReport.report.value.total"
       />
     </SharedPanel>

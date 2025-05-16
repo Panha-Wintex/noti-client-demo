@@ -1,5 +1,6 @@
 <template>
   <el-table
+    v-loading="loading === 'loading'"
     :data="data"
     header-cell-class-name="table-header"
     :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`"
@@ -173,6 +174,7 @@ import type { OTPReportDTO } from "~/types/dto/report";
 
 interface Props {
   data: OTPReportDTO[];
+  loading: 'pending' | 'loading' | 'completed'
 }
 
 const props = defineProps<Props>();

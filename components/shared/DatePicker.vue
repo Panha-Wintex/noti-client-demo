@@ -1,10 +1,10 @@
 <template>
   <div class="w-full">
-    <shared-typography tag="p" variant="body-small" :label="label" />
+    <shared-typography v-if="label" tag="p" variant="body-small" :label="label" />
     <el-date-picker
       v-bind="$attrs"
       type="date"
-      :placeholder="$t('pick_a_day')"
+      :placeholder="placeholder"
       :size="'large'"
       format="DD/MM/YY"
       value-format="YYYY-MM-DDTHH:mm:ss.sss"
@@ -14,13 +14,17 @@
 </template>
 
 <script setup lang="ts">
-interface Props {
-  label: string;
-}
 
-const props = withDefaults(defineProps<Props>(), {
-  label: "",
-});
+defineProps({
+  label: {
+    type: String,
+    default: "",
+  },
+  placeholder: {
+    type: String,
+    default: "",
+  },
+})
 </script>
 
 <style scoped>

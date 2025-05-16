@@ -24,7 +24,7 @@
   "description": "Description",
   "code": "Code",
   "copied_successfully": "Copied successfully",
-  "blacklist":"Blacklist",
+  "blacklist": "Blacklist",
 
   "create_new_account": "Create a new account",
   "sign_up_and_start_your_free_trail": "Sign up and start your free trail.",
@@ -108,7 +108,7 @@
 
   "your_current_plan_has_started": "Your Current Plan Has Started",
   "we_will_send_notification_upon_subscription_expiration": "We will send notification upon subscription expiration",
-  "something_went_wrong": "Something went wrong, but we'll get you back on track.",
+  "something_went_wrong": "'Something went wrong', but we'll get you back on track.",
   "return_to_dashboard": "Return to dashboard",
 
   "import_contact_group": "Import Contact Group",
@@ -171,7 +171,7 @@
   "login_to_your_account": "Log in to your account",
   "welcome_please_enter_details": "Welcome ! Please enter your details.",
   "not_selected": "Not selected",
-  "edit_senderId": "Edit Sender ID",
+  "preview_senderId": "Preview Sender ID",
   "delete_template_forever": "Delete this template forever?",
   "delete_template_confirmation": "Are you sure to delete this template? This action cannot be undone, so please confirm your decision.",
   "edit_template": "Edit Template",
@@ -258,7 +258,8 @@
     "settings": "Settings"
   },
 
-  "home":{
+  "home": {
+    "overview": "Overviews",
     "payment_history": "Payment History",
     "package_detail": "Package Detail",
     "credit_reports": "Credit Reports",
@@ -275,6 +276,11 @@
 
     "current_plan": "Current Plan",
     "you_don`t_have_any_plan_yet": "You don't have any plan yet."
+  },
+
+  "filter": {
+    "start_date": "Start date",
+    "end_date": "End date"
   },
 
   "sub": {
@@ -296,12 +302,12 @@
     "message": "Message"
   },
 
-  "sms":{
+  "sms": {
     "receiver": "Receiver",
     "add_phone_number_choose_delimiter": "**Add Phone Number choose delimiter",
     "select_sender": "Select Sender",
     "enter_a_message": "Enter a message...",
-    "send_id": "Send ID",
+    "sender_id": "Sender ID",
     "select_contact_group": "Select contact group",
 
     "characters": "Characters",
@@ -316,7 +322,8 @@
     "set_schedule": "Set Schedule",
 
     "otp_listing": "OTP Listing",
-    "project_id": "Project ID"
+    "project_id": "Project ID",
+    "enter_message": "Enter message"
   },
 
   "report": {
@@ -326,14 +333,27 @@
 
     "number_of_all_contact": "Number of all contact",
     "dr_status": "DR Status",
-
+    "refund": "Refund",
     "otp_code": "OTP Code",
-    "ref_code": "Ref Code"
+    "ref_code": "Ref Code",
+    "status": {
+      "sending": "Sending",
+      "send_success": "Successfully sent",
+      "send_fail": "Fail to send to network",
+      "dr_success": "Successfully sent",
+      "dr_fail": "Successfully sent",
+      "delivered": "Delivered",
+      "blocked": "Blocked",
+      "invalid_number": "Invalid Number",
+      "expired": "Expired",
+      "failed": "Failed",
+      "waiting_dr": "Waiting DR"
+    }
   },
 
-  "sms_api":{
-    "api_endpoint": "API Endpoint :",
-    "api_key": "API Key :",
+  "sms_api": {
+    "api_endpoint": "API Endpoint",
+    "api_key": "API Key",
     "success": "Success",
     "system_is_not_ready_please_try_again_later": "System is not ready. Please try again later",
     "invalid_cp_status": "Invalid CP Status",
@@ -377,7 +397,7 @@
     "database_is_not_ready": "Database is not ready"
   },
 
-  "validate":{
+  "validate": {
     "old_password_is_required": "Old password is required",
     "password_rule_not_met": "Password rule not met:",
     "passwords_must_match": "Passwords do not match",
@@ -430,7 +450,7 @@
     "password_must_be_the_same": "Password must be the same"
   },
 
-  "notification":{
+  "notification": {
     "requirement": "Password Requirement",
     "updated_successfully": "Updated Successfully",
     "password_reset_success": "Password has been reset!",
@@ -529,5 +549,11 @@
   "25": "25",
   "50": "50",
   "100": "100",
-  "item1": "Item1"
+  "item1": "Item1",
+  "card": {
+    "total_campaign": "Total campaigns",
+    "total_quicksend": "Total quick send",
+    "total_send_fail": "Total send failed",
+    "total_send_success": "Total send success"
+  }
 }

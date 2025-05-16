@@ -1,7 +1,7 @@
 <template>
   <SharedPanel>
     <div class="flex flex-col md:flex-row md:justify-between md:items-center pb-4">
-      <SharedTypography :label="$t('sms.otp_listing')" weight="medium" tag="h1" variant="body-extra-medium" />
+      <SharedTypography :label="$t('sms.otp_listing')" weight="bold" tag="h1" variant="body-extra-medium" />
       <div class="flex md:justify-end gap-4">
         <SharedInput :prefixIcon="Search" v-model="useOTPProject.query.value.q" class="!w-[280px]" />
         <SharedButton @click="handleAddClick">
@@ -22,7 +22,7 @@
     <SharedPagination 
       v-model:currentPage="useOTPProject.query.value.page" 
       v-model:rows="useOTPProject.query.value.limit"
-      :page-size="useOTPProject.query.value.limit" 
+      :pageSize="useOTPProject.query.value.limit" 
       :total="useOTPProject.otpProjects.value.total"
     />
   </SharedPanel>

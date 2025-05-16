@@ -1,6 +1,7 @@
 <template>
   <div>
     <el-table 
+      v-loading="loading === 'loading'"
       :data="data" 
       v-on:sort-change="(value: SortValue) => emit('sortChange', value)" 
       header-cell-class-name="table-header"
@@ -52,7 +53,7 @@
         </div>
       </template>
     </el-table-column>
-      <el-table-column min-width="140px">
+      <el-table-column min-width="60px">
         <template #header>
           <div class="flex items-center">
             <shared-typography tag="span" variant="body-extra-small" weight="medium"
@@ -83,6 +84,7 @@ import type { TemplateDTO } from '~/types/dto/template/template.dto'
 
 interface Props {
   data: TemplateDTO[]
+  loading: 'pending' | 'loading' | 'completed'
 }
 
 interface EmitEvents {

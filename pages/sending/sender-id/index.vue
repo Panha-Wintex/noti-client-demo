@@ -5,7 +5,7 @@
     >
       <SharedTypography
         label="Sender ID"
-        weight="medium"
+        weight="bold"
         tag="h1"
         variant="body-extra-medium"
       />
@@ -34,6 +34,7 @@
       </div>
     </div>
     <SendingSenderTable
+      :loading="useSenderId.status.value"
       :data="useSenderId.senders.value.items"
       @edit="handleEditClick"
       @delete="handleDeleteClick"
@@ -42,7 +43,7 @@
     <SharedPagination
       v-model:currentPage="useSenderId.query.value.page"
       v-model:rows="useSenderId.query.value.limit"
-      :page-size="useSenderId.query.value.limit"
+      :pageSize="useSenderId.query.value.limit"
       :total="useSenderId.senders.value.total"
     />
   </SharedPanel>
@@ -98,9 +99,9 @@ const handleAddClick = () => {
 };
 
 const handleEditClick = async (data: SenderDTO) => {
-  header.value.title = t("edit_senderId");
+  header.value.title = t("preview_senderId");
   header.value.icon = Template;
-  header.value.color = "warning";
+  header.value.color = "info";
 
   body.value = h(SenderForm, { data, onSuccess: handleSubmitSuccess });
   isDialogOpen.value = true;

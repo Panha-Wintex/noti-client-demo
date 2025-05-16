@@ -2,9 +2,10 @@
   <el-table
     :data="data"
     header-cell-class-name="table-header"
+    v-loading="loading === 'loading'"
     :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`"
   >
-    <el-table-column min-width="160">
+    <el-table-column min-width="200">
       <template #header>
         <shared-typography
           tag="span"
@@ -15,15 +16,10 @@
         />
       </template>
       <template #default="scope">
-        <shared-typography
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="scope.row.campaign_name"
-        />
+        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white" :label="scope.row.campaign_name" />
       </template>
     </el-table-column>
-    <el-table-column label="Name" min-width="120">
+    <el-table-column label="Name" min-width="100">
       <template #header>
         <shared-typography
           tag="span"
@@ -34,15 +30,10 @@
         />
       </template>
       <template #default="scope">
-        <shared-typography
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="scope.row.contact"
-        />
+        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white" :label="scope.row.contact" />
       </template>
     </el-table-column>
-    <el-table-column min-width="150">
+    <el-table-column min-width="100">
       <template #header>
         <shared-typography
           tag="span"
@@ -53,49 +44,44 @@
         />
       </template>
       <template #default="scope">
-        <shared-typography
-          tag="span"
-          variant="body-small"
-          class="text-slate-600"
-          :label="scope.row.upload_type"
-        />
+        <shared-typography tag="span" variant="body-small" class="text-slate-600" :label="scope.row.upload_type" />
       </template>
     </el-table-column>
     <el-table-column min-width="200">
       <template #header>
-        <shared-typography
-          tag="span"
-          variant="body-extra-small"
-          weight="medium"
-          class="text-secondary-800 text-nowrap"
-          :label="$t('delivered_at')"
-        />
+        <div class="w-full text-center">
+          <shared-typography
+            tag="span"
+            variant="body-extra-small"
+            weight="medium"
+            class="text-secondary-800 text-nowrap"
+            :label="'Delivered at'"
+          />
+        </div>
       </template>
       <template #default="scope">
-        <shared-typography
-          tag="span"
-          variant="body-small"
-          class="text-slate-600"
-          :label="timeAsFormat(scope.row.delivery_at)"
-        />
+        <div class="w-full text-center">
+          <shared-typography tag="span" variant="body-small" class="text-slate-600" :label="timeAsFormat(scope.row.delivery_at) || '-'" />
+        </div>
       </template>
     </el-table-column>
-    <el-table-column min-width="200">
+    <el-table-column min-width="150">
       <template #header>
-        <shared-typography
-          tag="span"
-          variant="body-extra-small"
-          weight="medium"
-          class="text-secondary-800"
-          :label="$t('status')"
-        />
+        <div class="w-full text-center">
+          <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="'Status'" />
+        </div>
       </template>
       <template #default="scope">
-        <SharedStatusBadge
-          :label="scope.row.status"
-          :variant="statusToBadge[scope.row.status as CampaignStatus] as BadgeStatus"
-          class="w-[140px]"
-        />
+        <div class="w-full flex justify-center">
+          <SharedTagsSuccessTag v-if="scope.row.status.toLocaleLowerCase() === 'delivered'" :text="scope.row.status.toLocaleLowerCase()" />
+          <SharedTagsDangerTag v-else-if="scope.row.status.toLocaleLowerCase() === 'failed'" :text="scope.row.status.toLocaleLowerCase()" />
+          <SharedTagsDangerTag v-else-if="scope.row.status.toLocaleLowerCase() === 'cancelled'" :text="scope.row.status.toLocaleLowerCase()" />
+          <SharedTagsProcessingTag
+            v-else-if="scope.row.status.toLocaleLowerCase() === 'processing'"
+            :text="scope.row.status.toLocaleLowerCase()"
+          />
+          <SharedTagsPendingTag v-else-if="scope.row.status.toLocaleLowerCase() === 'scheduled'" :text="scope.row.status.toLocaleLowerCase()" />
+        </div>
       </template>
     </el-table-column>
 
@@ -111,16 +97,29 @@
       </template>
       <template #default="scope">
         <div class="my-4 w-full">
-          <el-progress
-            :stroke-width="8"
-            :percentage="scope.row.percent_success"
-          />
+          <el-progress :stroke-width="8" :percentage="scope.row.percent_success" />
         </div>
       </template>
     </el-table-column>
-    <el-table-column min-width="140">
+    <el-table-column min-width="180px">
       <template #header>
-        <div class="flex items-center justify-end">
+        <shared-typography
+          tag="span"
+          variant="body-extra-small"
+          weight="medium"
+          class="text-secondary-800 dark:text-secondary-600"
+          :label="$t('report.refund')"
+        />
+      </template>
+      <template #default="scope">
+        <div class="flex items-center justify-center w-[150px]">
+          <SharedCashback :uid="scope.row.uid" :status="!scope.row.cashback_at" />
+        </div>
+      </template>
+    </el-table-column>
+    <el-table-column min-width="60">
+      <template #header>
+        <div class="w-full flex items-center justify-center">
           <shared-typography
             tag="span"
             variant="body-extra-small"
@@ -131,19 +130,15 @@
         </div>
       </template>
       <template #default="scope">
-        <div class="flex items-center justify-end gap-4 py-2">
-          <IconsEyeOpen
-            @click="emit('view', scope.row.uid)"
-            class="transition-all hover:scale-125 cursor-pointer"
-          />
+        <div class="w-full flex items-center justify-center gap-4 py-2">
+          <nuxt-link :to="localPath(`/reports/campaigns/${scope.row.uid}`)">
+            <IconsEyeOpen class="transition-all hover:scale-125 cursor-pointer" />
+          </nuxt-link>
+
           <IconsNo
             v-if="scope.row.status.toLocaleLowerCase() === 'scheduled'"
             @click="emit('cancel', scope.row.uid)"
             class="w-[18px] h-[18px] transition-all hover:scale-125 cursor-pointer text-error"
-          />
-          <IconsRefund
-            @click="emit('refund', scope.row.uid)"
-            class="w-5 h-5 transition-all hover:scale-125 cursor-pointer"
           />
         </div>
       </template>
@@ -159,13 +154,11 @@
 <script setup lang="ts">
 import { timeAsFormat } from "~/helpers/time";
 import type { BadgeStatus } from "~/types/common/status.badge.common";
-import type {
-  CampaignDTO,
-  CampaignStatus,
-} from "~/types/dto/campaign/campaign.dto";
+import type { CampaignDTO, CampaignStatus } from "~/types/dto/campaign/campaign.dto";
 
 interface Props {
   data: CampaignDTO[];
+  loading: "pending" | "loading" | "completed";
 }
 
 interface EmitEvents {
@@ -185,6 +178,8 @@ const statusToBadge: Record<CampaignStatus, BadgeStatus> = {
   FAILED: "error",
   SCHEDULED: "scheduled",
 };
+
+const localPath = useLocalePath();
 </script>
 
 <style scoped>

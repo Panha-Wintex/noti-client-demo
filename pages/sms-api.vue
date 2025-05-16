@@ -45,10 +45,130 @@
               :label="$t('document')"
             />
           </nuxt-link>
+        </div>
+      </div>
+      <hr class="mt-5" />
+
+      <!-- API Endpoint && API Key -->
+      <div
+        class="grid grid-cols-12 max-xl:gap-x-6 gap-y-2 md:gap-y-6 mt-2 p-4 rounded-lg"
+      >
+        <div class="col-span-12 md:col-span-2 2xl:col-span-1 flex">
+          <el-icon :size="20"><Link /></el-icon>
+          <shared-typography
+            tag="span"
+            variant="body-medium"
+            weight="semibold"
+            class="text-slate-600"
+            :label="$t('sms_api.api_endpoint')"
+          />
+        </div>
+        <div class="col-span-12 md:col-span-10 2xl:col-span-11 flex">
+          <shared-typography
+            tag="span"
+            variant="body-medium"
+            weight="semibold"
+            class="overflow-hidden cursor-text text-primary-400"
+            :label="useGetToken.items.value.public_api_endpoint"
+          />
+        </div>
+        <hr class="col-span-12 md:hidden" />
+
+        <div class="col-span-12 md:col-span-2 2xl:col-span-1 flex">
+          <el-icon :size="20"><Key /></el-icon>
+          <shared-typography
+            tag="span"
+            variant="body-medium"
+            weight="semibold"
+            class="text-slate-600"
+            :label="$t('sms_api.api_key')"
+          />
+        </div>
+        <div class="col-span-7 md:col-span-8">
+          <div
+            v-if="useGenerateToken.status.value == 'loading'"
+            class="rounded-md p-4 w-full"
+          >
+            <div class="animate-pulse flex space-x-4">
+              <div class="flex-1 space-y-6 py-1">
+                <div class="h-2 bg-secondary-950 rounded" />
+                <div class="space-y-3">
+                  <div class="grid grid-cols-3 gap-4">
+                    <div class="h-2 bg-secondary-950 rounded col-span-2" />
+                    <div class="h-2 bg-secondary-950 rounded col-span-1" />
+                  </div>
+                  <div class="h-2 bg-secondary-950 rounded" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div v-else class="flex flex-col">
+            <shared-typography
+              v-if="showToken"
+              tag="span"
+              variant="body-medium"
+              weight="semibold"
+              class="cursor-text"
+              :label="useGetToken.items.value.user_api_key ?? ''"
+            />
+            <shared-typography
+              v-else
+              tag="span"
+              variant="body-medium"
+              weight="semibold"
+              class="cursor-text"
+              :label="
+                useGetToken.items.value.user_api_key
+                  ? `${useGetToken.items.value.user_api_key.slice(
+                      0,
+                      4
+                    )}...•••${useGetToken.items.value.user_api_key.slice(
+                      useGetToken.items.value.user_api_key.length - 4,
+                      useGetToken.items.value.user_api_key.length
+                    )}`
+                  : ''
+              "
+            />
+            <shared-typography
+              tag="span"
+              variant="body-medium"
+              class="text-secondary-700"
+              :label="'Use this key to authorize your requests'"
+            />
+          </div>
+        </div>
+        <div
+          class="col-span-5 md:col-span-2 flex justify-end items-start gap-x-4"
+        >
+          <shared-typography
+            tag="span"
+            variant="body-medium"
+            weight="semibold"
+            :class="`${
+              showToken ? 'text-red-500' : 'text-primary-400'
+            } cursor-pointer`"
+            :label="showToken ? 'Hidden' : 'Show'"
+            @click="showToken = !showToken"
+          />
+
+          <shared-copy
+            :title="$t('copied_successfully')"
+            :value="useGetToken.items.value.user_api_key ?? ''"
+            class="-mt-0.5"
+          >
+            <shared-typography
+              tag="span"
+              variant="body-medium"
+              weight="semibold"
+              class="text-primary-400 cursor-pointer"
+              :label="'Copy'"
+            />
+          </shared-copy>
+        </div>
+        <div class="col-span-12">
           <el-button
-            type="primary"
-            class="max-xl:w-full"
             size="large"
+            color="#2d9c5b"
             :loading="useGenerateToken.status.value == 'loading'"
             @click="
               useGenerateToken.generatePublicToken(
@@ -85,99 +205,6 @@
         </div>
       </div>
 
-      <!-- API Endpoint && API Key -->
-      <div
-        class="bg-secondary-100 dark:bg-slate-700 grid grid-cols-12 max-xl:gap-x-6 gap-y-8 mt-4 p-4 rounded-lg"
-      >
-        <div
-          class="col-span-12 md:col-span-2 2xl:col-span-1 flex max-md:justify-center max-md:items-center"
-        >
-          <shared-typography
-            tag="span"
-            variant="body-small"
-            weight="medium"
-            class="text-slate-600 dark:text-white"
-            :label="$t('sms_api.api_endpoint')"
-          />
-        </div>
-        <div
-          class="col-span-12 md:col-span-10 2xl:col-span-11 flex max-md:justify-center items-center"
-        >
-          <shared-typography
-            tag="span"
-            variant="body-small"
-            weight="medium"
-            class="text-primary-500 overflow-hidden cursor-text"
-            :label="useGetToken.items.value.public_api_endpoint"
-          />
-        </div>
-        <div
-          class="col-span-12 md:col-span-2 2xl:col-span-1 flex max-md:justify-center max-md:items-center"
-        >
-          <shared-typography
-            tag="span"
-            variant="body-small"
-            weight="medium"
-            class="text-slate-600 dark:text-white"
-            :label="$t('sms_api.api_key')"
-          />
-        </div>
-        <div class="col-span-12 md:col-span-9 2xl:col-span-10">
-          <div
-            v-if="useGenerateToken.status.value == 'loading'"
-            class="rounded-md p-4 w-full"
-          >
-            <div class="animate-pulse flex space-x-4">
-              <div class="flex-1 space-y-6 py-1">
-                <div class="h-2 bg-secondary-950 rounded" />
-                <div class="space-y-3">
-                  <div class="grid grid-cols-3 gap-4">
-                    <div class="h-2 bg-secondary-950 rounded col-span-2" />
-                    <div class="h-2 bg-secondary-950 rounded col-span-1" />
-                  </div>
-                  <div class="h-2 bg-secondary-950 rounded" />
-                </div>
-              </div>
-            </div>
-          </div>
-          <div v-else>
-            <shared-typography
-              tag="span"
-              variant="body-small"
-              weight="medium"
-              class="text-primary-500 cursor-text"
-              :label="useGetToken.items.value.user_api_key ?? ''"
-            />
-          </div>
-        </div>
-        <div
-          class="col-span-12 md:col-span-1 2xl:col-span-1 flex justify-end md:justify-center items-center"
-        >
-          <shared-copy
-            :title="$t('copied_successfully')"
-            :value="useGetToken.items.value.user_api_key ?? ''"
-          >
-            <el-button type="default" size="large">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M4.16675 12.4993C3.39018 12.4993 3.00189 12.4993 2.69561 12.3725C2.28723 12.2033 1.96277 11.8789 1.79362 11.4705C1.66675 11.1642 1.66675 10.7759 1.66675 9.99935V4.33268C1.66675 3.39926 1.66675 2.93255 1.8484 2.57603C2.00819 2.26243 2.26316 2.00746 2.57676 1.84767C2.93328 1.66602 3.39999 1.66602 4.33341 1.66602H10.0001C10.7767 1.66602 11.1649 1.66602 11.4712 1.79288C11.8796 1.96204 12.2041 2.2865 12.3732 2.69488C12.5001 3.00116 12.5001 3.38945 12.5001 4.16602M10.1667 18.3327H15.6667C16.6002 18.3327 17.0669 18.3327 17.4234 18.151C17.737 17.9912 17.992 17.7363 18.1518 17.4227C18.3334 17.0661 18.3334 16.5994 18.3334 15.666V10.166C18.3334 9.23259 18.3334 8.76588 18.1518 8.40937C17.992 8.09576 17.737 7.84079 17.4234 7.68101C17.0669 7.49935 16.6002 7.49935 15.6667 7.49935H10.1667C9.23333 7.49935 8.76662 7.49935 8.4101 7.68101C8.09649 7.84079 7.84153 8.09576 7.68174 8.40937C7.50008 8.76588 7.50008 9.2326 7.50008 10.166V15.666C7.50008 16.5994 7.50008 17.0661 7.68174 17.4227C7.84153 17.7363 8.09649 17.9912 8.4101 18.151C8.76662 18.3327 9.23333 18.3327 10.1667 18.3327Z"
-                  stroke="#475467"
-                  stroke-width="1.66667"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </el-button>
-          </shared-copy>
-        </div>
-      </div>
-
       <el-table :data="useGroub.httpCode.value" size="large" class="mt-6">
         <el-table-column min-width="70px">
           <template #header>
@@ -192,7 +219,9 @@
             </div>
           </template>
           <template #default="scope">
-            <div class="p-2 flex items-center">
+            <div class="p-2 flex items-center gap-x-2">
+              <component :is="scope.row.icon" />
+
               <shared-typography
                 tag="span"
                 variant="body-small"
@@ -227,28 +256,6 @@
             </div>
           </template>
         </el-table-column>
-        <!-- <el-table-column class="min-w-[115px] lg:min-w-[300px]">
-          <template #header>
-            <div class="flex items-center">
-              <shared-typography
-                tag="span"
-                variant="body-extra-small"
-                weight="medium"
-                class="text-secondary-800 dark:text-secondary-frostedsilver"
-                :label="$t('คำอธิบาย (ภาษาไทย)')"
-              />
-            </div>
-          </template>
-          <template #default="scope">
-            <shared-typography
-              tag="span"
-              variant="body-small"
-              weight="medium"
-              class="text-slate-600 dark:text-white"
-              :label="scope.row.descriptionLocal"
-            />
-          </template>
-        </el-table-column> -->
       </el-table>
     </SharedPanel>
   </div>
@@ -259,9 +266,12 @@ import useGetTokenComposable from "~/composables/uncategorized/use.get.develop.c
 import useGenerateTokenComposable from "~/composables/uncategorized/use.generate.public.token.composable";
 import type { generateToken } from "~/types/dto/uncategorized";
 import useGroubComposable from "~/composables/shared/use-groub";
+import { Key, Link, Select } from "@element-plus/icons-vue";
 
 const useGroub = useGroubComposable();
 const useGenerateToken = useGenerateTokenComposable();
 const useGetToken = useGetTokenComposable();
 await useGetToken.getToken();
+
+const showToken = ref<boolean>(false);
 </script>

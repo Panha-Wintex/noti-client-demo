@@ -1,8 +1,8 @@
 <template>
   <el-table
+    v-loading="loading === 'loading'"
     :data="data.items"
     header-cell-class-name="table-header"
-    v-loading="status === 'loading'"
     :class="`w-100 ${data.items.length > 0 && '!max-h-[762px] !overflow-auto'}`"
   >
     <el-table-column min-width="300px">
@@ -28,18 +28,9 @@
               variant="body-small"
               weight="medium"
               class="text-slate-600"
-              :label="
-                scope.row.customer.fullname.split(' ')[0] +
-                ' ' +
-                scope.row.customer.fullname.split(' ')[1]
-              "
+              :label="scope.row.customer.fullname.split(' ')[0] + ' ' + scope.row.customer.fullname.split(' ')[1]"
             />
-            <shared-typography
-              tag="span"
-              variant="body-small"
-              class="text-secondary-800"
-              :label="scope.row.customer.email"
-            />
+            <shared-typography tag="span" variant="body-small" class="text-secondary-800" :label="scope.row.customer.email" />
           </div>
         </div>
       </template>
@@ -111,13 +102,7 @@
       <template #default="scope">
         <div class="flex items-center">
           <div class="flex items-center">
-            <shared-typography
-              tag="span"
-              variant="body-small"
-              weight="medium"
-              class="text-slate-600"
-              :label="`${scope.row.before}`"
-            />
+            <shared-typography tag="span" variant="body-small" weight="medium" class="text-slate-600" :label="`${scope.row.before}`" />
           </div>
         </div>
       </template>
@@ -136,13 +121,7 @@
       </template>
       <template #default="scope">
         <div class="flex items-center">
-          <shared-typography
-            tag="span"
-            variant="body-small"
-            weight="medium"
-            class="text-slate-600"
-            :label="`${scope.row.after}`"
-          />
+          <shared-typography tag="span" variant="body-small" weight="medium" class="text-slate-600" :label="`${scope.row.after}`" />
         </div>
       </template>
     </el-table-column>
@@ -160,37 +139,19 @@
       </template>
       <template #default="scope">
         <div class="w-full text-center">
-          <shared-typography
-            tag="span"
-            variant="body-small"
-            weight="medium"
-            class="text-slate-600"
-            :label="scope.row.type"
-          />
+          <shared-typography tag="span" variant="body-small" weight="medium" class="text-slate-600" :label="scope.row.type" />
         </div>
       </template>
     </el-table-column>
     <el-table-column min-width="300px">
       <template #header>
         <div class="w-full text-center">
-          <shared-typography
-            tag="span"
-            variant="body-extra-small"
-            weight="medium"
-            class="text-secondary-800"
-            :label="$t('description')"
-          />
+          <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="$t('description')" />
         </div>
       </template>
       <template #default="scope">
         <div class="w-full text-center">
-          <shared-typography
-            tag="span"
-            variant="body-small"
-            weight="medium"
-            class="text-slate-600"
-            :label="scope.row.description"
-          />
+          <shared-typography tag="span" variant="body-small" weight="medium" class="text-slate-600" :label="scope.row.description" />
         </div>
       </template>
     </el-table-column>
@@ -211,7 +172,7 @@ defineProps({
     type: String as PropType<"ADD" | "REMOVE" | "REMOVE ALL">,
     required: true,
   },
-  status: {
+  loading: {
     type: String as PropType<"pending" | "loading" | "completed">,
     required: true,
   },
