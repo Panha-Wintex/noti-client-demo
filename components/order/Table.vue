@@ -24,7 +24,7 @@
         />
       </template>
     </el-table-column>
-    <el-table-column label="Name" width="240">
+    <el-table-column :label="$t('sms.name')" width="240">
       <template #header>
         <shared-typography
           tag="span"
@@ -81,7 +81,7 @@
             tag="p"
             variant="body-small"
             class="text-slate-600 dark:text-white text-nowrap"
-            :label="scope.row.payment_method?.type ?? 'Unverified'"
+            :label="scope.row.payment_method?.type ?? $t('unverified')"
         />
         </div>
       </template>

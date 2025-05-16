@@ -202,6 +202,8 @@
   "recipient": "Recipient",
   "expired_at": "Expired at",
   "delivered_at": "Delivered at",
+  "subaccount": "Subaccount",
+  "add_credit": "Add Credit",
 
   "profile":{
     "password_rules": "Password Rules",

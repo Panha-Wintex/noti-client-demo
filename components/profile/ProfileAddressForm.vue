@@ -91,9 +91,9 @@
               value: country.name,
             }))
           "
-          label="Province"
+          :label="$t('province')"
           v-model="useUserAddress.form.value.country"
-          placeholder="Province"
+          :placeholder="$t('province')"
         />
       </ElFormItem>
 

@@ -78,7 +78,7 @@
             variant="body-extra-small"
             weight="medium"
             class="text-secondary-800"
-            :label="'Amount'"
+            :label="$t('amount')"
           />
         </div>
       </template>
@@ -104,7 +104,7 @@
             variant="body-extra-small"
             weight="medium"
             class="text-secondary-800"
-            :label="'Before'"
+            :label="$t('before')"
           />
         </div>
       </template>
@@ -130,7 +130,7 @@
             variant="body-extra-small"
             weight="medium"
             class="text-secondary-800"
-            :label="'After'"
+            :label="$t('after')"
           />
         </div>
       </template>
@@ -154,7 +154,7 @@
             variant="body-extra-small"
             weight="medium"
             class="text-secondary-800"
-            :label="'Type'"
+            :label="$t('type')"
           />
         </div>
       </template>

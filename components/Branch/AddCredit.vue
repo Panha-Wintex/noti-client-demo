@@ -7,7 +7,7 @@
   >
     <!-- Select Subaccount -->
     <ElFormItem class="col-span-2" prop="subaccount">
-      <shared-typography tag="p" variant="body-small" :label="'Subaccount'" />
+      <shared-typography tag="p" variant="body-small" :label="$t('subaccount')" />
 
       <el-autocomplete
         v-model="useSubaccount.query.value.q"
@@ -51,8 +51,8 @@
     <ElFormItem v-if="action != 'REMOVE ALL'" class="col-span-2" prop="credits">
       <SharedInput
         v-model="useUpdateCredit.form.value.credit"
-        label="Credits"
-        placeholder="Credits"
+        :label="$t('credit')"
+        :placeholder="$t('credit')"
       />
     </ElFormItem>
 
@@ -60,8 +60,8 @@
     <ElFormItem class="col-span-2" prop="description">
       <SharedInput
         v-model="useUpdateCredit.form.value.description"
-        label="Description"
-        placeholder="Description"
+        :label="$t('description')"
+        :placeholder="$t('description')"
       />
     </ElFormItem>
 
@@ -85,7 +85,7 @@
         :variants="action == 'ADD' ? 'default' : 'danger'"
       >
         <SharedTypography
-          label="Add Credit"
+          :label="$t('add_credit')"
           weight="medium"
           tag="p"
           variant="body-small"

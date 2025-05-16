@@ -202,6 +202,8 @@
     "recipient": "អ្នកទទួល",
     "expired_at": "ផុតកំណត់នៅ",
     "delivered_at": "បានផ្ញើនៅ",
+    "subaccount": "គណនីរង",
+    "add_credit": "បន្ថែមឥណទាន",
 
     "profile": {
         "password_rules": "ច្បាប់ពាក្យសម្ងាត់",

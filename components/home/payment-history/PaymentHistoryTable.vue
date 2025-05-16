@@ -11,7 +11,7 @@
           :label="scope.row.customer.fullname" />
       </template>
     </el-table-column>
-    <el-table-column label="Name" width="230">
+    <el-table-column :label="$t('sms.name')" width="230">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
           class="text-secondary-800 dark:text-secondary-600 text-nowrap" :label="$t('created_at')" />
