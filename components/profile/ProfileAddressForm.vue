@@ -70,9 +70,9 @@
               value: country.name,
             }))
           "
-          label="Province"
+          label="Country"
           v-model="useUserAddress.form.value.country"
-          placeholder="Province"
+          placeholder="Country"
         />
       </ElFormItem>
 

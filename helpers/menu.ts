@@ -3,8 +3,7 @@ import { match } from 'path-to-regexp';
 import type { FlatRoute, Route } from '~/types/common/route.common';
 import { MENU_ROUTES, OTHER_ACCESSIBLE_ROUTES } from '~/utils/constants/menu-route.constant';
 
-const SUPPORTED_LOCALES = ['en', 'kh']; // define your supported locales
-const DEFAULT_LOCALE = 'en';
+const SUPPORTED_LOCALES = ['en', 'km']; // define your supported locales
 
 // Flatten top-level and sub-routes from both sources
 function flattenRoutes(routes: Route[]): FlatRoute[] {
