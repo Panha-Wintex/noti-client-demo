@@ -53,7 +53,7 @@
   </el-upload>
   <div
     v-show="hasUploaded && !hasUrl"
-    class="border border-secondary-200 rounded-lg flex justify-between p-4 w-full"
+    class="border border-secondary-200 min-h-[202px] rounded-lg flex justify-between p-4 w-full"
   >
     <div class="flex gap-2 w-full">
       <div>
