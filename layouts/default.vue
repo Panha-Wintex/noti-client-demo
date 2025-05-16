@@ -75,11 +75,12 @@ const configStore = useConfigStore()
 const profileStore = useProfileStore()
 const { profile } = storeToRefs(profileStore)
 const { get:getUser, user } = await useUserComposable()
+const { t } = useI18n()
+const localePath = useLocalePath();
 
 if(message){
   errorNotification({title: 'Error', message})
 }
-
 
 await getUser()
 
@@ -104,17 +105,12 @@ useMutationObserver(
 // Function to update the width dynamically
 const updateWidth = () => {
   nextTick(() => {
-    if (rightSideContent.value) {
-      hasChildren.value = rightSideContent.value.children.length > 0;
-      // rightSideContent.value.style.width = hasChildren ? '352px' : '0px';
-    }
+    if (rightSideContent.value) { hasChildren.value = rightSideContent.value.children.length > 0;}
   });
 };
 
-const handleSidebarToggle = () => {
-  isOpen.value = !isOpen.value
-}
-const localePath = useLocalePath();
+const handleSidebarToggle = () => { isOpen.value = !isOpen.value }
+
 const handleMenuClick = (route: string) => router.push(localePath(route));
 
 watch(width, () => {
@@ -125,6 +121,9 @@ watch(
   () => route.path,
   (newPath) => {
     title.value = getRouteNameFromPath(newPath) ?? '';
+    useHead({
+      title: t(getRouteNameFromPath(newPath) as string)
+    })
   },
   { immediate: true }
 );
@@ -134,7 +133,4 @@ onMounted(() => {
   updateWidth();
 });
 
-import { useI18n } from 'vue-i18n';
-
-const { t } = useI18n();
 </script>
