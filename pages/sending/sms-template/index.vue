@@ -27,6 +27,7 @@
       @sortChange="handleSortChange"
     />
     <SharedPagination
+      v-show="useTemplate.templates.value.items.length > 0"
       v-model:currentPage="useTemplate.query.value.page"
       v-model:rows="useTemplate.query.value.limit"
       :pageSize="useTemplate.query.value.limit"
