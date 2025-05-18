@@ -120,7 +120,7 @@
               tag="span"
               variant="body-small"
               weight="medium"
-              label="Download document"
+              :label="$t('download_document')"
               class="text-nowrap"
             />
           </div>

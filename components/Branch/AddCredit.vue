@@ -88,9 +88,9 @@
           :label="
             action != 'ADD'
               ? action == 'REMOVE'
-                ? 'Delete Credit'
-                : 'Delete Credit All'
-              : 'Add Credit'
+                ? $t('delete_credit')
+                : $t('delete_credit_all')
+              : $t('add_credit')
           "
           weight="medium"
           tag="p"

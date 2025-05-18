@@ -51,7 +51,7 @@
           tag="p"
           variant="body-medium"
           weight="medium"
-          :label="`Total ${applyCurrencyFormat(plan?.currency.format as string, grandTotal as number)}`"
+          :label="$t('sms.total') + `${applyCurrencyFormat(plan?.currency.format as string, grandTotal as number)}`"
           class="text-primary-300"
         />
       </div>

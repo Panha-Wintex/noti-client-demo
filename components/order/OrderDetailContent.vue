@@ -8,11 +8,11 @@
         <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="$t('buyer_information')" />
         <hr class="my-4" />
         <div class="bg-secondary-150 p-3 rounded-lg">
-          <SharedTypography tag="p" variant="body-small" :label="`Name: ${order.customer_name}`" />
+          <SharedTypography tag="p" variant="body-small" :label="$t('sms.name')`: ${order.customer_name}`" />
           <SharedTypography tag="p" variant="body-small"
-            :label="`Tax Number: ${order.customer_tax_number as string}`" />
-          <SharedTypography tag="p" variant="body-small" :label="`Address: ${order.customer_address.line_1}`" />
-          <SharedTypography tag="p" variant="body-small" :label="`Phone: ${order.customer_phone}`" />
+            :label="$t('tax_number') + `: ${order.customer_tax_number as string}`" />
+          <SharedTypography tag="p" variant="body-small" :label="$t('address') + `: ${order.customer_address.line_1}`" />
+          <SharedTypography tag="p" variant="body-small" :label="$t('profile.phone_num') + `: ${order.customer_phone}`" />
         </div>
       </div>
 
@@ -22,7 +22,7 @@
         <div class="flex flex-col justify-center items-center space-y-4 py-4">
           <div class="flex text-left">
             <SharedTypography v-if="print || !allowUpdate" tag="p" variant="body-small" class=""
-              :label="`Payment via: ${paymentMethod}`"/>
+              :label="$t('payment_via') + `: ${paymentMethod}`"/>
             <SharedSelect v-else :label="$t('payment_method')" v-model="paymentMethodUid"
               :items="usePaymentMethod.paymentMethods.value.items.map((item) => { return { value: item.uid, label: item.name } })"
               class="!w-[250px] sm:!w-[350px] transition-all" 
@@ -40,7 +40,7 @@
             :show-file-list="false" :before-upload="beforeUploadImage" accept=".jpg,.png,.jpeg" list-type="picture"
             button-width="200px">
             <SharedButton :disabled="!allowUpdate" :class="`!w-[250px] sm:!w-[350px] transition-all ${!allowUpdate && '!bg-secondary-500 !border-secondary-500'}`">
-              <SharedTypography tag="p" variant="body-small" :label="`${order.slip_image ? 'Re-upload' : 'Upload'}`" />
+              <SharedTypography tag="p" variant="body-small" :label="`${order.slip_image ? $t('re_upload') : $t('upload')}`" />
             </SharedButton>
           </SharedUpload>
 

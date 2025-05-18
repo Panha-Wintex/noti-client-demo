@@ -50,7 +50,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800 text-nowrap"
-          :label="'Recipient'"
+          :label="$t('recipient')"
         />
       </template>
       <template #default="scope">

@@ -107,6 +107,7 @@ const useSenderId = useSendingComposable();
 const alertDialogStore = useAlertDialogStore();
 const { count } = SmsCounter;
 const router = useRouter();
+const { t } = useI18n();
 
 const messageCount = computed(() => count(useQuickSend.form.value.message));
 
@@ -156,10 +157,9 @@ const handleSendClick = async () => {
 
     alertDialogStore.isAlertDialogOpen = true;
     alertDialogStore.confirmBtnLabel = "Send";
-    alertDialogStore.header.title = "Quick Send";
+    alertDialogStore.header.title = t('menu.quick_send');
     alertDialogStore.header.icon = PaperAirplane;
-    alertDialogStore.description =
-      "Are you sure to send quick send now? This action cannot be undone, so please confirm your decision.";
+    alertDialogStore.description = t('confirm_quick_send');
     alertDialogStore.onConfirm = async () => {
       await useQuickSend.create();
       router.push("/reports/quick");

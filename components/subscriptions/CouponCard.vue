@@ -24,7 +24,7 @@
         <div>
           <IconsGreenCheck />
         </div>
-        <SharedTypography tag="p" variant="body-medium" label="Package - " />
+        <SharedTypography tag="p" variant="body-medium" :label="$t('package') + '-' " />
       </div>
       <div class="flex items-start gap-3">
         <div>
@@ -33,7 +33,7 @@
         <SharedTypography
           tag="p"
           variant="body-medium"
-          label="Amount of credit 0"
+          :label="$t('credit_amount_zero')"
         />
       </div>
       <div class="flex items-start gap-3">
@@ -43,7 +43,7 @@
         <SharedTypography
           tag="p"
           variant="body-medium"
-          label="Service life 0 Day"
+          :label="$t('service_life_zero')"
         />
       </div>
 
@@ -54,7 +54,7 @@
         <SharedTypography
           tag="p"
           variant="body-medium"
-          label="Sender Maximum 0"
+          :label="$t('sender_maximum_zero')"
         />
       </div>
     </div>

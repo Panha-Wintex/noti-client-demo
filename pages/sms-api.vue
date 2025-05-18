@@ -133,7 +133,7 @@
               tag="span"
               variant="body-medium"
               class="text-secondary-700"
-              :label="'Use this key to authorize your requests'"
+              :label="$t('use_this_key_to_authorize_your_requests')"
             />
           </div>
         </div>
@@ -147,7 +147,7 @@
             :class="`${
               showToken ? 'text-red-500' : 'text-primary-400'
             } cursor-pointer`"
-            :label="showToken ? 'Hidden' : 'Show'"
+            :label="showToken ? $t('hidden') : $t('show')"
             @click="showToken = !showToken"
           />
 
@@ -161,7 +161,7 @@
               variant="body-medium"
               weight="semibold"
               class="text-primary-400 cursor-pointer"
-              :label="'Copy'"
+              :label="$t('copy')"
             />
           </shared-copy>
         </div>

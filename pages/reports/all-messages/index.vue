@@ -16,7 +16,7 @@
 
     <SharedPanel>
       <div class="flex flex-col md:flex-row md:justify-between md:items-center pb-6">
-        <SharedTypography weight="medium" tag="h1" variant="body-extra-medium" label="All Messages" />
+        <SharedTypography weight="medium" tag="h1" variant="body-extra-medium" :label="$t('all_messages')" />
         <div class="flex flex-col gap-4 justify-start md:flex-row md:justify-end">
           <div class="w-full">
             <SharedInput :prefixIcon="Search" />
@@ -27,7 +27,7 @@
                 <div class="pb-1">
                   <UploadFileNoBg class="text-primary"/>
                 </div>
-                <SharedTypography label="Exort" weight="medium" tag="p" variant="body-small" />
+                <SharedTypography :label="$t('export')" weight="medium" tag="p" variant="body-small" />
               </div>
             </SharedButton>
           </div>

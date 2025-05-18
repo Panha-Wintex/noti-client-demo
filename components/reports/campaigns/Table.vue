@@ -55,7 +55,7 @@
             variant="body-extra-small"
             weight="medium"
             class="text-secondary-800 text-nowrap"
-            :label="'Delivered at'"
+            :label="$t('delivered_at')"
           />
         </div>
       </template>
@@ -68,7 +68,7 @@
     <el-table-column min-width="150">
       <template #header>
         <div class="w-full text-center">
-          <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="'Status'" />
+          <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="$t('status')" />
         </div>
       </template>
       <template #default="scope">

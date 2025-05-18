@@ -70,7 +70,7 @@
             tag="p"
             variant="body-medium"
             :weight="'semibold'"
-            :label="`Add Credit`"
+            :label="$t('add_credit')"
           />
         </button>
         <button
@@ -86,7 +86,7 @@
             tag="p"
             variant="body-medium"
             :weight="'semibold'"
-            :label="`Delete Credit`"
+            :label="$t('delete_credit')"
           />
         </button>
         <button
@@ -102,7 +102,7 @@
             tag="p"
             variant="body-medium"
             :weight="'semibold'"
-            :label="`Delete Credit All`"
+            :label="$t('delete_credit_all')"
           />
         </button>
 

@@ -5,7 +5,7 @@
         tag="p"
         variant="body-extra-medium"
         weight="bold"
-        :label="'Make Campaign'"
+        :label="$t('menu.make_campaign')"
       />
       <ElForm
         :ref="useCampaign.formRef"

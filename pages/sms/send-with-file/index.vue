@@ -56,7 +56,7 @@
                     variant="body-extra-small"
                     weight="medium"
                     class="text-primary-400"
-                    label="Download Example (CSV)"
+                    :label="$t('download_example') + '(CSV)'"
                   />
                 </div>
               </ElButton>
@@ -74,7 +74,7 @@
                     variant="body-extra-small"
                     weight="medium"
                     class="text-primary-400"
-                    label="Download Example (XLS)"
+                    :label="$t('download_example') + '(XLS)'"
                   />
                 </div>
               </ElButton>
@@ -150,7 +150,7 @@
               <SharedTypography
                 tag="p"
                 variant="body-small"
-                :label="'Send Now'"
+                :label="$t('sms.send_now')"
               />
             </div>
           </SharedButton>
