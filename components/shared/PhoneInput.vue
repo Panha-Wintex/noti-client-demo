@@ -44,8 +44,9 @@
         <shared-typography
           tag="p"
           variant="body-small"
-          class="pt-[2px]"
-          :label="selectCountry?.dialing_code!"
+          class="pt-[2px] text-black"
+          weight="semibold"
+          :label="`(${selectCountry?.dialing_code! ?? '00'})`"
         />
       </template>
     </el-input>
