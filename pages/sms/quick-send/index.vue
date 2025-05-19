@@ -19,7 +19,7 @@
               v-model:select="useQuickSend.form.value.countryCode"
               v-model="useQuickSend.form.value.receiver"
               :label="$t('sms.receiver')"
-              placeholder="0XXXXXXXXXX, 855XXXXXXXX"
+              :placeholder="receiverPlaceHolder"
               @keydown="handlePhoneKeydown"
             />
           </ElFormItem>
@@ -117,6 +117,10 @@ const senderOptions = computed(() =>
     value: sender.sender_id,
   }))
 );
+
+const receiverPlaceHolder = computed(() => {
+  return`${useQuickSend.form.value.countryCode.dialing_code ?? '00'}XXXXXXXXXX, ${useQuickSend.form.value.countryCode.dialing_code ?? '00'}XXXXXXXX`
+})
 
 const receiverCount = computed(() => {
   // Split by delimiters: comma, dot, pipe, space
