@@ -246,6 +246,16 @@
   "service_life_zero": "Service life 0 Day",
   "sender_maximum_zero": "Sender Maximum 0",
 
+  "//////////////////////////": "//////////////////////////",
+  "add_new_contact": "Add New Contact",
+  "edit_contact": "Edit Contact",
+  "delete_contact_forever": "Delete this contact forever?",
+  "delete_contact_confirmation": "Are you sure to delete this contact? This action cannot be undone, so please confirm your decision.",
+  "import_contact": "Import Contact",
+  "marketing": "Marketing",
+  "remaining": "Remaining",
+  "select_subaccount": "Select Subaccount",
+  
   "profile":{
     "password_rules": "Password Rules",
     "make_sure_these_requirements_are_met": "Make sure these requirements are met",
@@ -348,7 +358,6 @@
     "add_phone_number_choose_delimiter": "**Add Phone Number choose delimiter",
     "select_sender": "Select Sender",
     "enter_a_message": "Enter a message...",
-    "sender_id": "Sender ID",
     "select_contact_group": "Select contact group",
 
     "characters": "Characters",
@@ -579,17 +588,16 @@
   },
 
   "data_status": {
-    "active": "ACTIVE",
-    "pending": "PENDING",
-    "block": "BLOCK",
-    "payment": "PAYMENT",
-    "expired": "EXPIRED",
-
-    "sm_new": "New",
-    "sm_pending": "Pending",
-    "sm_active": "Active",
-    "sm_ended": "Ended",
-    "sm_renew": "Renew"
+    "new": "New",
+    "pending": "Pending",
+    "active": "Active",
+    "ended": "Ended",
+    "renew": "Renew",
+    "block": "Block",
+    "expired": "Expired",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled"
   },
 
   "10": "10",

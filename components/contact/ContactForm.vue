@@ -10,7 +10,7 @@
         <SharedInput
           v-model="useContact.form.value.phone"
           :label="t('phone')"
-          placeholder="Phone number"
+          :placeholder="t('phone_number')"
         />
       </ElFormItem>
 

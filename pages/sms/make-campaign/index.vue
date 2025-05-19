@@ -25,7 +25,7 @@
           <SharedSelect
             v-model="useCampaign.form.value.senderId"
             :items="senderOptions"
-            :label="$t('sms.send_id')"
+            :label="$t('menu.sender_id')"
             :placeholder="$t('sms.select_sender')"
           />
         </ElFormItem>

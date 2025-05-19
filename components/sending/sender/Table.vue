@@ -32,7 +32,7 @@
       </template>
       <template #default="scope">
         <div class="flex items-center gap-2">
-          <shared-typography tag="p" variant="body-small" class="text-slate-600 dark:text-white text-nowrap" :label="scope.row.category === 'MKT' ? 'Marketing' : 'OTP'" />
+          <shared-typography tag="p" variant="body-small" class="text-slate-600 dark:text-white text-nowrap" :label="scope.row.category === 'MKT' ? $t('marketing') : 'OTP'" />
         </div>
       </template>
     </el-table-column>
@@ -48,10 +48,10 @@
       </template>
       <template #default="scope">
         <div class="flex items-center gap-2">
-          <SharedTagsSuccessTag v-if="scope.row.status.toLocaleLowerCase() === 'active'" :text="scope.row.status.toLocaleLowerCase()" />
-          <SharedTagsPendingTag v-else-if="scope.row.status.toLocaleLowerCase() === 'pending'" :text="scope.row.status.toLocaleLowerCase()" />
-          <SharedTagsDangerTag v-else-if="scope.row.status.toLocaleLowerCase() === 'block'" :text="scope.row.status.toLocaleLowerCase()" />
-          <SharedTagsDangerTag v-else-if="scope.row.status.toLocaleLowerCase() === 'expired'" :text="scope.row.status.toLocaleLowerCase()" />
+          <SharedTagsSuccessTag v-if="scope.row.status.toLocaleLowerCase() === 'active'" :text="'data_status.active'" />
+          <SharedTagsPendingTag v-else-if="scope.row.status.toLocaleLowerCase() === 'pending'" :text="'data_status.pending'" />
+          <SharedTagsDangerTag v-else-if="scope.row.status.toLocaleLowerCase() === 'block'" :text="'data_status.block'" />
+          <SharedTagsDangerTag v-else-if="scope.row.status.toLocaleLowerCase() === 'expired'" :text="'data_status.expired'" />
         </div>
       </template>
     </el-table-column>

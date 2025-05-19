@@ -53,7 +53,7 @@
           <SharedSelect
             v-model="useQuickSend.form.value.senderId"
             :items="senderOptions"
-            :label="$t('sms.sender_id')"
+            :label="$t('menu.sender_id')"
             :placeholder="$t('sms.select_sender')"
           />
         </ElFormItem>

@@ -26,7 +26,7 @@
           }
         "
         class="inline-input w-full"
-        :placeholder="'Select Subaccount'"
+        :placeholder="$t('select_subaccount')"
         @select="(item: any) => 
                 { 
                   if (action == 'REMOVE ALL')  useUpdateCredit.form.value.credit = item.sub_account.credit

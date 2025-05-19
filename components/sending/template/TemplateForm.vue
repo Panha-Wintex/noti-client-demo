@@ -23,7 +23,7 @@
             tag="p"
             variant="body-small"
             class="text-secondary-600"
-            :label="`${messageCount.remaining} Remaining | ${messageCount.messages} Credit`"
+            :label="`${messageCount.remaining} ${$t('remaining')} | ${messageCount.messages} ${$t('credit')}`"
           />
         </div>
         <ElInput

@@ -121,11 +121,11 @@ const currentPlanStatuses: Record<
   CurrentPlanStatusKey,
   { label: string; style: string }
 > = {
-  NEW: { label: "data_status.sm_new", style: "!bg-info/70 !border-info" },
-  PENDING: { label: "data_status.sm_pending", style: "!bg-pending/70 !border-pending" },
-  ACTIVE: { label: "data_status.sm_active", style: "!bg-success/70 !border-success" },
-  ENDED: { label: "data_status.sm_ended", style: "!bg-error/70 !border-error" },
-  RENEW: { label: "data_status.sm_renew", style: "!bg-purple-600/70 !border-purple-600" },
+  NEW: { label: "data_status.new", style: "!bg-info/70 !border-info" },
+  PENDING: { label: "data_status.pending", style: "!bg-pending/70 !border-pending" },
+  ACTIVE: { label: "data_status.active", style: "!bg-success/70 !border-success" },
+  ENDED: { label: "data_status.ended", style: "!bg-error/70 !border-error" },
+  RENEW: { label: "data_status.renew", style: "!bg-purple-600/70 !border-purple-600" },
 };
 const localePath = useLocalePath();
 const handlePaymentVerify = async () => {

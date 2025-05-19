@@ -228,7 +228,7 @@
   "all_messages": "សារទាំងអស់",
   "exort": "នាំចេញ",
 
-   "campaign_information": "ព័ត៌មានអំពីយុទ្ធនាការ",
+  "campaign_information": "ព័ត៌មានអំពីយុទ្ធនាការ",
   "campaign_id": "លេខសម្គាល់យុទ្ធនាការ",
   "delivery_at": "ដឹកជញ្ជូននៅ",
   "campaign_type": "ប្រភេទយុទ្ធនាការ",
@@ -246,6 +246,16 @@
   "credit_amount_zero": "ចំនួនឥណទាន 0",
   "service_life_zero": "អាយុកាលសេវាកម្ម 0 ថ្ងៃ",
   "sender_maximum_zero": "អ្នកផ្ញើអតិបរមា 0",
+
+  "//////////////////////////": "//////////////////////////",
+  "add_new_contact": "បន្ថែមអ្នកទំនាក់ទំនងថ្មី",
+  "edit_contact": "កែប្រែអ្នកទំនាក់ទំនង",
+  "delete_contact_forever": "លុបអ្នកទំនាក់ទំនងនេះជារហូតមែនទេ?",
+  "delete_contact_confirmation": "តើអ្នកប្រាកដជាចង់លុបអ្នកទំនាក់ទំនងនេះមែនទេ? សកម្មភាពនេះមិនអាចត្រូវបានមិនគ្រប់គ្រាន់វិញទេ សូមបញ្ជាក់ការសម្រេចចិត្តរបស់អ្នក.",
+  "import_contact": "នាំចូលអ្នកទំនាក់ទំនង",
+  "marketing": "ទីផ្សារ",
+  "remaining": "នៅសល់",
+  "select_subaccount": "ជ្រើសរើសគណនីរង",
 
   "profile": {
     "password_rules": "ច្បាប់ពាក្យសម្ងាត់",
@@ -346,7 +356,6 @@
     "add_phone_number_choose_delimiter": "**បញ្ចូលលេខទូរស័ព្ទ ដោយជ្រើសរើសសញ្ញាចែក",
     "select_sender": "ជ្រើសរើសអ្នកផ្ញើ",
     "enter_a_message": "បញ្ចូលសារ...",
-    "sender_id": "ឈ្មោះអ្នកផ្ញើសារ",
     "select_contact_group": "ជ្រើសរើសក្រុមទំនាក់ទំនង",
     "characters": "តួអក្សរ",
     "total": "សរុប",
@@ -560,17 +569,16 @@
   },
 
   "data_status": {
-    "active": "សកម្ម",
+    "new": "ថ្មី",
     "pending": "កំពុងរង់ចាំ",
-    "block": "បានរារាំង",
-    "payment": "ការទូទាត់",
+    "active": "សកម្ម",
+    "ended": "បញ្ចប់",
+    "renew": "កំណត់ឡើងវិញ",
+    "block": "បិទ",
     "expired": "ផុតកំណត់",
-
-    "sm_new": "ថ្មី",
-    "sm_pending": "កំពុងរង់ចាំ",
-    "sm_active": "សកម្ម",
-    "sm_ended": "បញ្ចប់",
-    "sm_renew": "កំណត់ឡើងវិញ"
+    "approved": "អនុម័ត",
+    "rejected": "បដិសេធ",
+    "cancelled": "បោះបង់"
   },
 
   "10": "10",
