@@ -83,7 +83,7 @@
             variant="body-extra-small"
             weight="medium"
             class="text-secondary-800 dark:text-secondary-600"
-            :label="'Usage Credit'"
+            :label="$t('usage_credit')"
           />
         </div>
       </template>

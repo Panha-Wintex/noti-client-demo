@@ -104,7 +104,7 @@ export const MENU_ROUTES: Route[] = [
       //   path: "/reports/short-link",
       // },
       {
-        name: "Quick send",
+        name: "menu.quick_send",
         path: "/reports/quick",
       },
       {

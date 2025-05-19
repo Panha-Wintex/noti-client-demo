@@ -6,7 +6,7 @@
           tag="h1"
           variant="headline-1"
           weight="medium"
-          label="Profile"
+          :label="$t('menu.profile')"
         />
         <SharedButton
           variants="outline"
@@ -55,7 +55,7 @@
                   variant="body-small"
                   weight="medium"
                   class="text-secondary-700"
-                  label="Change Password"
+                  :label="$t('change_password')"
                 />
               </div>
             </SharedButton>
@@ -63,7 +63,7 @@
               tag="p"
               variant="body-small"
               class="text-secondary-700"
-              label="Credit Balance"
+              :label="$t('credit_balance')"
             />
             <div class="flex items-center gap-3">
               <IconsCoin />
@@ -82,19 +82,19 @@
             tag="p"
             variant="body-medium"
             class="text-secondary-700"
-            :label="`E-mail: ${user?.email || '--'}`"
+            :label="$t('e_mail') + `: ${user?.email || '--'}`"
           />
           <SharedTypography
             tag="p"
             variant="body-medium"
             class="text-secondary-700"
-            :label="`Mobile No: ${user?.phone || '--'}`"
+            :label="$t('mobile_no') + `: ${user?.phone || '--'}`"
           />
           <SharedTypography
             tag="p"
             variant="body-medium"
             class="text-secondary-700"
-            :label="`Member Type: ${user.type || '--'}`"
+            :label="$t('member_type') + `: ${user.type || '--'}`"
           />
         </div>
       </div>
@@ -107,7 +107,7 @@
             tag="h1"
             variant="headline-1"
             weight="medium"
-            label="Address"
+            :label="$t('address')"
           />
           <SharedButton
             variants="outline"
@@ -122,7 +122,7 @@
                 tag="p"
                 variant="body-small"
                 class="text-secondary-700"
-                label="Edit"
+                :label="$t('edit')"
               />
             </div>
           </SharedButton>
@@ -133,55 +133,55 @@
             tag="p"
             variant="body-medium"
             class="text-secondary-700"
-            :label="`Company: ${user?.address?.fullname || '--'}`"
+            :label="$t('company') + `: ${user?.address?.fullname || '--'}`"
           />
           <SharedTypography
             tag="p"
             variant="body-medium"
             class="text-secondary-700"
-            :label="`Website: ${user?.address?.website || '--'}`"
+            :label="$t('website') + `: ${user?.address?.website || '--'}`"
           />
           <SharedTypography
             tag="p"
             variant="body-medium"
             class="text-secondary-700"
-            :label="`Tax Number: ${user?.address?.tax_id || '--'}`"
+            :label="$t('tax_number') + `: ${user?.address?.tax_id || '--'}`"
           />
           <SharedTypography
             tag="p"
             variant="body-medium"
             class="text-secondary-700"
-            :label="`Business: ${user?.address?.business_type || '--'}`"
+            :label="$t('business') + `: ${user?.address?.business_type || '--'}`"
           />
           <SharedTypography
             tag="p"
             variant="body-medium"
             class="text-secondary-700 col-span-2"
-            :label="`Address: ${user?.address?.line_1 || '--'}`"
+            :label="$t('address') + `: ${user?.address?.line_1 || '--'}`"
           />
           <SharedTypography
             tag="p"
             variant="body-medium"
             class="text-secondary-700"
-            :label="`District: ${user?.address?.district || '--'}`"
+            :label="$t('district') + `: ${user?.address?.district || '--'}`"
           />
           <SharedTypography
             tag="p"
             variant="body-medium"
             class="text-secondary-700"
-            :label="`Province: ${user?.address?.province || '--'}`"
+            :label="$t('province') + `: ${user?.address?.province || '--'}`"
           />
           <SharedTypography
             tag="p"
             variant="body-medium"
             class="text-secondary-700"
-            :label="`Post Code: ${user?.address?.postal_code || '--'}`"
+            :label="$t('post_Code') + `: ${user?.address?.postal_code || '--'}`"
           />
           <SharedTypography
             tag="p"
             variant="body-medium"
             class="text-secondary-700"
-            :label="`Country: ${user?.address?.country || '--'}`"
+            :label="$t('country') + `: ${user?.address?.country || '--'}`"
           />
         </div>
       </div>

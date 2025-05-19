@@ -7,7 +7,13 @@
   >
     <el-table-column min-width="300px">
       <template #header>
-        <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="'User'" />
+        <shared-typography
+          tag="span"
+          variant="body-extra-small"
+          weight="medium"
+          class="text-secondary-800"
+          :label="$t('user')"
+        />
       </template>
       <template #default="scope">
         <div class="flex items-center gap-4">
@@ -32,7 +38,13 @@
     <el-table-column min-width="140px">
       <template #header>
         <div class="flex items-center">
-          <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="'Created at'" />
+          <shared-typography
+            tag="span"
+            variant="body-extra-small"
+            weight="medium"
+            class="text-secondary-800"
+            :label="$t('created_at')"
+          />
         </div>
       </template>
       <template #default="scope">
@@ -52,7 +64,13 @@
     <el-table-column min-width="90px">
       <template #header>
         <div class="flex items-center">
-          <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="'Amount'" />
+          <shared-typography
+            tag="span"
+            variant="body-extra-small"
+            weight="medium"
+            class="text-secondary-800"
+            :label="$t('amount')"
+          />
         </div>
       </template>
       <template #default="scope">
@@ -72,7 +90,13 @@
     <el-table-column min-width="90px">
       <template #header>
         <div class="flex items-center">
-          <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="'Before'" />
+          <shared-typography
+            tag="span"
+            variant="body-extra-small"
+            weight="medium"
+            class="text-secondary-800"
+            :label="$t('before')"
+          />
         </div>
       </template>
       <template #default="scope">
@@ -86,7 +110,13 @@
     <el-table-column min-width="80px">
       <template #header>
         <div class="flex items-center">
-          <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="'After'" />
+          <shared-typography
+            tag="span"
+            variant="body-extra-small"
+            weight="medium"
+            class="text-secondary-800"
+            :label="$t('after')"
+          />
         </div>
       </template>
       <template #default="scope">
@@ -98,7 +128,13 @@
     <el-table-column min-width="300px">
       <template #header>
         <div class="w-full text-center">
-          <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="'Type'" />
+          <shared-typography
+            tag="span"
+            variant="body-extra-small"
+            weight="medium"
+            class="text-secondary-800"
+            :label="$t('type')"
+          />
         </div>
       </template>
       <template #default="scope">

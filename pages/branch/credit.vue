@@ -19,7 +19,7 @@
               <SharedTypography
                 tag="p"
                 variant="body-small"
-                :label="'Phone : '"
+                :label="$t('profile.phone_num')"
               />
               <SharedTypography
                 tag="p"
@@ -34,7 +34,7 @@
             tag="p"
             class="text-secondary-650"
             variant="body-medium"
-            :label="'Credit Balance'"
+            :label="$t('credit_balance')"
           />
           <div class="flex gap-x-2 items-center">
             <img
@@ -70,7 +70,7 @@
             tag="p"
             variant="body-medium"
             :weight="'semibold'"
-            :label="`Add Credit`"
+            :label="$t('add_credit')"
           />
         </button>
         <button
@@ -86,7 +86,7 @@
             tag="p"
             variant="body-medium"
             :weight="'semibold'"
-            :label="`Delete Credit`"
+            :label="$t('delete_credit')"
           />
         </button>
         <button
@@ -102,7 +102,7 @@
             tag="p"
             variant="body-medium"
             :weight="'semibold'"
-            :label="`Delete Credit All`"
+            :label="$t('delete_credit_all')"
           />
         </button>
 

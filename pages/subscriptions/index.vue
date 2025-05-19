@@ -7,12 +7,12 @@
             tag="h4"
             variant="headline-4"
             weight="medium"
-            :label="`Package Plan`"
+            :label="$t('sub.package_plan')"
           />
           <shared-typography
             tag="p"
             variant="body-small"
-            :label="`Find the plan that fits your needs.`"
+            :label="$t('sub.find_the_plan_that_fits_your_needs')"
           />
         </div>
         <div>
@@ -23,7 +23,7 @@
                 tag="p"
                 variant="body-small"
                 weight="medium"
-                :label="`Sale Contact`"
+                :label="$t('sale_contact')"
               />
             </div>
           </ElButton>
