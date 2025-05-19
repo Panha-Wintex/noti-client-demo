@@ -8,6 +8,8 @@ import { getOrderByIdService } from "~/services/order/get.order.by.id.service";
 import type { UploadUserFile } from "element-plus";
 import { updateOrderSlipService } from "~/services/order/update.order.slip.service";
 import { cancelOrderService } from "~/services/order/cancel.order.service";
+import { getBankInfoService } from "~/services/order/get.bank.info.service";
+import type { BankDTO, BankInfoDTO } from "~/types/dto/order/bank.dto";
 
 interface State extends Status {
   uid: string
@@ -16,6 +18,7 @@ interface State extends Status {
   query: PaginatedQuery
   document?: UploadUserFile[] | null;
   paymentMethodUid: string 
+  banks: BankDTO[]
 }
 
 export default function () {
@@ -31,7 +34,8 @@ export default function () {
       page: 1
     },
     document: [],
-    paymentMethodUid: ''
+    paymentMethodUid: '',
+    banks: []
   }); 
 
   const reset = () => {
@@ -61,12 +65,13 @@ export default function () {
   }
 
   const getById = async (
+    uid: string,
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
     state.order = {} as OrderDetailDTO
     state.status = 'loading'
-    const { data, status, message } = await getOrderByIdService({ path: { uid: state.uid } })
+    const { data, status, message } = await getOrderByIdService({ path: { uid } })
     state.status = "completed";
 
     if (status === "error") {
@@ -85,10 +90,10 @@ export default function () {
     onError?: () => Promise<void>
   ) => {
 
-    if(!state.paymentMethodUid){
-      warningNotification({ title: t('Reminder'), message: 'Make sure to select payment method to update'})
-      return
-    }
+    // if(!state.paymentMethodUid){
+    //   warningNotification({ title: t('Reminder'), message: 'Make sure to select payment method to update'})
+    //   return
+    // }
 
     const slipUploaded = state.document && state.document.length > 0
 
@@ -101,7 +106,10 @@ export default function () {
     const payload: UpdateSlipDTO = {
       //@ts-ignore
       slip_image: state.document[0]?.response?.data[0]?.filePath as string,
-      payment_method_uid: state.paymentMethodUid
+    }
+
+    if(state.paymentMethodUid){
+      payload.payment_method_uid = state.paymentMethodUid
     }
 
     const { data, status, message } = await updateOrderSlipService({ path: { uid }, payload })
@@ -119,8 +127,8 @@ export default function () {
 
   const cancel = async (
     uid: string,
-    onSuccess?: () => Promise<void>,
-    onError?: () => Promise<void>
+    onSuccess?: () => Promise<void> | void,
+    onError?: () => Promise<void> | void
   ) => {
 
     state.status = 'loading'
@@ -137,12 +145,34 @@ export default function () {
     successNotification({ title: 'Canceled Successfully', message: 'Order has been canceled! ' })
   }
 
+  const getBankInfo = async (
+    onSuccess?: () => Promise<void>,
+    onError?: () => Promise<void>
+  ) => {
+    state.status = 'loading'
+    const { data, status, message } = await getBankInfoService()
+    state.status = "completed";
+
+    if (status === "error") {
+      errorNotification({ title: t('something_wrong'), message: message as string })
+      await onError?.()
+      return
+    }
+    
+    if(data){
+      state.banks = data.bank
+    }
+    
+    await onSuccess?.()
+  }
+
   return {
     ...toRefs(state),
     get,
     getById,
     updateOrderSlip,
     cancel,
-    reset
+    reset,
+    getBankInfo
   };
 }
