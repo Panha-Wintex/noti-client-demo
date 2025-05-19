@@ -1,6 +1,6 @@
 <template>
   <div class="grid grid-cols-1 md:grid-cols-9 lg:grid-cols-9 gap-2">
-    <div class="flex flex-col md:col-span-5 lg:col-span-3 xl:col-span-4 gap-2">
+    <div class="flex flex-col md:col-span-5 lg:col-span-4 gap-2">
       <!-- Campaign Information -->
       <SharedPanel class="row-span-2 space-y-2">
         <shared-typography
@@ -158,7 +158,7 @@
         </div>
       </SharedPanel>
     </div>
-    <div class="flex flex-col gap-2 md:col-span-4 lg:col-span-2 xl:col-span-5">
+    <div class="flex flex-col gap-2 md:col-span-4 lg:col-span-5">
       <!-- Recipient -->
       <SharedPanel class="flex flex-col space-y-2">
         <shared-typography
@@ -184,11 +184,7 @@
         </div>
         <div class="flex justify-end">
           <ReportsCampaignsDialogSMSDetails @status="(s:any)=> loadingSMS = s">
-            <SharedButton
-              variants="outline"
-              class="max-w-[150px]"
-              :loading="loadingSMS == 'loading'"
-            >
+            <SharedButton variants="outline" :loading="loadingSMS == 'loading'">
               <div class="flex gap-2 items-center">
                 <el-icon><DataBoard /></el-icon>
                 <SharedTypography
