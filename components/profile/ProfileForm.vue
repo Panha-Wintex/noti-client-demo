@@ -28,7 +28,7 @@
 
       <div>
         <label>
-          <SharedTypography tag="p" variant="body-small" :label="$t('avatar')" />
+          <SharedTypography tag="p" variant="body-small" :label="$t('profile.avatar')" />
         </label>
         <ElFormItem prop="document">
           <SharedUpload 

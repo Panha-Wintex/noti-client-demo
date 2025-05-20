@@ -175,7 +175,7 @@
             tag="p"
             variant="body-medium"
             class="text-secondary-700"
-            :label="$t('post_Code') + `: ${user?.address?.postal_code || '--'}`"
+            :label="$t('post_code') + `: ${user?.address?.postal_code || '--'}`"
           />
           <SharedTypography
             tag="p"
