@@ -41,8 +41,7 @@
         <SharedTypography
           tag="p"
           variant="body-medium"
-          :label="`
-          ${applyCurrencyFormat(plan?.currency.format as string, plan?.options.per_unit_price as number)}`+ $t('credit_sms')"
+          :label="`${applyCurrencyFormat(plan?.currency.format as string, plan?.options.per_unit_price as number)} ${$t('credit_sms')}` "
         />
       </div>
       <div

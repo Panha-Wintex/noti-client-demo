@@ -45,6 +45,8 @@ const uid = route.params.slug as string
 
 const useAlertDialog = useAlertDialogStore()
 const { variants, header: alertDialogHeader, onConfirm, isAlertDialogOpen, confirmBtnLabel } = storeToRefs(useAlertDialog)
+const loaderStore = useLoaderStore()
+const {loading} = storeToRefs(loaderStore)
 
 const handleBackClick = () => {
   router.push(localePath('/order'))
@@ -67,7 +69,9 @@ const handleCancelClick = () => {
   isAlertDialogOpen.value = true
 }
 
+loading.value = true
 await getById(uid)
+loading.value = false
 
 </script>
 

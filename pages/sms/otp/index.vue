@@ -41,9 +41,10 @@ const useOTPProject = useOtpProjectComposable()
 const router = useRouter()
 const useAlertDialog = useAlertDialogStore()
 const { variants, header: alertDialogHeader, onConfirm, isAlertDialogOpen, confirmBtnLabel } = storeToRefs(useAlertDialog)
-
-await useOTPProject.get()
+const loaderStore = useLoaderStore()
+const {loading} = storeToRefs(loaderStore)
 const localePath = useLocalePath();
+
 const handleAddClick = () => {
   router.push(localePath(`/sms/otp/create`))
 }
@@ -71,11 +72,16 @@ const handleDeleteClick = (uid: string) => {
   isAlertDialogOpen.value = true
 }
 
+loading.value = true
+await useOTPProject.get()
+loading.value = false
+
 watch(
   () => useOTPProject.query,
   useDebounceFn(async () => await useOTPProject.get(), DEFAULT_DEBOUNCE_MS),
   { deep: true }
 );
+
 
 </script>
 

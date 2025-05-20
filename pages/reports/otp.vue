@@ -46,6 +46,8 @@ import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 const useOTPReport = useOTPReportComposable();
 const useOTPCard = useOTPCardComposable();
 const { t } = useI18n();
+const loaderStore = useLoaderStore()
+const {loading} = storeToRefs(loaderStore)
 
 const sendReports = computed(() => ({
   total_contact: {
@@ -70,8 +72,10 @@ const sendReports = computed(() => ({
   },
 }));
 
+loading.value = true
 await useOTPReport.get();
 await useOTPCard.getData();
+loading.value = false
 
 watch(
   () => useOTPReport.query,

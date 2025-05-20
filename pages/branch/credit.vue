@@ -146,13 +146,18 @@ import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 const profileStore = useProfileStore();
 const { profile } = storeToRefs(profileStore);
 const { get: getUser, user } = await useUserComposable();
+const loaderStore = useLoaderStore()
+const {loading} = storeToRefs(loaderStore)
 
 useHead({ title: "Credit" });
 
 const useCreditLog = useCreditLogComposable();
-await useCreditLog.getData();
 
 const richmenu = ref<"ADD" | "REMOVE" | "REMOVE ALL">("ADD");
+
+loading.value = true
+await useCreditLog.getData();
+loading.value = false
 
 watch(
   () => richmenu.value,
