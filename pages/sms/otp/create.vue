@@ -211,6 +211,8 @@ const { countryCodeOptions } = await useCountryComposable();
 const { count } = SmsCounter;
 const router = useRouter();
 const route = useRoute();
+const loaderStore = useLoaderStore()
+const {loading} = storeToRefs(loaderStore)
 
 const uid = route.query.uid as string;
 const isUpdate = uid ? true : false;
@@ -317,7 +319,9 @@ const handleBackClick = () => {
 useSenderId.query.value.limit = 0;
 useSenderId.query.value.category = ["MKT"];
 useSenderId.query.value.status = ["ACTIVE"];
+loading.value = true
 await useSenderId.get();
+loading.value = false
 
 watch(
   () => useOTPProject.form.value.isDefault,

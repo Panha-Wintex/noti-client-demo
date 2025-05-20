@@ -140,6 +140,8 @@ const useSenderId = useSendingComposable();
 const useContactGroup = useContactGroupComposable();
 const { count } = SmsCounter;
 const { t } = useI18n();
+const loaderStore = useLoaderStore()
+const {loading} = storeToRefs(loaderStore)
 
 useContactGroup.query.value.limit = 0;
 useContactGroup.query.value.isEnable = true;
@@ -147,7 +149,7 @@ useContactGroup.query.value.isEnable = true;
 //count based on selected group contacts
 const messageCount = computed(() => count(useCampaign.form.value.message));
 const totalRecipients = computed(() => {
-  return useCampaign.form.value.contactGroup.reduce((acc: number, groupUid) => {
+  return (useCampaign.form.value.contactGroup || []).reduce((acc: number, groupUid) => {
     const group: any = useContactGroup.contactGroups.value.items.find(
       (g) => g.uid === group.uid
     );
@@ -157,14 +159,14 @@ const totalRecipients = computed(() => {
 });
 
 const senderOptions = computed(() =>
-  useSenderId.senders.value.items.map((sender) => ({
+  (useSenderId.senders.value.items || []).map((sender) => ({
     label: sender.sender_id,
     value: sender.sender_id,
   }))
 );
 
 const contactGroupOptions = computed(() =>
-  useContactGroup.contactGroups.value.items.map((group) => ({
+(useContactGroup.contactGroups.value.items || []).map((group) => ({
     label: group.name,
     value: group.uid,
   }))
@@ -196,6 +198,11 @@ const getSenderIds = async () => {
   await useSenderId.get();
 };
 
-await getSenderIds();
-await useContactGroup.get();
+onMounted(async() => {
+  loading.value = true
+  await getSenderIds();
+  await useContactGroup.get();
+  loading.value = false
+})
+
 </script>

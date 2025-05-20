@@ -45,8 +45,6 @@ const tabs = [
   },
 ];
 
-const { locale } = useI18n();
-
 const handleClick = (tab: TabsPaneContext, event: Event) => {
   router.push({ query: { ...route.query, tab: tab.paneName } });
 };

@@ -271,7 +271,12 @@ import { Key, Link, Select } from "@element-plus/icons-vue";
 const useGroub = useGroubComposable();
 const useGenerateToken = useGenerateTokenComposable();
 const useGetToken = useGetTokenComposable();
+const loaderStore = useLoaderStore()
+const {loading} = storeToRefs(loaderStore)
+
+loading.value = true
 await useGetToken.getToken();
+loading.value = false
 
 const showToken = ref<boolean>(false);
 </script>

@@ -315,8 +315,13 @@ import { dateAsFormat } from "~/helpers/time";
 const slug = route.params.slug as string;
 const loadingSMS = ref<"pending" | "loading" | "completed">("pending");
 const useGetOvervew = useGetOvervewComposable();
+const loaderStore = useLoaderStore()
+const {loading} = storeToRefs(loaderStore)
+
 useGetOvervew.uid.value = slug;
+loading.value = true
 await useGetOvervew.getData();
+loading.value = false
 
 const sending = ["NEW", "PROCESSING", "QUEUED", "SENDING"];
 const failed = ["PAUSED", "FAILED", "CANCELLED"];

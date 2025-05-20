@@ -60,10 +60,17 @@ const {
   body,
 } = storeToRefs(DialogStore)
 
+const loaderStore = useLoaderStore()
+const { loading } = storeToRefs(loaderStore)
+
+loading.value = true
 await useTemplate.get()
+loading.value = false
 
 const handleSubmitSuccess = async () => {
+  loading.value = true
   await useTemplate.get()
+  loading.value = false
   isDialogOpen.value = false
 }
 
@@ -104,7 +111,9 @@ const handleDeleteClick = async (uid: string) => {
   description.value = t('delete_template_confirmation')
   onConfirm.value = async () => {
     await useTemplate.deleteById(uid)
+    loading.value = true
     await useTemplate.get()
+    loading.value = false
   }
 }
 

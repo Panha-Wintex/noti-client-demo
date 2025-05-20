@@ -186,6 +186,8 @@ const { verifyUploadFile } = useUploadVerifyComposable();
 const verified = ref<boolean>(false);
 const router = useRouter();
 const { t } = useI18n();
+const loaderStore = useLoaderStore()
+const {loading} = storeToRefs(loaderStore)
 
 const exampleMessages = [
   {
@@ -210,7 +212,7 @@ const requestData = {
 };
 
 const senderOptions = computed(() =>
-  useSenderId.senders.value.items.map((sender) => ({
+  (useSenderId.senders.value.items || []).map((sender) => ({
     label: sender.sender_id,
     value: sender.sender_id,
   }))
@@ -263,7 +265,11 @@ const handleSendClick = async () => {
   });
 };
 
-await getSenderId();
+onMounted(async() => {
+  loading.value = true
+  await getSenderId();
+  loading.value = false
+})
 
 watch(
   () => useSendWithFile.form.value.document,

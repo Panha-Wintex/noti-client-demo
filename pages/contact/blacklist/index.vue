@@ -29,8 +29,12 @@ import useBlacklistComposable from "~/composables/blacklist/use.blacklist.compos
 import Search from "~/components/icons/Search.vue";
 
 const { get, status, blacklist, query } = useBlacklistComposable();
+const loaderStore = useLoaderStore()
+const {loading} = storeToRefs(loaderStore)
 
+loading.value = true
 await get();
+loading.value = false
 
 const handleSortChange = (value: { order: string; prop: string }) => {
   query.value.order = value.prop;

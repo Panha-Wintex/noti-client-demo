@@ -65,8 +65,12 @@ const useDashboardCard = useDashboardCardComposable();
 const { t } = useI18n();
 const selectedFrom = ref<Date>();
 const selectedTo = ref<Date>();
+const loaderStore = useLoaderStore()
+const {loading} = storeToRefs(loaderStore)
 
+loading.value = true
 await useDashboardCard.get();
+loading.value = false
 
 const dashboardCards = [
   {
@@ -90,6 +94,10 @@ const dashboardCards = [
     value: useDashboardCard.report.value.total_send_fail.total ?? 0,
   },
 ];
+
+onMounted(async() => {
+  
+} )
 
 watch([selectedFrom, selectedTo], async () => {
   if (selectedFrom.value) {

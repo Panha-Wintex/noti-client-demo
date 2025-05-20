@@ -107,12 +107,18 @@ const {
 } = storeToRefs(alertDialogStore);
 const groupUid = route.params.slug;
 useContact.groupUid.value = groupUid as string;
+const loaderStore = useLoaderStore()
+const {loading} = storeToRefs(loaderStore)
 
+loading.value = true
 await useContact.get();
+loading.value = false
 
 const handleSubmitSuccess = async () => {
+  loading.value = true
   await useContact.get();
   isDialogOpen.value = false;
+  loading.value = false
 };
 
 const handleEditClick = async (data: ContactDTO) => {
@@ -140,8 +146,10 @@ const handleDeleteClick = async (uid: string) => {
     "Are you sure to delete this contact? This action cannot be undone, so please confirm your decision.";
 
   onConfirm.value = async () => {
+    loading.value = true
     await useContact.deleteById(uid);
     await useContact.get();
+    loading.value = false
   };
 };
 
