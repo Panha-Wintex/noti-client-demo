@@ -1,0 +1,61 @@
+<template>
+  <div class="bg-secondary-150 rounded-lg">
+    <SubscriptionsPlanCard
+      v-if="plan"
+      :plan="plan"
+      :buy-button-visible="false"
+    />
+
+    <div class="px-5 pb-5 space-y-2">
+      <div class="flex justify-between">
+        <SharedTypography
+          tag="p"
+          variant="body-small"
+          :label="t('sub_total')"
+        />
+        <SharedTypography
+          tag="p"
+          variant="body-small"
+          :label="`${subTotal || 0}`"
+        />
+      </div>
+      <div class="flex justify-between">
+        <SharedTypography
+          tag="p"
+          variant="body-small"
+          :label="`VAT ${config.vat.display}`"
+        />
+        <SharedTypography tag="p" variant="body-small" :label="`${vat}`" />
+      </div>
+      <div
+        class="border-[1px] border-primary-300 bg-white rounded-lg flex justify-center items-center !h-[52px]"
+      >
+        <SharedTypography
+          tag="p"
+          variant="body-medium"
+          weight="medium"
+          :label="$t('sms.total') + ` ${applyCurrencyFormat(plan?.currency.format as string, grandTotal as number)}`"
+          class="text-primary-300"
+        />
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { useWebConfigComposable } from "~/composables/web-config/use.web.config.composable";
+import { applyCurrencyFormat } from "~/helpers/currency";
+import type { PlanDTO } from "~/types/dto/plan/plan.dto";
+
+interface Props {
+  plan: PlanDTO;
+  subTotal: number | string;
+  vat: number | string;
+  grandTotal: number | string;
+}
+
+const { plan } = defineProps<Props>();
+const { config } = await useWebConfigComposable();
+
+const { t } = useI18n();
+</script>
