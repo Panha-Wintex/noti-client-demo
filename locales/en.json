@@ -255,7 +255,13 @@
   "marketing": "Marketing",
   "remaining": "Remaining",
   "select_subaccount": "Select Subaccount",
-  
+  "delete_otp_project_confirmation": "Are you sure you want to delete this OTP Project?",
+  "year_ago": "year ago",
+  "month_ago": "month ago",
+  "day_ago": "day ago",
+  "hour_ago": "hour ago",
+  "minute_ago": "minute ago",
+
   "profile":{
     "password_rules": "Password Rules",
     "make_sure_these_requirements_are_met": "Make sure these requirements are met",
@@ -393,11 +399,13 @@
       "dr_success": "Successfully sent",
       "dr_fail": "Successfully sent",
       "delivered": "Delivered",
-      "blocked": "Blocked",
-      "invalid_number": "Invalid Number",
+      "blocklist": "Blocked",
+      "invalid_msn": "Invalid Number",
       "expired": "Expired",
-      "failed": "Failed",
-      "waiting_dr": "Waiting DR"
+      "fail": "Failed",
+      "waiting_dr": "Waiting DR",
+      "processing": "Processing",
+      "scheduled": "Scheduled"
     }
   },
 

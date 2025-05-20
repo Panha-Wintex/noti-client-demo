@@ -256,6 +256,12 @@
   "marketing": "ទីផ្សារ",
   "remaining": "នៅសល់",
   "select_subaccount": "ជ្រើសរើសគណនីរង",
+  "delete_otp_project_confirmation": "តើអ្នកប្រាកដជាចង់លុបគម្រោង OTP នេះមែនទេ?",
+  "year_ago": "ឆ្នាំមុន",
+  "month_ago": "ខែមុន",
+  "day_ago": "ថ្ងៃមុន",
+  "hour_ago": "ម៉ោងមុន",
+  "minute_ago": "នាទីមុន",
 
   "profile": {
     "password_rules": "ច្បាប់ពាក្យសម្ងាត់",
@@ -387,11 +393,13 @@
       "dr_success": "បានផ្ញើដោយជោគជ័យ",
       "dr_fail": "បានផ្ញើដោយជោគជ័យ",
       "delivered": "បានផ្ញើដល់",
-      "blocked": "បានរារាំង",
-      "invalid_number": "លេខមិនត្រឹមត្រូវ",
+      "blocklist": "បានរារាំង",
+      "invalid_msn": "លេខមិនត្រឹមត្រូវ",
       "expired": "ផុតកំណត់",
-      "failed": "បរាជ័យ",
-      "waiting_dr": "កំពុងរង់ចាំ DR"
+      "fail": "បរាជ័យ",
+      "waiting_dr": "កំពុងរង់ចាំ DR",
+      "processing": "កំពុងដំណើរការ",
+      "scheduled": "កាលវិភាគ"
     }
   },
 

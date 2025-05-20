@@ -23,7 +23,7 @@
       :variant="size"
       weight="medium"
       class="text-green-500"
-      :label="$t(text).toLocaleLowerCase"
+      :label="$t(text).toLocaleLowerCase()"
     />
   </div>
 </template>
