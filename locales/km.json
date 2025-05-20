@@ -64,7 +64,7 @@
   "today": "ថ្ងៃនេះ",
 
   "user": "អ្នកប្រើ",
-  "amount": "ចំនួន",
+  "amount": "ចំនួនទឹកប្រាក់",
   "before": "មុន",
   "after": "ក្រោយ",
   "upgrade_package": "ដំឡើងកញ្ចប់",
@@ -247,7 +247,6 @@
   "service_life_zero": "អាយុកាលសេវាកម្ម 0 ថ្ងៃ",
   "sender_maximum_zero": "អ្នកផ្ញើអតិបរមា 0",
 
-  "//////////////////////////": "//////////////////////////",
   "add_new_contact": "បន្ថែមអ្នកទំនាក់ទំនងថ្មី",
   "edit_contact": "កែប្រែអ្នកទំនាក់ទំនង",
   "delete_contact_forever": "លុបអ្នកទំនាក់ទំនងនេះជារហូតមែនទេ?",
@@ -262,6 +261,18 @@
   "day_ago": "ថ្ងៃមុន",
   "hour_ago": "ម៉ោងមុន",
   "minute_ago": "នាទីមុន",
+
+  "plan": "ផែនការ",
+  "unit_sms": "ចំនួនសារ SMS",
+  "create_own_sending_server": "បង្កើតម៉ាស៊ីនបញ្ជូនផ្ទាល់ខ្លួន",
+  "create_subordinate_account": "បង្កើតគណនីរង",
+  "confirm_sender_name_account": "បញ្ជាក់គណនីឈ្មោះអ្នកផ្ញើ",
+  "api_access": "ចូលប្រើ API",
+  "max_activate_sender": "ចំនួនអ្នកផ្ញើដែលអាចធ្វើឲ្យសកម្មបានអតិបរមា",
+  "max_contact_groups": "ចំនួនក្រុមទំនាក់ទំនងអតិបរមា",
+  "max_contacts": "ចំនួនអ្នកទំនាក់ទំនងអតិបរមា",
+  "unlimited": "មិនកំណត់",
+  "price_per_sms": "តម្លៃក្នុងមួយសារ SMS",
 
   "profile": {
     "password_rules": "ច្បាប់ពាក្យសម្ងាត់",

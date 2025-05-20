@@ -246,7 +246,6 @@
   "service_life_zero": "Service life 0 Day",
   "sender_maximum_zero": "Sender Maximum 0",
 
-  "//////////////////////////": "//////////////////////////",
   "add_new_contact": "Add New Contact",
   "edit_contact": "Edit Contact",
   "delete_contact_forever": "Delete this contact forever?",
@@ -261,6 +260,18 @@
   "day_ago": "day ago",
   "hour_ago": "hour ago",
   "minute_ago": "minute ago",
+
+  "plan": "Plan",
+  "unit_sms": "Unit SMS",
+  "create_own_sending_server": "Create your own sending server",
+  "create_subordinate_account": "Create subordinate account",
+  "confirm_sender_name_account": "Confirming the sender name account",
+  "api_access": "API Access",
+  "max_activate_sender": "Maximum activate sender",
+  "max_contact_groups": "Maximum contact groups",
+  "max_contacts": "Maximum contacts",
+  "unlimited": "Unlimited",
+  "price_per_sms": "Price per SMS",
 
   "profile":{
     "password_rules": "Password Rules",
