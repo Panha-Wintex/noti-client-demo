@@ -109,12 +109,18 @@ const {
   onConfirm,
 } = storeToRefs(alertDialogStore);
 const router = useRouter();
+const loaderStore = useLoaderStore()
+const {loading} = storeToRefs(loaderStore)
 
+loading.value = true
 await useContactGroup.get();
+loading.value = false
 
 const handleSubmitSuccess = async () => {
+  loading.value = true
   await useContactGroup.get();
   isDialogOpen.value = false;
+  loading.value = false
 };
 
 const handleSortChange = (value: SortValue) => {
@@ -153,8 +159,10 @@ const handleDeleteClick = async (uid: string) => {
   description.value = t("notification.delete_contact_group_confirmation");
 
   onConfirm.value = async () => {
+    loading.value = true
     await useContactGroup.deleteById(uid);
     await useContactGroup.get();
+    loading.value = false
   };
 };
 

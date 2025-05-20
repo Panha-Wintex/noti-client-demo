@@ -219,6 +219,8 @@ const dialogStore = useDialogStore();
 const { isDialogOpen, header, isEdit, body, width } = storeToRefs(dialogStore);
 const mounted = ref(false);
 const { t } = useI18n();
+const loaderStore = useLoaderStore()
+const {loading} = storeToRefs(loaderStore)
 
 if (profile.value) {
   user.value = profile.value;
@@ -229,10 +231,10 @@ if (profile.value) {
   });
 }
 
-await getCurrentPlanRedeem();
-
 const onUpdateSuccess = async () => {
+  loading.value = true
   await get();
+  loading.value = false
 
   profile.value = user.value;
   isDialogOpen.value = false;
@@ -274,6 +276,10 @@ const handleAddressEditClick = () => {
     onSuccess: onUpdateSuccess,
   });
 };
+
+loading.value = true
+await getCurrentPlanRedeem();
+loading.value = false
 
 onMounted(async () => {
   mounted.value = true;

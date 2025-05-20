@@ -75,13 +75,19 @@ const {
   description,
   onConfirm,
 } = storeToRefs(alertDialogStore);
+const loaderStore = useLoaderStore()
+const { loading } = storeToRefs(loaderStore)
 
+loading.value = true
 await useSenderId.get();
+loading.value = false
 
 const { isDialogOpen, header, body } = storeToRefs(DialogStore);
 
 const handleSubmitSuccess = async () => {
+  loading.value = true
   await useSenderId.get();
+  loading.value = false
   isDialogOpen.value = false;
 };
 
@@ -117,8 +123,10 @@ const handleDeleteClick = async (uid: string) => {
 
   description.value = t("delete_template_confirmation");
   onConfirm.value = async () => {
+    loading.value = true
     await useSenderId.deleteById(uid);
     await useSenderId.get();
+    loading.value = false
   };
 };
 

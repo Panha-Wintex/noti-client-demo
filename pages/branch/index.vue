@@ -124,7 +124,12 @@ const {
 
 const useDelete = useDeleteComposable();
 const useSubaccount = useSubaccountComposable();
+const loaderStore = useLoaderStore()
+const {loading} = storeToRefs(loaderStore)
+
+loading.value = true
 await useSubaccount.getData();
+loading.value = false
 
 const handleDeleteClick = async (uid: string) => {
   isAlertDialogOpen.value = true;
@@ -141,6 +146,7 @@ const handleDeleteClick = async (uid: string) => {
     await useSubaccount.getData();
   };
 };
+
 watch(
   () => useSubaccount.query,
   useDebounceFn(async () => await useSubaccount.getData(), DEFAULT_DEBOUNCE_MS),
