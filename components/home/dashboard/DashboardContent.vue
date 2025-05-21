@@ -65,12 +65,8 @@ const useDashboardCard = useDashboardCardComposable();
 const { t } = useI18n();
 const selectedFrom = ref<Date>();
 const selectedTo = ref<Date>();
-const loaderStore = useLoaderStore()
-const {loading} = storeToRefs(loaderStore)
 
-loading.value = true
 await useDashboardCard.get();
-loading.value = false
 
 const dashboardCards = [
   {
@@ -95,9 +91,6 @@ const dashboardCards = [
   },
 ];
 
-onMounted(async() => {
-  
-} )
 
 watch([selectedFrom, selectedTo], async () => {
   if (selectedFrom.value) {

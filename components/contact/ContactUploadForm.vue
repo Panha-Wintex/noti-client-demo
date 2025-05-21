@@ -81,15 +81,11 @@ const onSwiper = (swiperInstance: SwiperClass) => {
 }
 
 const handleNextClick = useDebounceFn(async () => {
-  loading.value = true
   await verifyUploadFile(async () => { swiperForm.next() })
-  loading.value = false
 }, DEFAULT_DEBOUNCE_MS)
 
 const handleConfirmClick = async () => {
-  loading.value = true
   await uploadFile(groupUid, () => emit('success'))
-  loading.value = false
 }
 
 const handleBackClick = useDebounceFn(async () => {
