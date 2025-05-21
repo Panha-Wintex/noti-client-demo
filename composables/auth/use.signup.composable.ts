@@ -26,15 +26,17 @@ interface FormFields {
 interface State extends Status {
   formRef: FormInstance | null;
   form: IForm<FormFields>;
+  brand_key: string
 }
 
-export default async function () {
+export default function () {
   const socialIcons = [Google];
-  const { config } = await useWebConfigComposable()
   const { t } = useI18n();
 
   const state = reactive<State>({
     status: "pending",
+
+    brand_key: '',
 
     formRef: null,
 
@@ -108,7 +110,7 @@ export default async function () {
       state.status = "loading";
 
       const payload: CreateSignUpDTO = {
-        brandKey: config.brand_key,
+        brandKey: state.brand_key,
         email: state.form.fields.email,
         password: state.form.fields.password,
         confirmPassword: state.form.fields.confirmPassword,
@@ -131,7 +133,7 @@ export default async function () {
       }
 
       const signInPayload = {
-        brand_key: config.brand_key,
+        brand_key: state.brand_key,
         username: state.form.fields.email,
         password: state.form.fields.password,
       };
@@ -156,7 +158,7 @@ export default async function () {
         const accessToken = useCookie("$auth");
         const localePath = useLocalePath();
         accessToken.value = SignInData?.access_token;
-        await navigateTo(localePath(`/home`), {
+        await navigateTo(localePath(`/home/dashboard`), {
           external: true,
         });
       }

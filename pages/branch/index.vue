@@ -124,12 +124,8 @@ const {
 
 const useDelete = useDeleteComposable();
 const useSubaccount = useSubaccountComposable();
-const loaderStore = useLoaderStore()
-const {loading} = storeToRefs(loaderStore)
 
-loading.value = true
 await useSubaccount.getData();
-loading.value = false
 
 const handleDeleteClick = async (uid: string) => {
   isAlertDialogOpen.value = true;

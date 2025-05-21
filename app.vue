@@ -13,6 +13,7 @@
 import { useWebConfigComposable } from './composables/web-config/use.web.config.composable';
 
 const { config } = await useWebConfigComposable()
+const { isLoading } = useLoadingIndicator()
 
 useHead({
   link: [

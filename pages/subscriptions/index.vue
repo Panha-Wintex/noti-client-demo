@@ -46,16 +46,12 @@
 import usePlanComposable from "~/composables/plan/use.plan.composable";
 
 const { plans, getPlans, query } = usePlanComposable();
-const loaderStore = useLoaderStore()
-const {loading} = storeToRefs(loaderStore)
 
-loading.value = true
 query.value.limit = 0;
 query.value.sort = "asc";
 query.value.page = 1;
 query.value.order = "custom_order";
 await getPlans();
-loading.value = false
 
 </script>
 

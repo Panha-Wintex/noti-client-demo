@@ -186,8 +186,6 @@ const { verifyUploadFile } = useUploadVerifyComposable();
 const verified = ref<boolean>(false);
 const router = useRouter();
 const { t } = useI18n();
-const loaderStore = useLoaderStore()
-const {loading} = storeToRefs(loaderStore)
 
 const exampleMessages = [
   {
@@ -265,11 +263,7 @@ const handleSendClick = async () => {
   });
 };
 
-onMounted(async() => {
-  loading.value = true
-  await getSenderId();
-  loading.value = false
-})
+await getSenderId();
 
 watch(
   () => useSendWithFile.form.value.document,
