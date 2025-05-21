@@ -13,7 +13,7 @@ export const MENU_ROUTES: Route[] = [
   {
     name: "menu.home",
     icon: Home,
-    path: "/home",
+    path: "/home/dashboard",
   },
   {
     name: "menu.subscriptions",
@@ -104,7 +104,7 @@ export const MENU_ROUTES: Route[] = [
       //   path: "/reports/short-link",
       // },
       {
-        name: "Quick send",
+        name: "menu.quick_send",
         path: "/reports/quick",
       },
       {
@@ -159,5 +159,13 @@ export const OTHER_ACCESSIBLE_ROUTES: Route[] = [
   {
     name: "menu.make_otp_project",
     path: "/sms/otp/create",
+  },
+  {
+    name: "menu.home",
+    path: "/home/package-detail",
+  },
+  {
+    name: "menu.home",
+    path: "/home/payment-history",
   },
 ];

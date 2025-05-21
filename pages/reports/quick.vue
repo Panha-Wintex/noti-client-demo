@@ -59,26 +59,27 @@ import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 const useQuickReport = useQuickReportComposable();
 const useQuickCard = useQuickCardComposable();
 const router = useRouter();
+const { t } = useI18n();
 
 const sendReports = computed(() => ({
   total_contact: {
     icon: Send,
-    label: "Number of all contact",
+    label: t('report.number_of_all_contact'),
     value: useQuickCard.card.value.total_contact,
   },
   total_success: {
     icon: Success,
-    label: "Sent Success",
+    label: t('home.sent_success'),
     value: useQuickCard.card.value.total_success,
   },
   total_pending: {
     icon: OpenedMail,
-    label: "Sent",
+    label: t('home.sent'),
     value: useQuickCard.card.value.total_pending,
   },
   total_fail: {
     icon: Fail,
-    label: "Fail",
+    label: t('home.fail'),
     value: useQuickCard.card.value.total_fail,
   },
 }));
@@ -89,6 +90,7 @@ const handleViewClick = (uid: string) => {
 
 await useQuickReport.getData();
 await useQuickCard.getData();
+
 
 watch(
   () => useQuickReport.query,

@@ -13,7 +13,7 @@
         tag="p"
         variant="body-medium"
         :weight="'semibold'"
-        :label="`USER`"
+        :label="$t('user_big_text')"
       />
     </nuxt-link>
     <nuxt-link
@@ -29,7 +29,7 @@
         tag="p"
         variant="body-medium"
         :weight="'semibold'"
-        :label="`Credit`"
+        :label="$t('credit')"
       />
     </nuxt-link>
   </div>

@@ -110,6 +110,7 @@ useContact.groupUid.value = groupUid as string;
 
 await useContact.get();
 
+
 const handleSubmitSuccess = async () => {
   await useContact.get();
   isDialogOpen.value = false;

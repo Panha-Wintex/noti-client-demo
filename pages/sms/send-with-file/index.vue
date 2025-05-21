@@ -56,7 +56,7 @@
                     variant="body-extra-small"
                     weight="medium"
                     class="text-primary-400"
-                    label="Download Example (CSV)"
+                    :label="$t('download_example') + '(CSV)'"
                   />
                 </div>
               </ElButton>
@@ -74,7 +74,7 @@
                     variant="body-extra-small"
                     weight="medium"
                     class="text-primary-400"
-                    label="Download Example (XLS)"
+                    :label="$t('download_example') + '(XLS)'"
                   />
                 </div>
               </ElButton>
@@ -150,7 +150,7 @@
               <SharedTypography
                 tag="p"
                 variant="body-small"
-                :label="'Send Now'"
+                :label="$t('sms.send_now')"
               />
             </div>
           </SharedButton>
@@ -160,7 +160,7 @@
             class="!bg-primary-400 !h-[40px] !w-auto"
             @click="handleVerifyClick"
           >
-            <SharedTypography tag="p" variant="body-small" :label="'Verify'" />
+            <SharedTypography tag="p" variant="body-small" :label="$t('verify')" />
           </SharedButton>
         </div>
       </ElForm>
@@ -185,6 +185,7 @@ const alertDialogStore = useAlertDialogStore();
 const { verifyUploadFile } = useUploadVerifyComposable();
 const verified = ref<boolean>(false);
 const router = useRouter();
+const { t } = useI18n();
 
 const exampleMessages = [
   {
@@ -209,7 +210,7 @@ const requestData = {
 };
 
 const senderOptions = computed(() =>
-  useSenderId.senders.value.items.map((sender) => ({
+  (useSenderId.senders.value.items || []).map((sender) => ({
     label: sender.sender_id,
     value: sender.sender_id,
   }))
@@ -252,9 +253,9 @@ const handleSendClick = async () => {
 
     alertDialogStore.isAlertDialogOpen = true;
     alertDialogStore.confirmBtnLabel = "Start";
-    alertDialogStore.header.title = "Make Campaign";
+    alertDialogStore.header.title = t('sms.make_campaign');
     alertDialogStore.header.icon = PaperAirplane;
-    alertDialogStore.description = "Are you sure to make this campaign?";
+    alertDialogStore.description = t('menu.confirmation_make_campaign');
     alertDialogStore.onConfirm = async () => {
       await useSendWithFile.create();
       router.push("/reports/campaigns");

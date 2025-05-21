@@ -12,7 +12,7 @@
           variant="body-extra-small"
           weight="medium"
           class="text-secondary-800"
-          :label="'User'"
+          :label="$t('user')"
         />
       </template>
       <template #default="scope">
@@ -52,7 +52,7 @@
             variant="body-extra-small"
             weight="medium"
             class="text-secondary-800"
-            :label="'Created at'"
+            :label="$t('created_at')"
           />
         </div>
       </template>
@@ -78,7 +78,7 @@
             variant="body-extra-small"
             weight="medium"
             class="text-secondary-800"
-            :label="'credit balance'"
+            :label="$t('credit_balance')"
           />
         </div>
       </template>
@@ -102,7 +102,7 @@
             variant="body-extra-small"
             weight="medium"
             class="text-secondary-800"
-            :label="'Group'"
+            :label="$t('group')"
           />
         </div>
       </template>
@@ -127,7 +127,7 @@
             variant="body-extra-small"
             weight="medium"
             class="text-secondary-800"
-            :label="'Status'"
+            :label="$t('status')"
           />
         </div>
       </template>
@@ -153,7 +153,7 @@
             variant="body-extra-small"
             weight="medium"
             class="text-secondary-800"
-            :label="'Action'"
+            :label="$t('order.action')"
           />
         </div>
       </template>

@@ -36,16 +36,24 @@
     <el-container>
 
       <div v-show="isOpen" @click="() => { isOpen = false }"
-        :class="`lg:hidden absolute top-0 bottom-0 left-0 right-0 bg-black/40 z-40 backdrop-blur-[5px]`" 
-      />
+        :class="`lg:hidden absolute top-0 bottom-0 left-0 right-0 bg-black/40 z-40 backdrop-blur-[5px]`" />
 
       <el-header>
         <LayoutHeader />
       </el-header>
 
-      <el-main class="mt-10 ">
+      <el-main class="mt-10">
         <el-scrollbar>
-          <slot />
+          <div v-show="isLoading" class="flex flex-col justify-center items-center h-[600px] space-y-2">
+            <div>
+              <LoaderRing class="text-primary-300 w-[40px] md:w-[80px] h-auto"/>
+            </div>
+              <SharedTypography tag="h1" variant="headline-1" label="Almost there!"/>
+          </div>
+          
+          <div v-show="!isLoading">
+            <slot />
+          </div>
         </el-scrollbar>
       </el-main>
     </el-container>
@@ -70,13 +78,14 @@ const { isOpen } = storeToRefs(sidebarStore)
 const { width } = useWindowSize()
 const profileStore = useProfileStore()
 const { profile } = storeToRefs(profileStore)
-const { get:getUser, user } = await useUserComposable()
+const { get: getUser, user } = await useUserComposable()
 const { t } = useI18n()
 const localePath = useLocalePath();
+const {isLoading} = useLoadingIndicator()
 
 await getUser()
 
-if(user){
+if (user) {
   profile.value = user.value
 }
 
@@ -93,7 +102,7 @@ useMutationObserver(
 // Function to update the width dynamically
 const updateWidth = () => {
   nextTick(() => {
-    if (rightSideContent.value) { hasChildren.value = rightSideContent.value.children.length > 0;}
+    if (rightSideContent.value) { hasChildren.value = rightSideContent.value.children.length > 0; }
   });
 };
 
@@ -118,6 +127,16 @@ watch(
   },
   { immediate: true }
 );
+
+// watch(isLoading, () => {
+//   if (isLoading.value)
+//     ElLoading.service({
+//       fullscreen: true,
+//       lock: true,
+//       text: t("loading"),
+//     });
+//   else ElLoading.service().close();
+// });
 
 // Ensure width is set correctly after mount
 onMounted(() => {

@@ -17,7 +17,7 @@
       <ElFormItem prop="message">
         <div class="w-full flex justify-between">
           <div>
-            <SharedTypography tag="p" variant="body-small" label="Message" />
+            <SharedTypography tag="p" variant="body-small" :label="$t('sending.message')" />
           </div>
           <SharedTypography
             tag="p"
@@ -119,11 +119,9 @@ if (data?.uid) {
 const messageCount = computed(() => count(useTemplate.form.value.message));
 
 const handleConfirmClick = useDebounceFn(async () => {
-  loading.value = true;
   data?.uid
     ? await useTemplate.update(data.uid, () => emit("success"))
     : await useTemplate.create(() => emit("success"));
-  loading.value = false;
 }, DEFAULT_DEBOUNCE_MS);
 
 const handleCancelClick = () => {

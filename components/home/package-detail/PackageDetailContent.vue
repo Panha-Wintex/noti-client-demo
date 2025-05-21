@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-2">
-    <ElButton
+    <!-- <ElButton
       type="primary"
       class="!bg-primary-400 !h-10"
       @click="handleUpgradeClick"
@@ -15,7 +15,7 @@
           :label="$t('upgrade_package')"
         />
       </div>
-    </ElButton>
+    </ElButton> -->
 
     <div>
       <SharedCurrentPlan :current-plan="currentPlan" />
@@ -119,16 +119,17 @@
 </template>
 
 <script setup lang="ts">
-import ShoppingCart from "~/components/icons/ShoppingCart.vue";
+// import ShoppingCart from "~/components/icons/ShoppingCart.vue";
 import usePlanRedeemComposable from "~/composables/plan-redeem/use.plan-redeem.composable";
 import { formatNumberWithCommas } from "~/helpers/number";
-const localePath = useLocalePath();
-const router = useRouter();
+// const localePath = useLocalePath();
+// const router = useRouter();
 const { getCurrentPlanRedeem, currentPlan } = usePlanRedeemComposable();
 
-const handleUpgradeClick = () => {
-  router.push(localePath("/subscriptions"));
-};
+// const handleUpgradeClick = () => {
+//   router.push(localePath("/subscriptions"));
+// };
 
 await getCurrentPlanRedeem();
+
 </script>

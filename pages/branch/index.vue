@@ -19,7 +19,7 @@
               <SharedTypography
                 tag="p"
                 variant="body-small"
-                :label="'Phone : '"
+                :label="$t('profile.phone_num')"
               />
               <SharedTypography
                 tag="p"
@@ -34,7 +34,7 @@
             tag="p"
             class="text-secondary-650"
             variant="body-medium"
-            :label="'Credit Balance'"
+            :label="$t('credit_balance')"
           />
           <div class="flex gap-x-2 items-center">
             <img
@@ -70,7 +70,7 @@
               <div class="flex gap-2 items-center">
                 <IconsPlus />
                 <SharedTypography
-                  label="Add new"
+                  :label="$t('add_new')"
                   weight="medium"
                   tag="p"
                   variant="body-small"
@@ -124,6 +124,7 @@ const {
 
 const useDelete = useDeleteComposable();
 const useSubaccount = useSubaccountComposable();
+
 await useSubaccount.getData();
 
 const handleDeleteClick = async (uid: string) => {
@@ -141,6 +142,7 @@ const handleDeleteClick = async (uid: string) => {
     await useSubaccount.getData();
   };
 };
+
 watch(
   () => useSubaccount.query,
   useDebounceFn(async () => await useSubaccount.getData(), DEFAULT_DEBOUNCE_MS),

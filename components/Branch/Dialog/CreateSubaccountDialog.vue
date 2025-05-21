@@ -14,14 +14,14 @@
             tag="span"
             variant="body-extra-medium"
             weight="semibold"
-            :label="'Add subaccount'"
+            :label="$t('add_subaccount')"
             class="text-slate-600 dark:text-secondary-450"
           />
           <shared-typography
             tag="span"
             variant="body-small"
             weight="normal"
-            :label="'You want to add new subaccount.'"
+            :label="$t('add_subaccount_description')"
             class="text-secondary-800 dark:text-secondary-450"
           />
         </div>
@@ -32,8 +32,8 @@
       <ElFormItem prop="Full Name">
         <SharedInput
           v-model="useCreateSubaccount.form.value.fullName"
-          label="Full Name"
-          placeholder="Enter your full Name"
+          :label="$t('full_name')"
+          :placeholder="$t('full_name_placeholder')"
         />
       </ElFormItem>
 
@@ -41,8 +41,8 @@
       <ElFormItem prop="email">
         <SharedInput
           v-model="useCreateSubaccount.form.value.email"
-          label="email"
-          placeholder="Enter your email"
+          :label="$t('email')"
+          :placeholder="$t('email_placeholder')"
         />
       </ElFormItem>
 
@@ -52,8 +52,8 @@
           <SharedInput
             v-model="useCreateSubaccount.form.value.password"
             type="password"
-            label="Password"
-            placeholder="Password"
+            :label="$t('password')"
+            :placeholder="$t('password')"
           />
         </ElFormItem>
 
@@ -62,8 +62,8 @@
           <SharedInput
             v-model="useCreateSubaccount.form.value.confirmPassword"
             type="password"
-            label="Confirm Password"
-            placeholder="Confirm Password"
+            :label="$t('confirm_password')"
+            :placeholder="$t('confirm_password')"
           />
         </ElFormItem>
       </div>
@@ -72,8 +72,8 @@
       <ElFormItem prop="group">
         <SharedInput
           v-model="useCreateSubaccount.form.value.group_name"
-          label="group"
-          placeholder="Enter your group"
+          :label="$t('group')"
+          :placeholder="$t('group_placeholder')"
         />
       </ElFormItem>
 
@@ -82,7 +82,7 @@
         <SharedPhoneInput
           v-model:uid="useCreateSubaccount.form.value.country_code_uid"
           v-model="useCreateSubaccount.form.value.phone"
-          label="Receiver"
+          :label="$t('receiver')"
           placeholder="0XXXXXXXXXX, 855XXXXXXXX"
           @keydown="handlePhoneKeydown"
         />
@@ -103,7 +103,7 @@
           tag="span"
           variant="body-medium"
           weight="semibold"
-          :label="'Cancel'"
+          :label="$t('cancel')"
         />
       </el-button>
       <el-button
@@ -122,7 +122,7 @@
           tag="span"
           variant="body-medium"
           weight="semibold"
-          :label="'Confirm'"
+          :label="$t('confirm')"
         />
       </el-button>
     </div>

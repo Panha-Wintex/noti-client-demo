@@ -25,7 +25,7 @@
                 tag="p"
                 variant="body-medium"
                 class="text-secondary-700"
-                :label="'Credits'"
+                :label="$t('credit')"
               />
               <div>
                 <SharedTypography
@@ -59,7 +59,7 @@
               tag="p"
               variant="body-medium"
               weight="medium"
-              :label="`Active Since ${dayjs(currentPlan.created_at).format(
+              :label="$t('active_since') + '' + `${dayjs(currentPlan.created_at).format(
                 'MMM D, YYYY h:mm A'
               )}`"
             />
@@ -75,13 +75,13 @@
           <ElButton
             @click="handlePaymentVerify"
             :class="`w-full col-span-2 md:col-span-1 md:w-[300px] !text-white 
-                ${currentPlanStatuses[currentPlan.status as CurrentPlanStatusKey].style}
+                ${currentPlanStatuses[$t(currentPlan.status) as CurrentPlanStatusKey].style}
               `"
           >
             <SharedTypography
               tag="p"
               variant="body-medium"
-              :label="currentPlan.status"
+              :label="$t(currentPlan.status)"
             />
           </ElButton>
         </div>
@@ -121,11 +121,11 @@ const currentPlanStatuses: Record<
   CurrentPlanStatusKey,
   { label: string; style: string }
 > = {
-  NEW: { label: "New", style: "!bg-info/70 !border-info" },
-  PENDING: { label: "Pending", style: "!bg-pending/70 !border-pending" },
-  ACTIVE: { label: "Active", style: "!bg-success/70 !border-success" },
-  ENDED: { label: "Ended", style: "!bg-error/70 !border-error" },
-  RENEW: { label: "Renew", style: "!bg-purple-600/70 !border-purple-600" },
+  NEW: { label: "data_status.sm_new", style: "!bg-info/70 !border-info" },
+  PENDING: { label: "data_status.sm_pending", style: "!bg-pending/70 !border-pending" },
+  ACTIVE: { label: "data_status.sm_active", style: "!bg-info/70 !border-info" },
+  ENDED: { label: "data_status.sm_ended", style: "!bg-error/70 !border-error" },
+  RENEW: { label: "data_status.sm_renew", style: "!bg-purple-600/70 !border-purple-600" },
 };
 const localePath = useLocalePath();
 const handlePaymentVerify = async () => {
