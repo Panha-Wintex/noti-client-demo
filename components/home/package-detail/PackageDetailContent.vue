@@ -125,14 +125,11 @@ import { formatNumberWithCommas } from "~/helpers/number";
 const localePath = useLocalePath();
 const router = useRouter();
 const { getCurrentPlanRedeem, currentPlan } = usePlanRedeemComposable();
-const loaderStore = useLoaderStore()
-const {loading} = storeToRefs(loaderStore)
 
 const handleUpgradeClick = () => {
   router.push(localePath("/subscriptions"));
 };
 
-loading.value = true
 await getCurrentPlanRedeem();
-loading.value = false
+
 </script>

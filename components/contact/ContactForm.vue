@@ -92,11 +92,9 @@ if (data?.uid) {
 }
 
 const handleConfirmClick = async () => {
-  loading.value = false;
   data?.uid
     ? await useContact.update(data.uid, groupUid, () => emit("success"))
     : await useContact.create(groupUid, () => emit("success"));
-  loading.value = true;
 };
 
 const handleCancelClick = () => {

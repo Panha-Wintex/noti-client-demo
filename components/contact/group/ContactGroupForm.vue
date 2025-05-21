@@ -76,11 +76,9 @@ if(!useContactGroup.form.value.countryCodeUid){
 }
 
 const handleConfirmClick = async () => {
-  loading.value = true
   data?.uid
     ? await useContactGroup.update(data.uid, () => emit('success')) 
     : await useContactGroup.create(() => emit('success'))
-  loading.value = false
 }
 
 const handleCancelClick = () => {

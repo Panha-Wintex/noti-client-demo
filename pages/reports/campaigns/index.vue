@@ -72,14 +72,10 @@ const selectedRange = ref<SelectedRange>({
   from: null,
   to: null,
 });
-const loaderStore = useLoaderStore()
-const {loading} = storeToRefs(loaderStore)
 
 const handleExportClick = async () => {};
 
-loading.value = true
 await useCampaign.get();
-loading.value = false
 
 watch(
   [selectedRange, selectedDate],

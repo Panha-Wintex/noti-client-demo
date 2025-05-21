@@ -60,8 +60,6 @@ const useQuickReport = useQuickReportComposable();
 const useQuickCard = useQuickCardComposable();
 const router = useRouter();
 const { t } = useI18n();
-const loaderStore = useLoaderStore()
-const {loading} = storeToRefs(loaderStore)
 
 const sendReports = computed(() => ({
   total_contact: {
@@ -90,10 +88,9 @@ const handleViewClick = (uid: string) => {
   router.push(`/sms/quick-send?uid=${uid}`);
 };
 
-loading.value = true
 await useQuickReport.getData();
 await useQuickCard.getData();
-loading.value = false
+
 
 watch(
   () => useQuickReport.query,

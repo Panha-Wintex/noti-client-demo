@@ -12,7 +12,7 @@ export const useLoaderStore = defineStore('loader', () => {
       } else {
         setTimeout(() => {
           _loading.value = value;
-        }, 250);
+        }, 150);
       }
     }
   });

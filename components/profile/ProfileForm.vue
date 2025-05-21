@@ -94,9 +94,7 @@ const requestData = {
 useUser.setForm(props.data)
 
 const handleConfirmClick = async () => {
-  loading.value = true
   await useUser.update(() => emit('success'))
-  loading.value = false
 }
 
 const handleCancelClick = () => {

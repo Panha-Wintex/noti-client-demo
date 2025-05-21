@@ -8,9 +8,8 @@
           :label="tab.label"
           :name="tab.name"
           class="pt-2"
-        >
-          <component :is="tab.content" />
-        </el-tab-pane>
+        />
+        <slot/>
       </el-tabs>
     </div>
   </shared-panel>
@@ -20,43 +19,39 @@
 import { ref, watch } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import type { TabsPaneContext } from "element-plus";
-import PaymentHistoryContent from "~/components/home/payment-history/PaymentHistoryContent.vue";
-import PackageDetailContent from "~/components/home/package-detail/PackageDetailContent.vue";
-import DashboardContent from "~/components/home/dashboard/DashboardContent.vue";
 
 type Tabs = "dashboard" | "payment-history" | "package-detail" | "preferences";
 
+interface Props {
+  tab: Tabs
+}
+
+const props = defineProps<Props>()
 const router = useRouter();
 const route = useRoute();
 const { t } = useI18n();
-const activeTab = ref<Tabs>((route.query.tab as Tabs) || "dashboard");
+const localPath = useLocalePath()
+const activeTab = ref<string>(props.tab || "");
 
 const tabs = [
-  { label: t("menu.dashboard"), name: "dashboard", content: DashboardContent },
+  { 
+    label: t("menu.dashboard"), 
+    name: "dashboard"
+  },
   {
     label: t("home.payment_history"),
-    name: "payment-history",
-    content: PaymentHistoryContent,
+    name: "payment-history"
   },
   {
     label: t("home.package_detail"),
-    name: "package-detail",
-    content: PackageDetailContent,
+    name: "package-detail"
   },
 ];
 
 const handleClick = (tab: TabsPaneContext, event: Event) => {
-  router.push({ query: { ...route.query, tab: tab.paneName } });
+  router.push(localPath(`/home/${tab?.paneName}`));
 };
 
-watch(
-  () => route.query.tab,
-  (newTab) => {
-    if (newTab) {
-      activeTab.value = newTab as Tabs;
-    }
-  }
-);
 </script>
 
 <style scoped>

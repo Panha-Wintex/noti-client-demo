@@ -140,8 +140,6 @@ const useSenderId = useSendingComposable();
 const useContactGroup = useContactGroupComposable();
 const { count } = SmsCounter;
 const { t } = useI18n();
-const loaderStore = useLoaderStore()
-const {loading} = storeToRefs(loaderStore)
 
 useContactGroup.query.value.limit = 0;
 useContactGroup.query.value.isEnable = true;
@@ -199,10 +197,8 @@ const getSenderIds = async () => {
 };
 
 onMounted(async() => {
-  loading.value = true
   await getSenderIds();
   await useContactGroup.get();
-  loading.value = false
 })
 
 </script>
