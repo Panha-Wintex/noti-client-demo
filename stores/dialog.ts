@@ -19,6 +19,8 @@ export const useDialogStore = defineStore('dialog', () => {
   const footer = ref<Component | null>(null)
   const resetData = ref< () => void | Promise<void> >(() => {})
   const width = ref<string>('440px')
+  const height = ref<string>('auto')
+  const loading = ref<boolean>(false)
 
 
   const onClosed = async() => {
@@ -30,6 +32,7 @@ export const useDialogStore = defineStore('dialog', () => {
     body.value = null
     footer.value = null
     width.value = '440px'
+    height.value = 'auto'
   }
 
   const onOpen = async() => {}
@@ -43,9 +46,11 @@ export const useDialogStore = defineStore('dialog', () => {
     isEdit,
     header,
     body,
+    height,
     width,
     footer,
     resetData,
+    loading,
     onClosed,
     onOpen,
     onOpenAutoFocus,

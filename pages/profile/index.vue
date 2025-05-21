@@ -201,14 +201,21 @@ import useUserComposable from "~/composables/user/use.user.composable";
 import { cacheBustedUrl } from "~/helpers/image";
 import { errorNotification } from "~/helpers/notification";
 
-const ProfilePasswordForm = defineAsyncComponent(
-  () => import("~/components/profile/ProfilePasswordForm.vue")
-);
+const ProfilePasswordForm = defineAsyncComponent({
+  loader: () => import("~/components/profile/ProfilePasswordForm.vue"),
+  loadingComponent: () => import("~/components/loader/Ring.vue"),
+  delay: 200
+});
 const ProfileAddressForm = defineAsyncComponent(
   () => import("~/components/profile/ProfileAddressForm.vue")
 );
 const ProfileForm = defineAsyncComponent(
-  () => import("~/components/profile/ProfileForm.vue")
+  {
+    loader: () => import("~/components/profile/ProfileForm.vue"),
+    loadingComponent: () => import("~/components/loader/Ring.vue"),
+    delay: 5000,
+    timeout: 10000,
+  }
 );
 
 const profileStore = useProfileStore();
@@ -216,7 +223,7 @@ const { profile } = storeToRefs(profileStore);
 const { user, get } = await useUserComposable();
 const { getCurrentPlanRedeem, currentPlan } = usePlanRedeemComposable();
 const dialogStore = useDialogStore();
-const { isDialogOpen, header, isEdit, body, width } = storeToRefs(dialogStore);
+const { isDialogOpen, header, isEdit, body, width, height } = storeToRefs(dialogStore);
 const mounted = ref(false);
 const { t } = useI18n();
 
@@ -249,6 +256,7 @@ const handlePasswordChangeClick = () => {
 };
 
 const handleEditClick = () => {
+  height.value = '698px'
   isDialogOpen.value = true;
   isEdit.value = true;
 
