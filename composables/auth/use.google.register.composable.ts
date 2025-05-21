@@ -67,7 +67,7 @@ export default function () {
       if (status === "success") {
         const accessToken = useCookie("$auth");
         accessToken.value = data?.accessToken;
-        navigateTo(localePath(`/home`), {
+        navigateTo(localePath(`/home/dashboard`), {
           external: true,
         });
       } else if (status === "error") {
