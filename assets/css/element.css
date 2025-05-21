@@ -88,5 +88,5 @@
 
 /* Progress Bar */
 .el-progress-bar__inner {
-  background-color: rgb(var(--primary-300)) !important;
+  background-color: rgba(var(--primary-400)) !important;
 }
