@@ -23,8 +23,6 @@ const route = useRoute()
 const router = useRouter()
 const { plans, getPlans, query } = usePlanComposable()
 const { config } = await useWebConfigComposable()
-const loaderStore = useLoaderStore()
-const { loading } = storeToRefs(loaderStore)
 
 const planUid = route.query['plan-uid'];
 const plan = computed<PlanDTO | undefined>(() => (plans || []).value.find((plan) => plan.uid === planUid));
@@ -43,13 +41,11 @@ const calculatedTotal = computed(() => {
 
 const localePath = useLocalePath();
 
-loading.value = true
 query.value.limit = 0
 query.value.sort = 'asc'
 query.value.page = 1
 query.value.order = 'custom_order'
 await getPlans()
-loading.value = false
 
 watch(() => route, () => {
   if (!planUid) {

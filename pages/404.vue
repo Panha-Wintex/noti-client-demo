@@ -24,7 +24,7 @@ const localePath = useLocalePath();
 const router = useRouter()
 
 const handleReturnClick = () =>{
-    router.push(localePath('/home'))
+    router.push(localePath('/home/dashboard'))
 }
 
 </script>

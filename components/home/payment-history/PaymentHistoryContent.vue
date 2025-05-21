@@ -20,12 +20,8 @@ import { useDebounceFn } from '@vueuse/core';
 import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 
 const { status, creditLogs, query, get } = useCreditLogComposable()
-const loaderStore = useLoaderStore()
-const {loading} = storeToRefs(loaderStore)
 
-loading.value = true
 await get()
-loading.value = false
 
 watch(
   () => query,

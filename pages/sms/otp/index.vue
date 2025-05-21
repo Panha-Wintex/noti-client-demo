@@ -41,8 +41,6 @@ const useOTPProject = useOtpProjectComposable()
 const router = useRouter()
 const useAlertDialog = useAlertDialogStore()
 const { variants, header: alertDialogHeader, onConfirm, isAlertDialogOpen, confirmBtnLabel } = storeToRefs(useAlertDialog)
-const loaderStore = useLoaderStore()
-const {loading} = storeToRefs(loaderStore)
 const localePath = useLocalePath();
 
 const handleAddClick = () => {
@@ -72,9 +70,7 @@ const handleDeleteClick = (uid: string) => {
   isAlertDialogOpen.value = true
 }
 
-loading.value = true
 await useOTPProject.get()
-loading.value = false
 
 watch(
   () => useOTPProject.query,

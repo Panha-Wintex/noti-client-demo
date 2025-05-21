@@ -11,5 +11,5 @@ export default defineNuxtRouteMiddleware((to) => {
 
   if (is404) return navigateTo(localPath('/404'));
   if (!accessToken.value && !isPublicRoute) return navigateTo(localPath('/'));
-  if (accessToken.value && isPublicRoute) return navigateTo(localPath('/home'));
+  if (accessToken.value && isPublicRoute) return navigateTo(localPath('/home/dashboard'));
 });

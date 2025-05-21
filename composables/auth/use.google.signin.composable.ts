@@ -45,7 +45,7 @@ export default function () {
 
     const accessToken = useCookie("$auth");
     accessToken.value = data.access_token;
-    await navigateTo(localePath(`/home`), {
+    await navigateTo(localePath(`/home/dashboard`), {
       external: true,
     });
 

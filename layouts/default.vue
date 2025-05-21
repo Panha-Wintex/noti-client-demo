@@ -44,14 +44,14 @@
 
       <el-main class="mt-10">
         <el-scrollbar>
-          <div v-show="loading" class="flex flex-col justify-center items-center h-[600px] space-y-2">
+          <div v-show="isLoading" class="flex flex-col justify-center items-center h-[600px] space-y-2">
             <div>
               <LoaderRing class="text-primary-300 w-[40px] md:w-[80px] h-auto"/>
             </div>
               <SharedTypography tag="h1" variant="headline-1" label="Almost there!"/>
           </div>
           
-          <div v-show="!loading">
+          <div v-show="!isLoading">
             <slot />
           </div>
         </el-scrollbar>
@@ -81,8 +81,7 @@ const { profile } = storeToRefs(profileStore)
 const { get: getUser, user } = await useUserComposable()
 const { t } = useI18n()
 const localePath = useLocalePath();
-const loaderStore = useLoaderStore()
-const {loading} = storeToRefs(loaderStore)
+const {isLoading} = useLoadingIndicator()
 
 await getUser()
 
@@ -128,6 +127,16 @@ watch(
   },
   { immediate: true }
 );
+
+// watch(isLoading, () => {
+//   if (isLoading.value)
+//     ElLoading.service({
+//       fullscreen: true,
+//       lock: true,
+//       text: t("loading"),
+//     });
+//   else ElLoading.service().close();
+// });
 
 // Ensure width is set correctly after mount
 onMounted(() => {

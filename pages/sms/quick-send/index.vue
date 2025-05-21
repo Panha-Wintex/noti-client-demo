@@ -108,8 +108,6 @@ const alertDialogStore = useAlertDialogStore();
 const { count } = SmsCounter;
 const router = useRouter();
 const { t } = useI18n();
-const loaderStore = useLoaderStore()
-const {loading} = storeToRefs(loaderStore)
 
 const messageCount = computed(() => count(useQuickSend.form.value.message));
 
@@ -173,9 +171,7 @@ const handleSendClick = async () => {
   });
 };
 
-loading.value = true
 await getSenderIds();
-loading.value = false
 
 watch(
   () => useQuickSend.form.value.receiver,
