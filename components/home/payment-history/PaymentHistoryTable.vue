@@ -3,7 +3,7 @@
   v-loading="status === 'loading'"
   :data="data" header-cell-class-name="table-header"
     :class="`${data.length > 0 && '!max-h-[762px] !overflow-auto'}`">
-    <el-table-column label="Name" width="230">
+    <el-table-column label="Name" min-width="230">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
           class="text-secondary-800 dark:text-secondary-600 text-nowrap" :label="$t('created_at')" />
@@ -49,8 +49,15 @@
           class="text-secondary-800 dark:text-secondary-600" :label="$t('type')" />
       </template>
       <template #default="scope">
-        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
-          :label="creditLogTypes[scope.row.type as keyof typeof creditLogTypes]" />
+        <shared-typography 
+          tag="span" 
+          variant="body-small" 
+          :class="`${positiveTypes.includes(scope.row.type) ? 'text-success' : 'text-error' }`"
+          :label="`
+            ${positiveTypes.includes(scope.row.type) ? '+' : '-'} 
+            ${creditLogTypes[scope.row.type as keyof typeof creditLogTypes]}
+          `" 
+        />
       </template>
     </el-table-column>
     <el-table-column min-width="120px">
@@ -60,7 +67,7 @@
       </template>
       <template #default="scope">
         <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
-          :label="scope.row.description" />
+          :label="String(scope.row.description).toLowerCase()" />
       </template>
     </el-table-column>
     <template #empty>
@@ -94,5 +101,8 @@ const creditLogTypes = {
   CREDIT_TRANSFER_DEPOSIT: 'Credit Transfer (Deposit)',
   CREDIT_TRANSFER_WITHDRAW: 'Credit Transfer (Withdraw)',
 };
+
+const positiveTypes = ['TOPUP_AUTO', 'TOPUP_ADMIN', 'CREDIT_TRANSFER_DEPOSIT', 'CAMPAIGNS_CASHBACK', 'CAMPAIGNS_FAIL', 'OTP_FAIL']
+const negativeTypes = ['CAMPAIGNS_DEL', 'OTP_DEL', 'ADMIN_REMOVE', 'CREDIT_TRANSFER_WITHDRAW']
 
 </script>
