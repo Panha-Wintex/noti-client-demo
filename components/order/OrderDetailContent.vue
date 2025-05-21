@@ -228,7 +228,7 @@
     </div>
     <div class="flex justify-between gap-6">
       <div
-        v-if="order.slip_image && !print"
+        v-if="order.slip_image"
         class="w-full h-full flex flex-col items-center gap-2 border border-dashed p-4"
       >
         <shared-typography
@@ -248,9 +248,10 @@
       </div>
 
       <OrderDialogPaymentDialog
-        :banks="banks"
+        :banks="useBanks.paymentMethods.value.items"
         :order="order"
-        v-else-if="order?.status.toLowerCase() === 'pending'"
+        v-else-if="order.status === 'PENDING' && !order.payment_method?.uid"
+        @update="onSuccess"
       >
         <div
           :class="[
@@ -347,16 +348,74 @@
         </div>
       </div>
     </div>
+
+    <div
+      class="flex flex-col"
+      v-if="order.payment_method?.type == 'BANK_TRANSFERS'"
+    >
+      <shared-typography
+        tag="span"
+        weight="bold"
+        variant="body-extra-small"
+        class="text-slate-600 !text-[16px]"
+        :label="'Payment method'"
+      />
+      <shared-typography
+        tag="span"
+        weight="semibold"
+        variant="body-extra-small"
+        class="text-slate-600"
+        :label="order.payment_method.options.fullname"
+      />
+      <shared-typography
+        tag="span"
+        weight="semibold"
+        variant="body-extra-small"
+        class="text-slate-600"
+        :label="order.payment_method.options.provider"
+      />
+      <shared-typography
+        tag="span"
+        weight="semibold"
+        variant="body-extra-small"
+        class="text-slate-600"
+        :label="order.payment_method.options.provider_detail"
+      />
+      <shared-typography
+        tag="span"
+        weight="semibold"
+        variant="body-extra-small"
+        class="text-slate-600"
+        :label="order.payment_method.options.key"
+      />
+    </div>
+    <div class="flex flex-col" v-else-if="order.payment_method?.type">
+      <shared-typography
+        tag="span"
+        weight="bold"
+        variant="body-extra-small"
+        class="text-slate-600 !text-[16px]"
+        :label="'Payment method'"
+      />
+      <shared-typography
+        tag="span"
+        weight="semibold"
+        variant="body-extra-small"
+        class="text-slate-600"
+        :label="`${order.payment_method.name}`"
+      />
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import useOrderComposable from "~/composables/order/use.order.composable";
+import useBanksComposable from "~/composables/payment/use.payment.method.composable";
+
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import { useDebounceFn } from "@vueuse/core";
 import { dateAsFormat } from "~/helpers/time";
 import type { ConfigDTO } from "~/types/dto/default/config.dto";
-import { OrderDialogPaymentDialog } from "#components";
 
 interface Props {
   print?: boolean;
@@ -367,15 +426,16 @@ withDefaults(defineProps<Props>(), {
 });
 const emit = defineEmits(["orderInfo"]);
 
-const { order, getById, document, updateOrderSlip, reset, getBankInfo, banks } =
+const { order, getById, document, updateOrderSlip, reset } =
   useOrderComposable();
+const useBanks = useBanksComposable();
 const route = useRoute();
 const config = useNuxtApp().$webConfig as ConfigDTO;
 const uid = route.params.slug as string;
 
 const onSuccess = async () => await getById(uid);
 await getById(uid);
-await getBankInfo();
+await useBanks.get();
 
 watch(
   () => document,

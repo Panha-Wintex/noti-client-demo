@@ -31,65 +31,61 @@
         <el-radio-group v-model="bank" class="w-full">
           <div
             v-for="item in banks"
-            :key="item.acc_name"
-            class="w-full border rounded-xl p-4"
+            :key="item.name"
+            class="w-full border rounded-xl p-4 mt-2"
           >
-            <el-radio :value="item.type">
+            <el-radio :value="item.type" class="w-full">
               <div class="flex gap-x-2 items-center">
                 <img
-                  :src="'/images/mobile-banking.png'"
+                  :src="item.options.logo"
                   alt="mobile-banking"
                   class="w-[40px] h-[40px] object-contain"
                 />
+
                 <shared-typography
                   tag="span"
                   variant="body-extra-medium"
                   weight="semibold"
-                  :label="'Bank Transfer'"
+                  :label="item.name"
                 />
               </div>
             </el-radio>
+            <div
+              v-if="item.type == 'BANK_TRANSFERS' && bank == 'BANK_TRANSFERS'"
+              class="bg-secondary-150 rounded-lg flex items-center gap-3 px-4 py-3 mt-2"
+            >
+              <div class="flex flex-col">
+                <shared-typography
+                  tag="span"
+                  variant="mini"
+                  weight="semibold"
+                  :label="
+                    banks.filter((e) => e.type == bank)[0].options
+                      .provider_detail
+                  "
+                />
+                <shared-typography
+                  tag="span"
+                  variant="mini"
+                  weight="semibold"
+                  class="text-primary-500"
+                  :label="
+                    banks.filter((e) => e.type == bank)[0].options.fullname
+                  "
+                />
+                <shared-typography
+                  tag="span"
+                  variant="body-medium"
+                  weight="bold"
+                  class="text-primary-500"
+                  :label="banks.filter((e) => e.type == bank)[0].options.key"
+                />
+              </div>
+            </div>
           </div>
         </el-radio-group>
-        <div
-          v-if="bank"
-          class="bg-secondary-150 rounded-lg flex items-center gap-3 px-4 py-3 mt-2"
-        >
-          <img
-            :src="banks.filter((e) => e.type == bank)[0].bank_logo"
-            class="object-contain w-[50px] h-[50px] outline outline-secondary-400/70 rounded-full"
-          />
-          <div class="flex flex-col">
-            <shared-typography
-              tag="span"
-              variant="body-small"
-              weight="semibold"
-              :label="banks.filter((e) => e.type == bank)[0].bank_name"
-            />
-            <shared-typography
-              tag="span"
-              variant="mini"
-              weight="semibold"
-              :label="banks.filter((e) => e.type == bank)[0].bank_branch"
-            />
-            <shared-typography
-              tag="span"
-              variant="mini"
-              weight="semibold"
-              class="text-primary-500"
-              :label="banks.filter((e) => e.type == bank)[0].acc_name"
-            />
-            <shared-typography
-              tag="span"
-              variant="body-medium"
-              weight="bold"
-              class="text-primary-500"
-              :label="banks.filter((e) => e.type == bank)[0].acc_number"
-            />
-          </div>
-        </div>
         <shared-file
-          v-if="bank"
+          v-if="bank == 'BANK_TRANSFERS'"
           accept=" .jpg, .png, .jpeg"
           description=""
           v-model:image="ruleFile"
@@ -124,7 +120,16 @@
           :label="$t('cancel')"
         />
       </el-button>
-      <el-button type="primary" class="w-full" size="large">
+      <el-button
+        @click="handleSubmit()"
+        type="primary"
+        class="w-full"
+        size="large"
+        :loading="
+          useUpload.status.value == 'loading' ||
+          useUploadSlip.status.value == 'loading'
+        "
+      >
         <shared-typography
           tag="span"
           variant="body-medium"
@@ -139,8 +144,11 @@
 <script lang="ts" setup>
 import { CartPayMethod } from "#components";
 import useDialogComposable from "~/composables/shared/use-dialog";
-import type { BankDTO } from "~/types/dto/order/bank.dto";
 import type { OrderDetailDTO } from "~/types/dto/order/order.dto";
+import type { PaymentMethodDTO } from "~/types/dto/payment/payment.dto";
+import useUploadComposable from "~/composables/upload/use.upload.composable";
+import type { UploadDTO } from "~/types/dto/upload/upload";
+import useUploadSlipComposable from "~/composables/order/use.upload.composable";
 
 const props = defineProps({
   onCreateSuccess: {
@@ -148,7 +156,7 @@ const props = defineProps({
     default: () => {},
   },
   banks: {
-    type: Object as PropType<BankDTO[]>,
+    type: Object as PropType<PaymentMethodDTO[]>,
     required: true,
   },
   order: {
@@ -157,11 +165,13 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(["cancel"]);
+const emit = defineEmits(["cancel", "update"]);
 
 const useDialog = useDialogComposable();
+const useUpload = useUploadComposable();
+const useUploadSlip = useUploadSlipComposable();
+const route = useRoute();
 
-// const banks = ref<BankDTO[]>([]);
 const bank = ref();
 const ruleFile = ref<File | null>(null);
 
@@ -193,4 +203,35 @@ const plan = computed(() => {
     },
   };
 });
+
+const handleSubmit = async () => {
+  if (
+    props.banks.filter((e) => e.type == bank.value)[0].type == "BANK_TRANSFERS"
+  ) {
+    useUpload.form.value.file = [];
+    useUpload.form.value.type = "invoice";
+    useUpload.form.value.file.push(ruleFile.value as File);
+    await useUpload.upload(async (item: UploadDTO[]) => {
+      useUploadSlip.uid.value = route.params.slug as string;
+      useUploadSlip.payload.value.slip_image = item[0].filePath;
+      useUploadSlip.payload.value.payment_method_uid = props.banks.filter(
+        (e) => e.type == bank.value
+      )[0].uid;
+      useUploadSlip.uploadSlip(() => {
+        emit("update");
+        useDialog.isDialogActive.value = false;
+      });
+    });
+  } else {
+    useUploadSlip.uid.value = route.params.slug as string;
+    useUploadSlip.payload.value.slip_image = null;
+    useUploadSlip.payload.value.payment_method_uid = props.banks.filter(
+      (e) => e.type == bank.value
+    )[0].uid;
+    useUploadSlip.uploadSlip(() => {
+      emit("update");
+      useDialog.isDialogActive.value = false;
+    });
+  }
+};
 </script>

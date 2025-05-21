@@ -20,7 +20,7 @@ export default function () {
     onError?: () => Promise<void>
   ) => {
     state.status = "loading";
-    const { data, status, message } = await createSubaccount({
+    const { status, message } = await createSubaccount({
       payload: state.form,
     });
     state.status = "completed";
