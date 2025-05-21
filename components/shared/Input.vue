@@ -18,8 +18,6 @@ const props = withDefaults(defineProps<Props>(), {
   label: '',
 })
 
-const select = defineModel('select', {required: false, type: String})
-
 </script>
 
 

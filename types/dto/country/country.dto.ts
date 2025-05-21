@@ -1,3 +1,5 @@
+import type { PaginatedQuery } from "../pagination.dto";
+
 export interface CountryDTO {
   uid: string;
   name: string;
@@ -20,4 +22,8 @@ export interface CountryDetailDTO {
   created_at: string;
   updated_at: string;
   deleted_at: string | null;
+}
+
+export interface CountryQuery extends PaginatedQuery {
+  brand_key: string
 }

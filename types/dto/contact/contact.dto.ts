@@ -1,3 +1,4 @@
+import type { DocumentUploadType } from "~/types/common/document.common";
 import type { PaginatedQuery } from "../pagination.dto";
 import type { DefaultRequestPath } from "../path.dto";
 
@@ -19,7 +20,7 @@ export interface UploadContactDTO {
 
 export interface VerifyFileDTO {
   filePath: string;
-  type: string
+  type: DocumentUploadType
 }
 
 export interface ContactPath extends DefaultRequestPath {

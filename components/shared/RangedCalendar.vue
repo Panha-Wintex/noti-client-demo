@@ -1,8 +1,6 @@
 <template>
   <div>
-    <el-calendar v-model="currentDate">
-      
-    </el-calendar>
+    <el-calendar v-model="currentDate"> </el-calendar>
     <p>Selected Range: {{ selectedRange }}</p>
   </div>
 </template>
@@ -14,12 +12,18 @@ const currentDate = ref(new Date());
 const selectedRange = ref({ start: null, end: null });
 
 const selectDate = (date) => {
-  if (!selectedRange.value.start || (selectedRange.value.start && selectedRange.value.end)) {
+  if (
+    !selectedRange.value.start ||
+    (selectedRange.value.start && selectedRange.value.end)
+  ) {
     selectedRange.value = { start: date, end: null };
   } else {
     selectedRange.value.end = date;
     if (selectedRange.value.start > selectedRange.value.end) {
-      selectedRange.value = { start: selectedRange.value.end, end: selectedRange.value.start };
+      selectedRange.value = {
+        start: selectedRange.value.end,
+        end: selectedRange.value.start,
+      };
     }
   }
 };
@@ -55,13 +59,13 @@ const isInRange = (date) => {
 
 .selected-start,
 .selected-end {
-  background-color: rgb(var(--primary-300)) !important;
+  background-color: rgb(var(--primary-400)) !important;
   color: white;
   border-radius: 5px;
 }
 
 .selected-range {
-  background-color: rgba(var(--primary-200), 0.5);
+  background-color: rgba(var(--primary-300), 0.5);
   color: black;
 }
 </style>

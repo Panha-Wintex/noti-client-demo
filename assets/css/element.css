@@ -1,5 +1,6 @@
 /* Button */
-.el-button, .el-button.is-round {
+.el-button,
+.el-button.is-round {
   padding: 0px 20px !important;
   border-radius: 10px !important;
 }
@@ -11,7 +12,7 @@
   margin: 4px 8px !important;
 }
 
-.el-sub-menu__title{
+.el-sub-menu__title {
   border-radius: 4px;
   height: 36px !important;
   margin: 0px 8px !important;
@@ -19,7 +20,7 @@
 
 .el-menu-item.is-active {
   color: black !important;
-  background-color: #F2F5F8;
+  background-color: #f2f5f8;
 }
 
 /* Textarea */
@@ -29,7 +30,7 @@
 
 /* Switch */
 .el-switch {
-  --el-switch-on-color: rgb(var(--primary-300)) !important;
+  --el-switch-on-color: rgb(var(--primary-400)) !important;
 }
 
 /* Upload */
@@ -43,7 +44,7 @@
 }
 
 .el-table--fit .el-table__inner-wrapper:before {
-   width: 0 !important;
+  width: 0 !important;
 }
 
 .el-table--enable-row-transition .el-table__body td.el-table__cell {
@@ -59,7 +60,6 @@
 .el-overlay {
   backdrop-filter: blur(5px);
 }
-
 
 /* Calender */
 .el-calendar__header {
@@ -88,5 +88,5 @@
 
 /* Progress Bar */
 .el-progress-bar__inner {
-  background-color: rgb(var(--primary-200)) !important;
+  background-color: rgb(var(--primary-300)) !important;
 }

@@ -1,106 +1,208 @@
 <template>
   <div class="flex flex-col md:flex-row gap-4">
-   <SharedPanel class="w-full">
-    <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="'Make Campaign'" />
-    <form action="" class="space-y-4 pt-4">
-      <SharedInput label="Name Campaign" placeholder="Name" />
+    <SharedPanel class="w-full">
+      <SharedTypography
+        tag="p"
+        variant="body-extra-medium"
+        weight="bold"
+        :label="$t('menu.make_campaign')"
+      />
+      <ElForm
+        :ref="useCampaign.formRef"
+        :model="useCampaign.form"
+        :rules="useCampaign.formRules.value"
+        class="space-y-4 pt-4"
+      >
+        <ElFormItem prop="name">
+          <SharedInput
+            v-model="useCampaign.form.value.name"
+            :label="$t('sms.name_campaign')"
+            :placeholder="$t('sms.name')"
+          />
+        </ElFormItem>
 
-      <SharedSelect :items="[]" label="Send ID" placeholder="Select Sender" />
+        <ElFormItem prop="senderId">
+          <SharedSelect
+            v-model="useCampaign.form.value.senderId"
+            :items="senderOptions"
+            :label="$t('sms.send_id')"
+            :placeholder="$t('sms.select_sender')"
+          />
+        </ElFormItem>
 
-      <SharedSelect :items="[]" label="Group Contact" placeholder="Select Sender" />
+        <ElFormItem prop="contactGroup">
+          <SharedSelect
+            v-model="useCampaign.form.value.contactGroup"
+            :items="contactGroupOptions"
+            :label="$t('sms.contact_group')"
+            multiple
+            :placeholder="$t('sms.select_contact_group')"
+            clearable
+          />
+        </ElFormItem>
 
-      <div>
-        <div class="flex justify-between">
-          <SharedTypography tag="p" variant="body-small" :label="'Phone No.'" />
-          <SharedTypography tag="p" variant="body-small" :label="`Number of Recipients: 0`" />
-        </div>
-        <ElInput type="textarea" :autosize="{ minRows: 8 }" class="!h-[152px]" />
-      </div>
+        <SmsMessage
+          :messageCount="messageCount"
+          v-model="useCampaign.form.value.message"
+          :placeholder="$t('sms.enter_message')"/>
 
-      <SharedSelect :items="[]" label="Template" placeholder="Select Sender" />
+        <div class="flex flex-col">
+          <ElFormItem prop="schedule">
+            <el-checkbox
+              v-model="useCampaign.form.value.schedule"
+              size="large"
+              :label="$t('sms.set_schedule')"
+            />
+          </ElFormItem>
 
-      <div>
-        <div class="flex justify-between">
-          <SharedTypography tag="p" variant="body-small" :label="'Message'" />
-          <SharedTypography tag="p" variant="body-small" :label="`${countedMessageChar}/${maximumMessage}`" />
-        </div>
-        <ElInput type="textarea" v-model="messageInput" :maxlength="maximumMessage" :autosize="{ minRows: 8 }"
-          placeholder="Enter a message..." />
-      </div>
+          <div
+            v-show="useCampaign.form.value.schedule"
+            class="grid grid-cols-1 md:grid-cols-2 items-center justify-center md:gap-x-6"
+          >
+            <ElFormItem prop="scheduleDate">
+              <SharedDatePicker
+                v-model="useCampaign.form.value.scheduleDate"
+                :label="$t('date')"
+                class="md:mb-1"
+              />
+            </ElFormItem>
 
-      <div class="flex flex-col">
-        <el-checkbox size="large" label="SMS Tracking (Create Short Link URL)" />
+            <ElFormItem prop="scheduleTime">
+              <SharedTimeSelect
+                v-model="useCampaign.form.value.scheduleTime"
+                :label="$t('time')"
+                class="!m-0"
+              />
+            </ElFormItem>
 
-        <el-checkbox v-model="schedule" size="large" label="Set Schedule" />
-
-        <div v-show="schedule" class="grid grid-cols-2 gap-8">
-          <div>
-            <SharedTypography tag="p" variant="body-small" :label="'Date'" />
-            <el-date-picker v-model="date" type="date" placeholder="Pick a day" :size="'large'" class="!w-full" />
+            <ElFormItem prop="timezone" class="md:col-span-2">
+              <SharedSelect
+                v-model="useCampaign.form.value.timezone"
+                :label="$t('time_zone')"
+                :items="TIME_ZONES"
+              />
+            </ElFormItem>
           </div>
-
-          <div>
-            <SharedTypography tag="p" variant="body-small" :label="'Time'" />
-            <el-time-picker v-model="time" size="large" class="!w-full" />
-          </div>
-          <div class="col-span-2">
-            <SharedSelect label="Frequency" :items="[]" />
-          </div>
         </div>
 
-        <el-checkbox size="large" label="Create template base on this message" />
-      </div>
+        <SharedSMSSummary
+          :characters="messageCount.length"
+          :total="messageCount.messages"
+          :recipients="totalRecipients"
+          :creditUse="messageCount.messages"
+        />
 
-      <div class="grid grid-cols-4 items-center bg-secondary-150 rounded-lg py-8 px-4 gap-y-4">
-        <SharedTypography tag="p" variant="body-small" :label="'Characters'" />
-        <SharedInput readonly value="0" />
-
-        <SharedTypography tag="p" variant="body-small" class="text-end pr-10" :label="'Total'" />
-        <SharedInput readonly value="0" />
-
-        <SharedTypography tag="p" variant="body-small" :label="'Total Number of Recipients'" />
-        <SharedInput readonly value="0" class="col-span-3" />
-
-        <SharedTypography tag="p" variant="body-small" :label="'Credit Use'" />
-        <SharedInput readonly value="0" class="col-span-3" />
-      </div>
-
-      <div class="flex justify-end">
-        <ElButton type="primary" class="!bg-primary-300 !h-[40px]">
-          <div v-if="schedule" class="flex items-center gap-2">
-            <div>
-              <IconsSchedule />
+        <div class="flex justify-end mt-6">
+          <ElButton
+            type="primary"
+            class="!bg-primary-400 !h-[40px]"
+            @click="handleSendClick"
+          >
+            <div
+              v-if="useCampaign.form.value.schedule"
+              class="flex items-center gap-2"
+            >
+              <div>
+                <IconsSchedule />
+              </div>
+              <SharedTypography
+                tag="p"
+                variant="body-small"
+                :label="$t('set_schedule_message')"
+              />
             </div>
-            <SharedTypography tag="p" variant="body-small" :label="'Set Schedule Message'" />
-          </div>
-          <div v-else class="flex items-center gap-2">
-            <div>
-              <IconsPaperAirplane class="text-white" />
+            <div v-else class="flex items-center gap-2">
+              <div>
+                <IconsPaperAirplane class="text-white" />
+              </div>
+              <SharedTypography tag="p" variant="body-small" :label="$t('start')" />
             </div>
-            <SharedTypography tag="p" variant="body-small" :label="'Send Now'" />
-          </div>
-        </ElButton>
-      </div>
-    </form>
-   </SharedPanel>
+          </ElButton>
+        </div>
+      </ElForm>
+    </SharedPanel>
 
-    <SharedMessageDemo/>
-
+    <SharedMessageDemo :message="useCampaign.form.value.message" />
   </div>
 </template>
 
 <script setup lang="ts">
-const maximumMessage = 160
+import PaperAirplane from "~/components/icons/PaperAirplane.vue";
+import useCampaignComposable from "~/composables/campaign/use.campaign.composable";
+import useContactGroupComposable from "~/composables/contact/use.contact.group.composable";
+import useSendingComposable from "~/composables/sending/use.sending.composable";
+import { SmsCounter } from "~/helpers/sms";
+import { TIME_ZONES } from "~/utils/constants/timezone.constant";
 
-const messageInput = ref<string>('')
-const schedule = ref()
-const date = ref()
-const time = ref()
+const alertDialogStore = useAlertDialogStore();
+const useCampaign = useCampaignComposable();
+const useSenderId = useSendingComposable();
+const useContactGroup = useContactGroupComposable();
+const { count } = SmsCounter;
+const { t } = useI18n();
+const loaderStore = useLoaderStore()
+const {loading} = storeToRefs(loaderStore)
 
-const countedMessageChar = computed(() => {
-  return messageInput.value.length
+useContactGroup.query.value.limit = 0;
+useContactGroup.query.value.isEnable = true;
+
+//count based on selected group contacts
+const messageCount = computed(() => count(useCampaign.form.value.message));
+const totalRecipients = computed(() => {
+  return (useCampaign.form.value.contactGroup || []).reduce((acc: number, groupUid) => {
+    const group: any = useContactGroup.contactGroups.value.items.find(
+      (g) => g.uid === group.uid
+    );
+    const recipientCount = group?.contact_amount ?? 0;
+    return acc + recipientCount;
+  }, 0);
+});
+
+const senderOptions = computed(() =>
+  (useSenderId.senders.value.items || []).map((sender) => ({
+    label: sender.sender_id,
+    value: sender.sender_id,
+  }))
+);
+
+const contactGroupOptions = computed(() =>
+(useContactGroup.contactGroups.value.items || []).map((group) => ({
+    label: group.name,
+    value: group.uid,
+  }))
+);
+
+const handleSendClick = async () => {
+  if (!useCampaign.formRef.value) return;
+
+  await useCampaign.formRef.value.validate(async (valid, fields) => {
+    if (!valid) {
+      return;
+    }
+
+    alertDialogStore.isAlertDialogOpen = true;
+    alertDialogStore.confirmBtnLabel = "Start";
+    alertDialogStore.header.title = t("sms.make_campaign");
+    alertDialogStore.header.icon = PaperAirplane;
+    alertDialogStore.description = t('menu.confirmation_make_campaign');
+    alertDialogStore.onConfirm = async () => {
+      await useCampaign.create();
+    };
+  });
+};
+
+const getSenderIds = async () => {
+  useSenderId.query.value.limit = 0;
+  useSenderId.query.value.status = ["ACTIVE"];
+  useSenderId.query.value.category = ["MKT"];
+  await useSenderId.get();
+};
+
+onMounted(async() => {
+  loading.value = true
+  await getSenderIds();
+  await useContactGroup.get();
+  loading.value = false
 })
 
 </script>
-
-<style scoped></style>

@@ -1,15 +1,15 @@
 
-import { ErrorNotification, SuccessNotification } from "~/helpers/notification";
+import { errorNotification, successNotification, warningNotification } from "~/helpers/notification";
 import { getOrderService } from "~/services/order/get.order.service";
 import type { Status } from "~/types/common/state.common";
 import type { OrderDetailDTO, OrderDTO, UpdateSlipDTO } from "~/types/dto/order/order.dto";
 import type { PaginatedQuery, PaginatedResult } from "~/types/dto/pagination.dto";
-import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
 import { getOrderByIdService } from "~/services/order/get.order.by.id.service";
 import type { UploadUserFile } from "element-plus";
 import { updateOrderSlipService } from "~/services/order/update.order.slip.service";
 import { cancelOrderService } from "~/services/order/cancel.order.service";
+import { getBankInfoService } from "~/services/order/get.bank.info.service";
+import type { BankDTO, BankInfoDTO } from "~/types/dto/order/bank.dto";
 
 interface State extends Status {
   uid: string
@@ -18,23 +18,25 @@ interface State extends Status {
   query: PaginatedQuery
   document?: UploadUserFile[] | null;
   paymentMethodUid: string 
+  banks: BankDTO[]
 }
-
-const state = reactive<State>({
-  uid: '',
-  status: "pending",
-  orders: {} as PaginatedResult<OrderDTO>,
-  order: {} as OrderDetailDTO,
-  query: {
-    limit: 10,
-    page: 1
-  },
-  document: [],
-  paymentMethodUid: ''
-}); 
 
 export default function () {
   const { t } = useI18n()
+
+  const state = reactive<State>({
+    uid: '',
+    status: "loading",
+    orders: {} as PaginatedResult<OrderDTO>,
+    order: {} as OrderDetailDTO,
+    query: {
+      limit: 10,
+      page: 1
+    },
+    document: [],
+    paymentMethodUid: '',
+    banks: []
+  }); 
 
   const reset = () => {
     state.document = []
@@ -45,12 +47,12 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = 'pending'
+    state.status = 'loading'
     const { data, status, message } = await getOrderService({ query: state.query })
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
@@ -63,16 +65,17 @@ export default function () {
   }
 
   const getById = async (
+    uid: string,
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
     state.order = {} as OrderDetailDTO
-    state.status = 'pending'
-    const { data, status, message } = await getOrderByIdService({ path: { uid: state.uid } })
+    state.status = 'loading'
+    const { data, status, message } = await getOrderByIdService({ path: { uid } })
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
@@ -87,58 +90,81 @@ export default function () {
     onError?: () => Promise<void>
   ) => {
 
+    // if(!state.paymentMethodUid){
+    //   warningNotification({ title: t('Reminder'), message: 'Make sure to select payment method to update'})
+    //   return
+    // }
+
     const slipUploaded = state.document && state.document.length > 0
 
     if(!slipUploaded){
-      ErrorNotification({ title: t('something_wrong'), message: 'Slip not found. Please upload an invoice slip to update'})
+      warningNotification({ title: t('Reminder'), message: 'Make sure to upload slip to update'})
       return
     }
 
-    state.status = 'pending'
+    state.status = 'loading'
     const payload: UpdateSlipDTO = {
       //@ts-ignore
       slip_image: state.document[0]?.response?.data[0]?.filePath as string,
-      payment_method_uid: state.paymentMethodUid
+    }
+
+    if(state.paymentMethodUid){
+      payload.payment_method_uid = state.paymentMethodUid
     }
 
     const { data, status, message } = await updateOrderSlipService({ path: { uid }, payload })
     state.status = "completed";
 
     if (status === "error") {
-      //ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
     
     await onSuccess?.()
-    SuccessNotification({ title: 'Updated Successfully', message: 'Invoice Slip has been updated! ' })
+    successNotification({ title: t('notification.updated_successfully'), message: 'Invoice Slip has been updated! ' })
   }
 
   const cancel = async (
     uid: string,
-    onSuccess?: () => Promise<void>,
-    onError?: () => Promise<void>
+    onSuccess?: () => Promise<void> | void,
+    onError?: () => Promise<void> | void
   ) => {
 
-    state.status = 'pending'
+    state.status = 'loading'
     const { status, message } = await cancelOrderService({ path: { uid }})
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
     
     await onSuccess?.()
-    SuccessNotification({ title: 'Canceled Successfully', message: 'Order has been canceled! ' })
+    successNotification({ title: 'Canceled Successfully', message: 'Order has been canceled! ' })
   }
 
-  watch(
-    () => state.query,
-    useDebounceFn(async () => await get(), DEFAULT_DEBOUNCE_MS), 
-    { deep: true }
-  );
+  const getBankInfo = async (
+    onSuccess?: () => Promise<void>,
+    onError?: () => Promise<void>
+  ) => {
+    state.status = 'loading'
+    const { data, status, message } = await getBankInfoService()
+    state.status = "completed";
+
+    if (status === "error") {
+      errorNotification({ title: t('something_wrong'), message: message as string })
+      await onError?.()
+      return
+    }
+    
+    if(data){
+      state.banks = data.bank
+    }
+    
+    await onSuccess?.()
+  }
 
   return {
     ...toRefs(state),
@@ -146,6 +172,7 @@ export default function () {
     getById,
     updateOrderSlip,
     cancel,
-    reset
+    reset,
+    getBankInfo
   };
 }

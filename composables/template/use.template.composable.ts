@@ -1,16 +1,14 @@
 import type { FormInstance, FormRules } from 'element-plus';
 import type { Status } from '~/types/common/state.common';
 import type { PaginatedQuery, PaginatedResult } from '~/types/dto/pagination.dto';
-import { ErrorNotification, SuccessNotification } from '~/helpers/notification';
+import { errorNotification, successNotification } from '~/helpers/notification';
 import { getTemplateByIdService } from '~/services/template/get.template.by.id.service';
-import type { CreateTemplateDTO, TemplateDTO } from '~/types/dto/template/template.dto';
+import type { CreateTemplateDTO, TemplateDTO, TemplateQuery } from '~/types/dto/template/template.dto';
 import { getTemplateService } from '~/services/template/get.template.service';
 import { createTemplateService } from '~/services/template/create.template.service';
 import { updateTemplateService } from '~/services/template/update.template.service';
 import { deleteTemplateByIdService } from '~/services/template/delete.template.by.id.service';
-import { useDebounceFn } from '@vueuse/core';
 import { updateTemplateStatusService } from '~/services/template/update.template.status.service';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
 
 interface FormFields {
   name: string;
@@ -24,48 +22,46 @@ interface State extends Status {
   formRules: FormRules<FormFields>
   template: TemplateDTO
   templates: PaginatedResult<TemplateDTO>
-  query: PaginatedQuery
-  maxMessageLength: number
+  query: TemplateQuery
 }
-
-const state = reactive<State>({
-  status: "pending",
-  formRef: null,
-  form: {
-    name: '',
-    message: '',
-    status: true
-  },
-  formRules: {
-    name: [{ required: true, min: 1, message: 'Name is required', trigger: 'blur' }],
-    message: [
-      { required: true, message: 'Message is required', trigger: 'blur' },
-      { min: 1, max:160, message: 'Message should be between 1 and 160 characters', trigger: 'blur' }
-    ]
-  },
-  maxMessageLength: 160,
-  template: {} as TemplateDTO,
-  templates: {} as PaginatedResult<TemplateDTO>,
-  query: {
-    limit: 10,
-    page: 1
-  } 
-});
 
 export default function () {
   const { t } = useI18n()
+
+  const state = reactive<State>({
+    status: "loading",
+    formRef: null,
+    form: {
+      name: '',
+      message: '',
+      status: true
+    },
+    formRules: {
+      name: [{ required: true, min: 1, message: t('validate.name_required'), trigger: 'blur' }],
+      message: [
+        { required: true, message: t('validate.message_required'), trigger: 'blur' },
+        { min: 1, max:160, message: t('validate.message_length'), trigger: 'blur' }
+      ]
+    },
+    template: {} as TemplateDTO,
+    templates: {} as PaginatedResult<TemplateDTO>,
+    query: {
+      limit: 10,
+      page: 1
+    } 
+  });
 
   const getById = async (
     uid: string,
     onSuccess?: () => Promise<void>, 
     onError?: () => Promise<void>
   ) => {
-    state.status = 'pending'
+    state.status = 'loading'
     const { data, status, message } = await getTemplateByIdService({ path: { uid } })
     state.status = "completed";
 
     if(status === "error"){ 
-      ErrorNotification({title: t('something_wrong'), message: message as string})
+      errorNotification({title: t('something_wrong'), message: message as string})
       await onError?.()
       return
     }
@@ -77,12 +73,12 @@ export default function () {
     onSuccess?: () => Promise<void>, 
     onError?: () => Promise<void>
   ) => {
-    state.status = 'pending'
+    state.status = 'loading'
     const { data, status, message } = await getTemplateService({ query: state.query })
     state.status = "completed";
 
     if(status === "error"){ 
-      ErrorNotification({title: t('something_wrong'), message: message as string})
+      errorNotification({title: t('something_wrong'), message: message as string})
       await onError?.()
       return
     }
@@ -92,42 +88,42 @@ export default function () {
   };
 
   const create = async (
-    onSuccess?: () => Promise<void>, 
-    onError?: () => Promise<void>
+    onSuccess?: () => Promise<void> | void, 
+    onError?: () => Promise<void> | void
   ) => {
     if (!state.formRef) return;
 
     await state.formRef.validate(async (valid, fields) => {
       if (!valid) return;
 
-      state.status = 'pending'
+      state.status = 'loading'
       const payload: CreateTemplateDTO = state.form
       const { data, status, message } = await createTemplateService({ payload })
       state.status = "completed";
 
       if(status === "error"){ 
-        ErrorNotification({title: t('something_wrong'), message: message as string})
+        errorNotification({title: t('something_wrong'), message: message as string})
         await onError?.()
         return
       }
 
       state.template = data as TemplateDTO
       await onSuccess?.()
-      SuccessNotification({ title: 'Created Successfully', message: 'Template has been created!'})
+      successNotification({ title: t('notification.created_successfully'), message: t('notification.template_created')})
     });
   };
 
   const update = async (
     uid: string,
-    onSuccess?: () => Promise<void>, 
-    onError?: () => Promise<void>
+    onSuccess?: () => Promise<void> | void, 
+    onError?: () => Promise<void> | void
   ) => {
     if (!state.formRef) return;
 
     await state.formRef.validate(async (valid, fields) => {
       if (!valid) return;
 
-      state.status = 'pending'
+      state.status = 'loading'
       const payload: CreateTemplateDTO = state.form
       const { data, status, message } = await updateTemplateService({ 
         path: { uid }, 
@@ -136,14 +132,14 @@ export default function () {
       state.status = "completed";
 
       if(status === "error"){ 
-        ErrorNotification({title: t('something_wrong'), message:message as string})
+        errorNotification({title: t('something_wrong'), message:message as string})
         await onError?.()
         return
       }
 
       state.template = data as TemplateDTO
       await onSuccess?.()
-      SuccessNotification({ title: 'Updated Successfully', message: 'Template has been updated!'})
+      successNotification({ title: t('notification.updated_successfully'), message: t('notification.template_updated')})
     });
   }
 
@@ -153,21 +149,21 @@ export default function () {
     onSuccess?: () => Promise<void>, 
     onError?: () => Promise<void>
   ) => {
-    state.status = 'pending'
+    state.status = 'loading'
     const { status: updateError , message } = await updateTemplateStatusService({
       query: { status }, 
       path: { uid }
     })
 
     if(updateError === "error"){ 
-      ErrorNotification({title: t('something_wrong'), message:message as string})
+      errorNotification({title: t('something_wrong'), message:message as string})
       await onError?.()
       return
     }
 
     state.status = "completed";
     await onSuccess?.()
-    SuccessNotification({ title: 'Status Updated Successfully!' })
+    successNotification({ title: t('notification.status_updated_successfully') })
   }
 
   const deleteById = async(
@@ -175,18 +171,18 @@ export default function () {
     onSuccess?: () => Promise<void>, 
     onError?: () => Promise<void>
   ) => {
-    state.status = "pending";
+    state.status = "loading";
     const { status, message } = await deleteTemplateByIdService({ path: { uid } })
     state.status = "completed";
 
     if(status === "error"){ 
-      ErrorNotification({title: t('something_wrong'),message: message as string})
+      errorNotification({title: t('something_wrong'),message: message as string})
       await onError?.()
       return
     }
 
     await onSuccess?.()
-    SuccessNotification({ title: 'Deleted Successfully', message:`The template has been deleted`})
+    successNotification({ title: t('notification.deleted_successfully'), message:t('notification.template_deleted')})
   }
 
   const reset = () => {
@@ -195,17 +191,11 @@ export default function () {
     state.form.status = true
   }
 
-  const setFormData = (data: TemplateDTO) => {
+  const setForm = (data: TemplateDTO) => {
     state.form.name = data.name
     state.form.message = data.message
     state.form.status = data.status
   } 
-
-  watch(
-    () => state.query, 
-    useDebounceFn(async () => await get(), DEFAULT_DEBOUNCE_MS), 
-    { deep: true }
-  );
 
   return {
     ...toRefs(state),
@@ -216,6 +206,6 @@ export default function () {
     get,
     getById,
     deleteById,
-    setFormData
+    setForm
   };
 }

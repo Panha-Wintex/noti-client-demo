@@ -1,0 +1,210 @@
+<template>
+  <div
+    class="border-t-[1px] mt-6 pt-6 lg:mt-0 lg:pt-0 lg:border-t-0 lg:border-l-[1px] lg:ml-6 lg:pl-6 h-full"
+  >
+    <div class="flex flex-col lg:flex-row justify-between lg:gap-0 gap-3">
+      <div>
+        <SharedTypography
+          tag="p"
+          variant="body-medium"
+          weight="medium"
+          :label="$t('order_details')"
+        />
+        <SharedTypography
+          tag="p"
+          variant="body-small"
+          :label="$t('manage_personal_info')"
+        />
+      </div>
+    </div>
+
+    <form>
+      <div class="border-b-[1px] pb-4">
+        <SharedTypography
+          tag="p"
+          variant="body-medium"
+          weight="medium"
+          :label="$t('information')"
+          class="py-4"
+        />
+        <div class="grid lg:grid-cols-2 gap-5">
+          <SharedInput
+            readonly
+            :value="profile?.fullname"
+            class="col-span-2"
+            :label="$t('first_name')"
+            :placeholder="$t('placeholder.first_name')"
+          />
+          <SharedInput
+            readonly
+            :value="profile?.address.tax_id"
+            :label="$t('id_card_no')"
+          />
+          <SharedInput
+            readonly
+            :value="profile?.email"
+            :label="$t('email')"
+            :placeholder="$t('placeholder.email')"
+          />
+          <SharedPhoneInput
+            readonly
+            :disabled-country-selection="true"
+            :value="profile?.phone"
+            :label="$t('phone')"
+            :placeholder="$t('phone')"
+          />
+          <SharedInput
+            readonly
+            :label="$t('home_office_phone')"
+            placeholder="XXX XXX XXXX"
+          />
+        </div>
+      </div>
+      <div class="border-b-[1px] pb-4">
+        <SharedTypography
+          tag="p"
+          variant="body-medium"
+          weight="medium"
+          :label="$t('address')"
+          class="py-4"
+        />
+        <div class="grid lg:grid-cols-2 gap-5">
+          <div class="lg:col-span-2">
+            <SharedInput
+              readonly
+              :value="profile?.address.line_1"
+              :label="$t('address')"
+              :placeholder="$t('placeholder.address')"
+            />
+          </div>
+          <SharedInput
+            readonly
+            :value="profile?.address.province"
+            :label="$t('province')"
+            :placeholder="$t('placeholder.select')"
+          />
+          <SharedInput
+            readonly
+            :value="profile?.address.district"
+            :label="$t('district')"
+            :placeholder="$t('placeholder.select')"
+          />
+          <SharedInput
+            readonly
+            :value="profile?.address.province"
+            :label="$t('city')"
+            :placeholder="$t('placeholder.select')"
+          />
+          <SharedInput
+            readonly
+            :value="profile?.address.postal_code"
+            :label="$t('postal_code')"
+            :placeholder="$t('placeholder.select')"
+          />
+        </div>
+      </div>
+      <div class="flex justify-between pt-4">
+        <ElButton class="!h-[44px]" @click="handleCancelClick">
+          <SharedTypography
+            tag="p"
+            variant="body-small"
+            :label="$t('cancel')"
+          />
+        </ElButton>
+        <ElButton
+          type="primary"
+          @click="handlePurchaseClick"
+          class="!bg-primary-400 !h-[44px]"
+        >
+          <div class="flex gap-1 items-center">
+            <SharedTypography
+              tag="p"
+              variant="body-small"
+              :label="$t('purchase')"
+            />
+            <IconsLongRightArrow />
+          </div>
+        </ElButton>
+      </div>
+    </form>
+  </div>
+</template>
+
+<script setup lang="ts">
+import usePlanRedeemComposable from "~/composables/plan-redeem/use.plan-redeem.composable";
+import ShoppingCart from "../icons/ShoppingCart.vue";
+import useUserComposable from "~/composables/user/use.user.composable";
+import Profile from "../icons/Profile.vue";
+
+const ProfileAddressForm = defineAsyncComponent(
+  () => import("~/components/profile/ProfileAddressForm.vue")
+);
+
+const profileStore = useProfileStore();
+const { profile } = storeToRefs(profileStore);
+const usePlanRedeem = usePlanRedeemComposable();
+const alertDialogStore = useAlertDialogStore();
+const {
+  isAlertDialogOpen,
+  header,
+  description,
+  onConfirm,
+  variants,
+  confirmBtnLabel,
+} = storeToRefs(alertDialogStore);
+const dialogStore = useDialogStore();
+const dialog = storeToRefs(dialogStore);
+const route = useRoute();
+const router = useRouter();
+const { get, user } = await useUserComposable();
+const localePath = useLocalePath();
+usePlanRedeem.uid.value = route.query["plan-uid"] as string;
+
+const { t } = useI18n();
+
+const onUpdateSuccess = async () => {
+  dialog.isDialogOpen.value = false;
+  await get();
+  profile.value = user.value;
+  router.push(localePath(`/cart?plan-uid=${usePlanRedeem.uid.value}`));
+};
+
+if (
+  !profile.value?.address ||
+  Object.entries(profile.value.address).some(
+    ([key, value]) => key !== "website" && !value && key !== "line_2"
+  )
+) {
+  router.push(localePath("/profile"));
+  dialog.isDialogOpen.value = true;
+  dialog.isEdit.value = true;
+
+  dialog.header.value.title = "Edit Profile";
+  dialog.header.value.icon = Profile;
+  dialog.header.value.color = "warning";
+
+  dialog.body.value = h(ProfileAddressForm, {
+    data: null,
+    onSuccess: onUpdateSuccess,
+  });
+}
+
+const handlePurchaseClick = async () => {
+  header.value.icon = ShoppingCart;
+  header.value.title = t("purchase");
+  description.value = t("notification.are_you_sure_to_purchase_this_plan");
+
+  isAlertDialogOpen.value = true;
+  confirmBtnLabel.value = "Confirm";
+  onConfirm.value = async () =>
+    await usePlanRedeem.create(async (invoiceId) => {
+      await router.push(localePath(`/order/${invoiceId}`));
+    });
+};
+
+const handleCancelClick = () => {
+  router.push(localePath("/subscriptions"));
+};
+</script>
+
+<style scoped></style>

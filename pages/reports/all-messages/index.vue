@@ -16,7 +16,7 @@
 
     <SharedPanel>
       <div class="flex flex-col md:flex-row md:justify-between md:items-center pb-6">
-        <SharedTypography weight="medium" tag="h1" variant="body-extra-medium" label="All Messages" />
+        <SharedTypography weight="medium" tag="h1" variant="body-extra-medium" :label="$t('all_messages')" />
         <div class="flex flex-col gap-4 justify-start md:flex-row md:justify-end">
           <div class="w-full">
             <SharedInput :prefixIcon="Search" />
@@ -27,7 +27,7 @@
                 <div class="pb-1">
                   <UploadFileNoBg class="text-primary"/>
                 </div>
-                <SharedTypography label="Export" weight="medium" tag="p" variant="body-small" />
+                <SharedTypography :label="$t('export')" weight="medium" tag="p" variant="body-small" />
               </div>
             </SharedButton>
           </div>
@@ -51,26 +51,27 @@ import Success from '~/components/icons/report/Success.vue';
 import Search from '~/components/icons/Search.vue';
 import UploadFileNoBg from '~/components/icons/UploadFileNoBg.vue';
 
+const { t } = useI18n();
 const date = ref()
 const sendReports = [
   {
     icon: Send,
-    label: 'Number of all contact',
+    label: t('report.number_of_all_contact'),
     value: 43000
   },
   {
     icon: Success,
-    label: 'Sent Success',
+    label: t('home.sent_success'),
     value: 4000
   },
   {
     icon: OpenedMail,
-    label: 'Sent',
+    label: t('home.sent'),
     value: 2900
   },
   {
     icon: Fail,
-    label: 'Fail',
+    label: t('home.fail'),
     value: 200
   }
 ]

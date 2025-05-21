@@ -1,16 +1,21 @@
 export default defineNuxtConfig({
   compatibilityDate: "2024-11-01",
+  app: {
+    head: {
+      title: "SMS2FLY",
+    },
+  },
   devtools: { enabled: true },
   ssr: false,
   nitro: {
     preset: "cloudflare-pages",
   },
-  modules: ["@nuxtjs/i18n", "@element-plus/nuxt", "@pinia/nuxt"],
+
+  modules: ["@nuxtjs/i18n", "@element-plus/nuxt", "@pinia/nuxt", "nuxt-swiper"],
   runtimeConfig: {
     public: {
       api: process.env.NUXT_PUBLIC_API_URL,
-      domain: process.env.NUXT_PUBLIC_DOMAIN,
-      currencyUnit: process.env.NUXT_PUBLIC_CURRENCY_UNIT
+      domain: process.env.NUXT_PUBLIC_DOMAIN
     },
   },
   i18n: {
@@ -21,9 +26,9 @@ export default defineNuxtConfig({
         name: "English",
       },
       {
-        code: "th",
-        file: "locales/th.json",
-        name: "ภาษาไทย",
+        code: "km",
+        file: "locales/km.json",
+        name: "ភាសាខ្មែរ",
       },
     ],
     defaultLocale: "en",
@@ -42,6 +47,7 @@ export default defineNuxtConfig({
     "~/assets/css/main.css",
     "~/assets/css/font.css",
     "~/assets/css/element.css",
+    "~/assets/css/apex.css",
   ],
   postcss: {
     plugins: {

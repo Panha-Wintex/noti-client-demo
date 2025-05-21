@@ -12,8 +12,16 @@ export interface PlanOptionsDTO {
   create_sending_server?: string
 }
 
+export interface PlanCurrency {
+  uid: string
+  format: string
+  code: string
+  name: string
+}
+
 export interface PlanDTO {
   uid: string;
+  currency: PlanCurrency,
   currency_uid: string;
   current_price: number;
   name: string;

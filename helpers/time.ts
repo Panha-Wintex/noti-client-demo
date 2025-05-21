@@ -2,7 +2,6 @@ import dayjs from "dayjs";
 import "dayjs/locale/th"; // Thai
 import "dayjs/locale/en";
 import "dayjs/locale/km"; // Cambodia
-import { format } from "date-fns";
 
 /**
  * The `timeAgoHelper` function takes an ISO 8601 string representing a date and returns a
@@ -104,7 +103,11 @@ export function isNowLessThanInputDate(isoTime: string) {
 
 export function timeAsFormat(isoTime: string) {
   const { locale } = useI18n();
-  return dayjs(isoTime).locale(locale.value).format(`DD MMM YYYY, HH:mm`);
+  const date = dayjs(isoTime);
+  if (!date.isValid()) {
+    return "";
+  }
+  return date.locale(locale.value).format(`DD MMM YYYY, HH:mm`);
 }
 
 /**
@@ -131,5 +134,7 @@ export function convertUCT(isoTime: string) {
 }
 
 export const dateTimeAsFormat = (date: string) => {
-  return format(date, 'dd/MM/yy HH:mm:ss')
+  const { locale } = useI18n();
+
+  return dayjs(date).locale(locale.value).format('DD MMM YYYY, HH:mm:ss');
 }

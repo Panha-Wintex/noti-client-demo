@@ -1,9 +1,7 @@
 
-import { ErrorNotification } from "~/helpers/notification";
+import { errorNotification } from "~/helpers/notification";
 import type { Status } from "~/types/common/state.common";
 import type { PaginatedQuery, PaginatedResult } from "~/types/dto/pagination.dto";
-import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce';
 import type { CreditLogDTO } from "~/types/dto/payment/payment.dto";
 import { getCreditLogService } from "~/services/payment/get.credit.log.service";
 
@@ -12,28 +10,28 @@ interface State extends Status {
   query: PaginatedQuery
 }
 
-const state = reactive<State>({
-  status: "pending",
-  creditLogs: {} as PaginatedResult<CreditLogDTO>,
-  query: {
-    limit: 10,
-    page: 1,
-  } 
-});
-
 export default function () {
   const { t } = useI18n()
+
+  const state = reactive<State>({
+    status: "loading",
+    creditLogs: {} as PaginatedResult<CreditLogDTO>,
+    query: {
+      limit: 10,
+      page: 1,
+    } 
+  });
 
   const get = async (
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = 'pending'
+    state.status = 'loading'
     const { data, status, message } = await getCreditLogService({ query: state.query })
     state.status = "completed";
 
     if (status === "error") {
-      ErrorNotification({ title: t('something_wrong'), message: message as string })
+      errorNotification({ title: t('something_wrong'), message: message as string })
       await onError?.()
       return
     }
@@ -44,12 +42,6 @@ export default function () {
     
     await onSuccess?.()
   }
-
-  watch(
-    () => state.query,
-    useDebounceFn(async () => await get(), DEFAULT_DEBOUNCE_MS), 
-    { deep: true }
-  );
 
   return {
     ...toRefs(state),

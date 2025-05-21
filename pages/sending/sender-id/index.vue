@@ -1,53 +1,140 @@
 <template>
   <SharedPanel class="overflow-hidden">
-    <div class="flex flex-col md:flex-row md:justify-between md:items-center pb-4">
-    <SharedTypography label="Sender ID" weight="medium" tag="h1" variant="body-extra-medium" />
-    <div class="flex flex-col gap-4 justify-start md:flex-row md:justify-end">
-      <div class="w-full">
-        <SharedInput :prefixIcon="Search" v-model="query.q" />
-      </div>
-      <div>
-        <SharedButton @click="handleAddClick">
-        <div class="flex gap-2 items-center">
-          <div>
-            <IconsPlus/>
-          </div>
-          <SharedTypography label="Add new" weight="medium" tag="p" variant="body-small" />
+    <div
+      class="flex flex-col md:flex-row md:justify-between md:items-center pb-4"
+    >
+      <SharedTypography
+        :label="$t('menu.sender_id')"
+        weight="bold"
+        tag="h1"
+        variant="body-extra-medium"
+      />
+      <div class="flex flex-col gap-4 justify-start md:flex-row md:justify-end">
+        <div class="w-full">
+          <SharedInput
+            :prefixIcon="Search"
+            v-model="useSenderId.query.value.q"
+          />
         </div>
-      </SharedButton>
+        <div>
+          <SharedButton @click="handleAddClick">
+            <div class="flex gap-2 items-center">
+              <div>
+                <IconsPlus />
+              </div>
+              <SharedTypography
+                :label="$t('add_new')"
+                weight="medium"
+                tag="p"
+                variant="body-small"
+              />
+            </div>
+          </SharedButton>
+        </div>
       </div>
-      
     </div>
-  </div>
-  <SendingSenderTable/>
+    <SendingSenderTable
+      :loading="useSenderId.status.value"
+      :data="useSenderId.senders.value.items"
+      @edit="handleEditClick"
+      @delete="handleDeleteClick"
+      @sortChange="handleSortChange"
+    />
+    <SharedPagination
+      v-show="useSenderId.senders.value.items.length > 0"
+      v-model:currentPage="useSenderId.query.value.page"
+      v-model:rows="useSenderId.query.value.limit"
+      :pageSize="useSenderId.query.value.limit"
+      :total="useSenderId.senders.value.total"
+    />
   </SharedPanel>
 </template>
 
 <script setup lang="ts">
-import Search from '~/components/icons/Search.vue';
-import Template from '~/components/icons/Template.vue';
-import SenderDialogContent from '~/components/sending/sender/SenderDialogContent.vue';
-import useSendingComposable from '~/composables/sending/use.sending.composable';
+import Search from "~/components/icons/Search.vue";
+import Template from "~/components/icons/Template.vue";
+import useSendingComposable from "~/composables/sending/use.sending.composable";
+import type { SortValue } from "~/types/common/table.common";
+import type { SenderDTO } from "~/types/dto/sending/sender.dto";
+import { useDebounceFn } from "@vueuse/core";
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
+import Trash from "~/components/icons/Trash.vue";
 
-const { query } = useSendingComposable()
-const DialogStore = useDialogStore()
+const SenderForm = defineAsyncComponent(
+  () => import("~/components/sending/sender/SenderForm.vue")
+);
 
-const { 
-  isDialogOpen,
-  header,
-  body,
-} = storeToRefs(DialogStore)
+const { t } = useI18n();
+const useSenderId = useSendingComposable();
+const DialogStore = useDialogStore();
+const alertDialogStore = useAlertDialogStore();
+const {
+  variants,
+  isAlertDialogOpen,
+  header: AlertDialogHeader,
+  description,
+  onConfirm,
+} = storeToRefs(alertDialogStore);
+const loaderStore = useLoaderStore()
+const { loading } = storeToRefs(loaderStore)
+
+loading.value = true
+await useSenderId.get();
+loading.value = false
+
+const { isDialogOpen, header, body } = storeToRefs(DialogStore);
+
+const handleSubmitSuccess = async () => {
+  loading.value = true
+  await useSenderId.get();
+  loading.value = false
+  isDialogOpen.value = false;
+};
+
+const handleSortChange = (value: SortValue) => {
+  useSenderId.query.value.order = value.prop;
+  useSenderId.query.value.sort = value.order === "descending" ? "desc" : "asc";
+};
 
 const handleAddClick = () => {
-  header.value.icon = Template
-  header.value.title = 'Add New Sender'
-  header.value.color = 'success'
-  body.value = SenderDialogContent
-  isDialogOpen.value = true
-}
+  header.value.icon = Template;
+  header.value.title = t("add_new_sender");
+  header.value.color = "success";
 
+  body.value = h(SenderForm, { onSuccess: handleSubmitSuccess });
+  isDialogOpen.value = true;
+};
+
+const handleEditClick = async (data: SenderDTO) => {
+  header.value.title = t("preview_senderId");
+  header.value.icon = Template;
+  header.value.color = "info";
+
+  body.value = h(SenderForm, { data, onSuccess: handleSubmitSuccess });
+  isDialogOpen.value = true;
+};
+
+const handleDeleteClick = async (uid: string) => {
+  isAlertDialogOpen.value = true;
+  variants.value = "delete";
+
+  AlertDialogHeader.value.title = t("delete_template_forever");
+  AlertDialogHeader.value.icon = Trash;
+
+  description.value = t("delete_template_confirmation");
+  onConfirm.value = async () => {
+    loading.value = true
+    await useSenderId.deleteById(uid);
+    await useSenderId.get();
+    loading.value = false
+  };
+};
+
+watch(
+  () => useSenderId.query,
+  useDebounceFn(async () => await useSenderId.get(), DEFAULT_DEBOUNCE_MS),
+  { deep: true }
+);
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

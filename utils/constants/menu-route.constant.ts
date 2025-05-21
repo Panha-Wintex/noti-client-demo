@@ -1,155 +1,163 @@
-import Home from '~/components/icons/Home.vue';
-import Cart from '~/components/icons/Cart.vue';
-import Table from '~/components/icons/Table.vue';
-import User from '~/components/icons/User.vue';
-import Chart from '~/components/icons/Chart.vue';
-import PaperAirplane from '~/components/icons/PaperAirplane.vue';
-import Store from '~/components/icons/Store.vue';
-import Plugin from '~/components/icons/Plugin.vue';
-import Briefcase from '~/components/icons/Briefcase.vue';
-import Money from '~/components/icons/Money.vue';
-import Bookmark from '~/components/icons/Bookmark.vue';
-import type { Route } from '~/types/common/route.common';
+import Home from "~/components/icons/Home.vue";
+import Cart from "~/components/icons/Cart.vue";
+import Table from "~/components/icons/Table.vue";
+import User from "~/components/icons/User.vue";
+import Chart from "~/components/icons/Chart.vue";
+import PaperAirplane from "~/components/icons/PaperAirplane.vue";
+import Store from "~/components/icons/Store.vue";
+import Plugin from "~/components/icons/Plugin.vue";
+import Briefcase from "~/components/icons/Briefcase.vue";
+import type { Route } from "~/types/common/route.common";
 
 export const MENU_ROUTES: Route[] = [
   {
-    name: 'Home',
+    name: "menu.home",
     icon: Home,
-    path: '/home'
+    path: "/home",
   },
   {
-    name: 'Subscriptions',
+    name: "menu.subscriptions",
     icon: Cart,
-    path: '/subscriptions'
+    path: "/subscriptions",
   },
   {
-    name: 'Order List',
+    name: "menu.order",
     icon: Table,
-    path: '/order-list'
+    path: "/order",
   },
   {
-    name: 'SMS',
-    icon: PaperAirplane,
-    sub: [
-      {
-        name: 'Quick Send',
-        path: '/sms/quick-send'
-      },
-      {
-        name: 'Make Campaign',
-        path: '/sms/make-campaign'
-      },
-      {
-        name: 'Send with File',
-        path: '/sms/send-with-file'
-      },
-      {
-        name: 'OTP',
-        path: '/sms/otp'
-      }
-    ]
-  },
-  {
-    name: 'Contact',
-    icon: User,
-    sub: [
-      {
-        name: 'Group Contact',
-        path: '/contact/group'
-      },
-      {
-        name: 'Blacklist',
-        path: '/contact/blacklist'
-      }
-    ]
-  },
-  {
-    name: 'Reports',
-    icon: Chart,
-    sub: [
-      {
-        name: 'All Messages',
-        path: '/reports/all-messages'
-      },
-      {
-        name: 'Campaigns',
-        path: '/reports/campaigns'
-      },
-      {
-        name: 'Schedule Campaign',
-        path: '/reports/schedule-campaign'
-      },
-      {
-        name: 'Check Message',
-        path: '/reports/check-message'
-      },
-      {
-        name: 'Short Link',
-        path: '/reports/short-link'
-      },
-      {
-        name: 'Credit',
-        path: '/reports/credit'
-      },
-      {
-        name: 'OTP',
-        path: '/reports/otp'
-      }
-    ]
-  },
-  {
-    name: 'Sending',
+    name: "menu.sending",
     icon: Briefcase,
     sub: [
       {
-        name: 'Sender ID',
-        path: '/sending/sender-id'
+        name: "menu.sender_id",
+        path: "/sending/sender-id",
       },
       {
-        name: 'SMS Template',
-        path: '/sending/sms-template'
+        name: "menu.sms_template",
+        path: "/sending/sms-template",
       },
-      {
-        name: 'Tracking Domain',
-        path: '/sending/tracking-domain'
-      }
-    ]
+      // {
+      //   name: "Tracking Domain",
+      //   path: "/sending/tracking-domain",
+      // },
+    ],
   },
   {
-    name: 'Branch',
+    name: "menu.contact",
+    icon: User,
+    sub: [
+      {
+        name: "menu.group_contact",
+        path: "/contact/group",
+      },
+      {
+        name: "menu.blacklist",
+        path: "/contact/blacklist",
+      },
+    ],
+  },
+  {
+    name: "menu.sms",
+    icon: PaperAirplane,
+    sub: [
+      {
+        name: "menu.quick_send",
+        path: "/sms/quick-send",
+      },
+      {
+        name: "menu.make_campaign",
+        path: "/sms/make-campaign",
+      },
+      {
+        name: "menu.send_with_file",
+        path: "/sms/send-with-file",
+      },
+      {
+        name: "menu.otp",
+        path: "/sms/otp",
+      },
+    ],
+  },
+  {
+    name: "menu.reports",
+    icon: Chart,
+    sub: [
+      // {
+      //   name: "All Messages",
+      //   path: "/reports/all-messages",
+      // },
+      {
+        name: "menu.campaigns",
+        path: "/reports/campaigns",
+      },
+      // {
+      //   name: "Schedule Campaign",
+      //   path: "/reports/schedule-campaign",
+      // },
+      // {
+      //   name: "Check Message",
+      //   path: "/reports/check-message",
+      // },
+      // {
+      //   name: "Short Link",
+      //   path: "/reports/short-link",
+      // },
+      {
+        name: "menu.quick_send",
+        path: "/reports/quick",
+      },
+      {
+        name: "menu.otp",
+        path: "/reports/otp",
+      },
+    ],
+  },
+  {
+    name: "menu.branch",
     icon: Store,
-    path: '/branch'
+    path: "/branch",
   },
+  // {
+  //   name: 'Course',
+  //   icon: Bookmark,
+  //   path: '/course'
+  // },
   {
-    name: 'Course',
-    icon: Bookmark,
-    path: '/course'
-  },
-  {
-    name: 'SMS API',
+    name: "menu.sms_api",
     icon: Plugin,
-    path: '/sms-api'
+    path: "/sms-api",
   },
-  {
-    name: 'Affiliate',
-    icon: Money,
-    path: '/affiliate'
-  },
-]
+  // {
+  //   name: 'Affiliate',
+  //   icon: Money,
+  //   path: '/affiliate'
+  // },
+];
 
 export const OTHER_ACCESSIBLE_ROUTES: Route[] = [
   {
-    name: 'Cart',
-    path: '/cart',
+    name: "menu.cart",
+    path: "/cart",
   },
   {
-    name: 'Profile',
-    path: '/profile'
+    name: "menu.profile",
+    path: "/profile",
   },
   {
-    name: 'Contact',
-    path: '/contact/group/:slug'
-  }
-]
-
-
+    name: "menu.contact",
+    path: "/contact/group/:slug",
+  },
+  {
+    name: "menu.order_information",
+    path: "/order/:slug",
+  },
+  {
+    name: "menu.campaigns",
+    path: "/reports/campaigns/:slug",
+  },
+  {
+    name: "menu.make_otp_project",
+    path: "/sms/otp/create",
+  },
+];

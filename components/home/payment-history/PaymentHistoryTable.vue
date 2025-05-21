@@ -1,164 +1,98 @@
 <template>
-  <el-table :data="creditLogs.items" header-cell-class-name="table-header" 
-    :class="`${ creditLogs.items.length > 0 && '!max-h-[762px] !overflow-auto' }`">
-    <el-table-column width="160">
-      <template #header>
-        <shared-typography
-          tag="span"
-          variant="body-extra-small"
-          weight="medium"
-          class="text-secondary-800 dark:text-secondary-600"
-          :label="'User'"
-        />
-      </template>
-      <template #default="scope">
-        <shared-typography
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="scope.row.customer.fullname"
-        />
-      </template>
-    </el-table-column>
+  <el-table 
+  v-loading="status === 'loading'"
+  :data="data" header-cell-class-name="table-header"
+    :class="`${data.length > 0 && '!max-h-[762px] !overflow-auto'}`">
     <el-table-column label="Name" width="230">
       <template #header>
-        <shared-typography
-          tag="span"
-          variant="body-extra-small"
-          weight="medium"
-          class="text-secondary-800 dark:text-secondary-600 text-nowrap"
-          :label="'Created At'"
-        />
+        <shared-typography tag="span" variant="body-extra-small" weight="medium"
+          class="text-secondary-800 dark:text-secondary-600 text-nowrap" :label="$t('created_at')" />
       </template>
       <template #default="scope">
-        <shared-typography
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="scope.row.created_at"
-        />
+        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
+          :label="dateTimeAsFormat(scope.row.created_at)" />
       </template>
     </el-table-column>
     <el-table-column>
       <template #header>
-        <shared-typography
-          tag="span"
-          variant="body-extra-small"
-          weight="medium"
-          class="text-secondary-800 dark:text-secondary-600"
-          :label="'Amount'"
-        />
+        <shared-typography tag="span" variant="body-extra-small" weight="medium"
+          class="text-secondary-800 dark:text-secondary-600" :label="$t('before')" />
       </template>
       <template #default="scope">
-        <shared-typography
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="scope.row.amount"
-        />
+        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
+          :label="scope.row.before" />
       </template>
     </el-table-column>
     <el-table-column>
       <template #header>
-        <shared-typography
-          tag="span"
-          variant="body-extra-small"
-          weight="medium"
-          class="text-secondary-800 dark:text-secondary-600"
-          :label="'Before'"
-        />
+        <shared-typography tag="span" variant="body-extra-small" weight="medium"
+          class="text-secondary-800 dark:text-secondary-600" :label="$t('amount')" />
       </template>
       <template #default="scope">
-        <shared-typography
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="scope.row.before"
-        />
+        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
+          :label="scope.row.amount" />
       </template>
     </el-table-column>
     <el-table-column min-width="120px">
       <template #header>
-        <shared-typography
-          tag="span"
-          variant="body-extra-small"
-          weight="medium"
-          class="text-secondary-800 dark:text-secondary-600"
-          :label="'After'"
-        />
+        <shared-typography tag="span" variant="body-extra-small" weight="medium"
+          class="text-secondary-800 dark:text-secondary-600" :label="$t('after')" />
       </template>
       <template #default="scope">
-        <shared-typography
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="scope.row.after"
-        />
+        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
+          :label="scope.row.after" />
       </template>
     </el-table-column>
     <el-table-column min-width="140px">
       <template #header>
-        <shared-typography
-          tag="span"
-          variant="body-extra-small"
-          weight="medium"
-          class="text-secondary-800 dark:text-secondary-600"
-          :label="'Type'"
-        />
+        <shared-typography tag="span" variant="body-extra-small" weight="medium"
+          class="text-secondary-800 dark:text-secondary-600" :label="$t('type')" />
       </template>
       <template #default="scope">
-        <shared-typography
-          tag="span"
-          variant="body-small"
-          class="text-slate-600"
-          :label="CREDIT_LOG_TYPES[scope.row.type as CreditLogType]"
-        />
+        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
+          :label="creditLogTypes[scope.row.type as keyof typeof creditLogTypes]" />
       </template>
     </el-table-column>
     <el-table-column min-width="120px">
       <template #header>
-        <shared-typography
-          tag="span"
-          variant="body-extra-small"
-          weight="medium"
-          class="text-secondary-800 dark:text-secondary-600"
-          :label="'Description'"
-        />
+        <shared-typography tag="span" variant="body-extra-small" weight="medium"
+          class="text-secondary-800 dark:text-secondary-600" :label="$t('description')" />
       </template>
       <template #default="scope">
-        <shared-typography
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="scope.row.description"
-        />
+        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
+          :label="scope.row.description" />
       </template>
     </el-table-column>
     <template #empty>
       <div class="flex items-center justify-center pt-8">
-       <IconsTableDataNotFound/>
+        <IconsTableDataNotFound />
       </div>
     </template>
   </el-table>
-  <div v-show="creditLogs.items.length > 0" class="flex flex-row justify-between items-center pt-4">
-    <div>
-      <SharedSelect 
-        v-model="query.limit"   
-        :items="PAGE_ROWS" 
-        class="!w-[75px]"
-      /> 
-    </div>
-    <div> <el-pagination v-model:current-page="query.page" :pager-count="pagerCount" layout="prev, pager, next" :total="creditLogs.total" /> </div>
-  </div>
 </template>
 
 <script setup lang="ts">
-import useCreditLogComposable from '~/composables/payment/use.credit.log.composable';
-import usePagerCountComposable from '~/composables/table/use.pager.count.composable';
-import { CREDIT_LOG_TYPES, type CreditLogType } from '~/utils/constants/creditlog';
-import { PAGE_ROWS } from '~/utils/constants/page.constant';
+import { dateTimeAsFormat } from '~/helpers/time';
+import type { CreditLogDTO } from '~/types/dto/payment/payment.dto'
+import type { Status } from "~/types/common/state.common";
 
-const { pagerCount } = usePagerCountComposable()
-const { creditLogs, query,  get } = useCreditLogComposable()
-await get()
+interface Props extends Status {
+  data: CreditLogDTO[]
+}
+
+const props = defineProps<Props>()
+
+const creditLogTypes = {
+  TOPUP_AUTO: 'Automatic Top-up',
+  TOPUP_ADMIN: 'Admin Top-up',
+  CAMPAIGNS_DEL: 'Campaign Deduction',
+  CAMPAIGNS_CASHBACK: 'Campaign Cashback',
+  CAMPAIGNS_FAIL: 'Campaign Failed',
+  OTP_DEL: 'OTP Deduction',
+  OTP_FAIL: 'OTP Failed',
+  ADMIN_REMOVE: 'Admin Removal',
+  CREDIT_TRANSFER_DEPOSIT: 'Credit Transfer (Deposit)',
+  CREDIT_TRANSFER_WITHDRAW: 'Credit Transfer (Withdraw)',
+};
+
 </script>

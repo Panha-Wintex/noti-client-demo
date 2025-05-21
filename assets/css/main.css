@@ -4,9 +4,10 @@
 
 @layer base {
   :root {
-    --primary-100: 209 224 255; /* #D1E0FF */
-    --primary-200: 7, 174, 240 ; /* #07AEF0 */
-    --primary-300: 0, 140, 205; /* #008CCD */
+    --primary-100: 223 243 255; /* #DFF3FF */
+    --primary-200: 209 224 255; /* #D1E0FF */
+    --primary-300: 7, 174, 240; /* #07AEF0 */
+    --primary-400: 0, 140, 205; /* #008CCD */
 
     --secondary-100: 249 250 251; /* #F9FAFB */
     --secondary-150: 242 245 248; /* #F2F5F8 */
@@ -27,6 +28,7 @@
     --secondary-850: 52 65 85; /* #344155 */
     --secondary-900: 52 64 84; /* #344054 */
     --secondary-950: 51 65 85; /* #334155 */
+    --secondary-1000: 43 48 59; /* #2B303B */
 
     --red-100: 199 199 199; /* #C7C7C7 */
     --red-150: 254 243 242; /* #FEF3F2 */
@@ -74,9 +76,9 @@
     --white: 255 255 255; /* #FFFFFF */
 
     --success: 34, 197, 94; /* #22C55E */
-    --warning: 233, 180, 6;  /* #E9B406 */
+    --warning: 233, 180, 6; /* #E9B406 */
     --error: 220, 38, 38; /*#dc2626*/
-    --info: 7, 174, 240 ; /* #07AEF0 */
+    --info: 7, 174, 240; /* #07AEF0 */
   }
 }
 
@@ -135,7 +137,7 @@ article {
   @apply w-full h-screen overflow-y-auto p-8 pt-16 lg:pt-20;
 }
 
-button.bg-primary-200,
+button.bg-primary-300,
 .card-shadow {
   box-shadow: #5e5df0 0 10px 20px -10px;
 }
@@ -158,7 +160,7 @@ a.button-link {
 
 .tab .tab:before {
   border-top: 19px solid #eceff2 !important;
-  border-left: 30px solid rgb(var(--primary-100)) !important;
+  border-left: 30px solid rgb(var(--primary-200)) !important;
 }
 
 .tab .tab.tab-last:before {
@@ -174,4 +176,8 @@ a.button-link {
     margin-top: 0;
     margin-bottom: 0;
   }
+}
+
+.skeleton {
+  @apply bg-gradient-to-r relative bg-secondary-200/80 before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_1.5s_infinite] before:bg-gradient-to-r before:from-transparent before:via-white/70 before:to-transparent isolate overflow-hidden shadow-xl shadow-black/5;
 }

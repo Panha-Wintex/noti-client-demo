@@ -15,18 +15,18 @@
             <el-icon v-if="item.icon">
               <component class="text-gray-500" :is="item.icon" />
             </el-icon>
-            {{ item.name }}
+            {{ t(item.name) }}
           </el-menu-item>
           <el-sub-menu v-else :index="index.toString()" class="!transition-all">
             <template #title>
               <el-icon v-if="item.icon">
                 <component class="text-gray-500" :is="item.icon" />
               </el-icon>
-              {{ item.name }}
+              {{ t(item.name) }}
             </template>
             <el-menu-item v-for="(subItem, subIndex) in item.sub" :key="subIndex" :index="`${index}-${subIndex}`"
               class="!pl-[49px]" @click="handleMenuClick(subItem.path)">
-              {{ subItem.name }}
+              {{ t(subItem.name) }}
             </el-menu-item>
           </el-sub-menu>
 
@@ -36,16 +36,24 @@
     <el-container>
 
       <div v-show="isOpen" @click="() => { isOpen = false }"
-        :class="`lg:hidden absolute top-0 bottom-0 left-0 right-0 bg-black/40 z-40 backdrop-blur-[5px]`" 
-      />
+        :class="`lg:hidden absolute top-0 bottom-0 left-0 right-0 bg-black/40 z-40 backdrop-blur-[5px]`" />
 
       <el-header>
         <LayoutHeader />
       </el-header>
 
-      <el-main class="mt-10 ">
+      <el-main class="mt-10">
         <el-scrollbar>
-          <slot />
+          <div v-show="loading" class="flex flex-col justify-center items-center h-[600px] space-y-2">
+            <div>
+              <LoaderRing class="text-primary-300 w-[40px] md:w-[80px] h-auto"/>
+            </div>
+              <SharedTypography tag="h1" variant="headline-1" label="Almost there!"/>
+          </div>
+          
+          <div v-show="!loading">
+            <slot />
+          </div>
         </el-scrollbar>
       </el-main>
     </el-container>
@@ -56,10 +64,10 @@
 <script lang="ts" setup>
 import { useMutationObserver, useWindowSize } from '@vueuse/core';
 import { onMounted, ref, watch, nextTick } from 'vue';
-import { BREAKPOINT } from '~/utils/constants/screen';
-import { getConfigService } from '~/services/default/get.config.service';
+import { BREAKPOINT } from '~/utils/constants/screen.constant';
 import { getRouteNameFromPath } from '~/helpers/menu';
 import { MENU_ROUTES } from '~/utils/constants/menu-route.constant';
+import useUserComposable from '~/composables/user/use.user.composable';
 
 const router = useRouter();
 const route = useRoute();
@@ -68,11 +76,18 @@ const sidebarStore = useSidebarStore()
 const { title } = storeToRefs(pageStore);
 const { isOpen } = storeToRefs(sidebarStore)
 const { width } = useWindowSize()
-const { data } = await getConfigService()
-const configStore = useConfigStore()
+const profileStore = useProfileStore()
+const { profile } = storeToRefs(profileStore)
+const { get: getUser, user } = await useUserComposable()
+const { t } = useI18n()
+const localePath = useLocalePath();
+const loaderStore = useLoaderStore()
+const {loading} = storeToRefs(loaderStore)
 
-if (data) {
-  Object.assign(configStore.config, data)
+await getUser()
+
+if (user) {
+  profile.value = user.value
 }
 
 const rightSideContent = ref<HTMLElement | null>(null);
@@ -88,27 +103,28 @@ useMutationObserver(
 // Function to update the width dynamically
 const updateWidth = () => {
   nextTick(() => {
-    if (rightSideContent.value) {
-      hasChildren.value = rightSideContent.value.children.length > 0;
-      // rightSideContent.value.style.width = hasChildren ? '352px' : '0px';
-    }
+    if (rightSideContent.value) { hasChildren.value = rightSideContent.value.children.length > 0; }
   });
 };
 
-const handleSidebarToggle = () => {
-  isOpen.value = !isOpen.value
-}
+const handleSidebarToggle = () => { isOpen.value = !isOpen.value }
 
-const handleMenuClick = (route: string) => router.push(route);
+const handleMenuClick = (route: string) => router.push(localePath(route));
 
 watch(width, () => {
-  isOpen.value = width.value < BREAKPOINT.MD ? false : true
+  isOpen.value = width.value < BREAKPOINT.LG ? false : true
 }, { immediate: true })
 
 watch(
   () => route.path,
   (newPath) => {
     title.value = getRouteNameFromPath(newPath) ?? '';
+    //nextTick here ensures t() runs after the component and i18n are fully initialized.
+    nextTick(() => {
+      useHead({
+        title: t(getRouteNameFromPath(newPath) as string)
+      });
+    });
   },
   { immediate: true }
 );
@@ -117,4 +133,5 @@ watch(
 onMounted(() => {
   updateWidth();
 });
+
 </script>

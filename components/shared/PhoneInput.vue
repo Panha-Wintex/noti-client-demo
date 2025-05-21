@@ -2,60 +2,92 @@
   <div class="w-full">
     <shared-typography tag="p" variant="body-small" :label="label" />
 
-    <el-input
-      v-bind="$attrs"
-      class="rounded-md el-input" 
-    >
+    <el-input v-bind="$attrs" class="rounded-md el-input">
       <template #prepend>
-        <el-select v-model="select" class="!w-[70px]">
+        <el-select
+          :disabled="disabledCountrySelection"
+          v-model="selectCountry"
+          class="!w-[70px]"
+        >
           <template #label="{ value }">
             <div v-if="value" class="flex gap-2 items-center">
-              <img 
-                :src="`https://flagcdn.com/w40/${select?.alpha2.toLocaleLowerCase()}.png`" 
-                :alt="value.name" class="w-6 h-6 object-cover rounded-full" 
+              <img
+                :src="`https://flagcdn.com/w40/${selectCountry?.alpha2.toLowerCase()}.png`"
+                :alt="value.name"
+                class="w-6 h-6 object-cover rounded-full"
               />
             </div>
           </template>
           <el-option
-            v-for="country in useGetCountry.countries.value"
+            v-for="country in countries"
             :key="country.name"
             :label="country.name"
             :value="country"
           >
             <div class="flex gap-2 items-center">
-              <img :src="`https://flagcdn.com/w40/${country?.alpha2.toLocaleLowerCase()}.png`" :alt="country.alpha2" class="w-4 h-4 object-cover rounded-full" />
-              <shared-typography tag="p" variant="body-small" :label="country.name" />
+              <img
+                :src="`https://flagcdn.com/w40/${country?.alpha2.toLowerCase()}.png`"
+                :alt="country.alpha2"
+                class="w-6 h-6 object-cover rounded-full"
+              />
+              <shared-typography
+                tag="p"
+                variant="body-small"
+                class="text-secondary-800"
+                :label="country.name"
+              />
             </div>
           </el-option>
         </el-select>
       </template>
       <template #prefix>
-        <shared-typography tag="p" variant="body-small" class="pt-[2px]" :label="select?.dialing_code!" />
+        <shared-typography
+          tag="p"
+          variant="body-small"
+          class="pt-[2px] text-black"
+          weight="semibold"
+          :label="`(${selectCountry?.dialing_code! ?? '00'})`"
+        />
       </template>
     </el-input>
   </div>
 </template>
 
 <script setup lang="ts">
-import useGetCountryComposable from '~/composables/country/use.get.country.composable';
-import type { CountryDTO } from '~/types/dto/country/country.dto';
+import { useCountryComposable } from "~/composables/country/use.country.composable";
+import type { CountryDTO } from "~/types/dto/country/country.dto";
 
-interface Props {
-  label?: string;
+defineProps({
+  label: {
+    type: String,
+    required: true,
+  },
+  disabledCountrySelection: {
+    type: Boolean,
+    required: false,
+  },
+});
+
+const { countries } = await useCountryComposable();
+const selectCountry = ref<CountryDTO>();
+
+const select = defineModel<CountryDTO>("select", {
+  required: false,
+});
+const uid = defineModel<string>("uid", {
+  required: false,
+});
+
+watch(selectCountry, () => {
+  select.value = selectCountry.value;
+  uid.value = selectCountry.value?.uid;
+});
+
+if (!selectCountry.value?.uid) {
+  selectCountry.value =
+    countries?.find((country) => country.name.toLowerCase() === "cambodia") ||
+    undefined;
 }
-
-const props = withDefaults(defineProps<Props>(), {
-  label: '',
-});
-
-const useGetCountry = useGetCountryComposable();
-const select = defineModel<CountryDTO>('select', {
-  required: false
-});
-
-useGetCountry.query.value.q = 'cambodia'
-await useGetCountry.getCountries();
-select.value = useGetCountry.countries.value[0] || null;
 
 defineOptions({
   inheritAttrs: false,
@@ -80,7 +112,7 @@ defineOptions({
   border-bottom-left-radius: 10px !important;
   border-top-left-radius: 10px !important;
 }
- 
+
 :deep(.el-input-group__prepend) {
   border-bottom-right-radius: 0px !important;
   border-top-right-radius: 0px !important;

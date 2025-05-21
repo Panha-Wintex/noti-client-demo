@@ -16,13 +16,13 @@ export default function () {
     },
     googleAccessToken: ""
   });
-
+  const localePath = useLocalePath();
   const getGoogleClient = async () => {
     const { data, status } = await getGoogleClientService({ 
       path: { googleAccessToken: state.googleAccessToken } 
     });
     if (status === "success" && data) state.item = data;
-    else if (status === "error") await navigateTo(`/`, { external: true });
+    else if (status === "error") await navigateTo(localePath(`/`), { external: true });
   };
   return {
     ...toRefs(state),

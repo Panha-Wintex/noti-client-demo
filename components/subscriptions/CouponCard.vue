@@ -1,20 +1,20 @@
 <template>
   <div class="bg-secondary-150 rounded-xl p-5">
     <SharedTypography
-      tag="h4"
-      variant="headline-4"
+      tag="h6"
+      variant="headline-6"
       weight="medium"
       label="Coupon Code"
     />
 
     <div class="flex items-center gap-4 py-3">
-      <SharedInput placeholder="Coupon Code"/>
-      <ElButton class="!h-[44px] !bg-primary-300">
+      <SharedInput placeholder="Coupon Code" />
+      <ElButton class="!h-[44px] !bg-primary-400">
         <SharedTypography
           tag="p"
-          variant="body-extra-medium"
+          variant="body-medium"
           class="text-white"
-          label="Apply"
+          :label="$t('apply')"
         />
       </ElButton>
     </div>
@@ -22,66 +22,56 @@
     <div class="pt-2 pb-8 space-y-3">
       <div class="flex items-start gap-3">
         <div>
-          <IconsGreenCheck/>
+          <IconsGreenCheck />
+        </div>
+        <SharedTypography tag="p" variant="body-medium" :label="$t('package') + '-' " />
+      </div>
+      <div class="flex items-start gap-3">
+        <div>
+          <IconsGreenCheck />
         </div>
         <SharedTypography
           tag="p"
-          variant="body-extra-medium"
-          label="Package - "
+          variant="body-medium"
+          :label="$t('credit_amount_zero')"
         />
       </div>
       <div class="flex items-start gap-3">
         <div>
-          <IconsGreenCheck/>
+          <IconsGreenCheck />
         </div>
         <SharedTypography
           tag="p"
-          variant="body-extra-medium"
-          label="Amount of credit 0"
-        />
-      </div>
-      <div class="flex items-start gap-3">
-        <div>
-          <IconsGreenCheck/>
-        </div>
-        <SharedTypography
-          tag="p"
-          variant="body-extra-medium"
-          label="Service life 0 Day"
+          variant="body-medium"
+          :label="$t('service_life_zero')"
         />
       </div>
 
       <div class="flex items-start gap-3">
         <div>
-          <IconsGreenCheck/>
+          <IconsGreenCheck />
         </div>
         <SharedTypography
           tag="p"
-          variant="body-extra-medium"
-          label="Sender Maximum 0"
+          variant="body-medium"
+          :label="$t('sender_maximum_zero')"
         />
       </div>
     </div>
-   
 
     <div>
-      <ElButton class="!w-full !h-[52px] !bg-primary !text-white">
+      <ElButton class="!w-full !h-[52px] !bg-primary-400 !text-white">
         <SharedTypography
           tag="p"
           variant="body-medium"
           weight="medium"
-          label="Confirm"
+          :label="$t('confirm')"
         />
       </ElButton>
     </div>
-
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts"></script>
 
-</script>
-
-<style scoped>
-
-</style>
+<style scoped></style>

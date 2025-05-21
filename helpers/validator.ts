@@ -1,3 +1,5 @@
+import { MAXIMUM_RECEIVER } from "~/utils/constants/sms.constant";
+
 /**
  * The function checks if a given text is not empty.
  * @param {string} text - A string value that represents the text to check for existence.

@@ -1,7 +1,7 @@
 <template>
   <div class="pt-4">
-    <shared-typography tag="h1" variant="headline-6" weight="semibold" :label="'Create a new account'" />
-    <shared-typography tag="p" variant="body-small" :label="'Sign up and start your free trail.'"
+    <shared-typography tag="h1" variant="headline-6" weight="semibold" :label="$t('create_new_account')"/>
+    <shared-typography tag="p" variant="body-small" :label="$t('sign_up_and_start_your_free_trail')"
       class="text-secondary-500" />
   </div>
 

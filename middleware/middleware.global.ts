@@ -1,20 +1,15 @@
-export default defineNuxtRouteMiddleware((to, from) => {
-  const accessToken = useCookie("$auth");
+import { getNormalizedPath } from "~/helpers/locale";
 
-  const authRoutes = ['/', '/signin', '/signup', '/signin/callback', '/signup/callback']; // Routes that don't require auth
+export default defineNuxtRouteMiddleware((to) => {
+  const accessToken = useCookie('$auth');
+  const localPath = useLocalePath();
 
-  const homeRoute = '/home';
+  const normalizedPath = getNormalizedPath(to.path)
 
-  if (!accessToken.value && !authRoutes.includes(to.path)) {
-    return navigateTo(authRoutes[0]);
-  }
+  const isPublicRoute = ['/', '/signin', '/signup', '/signin/callback', '/signup/callback'].includes(normalizedPath);
+  const is404 = to.matched.length === 0;
 
-  if (to.matched.length === 0) {
-    return navigateTo('/404');
-  }
-  
-  // Prevent logged-in users from accessing auth pages
-  if (accessToken.value && authRoutes.includes(to.path)) {
-    return navigateTo(homeRoute);
-  }
+  if (is404) return navigateTo(localPath('/404'));
+  if (!accessToken.value && !isPublicRoute) return navigateTo(localPath('/'));
+  if (accessToken.value && isPublicRoute) return navigateTo(localPath('/home'));
 });

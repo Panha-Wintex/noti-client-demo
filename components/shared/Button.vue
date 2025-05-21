@@ -1,27 +1,39 @@
 <template>
-  <ElButton 
-    v-bind="$attrs" 
-    type="primary" 
-    :class="`
-      w-full !h-[46px]
-      ${ variants === 'default' && '!bg-primary-300 !text-white' }
-      ${ variants === 'outline' && '!bg-transparent !text-primary-300 !border-primary-300' }
-      ${ variants === 'ghost' && '!bg-transparent !border-none !text-primary-300 hover:!bg-primary-300/10' }
-    `"
+  <ElButton
+    v-bind="$attrs"
+    type="primary"
+    :class="[
+      { '!bg-primary-400 !text-white': variants === 'default' },
+      {
+        '!bg-transparent !text-primary-400 !border-primary-400':
+          variants === 'outline',
+      },
+      {
+        '!bg-transparent !border-none !text-primary-400 hover:!bg-primary-400/10':
+          variants === 'ghost',
+      },
+      'w-full !h-[46px] disabled:!bg-secondary-500 disabled:!border-secondary-500',
+      { '!bg-red-600 !border-red-600 !text-white': variants === 'danger' },
+    ]"
+    :disabled="disabled"
+    :loading="loading"
   >
-    <slot/>
+    <div class="flex gap-3 items-center justify-center">
+      <slot />
+    </div>
   </ElButton>
 </template>
 
 <script setup lang="ts">
-
 interface Props {
-  variants?: 'default' | 'outline' | 'ghost'
+  variants?: "default" | "outline" | "ghost" | "danger";
+  loading?: boolean;
+  disabled?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  variants: 'default'
-})
-
-
+withDefaults(defineProps<Props>(), {
+  variants: "default",
+  loading: false,
+  disabled: false,
+});
 </script>
