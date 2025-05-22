@@ -48,7 +48,7 @@
             <div>
               <LoaderRing class="text-primary-300 w-[40px] md:w-[80px] h-auto"/>
             </div>
-              <SharedTypography tag="h1" variant="headline-1" label="Almost there!"/>
+              <SharedTypography tag="h1" variant="headline-1" label="Loading..."/>
           </div>
           
           <div v-show="!isLoading">
