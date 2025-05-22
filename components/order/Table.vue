@@ -1,10 +1,10 @@
 <template>
-  <el-table 
+  <el-table
     :data="data"
-    v-loading="loading === 'loading'" 
+    v-loading="loading === 'loading'"
     v-on:sort-change="(value: SortValue) => emit('sortChange', value)"
-    header-cell-class-name="table-header" 
-    :class="`w-100 ${ data.length > 0 && '!max-h-[762px] !overflow-auto' }`"
+    header-cell-class-name="table-header"
+    :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`"
   >
     <el-table-column width="220">
       <template #header>
@@ -75,15 +75,24 @@
       </template>
       <template #default="scope">
         <div class="flex items-center gap-2">
-          <div v-if="scope.row?.payment_method?.type">
-            <component :is="getPaymentIcon(scope.row?.payment_method?.type)"/>
-          </div>
           <shared-typography
             tag="p"
             variant="body-small"
             class="text-slate-600 dark:text-white text-nowrap"
             :label="scope.row.payment_method?.type ?? $t('unverified')"
-        />
+          />
+          <!-- Payment Method 
+          BANK_TRANSFERS
+          CASHES
+          CHEQUES
+          CREDIT_CARDS
+          DEBIT_CARDS
+          MOBILE_PAYMENTS
+          BILL_PAYS
+          AUTOMATIC_PAYMENTS
+          ONLINE_PAYMENT
+          OFFLINE_PAYMENT
+          ETC -->
         </div>
       </template>
     </el-table-column>
@@ -100,16 +109,20 @@
       <template #default="scope">
         <SharedTagsSuccessTag
           v-if="scope.row.status.toLocaleLowerCase() === 'approved'"
-          :text="scope.row.status.toLocaleLowerCase()"/>
+          :text="'data_status.approved'"
+        />
         <SharedTagsDangerTag
           v-else-if="scope.row.status.toLocaleLowerCase() === 'rejected'"
-          :text="scope.row.status.toLocaleLowerCase()"/>
+          :text="'data_status.rejected'"
+        />
         <SharedTagsDangerTag
           v-else-if="scope.row.status.toLocaleLowerCase() === 'cancelled'"
-          :text="scope.row.status.toLocaleLowerCase()"/>
+          :text="'data_status.cancelled'"
+        />
         <SharedTagsPendingTag
           v-else-if="scope.row.status.toLocaleLowerCase() === 'pending'"
-          :text="scope.row.status.toLocaleLowerCase()"/>
+          :text="'data_status.pending'"
+        />
       </template>
     </el-table-column>
     <el-table-column min-width="100px">
@@ -126,47 +139,53 @@
       </template>
       <template #default="scope">
         <div class="flex items-center justify-end gap-4 py-2">
-          <IconsEyeOpen @click="emit('view', scope.row.uid)" class="transition-all hover:scale-125 cursor-pointer"/>
-          <IconsNo v-if="scope.row.status.toLocaleLowerCase() === 'pending'" @click="emit('cancel', scope.row.uid)" class="w-[18px] h-[18px] transition-all hover:scale-125 cursor-pointer text-error"/>
+          <IconsEyeOpen
+            @click="emit('view', scope.row.uid)"
+            class="transition-all hover:scale-125 cursor-pointer"
+          />
+          <IconsNo
+            v-if="scope.row.status.toLocaleLowerCase() === 'pending'"
+            @click="emit('cancel', scope.row.uid)"
+            class="w-[18px] h-[18px] transition-all hover:scale-125 cursor-pointer text-error"
+          />
         </div>
       </template>
     </el-table-column>
     <template #empty>
       <div class="flex items-center justify-center pt-8">
-       <IconsTableDataNotFound/>
+        <IconsTableDataNotFound />
       </div>
     </template>
   </el-table>
 </template>
 
 <script setup lang="ts">
-import { getPaymentIcon } from '~/helpers/payment';
-import { dateTimeAsFormat } from '~/helpers/time';
-import type { OrderDTO, OrderStatus } from '~/types/dto/order/order.dto';
-import type { SortValue } from '~/types/common/table.common';
-import type { BadgeStatus } from '~/types/common/status.badge.common';
+import { getPaymentIcon } from "~/helpers/payment";
+import { dateTimeAsFormat } from "~/helpers/time";
+import type { OrderDTO, OrderStatus } from "~/types/dto/order/order.dto";
+import type { SortValue } from "~/types/common/table.common";
+import type { BadgeStatus } from "~/types/common/status.badge.common";
 
 interface Props {
-  data: OrderDTO[]
-  loading: 'pending' | 'loading' | 'completed'
+  data: OrderDTO[];
+  loading: "pending" | "loading" | "completed";
 }
 
 interface EmitEvents {
-  (e: 'view', uid: string): void
-  (e: 'cancel', uid: string): void
-  (e: 'sortChange', value: SortValue): void
+  (e: "view", uid: string): void;
+  (e: "cancel", uid: string): void;
+  (e: "sortChange", value: SortValue): void;
 }
 
 const status: Record<OrderStatus, BadgeStatus> = {
-  APPROVED: 'completed',
-  CANCELLED: 'cancelled',
-  PENDING: 'pending',
-  REFUNDED: 'expired',
-  REJECTED: 'error'
-}
+  APPROVED: "completed",
+  CANCELLED: "cancelled",
+  PENDING: "pending",
+  REFUNDED: "expired",
+  REJECTED: "error",
+};
 
-const emit = defineEmits<EmitEvents>()
+const emit = defineEmits<EmitEvents>();
 
-const props = defineProps<Props>()
-
+const props = defineProps<Props>();
 </script>

@@ -110,6 +110,7 @@ import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
 const profileStore = useProfileStore();
 const { profile } = storeToRefs(profileStore);
+const { t } = useI18n();
 
 useHead({ title: "Branch" });
 
@@ -131,11 +132,10 @@ const handleDeleteClick = async (uid: string) => {
   isAlertDialogOpen.value = true;
   variants.value = "delete";
 
-  AlertDialogHeader.value.title = "Delete this template forever?";
+  AlertDialogHeader.value.title = t('delete_template_forever');
   AlertDialogHeader.value.icon = Trash;
 
-  description.value =
-    "Are you sure to delete this template? This action cannot be undone, so please confirm your decision.";
+  description.value = t('delete_template_confirmation');
   onConfirm.value = async () => {
     useDelete.uid.value = uid;
     await useDelete.deleteSub();

@@ -81,7 +81,7 @@
             variant="body-extra-small"
             weight="medium"
             class="text-secondary-800 dark:text-secondary-250"
-            :label="$t('action')"
+            :label="$t('order.action')"
           />
         </div>
       </template>

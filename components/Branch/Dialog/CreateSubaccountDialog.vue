@@ -15,14 +15,14 @@
             variant="body-extra-medium"
             weight="semibold"
             :label="$t('add_subaccount')"
-            class="text-slate-600 dark:text-secondary-450"
+            class="text-slate-600"
           />
           <shared-typography
             tag="span"
             variant="body-small"
             weight="normal"
             :label="$t('add_subaccount_description')"
-            class="text-secondary-800 dark:text-secondary-450"
+            class="text-secondary-800"
           />
         </div>
       </div>

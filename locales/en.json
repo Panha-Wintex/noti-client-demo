@@ -38,6 +38,10 @@
   "phone_number": "Phone Number",
   "email_address": "Email Address",
   "member_type": "Member Type",
+  "member_types": {
+    "people": "PERSONAL",
+    "company" : "COMPANY"
+  },
   "confirm_password": "Confirm Password",
   "referral_code": "Referral Code (Optional)",
   "register": "Register",
@@ -246,6 +250,33 @@
   "service_life_zero": "Service life 0 Day",
   "sender_maximum_zero": "Sender Maximum 0",
 
+  "add_new_contact": "Add New Contact",
+  "edit_contact": "Edit Contact",
+  "delete_contact_forever": "Delete this contact forever?",
+  "delete_contact_confirmation": "Are you sure to delete this contact? This action cannot be undone, so please confirm your decision.",
+  "import_contact": "Import Contact",
+  "marketing": "Marketing",
+  "remaining": "Remaining",
+  "select_subaccount": "Select Subaccount",
+  "delete_otp_project_confirmation": "Are you sure you want to delete this OTP Project?",
+  "year_ago": "year ago",
+  "month_ago": "month ago",
+  "day_ago": "day ago",
+  "hour_ago": "hour ago",
+  "minute_ago": "minute ago",
+
+  "plan": "Plan",
+  "unit_sms": "Unit SMS",
+  "create_own_sending_server": "Create your own sending server",
+  "create_subordinate_account": "Create subordinate account",
+  "confirm_sender_name_account": "Confirming the sender name account",
+  "api_access": "API Access",
+  "max_activate_sender": "Maximum activate sender",
+  "max_contact_groups": "Maximum contact groups",
+  "max_contacts": "Maximum contacts",
+  "unlimited": "Unlimited",
+  "price_per_sms": "Price per SMS",
+
   "profile":{
     "password_rules": "Password Rules",
     "make_sure_these_requirements_are_met": "Make sure these requirements are met",
@@ -348,7 +379,6 @@
     "add_phone_number_choose_delimiter": "**Add Phone Number choose delimiter",
     "select_sender": "Select Sender",
     "enter_a_message": "Enter a message...",
-    "sender_id": "Sender ID",
     "select_contact_group": "Select contact group",
 
     "characters": "Characters",
@@ -384,11 +414,13 @@
       "dr_success": "Successfully sent",
       "dr_fail": "Successfully sent",
       "delivered": "Delivered",
-      "blocked": "Blocked",
-      "invalid_number": "Invalid Number",
+      "blocklist": "Blocked",
+      "invalid_msn": "Invalid Number",
       "expired": "Expired",
-      "failed": "Failed",
-      "waiting_dr": "Waiting DR"
+      "fail": "Failed",
+      "waiting_dr": "Waiting DR",
+      "processing": "Processing",
+      "scheduled": "Scheduled"
     }
   },
 
@@ -579,17 +611,16 @@
   },
 
   "data_status": {
-    "active": "ACTIVE",
-    "pending": "PENDING",
-    "block": "BLOCK",
-    "payment": "PAYMENT",
-    "expired": "EXPIRED",
-
-    "sm_new": "New",
-    "sm_pending": "Pending",
-    "sm_active": "Active",
-    "sm_ended": "Ended",
-    "sm_renew": "Renew"
+    "new": "New",
+    "pending": "Pending",
+    "active": "Active",
+    "ended": "Ended",
+    "renew": "Renew",
+    "block": "Block",
+    "expired": "Expired",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled"
   },
 
   "10": "10",

@@ -39,6 +39,7 @@ export default function () {
     }
     state.credit = data as PaginatedResult<IGetCreditLog>;
     state.status = "completed";
+    await onSuccess?.();
   };
 
   return {

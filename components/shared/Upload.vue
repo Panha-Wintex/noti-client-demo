@@ -130,7 +130,7 @@
           <div @click="handleDownload" class="cursor-pointer">
             <IconsDownload class="w-5 h-5" />
           </div>
-          <div @click="handleCancel" class="cursor-pointer">
+          <div v-if="!disabled" @click="handleCancel" class="cursor-pointer">
             <IconsTrash />
           </div>
         </div>
@@ -160,6 +160,7 @@ interface Props {
     imgWidth?: string;
     imgHeight?: string;
   };
+  disabled?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {

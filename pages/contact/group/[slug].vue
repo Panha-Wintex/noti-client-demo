@@ -83,20 +83,14 @@ import type { ContactDTO } from '~/types/dto/contact/contact.dto';
 import Trash from '~/components/icons/Trash.vue';
 import UploadFile from '~/components/icons/UploadFile.vue';
 
-const ContactForm = defineAsyncComponent(
-  () => import("~/components/contact/ContactForm.vue")
-);
-const ContactUploadForm = defineAsyncComponent(
-  () => import("~/components/contact/ContactUploadForm.vue")
-);
-
 const route = useRoute();
 const router = useRouter();
 const useContact = useContactComposable();
 const dialogStore = useDialogStore();
 const alertDialogStore = useAlertDialogStore();
+const { t } = useI18n();
 
-const { isDialogOpen, header, body } = storeToRefs(dialogStore);
+const { isDialogOpen, header, body, height, componentProps, loading } = storeToRefs(dialogStore);
 
 const {
   variants,
@@ -117,29 +111,35 @@ const handleSubmitSuccess = async () => {
 };
 
 const handleEditClick = async (data: ContactDTO) => {
-  body.value = h(ContactForm, {
-    data,
-    groupUid: groupUid as string,
-    onSuccess: handleSubmitSuccess,
-  });
+  height.value = '215px'
+  loading.value = true
+  isDialogOpen.value = true;
 
-  header.value.title = "Edit Contact";
+  header.value.title = t("edit_contact");
   header.value.icon = Phone;
   header.value.color = "warning";
 
-  isDialogOpen.value = true;
+  const module = await import("~/components/contact/ContactForm.vue");
+
+  componentProps.value = {
+    data,
+    groupUid: groupUid as string,
+    onSuccess: handleSubmitSuccess,
+  }
+
+  body.value = module.default
+
+  loading.value = false
 };
 
 const handleDeleteClick = async (uid: string) => {
   isAlertDialogOpen.value = true;
   variants.value = "delete";
 
-  AlertDialogHeader.value.title = "Delete this contact forever?";
+  AlertDialogHeader.value.title = t("delete_contact_forever");
   AlertDialogHeader.value.icon = Trash;
 
-  description.value =
-    "Are you sure to delete this contact? This action cannot be undone, so please confirm your decision.";
-
+  description.value = t("delete_contact_confirmation");
   onConfirm.value = async () => {
     await useContact.deleteById(uid);
     await useContact.get();
@@ -155,27 +155,47 @@ const handleSortChange = (value: SortValue) => {
   useContact.query.value.sort = value.order === "descending" ? "desc" : "asc";
 };
 
-const handleAddClick = () => {
+const handleAddClick = async() => {
+  height.value = '215px'
+  loading.value = true
+  isDialogOpen.value = true;
+
   header.value.icon = Phone;
-  header.value.title = "Add New Contact";
+  header.value.title = t("add_new_contact");
   header.value.color = "success";
-  body.value = h(ContactForm, {
+
+  const module = await import("~/components/contact/ContactForm.vue");
+
+  componentProps.value = {
     groupUid: groupUid as string,
     onSuccess: handleSubmitSuccess,
-  });
-  isDialogOpen.value = true;
+  }
+
+  body.value = module.default
+  
+  loading.value = false
 };
 
-const handleImportFile = () => {
+const handleImportFile = async() => {
+  height.value = '241px'
+  loading.value = true
+  isDialogOpen.value = true;
+
   header.value.icon = UploadFile;
-  header.value.title = "Import Contact";
+  header.value.title = t("import_contact");
   header.value.color = "info";
-  body.value = h(ContactUploadForm, {
+
+  const module = await import("~/components/contact/ContactUploadForm.vue");
+
+  componentProps.value = {
     groupUid: groupUid as string,
     onSuccess: handleSubmitSuccess,
-  });
-  isDialogOpen.value = true;
+  }
+
+  body.value = module.default
+  loading.value = false
 };
+
 const localePath = useLocalePath();
 const handleBackClick = () => {
   router.push(localePath("/contact/group"));
