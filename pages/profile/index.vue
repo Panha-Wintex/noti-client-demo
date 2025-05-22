@@ -201,22 +201,12 @@ import useUserComposable from "~/composables/user/use.user.composable";
 import { cacheBustedUrl } from "~/helpers/image";
 import { errorNotification } from "~/helpers/notification";
 
-const ProfilePasswordForm = defineAsyncComponent(
-  () => import("~/components/profile/ProfilePasswordForm.vue")
-);
-const ProfileAddressForm = defineAsyncComponent(
-  () => import("~/components/profile/ProfileAddressForm.vue")
-);
-const ProfileForm = defineAsyncComponent(
-  () => import("~/components/profile/ProfileForm.vue")
-);
-
 const profileStore = useProfileStore();
 const { profile } = storeToRefs(profileStore);
 const { user, get } = await useUserComposable();
 const { getCurrentPlanRedeem, currentPlan } = usePlanRedeemComposable();
 const dialogStore = useDialogStore();
-const { isDialogOpen, header, isEdit, body, width } = storeToRefs(dialogStore);
+const { isDialogOpen, header, isEdit, body, width, height, componentProps, loading } = storeToRefs(dialogStore);
 const mounted = ref(false);
 const { t } = useI18n();
 
@@ -231,24 +221,36 @@ if (profile.value) {
 
 const onUpdateSuccess = async () => {
   await get();
-
   profile.value = user.value;
   isDialogOpen.value = false;
 };
 
-const handlePasswordChangeClick = () => {
+const handlePasswordChangeClick = async() => {
+  loading.value = true
   width.value = "650px";
+  height.value = "356px"
+  isEdit.value = true;
+  isDialogOpen.value = true;
 
   header.value.title = t("change_password");
   header.value.icon = Lock;
   header.value.color = "warning";
 
-  body.value = ProfilePasswordForm;
-  isDialogOpen.value = true;
-  isEdit.value = true;
+  const module = await import("~/components/profile/ProfilePasswordForm.vue");
+
+  componentProps.value = {
+    data: user.value,
+    onSuccess: onUpdateSuccess,
+  };
+
+  body.value = module.default
+
+  loading.value = false
 };
 
-const handleEditClick = () => {
+const handleEditClick = async() => {
+  loading.value = true
+  height.value = '698px'
   isDialogOpen.value = true;
   isEdit.value = true;
 
@@ -256,10 +258,21 @@ const handleEditClick = () => {
   header.value.icon = Profile;
   header.value.color = "warning";
 
-  body.value = h(ProfileForm, { data: user.value, onSuccess: onUpdateSuccess });
+  const module = await import("~/components/profile/ProfileForm.vue");
+
+  componentProps.value = {
+    data: user.value,
+    onSuccess: onUpdateSuccess,
+  };
+
+  // Assign the component to `body`
+  body.value = module.default;
+  loading.value = false
 };
 
-const handleAddressEditClick = () => {
+const handleAddressEditClick = async() => {
+  loading.value = true
+  height.value = '564px'
   isDialogOpen.value = true;
   isEdit.value = true;
 
@@ -267,10 +280,16 @@ const handleAddressEditClick = () => {
   header.value.icon = Profile;
   header.value.color = "warning";
 
-  body.value = h(ProfileAddressForm, {
+  const module = await import("~/components/profile/ProfileAddressForm.vue");
+
+  componentProps.value = {
     data: user.value,
     onSuccess: onUpdateSuccess,
-  });
+  };
+
+  // Assign the component to `body`
+  body.value = module.default;
+  loading.value = false
 };
 
 await getCurrentPlanRedeem();

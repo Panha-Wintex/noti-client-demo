@@ -1,10 +1,10 @@
 export const MEMBER_TYPE = [
   {
-    label: 'PEOPLE',
+    label: 'member_types.people',
     value: 'PEOPLE'
   },
   {
-    label: 'COMPANY',
+    label: 'member_types.company',
     value: 'COMPANY'
   }
 ]
