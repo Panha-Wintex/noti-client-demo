@@ -17,6 +17,7 @@
             ${variants === 'success-view' && 'bg-success/10'}
             ${variants === 'unsaved-changes' && 'bg-warning/10'}
             ${variants === 'delete' && 'bg-error/10'}
+            ${variants === 'no-cancel' && 'bg-warning/10'}
           `"
         >
           <component
@@ -26,6 +27,7 @@
               ${variants === 'success-view' && 'text-success'}
               ${variants === 'unsaved-changes' && 'text-warning'}
               ${variants === 'delete' && 'text-error'}
+              ${variants === 'no-cancel' && 'text-warning'}
             `"
           />
         </div>
@@ -48,7 +50,7 @@
         />
       </div>
       <div class="flex justify-center mt-5">
-        <ElButton @click="handleCancelClick" class="w-full !h-[44px]">
+        <ElButton v-if="variants !== 'no-cancel'" @click="handleCancelClick" class="w-full !h-[44px]">
           <SharedTypography
             tag="p"
             variant="body-small"

@@ -274,7 +274,6 @@ const handleAddressEditClick = async() => {
   loading.value = true
   height.value = '564px'
   isDialogOpen.value = true;
-  isEdit.value = true;
 
   header.value.title = t("edit_address");
   header.value.icon = Profile;
