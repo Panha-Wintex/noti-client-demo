@@ -80,8 +80,8 @@ await useSenderId.get();
 const { isDialogOpen, header, body, componentProps, loading, height } = storeToRefs(DialogStore);
 
 const handleSubmitSuccess = async () => {
-  await useSenderId.get();
   isDialogOpen.value = false;
+  await useSenderId.get();
 };
 
 const handleSortChange = (value: SortValue) => {
