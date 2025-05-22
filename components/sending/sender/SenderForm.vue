@@ -8,6 +8,7 @@
     >
       <ElFormItem prop="sender">
         <SharedInput
+          :readonly="preview"
           v-model="useSending.form.value.sender"
           :label="$t('sender')"
           :placeholder="$t('sender')"
@@ -16,6 +17,7 @@
 
       <ElFormItem prop="company">
         <SharedInput
+          :readonly="preview"
           v-model="useSending.form.value.company"
           :label="$t('company')"
           :placeholder="$t('company')"
@@ -24,6 +26,7 @@
 
       <ElFormItem prop="category">
         <SharedSelect
+          :disabled="preview"
           :items="SENDER_CATEGORIES"
           v-model="useSending.form.value.category"
           :label="$t('sending.category')"
@@ -44,10 +47,11 @@
           v-model="useSending.form.value.enabledUrl"
         >
           <!-- works when >=2.6.0, recommended ✔️ not work when <2.6.0 ❌ -->
-          <el-radio :value="false">{{ $t("company_document") }}</el-radio>
+          <el-radio :value="false" :disabled="preview">{{ $t("company_document") }}</el-radio>
           <div v-show="!useSending.form.value.enabledUrl" class="w-full">
             <ElFormItem prop="document">
               <SharedUpload
+                :disabled="preview"
                 v-model:file-list="useSending.form.value.document"
                 :file-url="useSending.form.value?.documentUrl ?? ''"
                 :limit="1"
@@ -57,10 +61,11 @@
             </ElFormItem>
           </div>
           <!-- works when <2.6.0, deprecated act as value when >=3.0.0 -->
-          <el-radio :value="true">{{ $t("company_url") }}</el-radio>
+          <el-radio :value="true" :disabled="preview">{{ $t("company_url") }}</el-radio>
           <div v-show="useSending.form.value.enabledUrl" class="w-full">
             <ElFormItem prop="companyLink">
               <SharedInput
+                :readonly="isReadonly"
                 v-model="useSending.form.value.companyLink"
                 placeholder="url"
                 class="w-full"
@@ -80,12 +85,29 @@
         </label>
         <ElFormItem prop="snippet">
           <ElInput
+            :readonly="preview"
             v-model="useSending.form.value.example"
             type="textarea"
             :rows="3"
             :placeholder="$t('sms.enter_a_message')"
           />
         </ElFormItem>
+      </div>
+
+      <div v-if="!preview" class="flex flex-col-reverse md:flex-row gap-2">
+        <div class="md:w-full">
+          <SharedButton @click="handleCancelClick" variants="outline" class="!text-secondary-600 !border-secondary-600">
+            <SharedTypography  tag="p" variant="body-small" :label="$t('cancel')" />
+
+          </SharedButton>
+        </div>
+        <div class="md:w-full">
+          <ElFormItem>
+            <SharedButton :disabled="loading" :loading="loading" type="primary" @click="handleConfirmClick">
+              <SharedTypography tag="p" variant="body-small" type="primary" :label="data?.uid ? $t('update_now') : $t('create_now')"/>
+            </SharedButton>
+          </ElFormItem>
+        </div>
       </div>
     </ElForm>
   </div>
@@ -98,6 +120,7 @@ import { SENDER_CATEGORIES } from "~/utils/constants/sender.constant";
 
 interface Props {
   data?: SenderDTO;
+  preview?: boolean;
 }
 
 interface EmitEvents {
@@ -105,12 +128,13 @@ interface EmitEvents {
 }
 
 const emit = defineEmits<EmitEvents>();
-const { data } = defineProps<Props>();
+const { data, preview } = defineProps<Props>();
 
 const useSending = useSendingComposable();
 const dialogStore = useDialogStore();
 const { isDialogOpen } = storeToRefs(dialogStore);
 const loading = ref<boolean>(false);
+const isReadonly = preview 
 
 if (data) {
   useSending.sender.value = data;
