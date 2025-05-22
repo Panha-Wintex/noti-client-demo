@@ -91,7 +91,7 @@ const handleSortChange = (value: SortValue) => {
 
 const handleAddClick = async() => {
   loading.value = true
-  height.value = '712px'
+  height.value = '796px'
   isDialogOpen.value = true;
 
   header.value.icon = Template;
