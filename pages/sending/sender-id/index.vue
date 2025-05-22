@@ -33,13 +33,15 @@
         </div>
       </div>
     </div>
+
     <SendingSenderTable
       :loading="useSenderId.status.value"
       :data="useSenderId.senders.value.items"
-      @edit="handleEditClick"
+      @preview="handlePreviewClick"
       @delete="handleDeleteClick"
       @sortChange="handleSortChange"
     />
+
     <SharedPagination
       v-show="useSenderId.senders.value.items.length > 0"
       v-model:currentPage="useSenderId.query.value.page"
@@ -47,6 +49,7 @@
       :pageSize="useSenderId.query.value.limit"
       :total="useSenderId.senders.value.total"
     />
+
   </SharedPanel>
 </template>
 
@@ -59,10 +62,6 @@ import type { SenderDTO } from "~/types/dto/sending/sender.dto";
 import { useDebounceFn } from "@vueuse/core";
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import Trash from "~/components/icons/Trash.vue";
-
-const SenderForm = defineAsyncComponent(
-  () => import("~/components/sending/sender/SenderForm.vue")
-);
 
 const { t } = useI18n();
 const useSenderId = useSendingComposable();
@@ -78,7 +77,7 @@ const {
 
 await useSenderId.get();
 
-const { isDialogOpen, header, body } = storeToRefs(DialogStore);
+const { isDialogOpen, header, body, componentProps, loading, height } = storeToRefs(DialogStore);
 
 const handleSubmitSuccess = async () => {
   await useSenderId.get();
@@ -90,22 +89,46 @@ const handleSortChange = (value: SortValue) => {
   useSenderId.query.value.sort = value.order === "descending" ? "desc" : "asc";
 };
 
-const handleAddClick = () => {
+const handleAddClick = async() => {
+  loading.value = true
+  height.value = '712px'
+  isDialogOpen.value = true;
+
   header.value.icon = Template;
   header.value.title = t("add_new_sender");
   header.value.color = "success";
 
-  body.value = h(SenderForm, { onSuccess: handleSubmitSuccess });
-  isDialogOpen.value = true;
+  const module = await import("~/components/sending/sender/SenderForm.vue");
+
+  componentProps.value = {
+    onSuccess: handleSubmitSuccess,
+  };
+
+  body.value = module.default
+  
+  loading.value = false
 };
 
-const handleEditClick = async (data: SenderDTO) => {
+const handlePreviewClick = async (data: SenderDTO) => {
+  loading.value = true
+  height.value = '666px'
+  isDialogOpen.value = true;
+
   header.value.title = t("preview_senderId");
   header.value.icon = Template;
   header.value.color = "info";
 
-  body.value = h(SenderForm, { data, onSuccess: handleSubmitSuccess });
-  isDialogOpen.value = true;
+  const module = await import("~/components/sending/sender/SenderForm.vue")
+
+  componentProps.value = {
+    data,
+    onSuccess: handleSubmitSuccess,
+    preview: true,
+  };
+
+  body.value = module.default
+
+  loading.value = false
 };
 
 const handleDeleteClick = async (uid: string) => {
@@ -127,6 +150,7 @@ watch(
   useDebounceFn(async () => await useSenderId.get(), DEFAULT_DEBOUNCE_MS),
   { deep: true }
 );
+
 </script>
 
 <style scoped></style>
