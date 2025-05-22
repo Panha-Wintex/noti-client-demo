@@ -14,7 +14,11 @@
         />
       </NuxtLink>
       <div class="flex justify-end items-center gap-x-3">
-        <NuxtLink :to="localePath(`/order/${uid}/print`)" target="_blank">
+        <NuxtLink
+          :to="localePath(`/order/${uid}/print`)"
+          target="_blank"
+          v-if="order?.status == 'APPROVED'"
+        >
           <ElButton>
             <div class="flex items-center gap-2">
               <IconsPrint />

@@ -348,62 +348,85 @@
         </div>
       </div>
     </div>
-
-    <div
-      class="flex flex-col"
-      v-if="order.payment_method?.type == 'BANK_TRANSFERS'"
-    >
-      <shared-typography
-        tag="span"
-        weight="bold"
-        variant="body-extra-small"
-        class="text-slate-600 !text-[16px]"
-        :label="'Payment method'"
-      />
-      <shared-typography
-        tag="span"
-        weight="semibold"
-        variant="body-extra-small"
-        class="text-slate-600"
-        :label="order.payment_method.options.fullname"
-      />
-      <shared-typography
-        tag="span"
-        weight="semibold"
-        variant="body-extra-small"
-        class="text-slate-600"
-        :label="order.payment_method.options.provider"
-      />
-      <shared-typography
-        tag="span"
-        weight="semibold"
-        variant="body-extra-small"
-        class="text-slate-600"
-        :label="order.payment_method.options.provider_detail"
-      />
-      <shared-typography
-        tag="span"
-        weight="semibold"
-        variant="body-extra-small"
-        class="text-slate-600"
-        :label="order.payment_method.options.key"
-      />
-    </div>
-    <div class="flex flex-col" v-else-if="order.payment_method?.type">
-      <shared-typography
-        tag="span"
-        weight="bold"
-        variant="body-extra-small"
-        class="text-slate-600 !text-[16px]"
-        :label="'Payment method'"
-      />
-      <shared-typography
-        tag="span"
-        weight="semibold"
-        variant="body-extra-small"
-        class="text-slate-600"
-        :label="`${order.payment_method.name}`"
-      />
+    <div v-if="order.payment_method?.type" class="flex justify-between">
+      <div
+        class="flex flex-col"
+        v-if="order.payment_method?.type == 'BANK_TRANSFERS'"
+      >
+        <shared-typography
+          tag="span"
+          weight="bold"
+          variant="body-extra-small"
+          class="text-slate-600 !text-[16px]"
+          :label="'Payment method'"
+        />
+        <shared-typography
+          tag="span"
+          weight="semibold"
+          variant="body-extra-small"
+          class="text-slate-600"
+          :label="order.payment_method.options.fullname"
+        />
+        <shared-typography
+          tag="span"
+          weight="semibold"
+          variant="body-extra-small"
+          class="text-slate-600"
+          :label="order.payment_method.options.provider"
+        />
+        <shared-typography
+          tag="span"
+          weight="semibold"
+          variant="body-extra-small"
+          class="text-slate-600"
+          :label="order.payment_method.options.provider_detail"
+        />
+        <shared-typography
+          tag="span"
+          weight="semibold"
+          variant="body-extra-small"
+          class="text-slate-600"
+          :label="order.payment_method.options.key"
+        />
+      </div>
+      <div class="flex flex-col" v-else-if="order.payment_method?.type">
+        <shared-typography
+          tag="span"
+          weight="bold"
+          variant="body-extra-small"
+          class="text-slate-600 !text-[16px]"
+          :label="'Payment method'"
+        />
+        <shared-typography
+          tag="span"
+          weight="semibold"
+          variant="body-extra-small"
+          class="text-slate-600"
+          :label="`${order.payment_method.name}`"
+        />
+      </div>
+      <div v-if="!print && order.status == 'PENDING'">
+        <OrderDialogPaymentDialog
+          :banks="useBanks.paymentMethods.value.items"
+          :order="order"
+          @update="onSuccess"
+        >
+          <ElButton class="!bg-[#ebf5ff] !border-[#c5e1ff] !text-[#409eff]">
+            <div class="flex items-center gap-2">
+              <img
+                :src="'/images/payment-method.png'"
+                alt="payment-method"
+                class="w-[30px] h-[30px] object-contain"
+              />
+              <SharedTypography
+                tag="p"
+                variant="body-small"
+                :label="'Change payment method'"
+              />
+            </div>
+          </ElButton>
+        </OrderDialogPaymentDialog>
+      </div>
     </div>
   </div>
 </template>

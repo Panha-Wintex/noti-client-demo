@@ -40,7 +40,7 @@ export default function () {
     }
     successNotification({
       title: t("notification.updated_successfully"),
-      message: "Invoice Slip has been updated! ",
+      message: "Payment method has been updated!",
     });
 
     state.status = "completed";

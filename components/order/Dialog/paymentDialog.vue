@@ -32,9 +32,9 @@
           <div
             v-for="item in banks"
             :key="item.name"
-            class="w-full border rounded-xl p-4 mt-2"
+            class="w-full mt-2 border rounded-xl"
           >
-            <el-radio :value="item.type" class="w-full">
+            <el-radio :value="item.type" class="w-full !h-full p-4">
               <div class="flex gap-x-2 items-center">
                 <img
                   :src="item.options.logo"
@@ -52,34 +52,38 @@
             </el-radio>
             <div
               v-if="item.type == 'BANK_TRANSFERS' && bank == 'BANK_TRANSFERS'"
-              class="bg-secondary-150 rounded-lg flex items-center gap-3 px-4 py-3 mt-2"
+              class="px-4 pb-4"
             >
-              <div class="flex flex-col">
-                <shared-typography
-                  tag="span"
-                  variant="mini"
-                  weight="semibold"
-                  :label="
-                    banks.filter((e) => e.type == bank)[0].options
-                      .provider_detail
-                  "
-                />
-                <shared-typography
-                  tag="span"
-                  variant="mini"
-                  weight="semibold"
-                  class="text-primary-500"
-                  :label="
-                    banks.filter((e) => e.type == bank)[0].options.fullname
-                  "
-                />
-                <shared-typography
-                  tag="span"
-                  variant="body-medium"
-                  weight="bold"
-                  class="text-primary-500"
-                  :label="banks.filter((e) => e.type == bank)[0].options.key"
-                />
+              <div
+                class="bg-secondary-150 rounded-lg flex items-center gap-3 px-4 py-3"
+              >
+                <div class="flex flex-col">
+                  <shared-typography
+                    tag="span"
+                    variant="mini"
+                    weight="semibold"
+                    :label="
+                      banks.filter((e) => e.type == bank)[0].options
+                        .provider_detail
+                    "
+                  />
+                  <shared-typography
+                    tag="span"
+                    variant="mini"
+                    weight="semibold"
+                    class="text-primary-500"
+                    :label="
+                      banks.filter((e) => e.type == bank)[0].options.fullname
+                    "
+                  />
+                  <shared-typography
+                    tag="span"
+                    variant="body-medium"
+                    weight="bold"
+                    class="text-primary-500"
+                    :label="banks.filter((e) => e.type == bank)[0].options.key"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -183,23 +187,43 @@ const plan = computed(() => {
   return {
     uid: props.order.uid,
     currency: {
-      uid: props.order.list_items[0].currency.uid,
-      format: props.order.list_items[0].currency.format,
-      code: props.order.list_items[0].currency.code,
-      name: props.order.list_items[0].currency.name,
+      uid: props.order.list_items ? props.order.list_items[0].currency.uid : "",
+      format: props.order.list_items
+        ? props.order.list_items[0].currency.format
+        : "",
+      code: !props.order.list_items
+        ? ""
+        : props.order.list_items[0].currency.code,
+      name: !props.order.list_items
+        ? ""
+        : props.order.list_items[0].currency.name,
     },
     currency_uid: "",
-    current_price: Number(props.order.actual_price),
-    name: props.order.list_items[0].name,
-    description: props.order.list_items[0].description,
+    current_price: Number(
+      !props.order.list_items ? "" : props.order.actual_price
+    ),
+    name: !props.order.list_items ? "" : props.order.list_items[0].name,
+    description: !props.order.list_items
+      ? ""
+      : props.order.list_items[0].description,
     is_popular: false,
     options: {
       api_access: true,
-      maximum_sender: props.order.list_items[0].options.maximum_sender,
-      per_unit_price: props.order.list_items[0].options.per_unit_price,
-      sms_max: Number(props.order.list_items[0].credit),
-      expired_in: props.order.list_items[0].options.expired_in,
-      expired_in_unit: props.order.list_items[0].options.expired_in_unit,
+      maximum_sender: !props.order.list_items
+        ? 0
+        : props.order.list_items[0].options.maximum_sender,
+      per_unit_price: !props.order.list_items
+        ? 0
+        : props.order.list_items[0].options.per_unit_price,
+      sms_max: Number(
+        !props.order.list_items ? "" : props.order.list_items[0].credit
+      ),
+      expired_in: !props.order.list_items
+        ? 0
+        : props.order.list_items[0].options.expired_in,
+      expired_in_unit: !props.order.list_items
+        ? ""
+        : props.order.list_items[0].options.expired_in_unit,
     },
   };
 });
