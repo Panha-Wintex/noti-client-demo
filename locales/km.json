@@ -38,6 +38,10 @@
   "phone_number": "លេខទូរស័ព្ទ",
   "email_address": "អាសយដ្ឋានអ៊ីមែល",
   "member_type": "ប្រភេទសមាជិក",
+  "member_types": {
+    "people": "ផ្ទាល់ខ្លួន",
+    "company" : "ក្រុមហ៊ុន"
+  },
   "confirm_password": "បញ្ជាក់ពាក្យសម្ងាត់",
   "referral_code": "កូដណែនាំ (ស្រេចចិត្ត)",
   "register": "ចុះឈ្មោះ",

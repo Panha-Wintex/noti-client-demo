@@ -17,13 +17,13 @@
       </div>
     </template>
     <template #default>
-        <div v-show="loading" class="flex flex-col justify-center items-center space-y-2" :style="{ height }">
+      <div v-if="loading" class="flex flex-col justify-center items-center space-y-2" :style="{ height }">
           <div>
             <LoaderRing class="text-primary-300 w-[40px] md:w-[80px] h-auto"/>
           </div>
             <SharedTypography tag="h1" variant="headline-1" label="Loading..."/>
-        </div>
-        <component v-show="!loading" :is="body"/>
+      </div>
+      <component v-else :is="body" v-bind="componentProps"/>
     </template>
     <template #footer>
       <component :is="footer" />
@@ -34,18 +34,11 @@
 <script lang="ts" setup>
 import { useWindowSize } from "@vueuse/core";
 import { BREAKPOINT } from "~/utils/constants/screen.constant";
+import LoaderRing from "~/components/loader/Ring.vue";
 
 const DialogStore = useDialogStore();
 const { width: windowSize } = useWindowSize();
-const { isDialogOpen, header, body, footer, width, height, loading } = storeToRefs(DialogStore);
-
-const ProfileForm = defineAsyncComponent(
-  {
-    loader: () => import("~/components/profile/ProfileForm.vue"),
-  }
-);
-
-loading.value = true
+const { isDialogOpen, header, body, footer, width, height, loading, componentProps } = storeToRefs(DialogStore);
 
 const handleDialogClose = async () => await DialogStore.onClose();
 
