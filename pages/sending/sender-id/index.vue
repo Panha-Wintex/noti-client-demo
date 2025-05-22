@@ -62,6 +62,9 @@ import type { SenderDTO } from "~/types/dto/sending/sender.dto";
 import { useDebounceFn } from "@vueuse/core";
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import Trash from "~/components/icons/Trash.vue";
+import usePlanRedeemComposable from "~/composables/plan-redeem/use.plan-redeem.composable";
+import Cart from "~/components/icons/Cart.vue";
+import ShoppingCart from "~/components/icons/ShoppingCart.vue";
 
 const { t } = useI18n();
 const useSenderId = useSendingComposable();
@@ -73,11 +76,14 @@ const {
   header: AlertDialogHeader,
   description,
   onConfirm,
+  confirmBtnLabel,
 } = storeToRefs(alertDialogStore);
+const { isActive } = usePlanRedeemComposable()
+const { isDialogOpen, header, body, componentProps, loading, height } = storeToRefs(DialogStore);
+const router = useRouter()
+const localPath = useLocalePath()
 
 await useSenderId.get();
-
-const { isDialogOpen, header, body, componentProps, loading, height } = storeToRefs(DialogStore);
 
 const handleSubmitSuccess = async () => {
   isDialogOpen.value = false;
@@ -89,7 +95,23 @@ const handleSortChange = (value: SortValue) => {
   useSenderId.query.value.sort = value.order === "descending" ? "desc" : "asc";
 };
 
+const showWarning = () => {
+  isAlertDialogOpen.value = true;
+  variants.value = "no-cancel";
+
+  AlertDialogHeader.value.title = 'Plan Inactive';
+  AlertDialogHeader.value.icon = ShoppingCart
+
+  description.value = 'Please subscribe to a plan before proceed to next step';
+  confirmBtnLabel.value = 'Okay'
+  onConfirm.value = async() => { router.push(localPath('/subscriptions')) }
+} 
+
 const handleAddClick = async() => {
+  if(!isActive.value){
+    showWarning()
+    return
+  }
   loading.value = true
   height.value = '796px'
   isDialogOpen.value = true;

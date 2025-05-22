@@ -176,6 +176,9 @@ if (
   )
 ) {
   router.push(localePath("/profile"));
+  
+  dialog.height.value = '564px'
+  dialog.loading.value = true
   dialog.isDialogOpen.value = true;
   dialog.isEdit.value = true;
 
@@ -183,10 +186,16 @@ if (
   dialog.header.value.icon = Profile;
   dialog.header.value.color = "warning";
 
-  dialog.body.value = h(ProfileAddressForm, {
+  const module = await import("~/components/profile/ProfileAddressForm.vue");
+
+  dialog.componentProps.value = {
     data: null,
     onSuccess: onUpdateSuccess,
-  });
+  }
+
+  dialog.body.value = module.default
+
+  dialog.loading.value = false
 }
 
 const handlePurchaseClick = async () => {

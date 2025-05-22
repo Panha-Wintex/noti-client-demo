@@ -85,6 +85,8 @@ import { useDebounceFn } from "@vueuse/core";
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import type { SortValue } from "~/types/common/table.common";
 import UploadFile from "~/components/icons/UploadFile.vue";
+import ShoppingCart from "~/components/icons/ShoppingCart.vue";
+import usePlanRedeemComposable from "~/composables/plan-redeem/use.plan-redeem.composable";
 
 const { t } = useI18n();
 
@@ -100,11 +102,26 @@ const {
   header: AlertDialogHeader,
   description,
   onConfirm,
+  confirmBtnLabel
 } = storeToRefs(alertDialogStore);
 const router = useRouter();
+const usePlanRedeem = usePlanRedeemComposable()
+const localPath = useLocalePath()
 
 
 await useContactGroup.get();
+
+const showWarning = () => {
+  isAlertDialogOpen.value = true;
+  variants.value = "no-cancel";
+
+  AlertDialogHeader.value.title = 'Plan Inactive';
+  AlertDialogHeader.value.icon = ShoppingCart
+
+  description.value = 'Please subscribe to a plan before proceed to next step';
+  confirmBtnLabel.value = 'Okay'
+  onConfirm.value = async() => { router.push(localPath('/subscriptions')) }
+} 
 
 const handleSubmitSuccess = async () => {
   isDialogOpen.value = false;
@@ -169,6 +186,10 @@ const handleStatusChange = useDebounceFn((uid: string, status: boolean) => {
 }, DEFAULT_DEBOUNCE_MS);
 
 const handleAddClick = async() => {
+  if(!usePlanRedeem.isActive.value){
+    showWarning()
+    return
+  }
   height.value = '313px'
   loading.value = true
   isDialogOpen.value = true;
@@ -187,6 +208,10 @@ const handleAddClick = async() => {
 };
 
 const handleImportClick = async() => {
+  if(!usePlanRedeem.isActive.value){
+    showWarning()
+    return
+  }
   height.value = '559px'
   loading.value = true
   isDialogOpen.value = true;
