@@ -73,14 +73,14 @@
       </template>
       <template #default="scope">
         <div class="w-full flex justify-center">
-          <SharedTagsSuccessTag v-if="scope.row.status.toLocaleLowerCase() === 'delivered'" :text="scope.row.status.toLocaleLowerCase()" />
-          <SharedTagsDangerTag v-else-if="scope.row.status.toLocaleLowerCase() === 'failed'" :text="scope.row.status.toLocaleLowerCase()" />
-          <SharedTagsDangerTag v-else-if="scope.row.status.toLocaleLowerCase() === 'cancelled'" :text="scope.row.status.toLocaleLowerCase()" />
+          <SharedTagsSuccessTag v-if="scope.row.status.toLocaleLowerCase() === 'delivered'" :text="'report.status.delivered'" />
+          <SharedTagsDangerTag v-else-if="scope.row.status.toLocaleLowerCase() === 'failed'" :text="'report.status.fail'" />
+          <SharedTagsDangerTag v-else-if="scope.row.status.toLocaleLowerCase() === 'cancelled'" :text="'data_status.cancelled'" />
           <SharedTagsProcessingTag
             v-else-if="scope.row.status.toLocaleLowerCase() === 'processing'"
-            :text="scope.row.status.toLocaleLowerCase()"
+            :text="'report.status.processing'"
           />
-          <SharedTagsPendingTag v-else-if="scope.row.status.toLocaleLowerCase() === 'scheduled'" :text="scope.row.status.toLocaleLowerCase()" />
+          <SharedTagsPendingTag v-else-if="scope.row.status.toLocaleLowerCase() === 'scheduled'" :text="'report.status.scheduled'" />
         </div>
       </template>
     </el-table-column>

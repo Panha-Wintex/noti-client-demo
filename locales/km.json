@@ -64,7 +64,7 @@
   "today": "ថ្ងៃនេះ",
 
   "user": "អ្នកប្រើ",
-  "amount": "ចំនួន",
+  "amount": "ចំនួនទឹកប្រាក់",
   "before": "មុន",
   "after": "ក្រោយ",
   "upgrade_package": "ដំឡើងកញ្ចប់",
@@ -228,7 +228,7 @@
   "all_messages": "សារទាំងអស់",
   "exort": "នាំចេញ",
 
-   "campaign_information": "ព័ត៌មានអំពីយុទ្ធនាការ",
+  "campaign_information": "ព័ត៌មានអំពីយុទ្ធនាការ",
   "campaign_id": "លេខសម្គាល់យុទ្ធនាការ",
   "delivery_at": "ដឹកជញ្ជូននៅ",
   "campaign_type": "ប្រភេទយុទ្ធនាការ",
@@ -246,6 +246,33 @@
   "credit_amount_zero": "ចំនួនឥណទាន 0",
   "service_life_zero": "អាយុកាលសេវាកម្ម 0 ថ្ងៃ",
   "sender_maximum_zero": "អ្នកផ្ញើអតិបរមា 0",
+
+  "add_new_contact": "បន្ថែមអ្នកទំនាក់ទំនងថ្មី",
+  "edit_contact": "កែប្រែអ្នកទំនាក់ទំនង",
+  "delete_contact_forever": "លុបអ្នកទំនាក់ទំនងនេះជារហូតមែនទេ?",
+  "delete_contact_confirmation": "តើអ្នកប្រាកដជាចង់លុបអ្នកទំនាក់ទំនងនេះមែនទេ? សកម្មភាពនេះមិនអាចត្រូវបានមិនគ្រប់គ្រាន់វិញទេ សូមបញ្ជាក់ការសម្រេចចិត្តរបស់អ្នក.",
+  "import_contact": "នាំចូលអ្នកទំនាក់ទំនង",
+  "marketing": "ទីផ្សារ",
+  "remaining": "នៅសល់",
+  "select_subaccount": "ជ្រើសរើសគណនីរង",
+  "delete_otp_project_confirmation": "តើអ្នកប្រាកដជាចង់លុបគម្រោង OTP នេះមែនទេ?",
+  "year_ago": "ឆ្នាំមុន",
+  "month_ago": "ខែមុន",
+  "day_ago": "ថ្ងៃមុន",
+  "hour_ago": "ម៉ោងមុន",
+  "minute_ago": "នាទីមុន",
+
+  "plan": "ផែនការ",
+  "unit_sms": "ចំនួនសារ SMS",
+  "create_own_sending_server": "បង្កើតម៉ាស៊ីនបញ្ជូនផ្ទាល់ខ្លួន",
+  "create_subordinate_account": "បង្កើតគណនីរង",
+  "confirm_sender_name_account": "បញ្ជាក់គណនីឈ្មោះអ្នកផ្ញើ",
+  "api_access": "ចូលប្រើ API",
+  "max_activate_sender": "ចំនួនអ្នកផ្ញើដែលអាចធ្វើឲ្យសកម្មបានអតិបរមា",
+  "max_contact_groups": "ចំនួនក្រុមទំនាក់ទំនងអតិបរមា",
+  "max_contacts": "ចំនួនអ្នកទំនាក់ទំនងអតិបរមា",
+  "unlimited": "មិនកំណត់",
+  "price_per_sms": "តម្លៃក្នុងមួយសារ SMS",
 
   "profile": {
     "password_rules": "ច្បាប់ពាក្យសម្ងាត់",
@@ -346,7 +373,6 @@
     "add_phone_number_choose_delimiter": "**បញ្ចូលលេខទូរស័ព្ទ ដោយជ្រើសរើសសញ្ញាចែក",
     "select_sender": "ជ្រើសរើសអ្នកផ្ញើ",
     "enter_a_message": "បញ្ចូលសារ...",
-    "sender_id": "ឈ្មោះអ្នកផ្ញើសារ",
     "select_contact_group": "ជ្រើសរើសក្រុមទំនាក់ទំនង",
     "characters": "តួអក្សរ",
     "total": "សរុប",
@@ -378,11 +404,13 @@
       "dr_success": "បានផ្ញើដោយជោគជ័យ",
       "dr_fail": "បានផ្ញើដោយជោគជ័យ",
       "delivered": "បានផ្ញើដល់",
-      "blocked": "បានរារាំង",
-      "invalid_number": "លេខមិនត្រឹមត្រូវ",
+      "blocklist": "បានរារាំង",
+      "invalid_msn": "លេខមិនត្រឹមត្រូវ",
       "expired": "ផុតកំណត់",
-      "failed": "បរាជ័យ",
-      "waiting_dr": "កំពុងរង់ចាំ DR"
+      "fail": "បរាជ័យ",
+      "waiting_dr": "កំពុងរង់ចាំ DR",
+      "processing": "កំពុងដំណើរការ",
+      "scheduled": "កាលវិភាគ"
     }
   },
 
@@ -560,17 +588,16 @@
   },
 
   "data_status": {
-    "active": "សកម្ម",
+    "new": "ថ្មី",
     "pending": "កំពុងរង់ចាំ",
-    "block": "បានរារាំង",
-    "payment": "ការទូទាត់",
+    "active": "សកម្ម",
+    "ended": "បញ្ចប់",
+    "renew": "កំណត់ឡើងវិញ",
+    "block": "បិទ",
     "expired": "ផុតកំណត់",
-
-    "sm_new": "ថ្មី",
-    "sm_pending": "កំពុងរង់ចាំ",
-    "sm_active": "សកម្ម",
-    "sm_ended": "បញ្ចប់",
-    "sm_renew": "កំណត់ឡើងវិញ"
+    "approved": "អនុម័ត",
+    "rejected": "បដិសេធ",
+    "cancelled": "បោះបង់"
   },
 
   "10": "10",

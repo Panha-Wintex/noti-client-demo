@@ -109,19 +109,19 @@
       <template #default="scope">
         <SharedTagsSuccessTag
           v-if="scope.row.status.toLocaleLowerCase() === 'approved'"
-          :text="scope.row.status.toLocaleLowerCase()"
+          :text="'data_status.approved'"
         />
         <SharedTagsDangerTag
           v-else-if="scope.row.status.toLocaleLowerCase() === 'rejected'"
-          :text="scope.row.status.toLocaleLowerCase()"
+          :text="'data_status.rejected'"
         />
         <SharedTagsDangerTag
           v-else-if="scope.row.status.toLocaleLowerCase() === 'cancelled'"
-          :text="scope.row.status.toLocaleLowerCase()"
+          :text="'data_status.cancelled'"
         />
         <SharedTagsPendingTag
           v-else-if="scope.row.status.toLocaleLowerCase() === 'pending'"
-          :text="scope.row.status.toLocaleLowerCase()"
+          :text="'data_status.pending'"
         />
       </template>
     </el-table-column>

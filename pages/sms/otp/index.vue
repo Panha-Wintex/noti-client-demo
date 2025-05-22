@@ -40,6 +40,7 @@ import type { SortValue } from '~/types/common/table.common';
 const useOTPProject = useOtpProjectComposable()
 const router = useRouter()
 const useAlertDialog = useAlertDialogStore()
+const { t } = useI18n()
 const { variants, header: alertDialogHeader, onConfirm, isAlertDialogOpen, confirmBtnLabel } = storeToRefs(useAlertDialog)
 const localePath = useLocalePath();
 
@@ -63,7 +64,7 @@ const handleSortChange = (value: SortValue) => {
 
 const handleDeleteClick = (uid: string) => {
   variants.value = 'delete'
-  alertDialogHeader.value.title = 'Are you sure you want to delete this OTP Project?'
+  alertDialogHeader.value.title = t('delete_otp_project_confirmation')
   alertDialogHeader.value.icon = No
   onConfirm.value = async () => await useOTPProject.deleteById(uid, async () => await useOTPProject.get())
   confirmBtnLabel.value = 'Delete'
