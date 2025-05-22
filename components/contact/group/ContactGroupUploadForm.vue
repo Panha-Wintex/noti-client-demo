@@ -107,18 +107,21 @@ const requestData = {
 }
 
 const handleNextClick = useDebounceFn(async () => {
+  loading.value = true
   if (!useContactGroup.formRef.value) return
   await useContactGroup.formRef.value.validate(async (valid, fields) => {
     if (!valid) return;
 
     verifyUploadFile(async () => { swiperForm.next() })
   });
+  loading.value = false
 }, DEFAULT_DEBOUNCE_MS)
 
 const handleConfirmClick = async () => {
+  loading.value = true
   await useContactGroup.create()
   await uploadFile(useContactGroup.contactGroup.value.uid, () => emit('success'))
-
+  loading.value = false
 }
 
 const handleBackClick = useDebounceFn(async () => {

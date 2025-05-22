@@ -147,7 +147,9 @@ const loading = ref<boolean>(false);
 useUserAddress.setForm(props.data);
 
 const handleConfirmClick = async () => {
+  loading.value = true
   await useUserAddress.update(() => emit("success"));
+  loading.value = false
 };
 
 const handleCancelClick = () => {

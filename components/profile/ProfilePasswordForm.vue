@@ -112,6 +112,7 @@ import useAuthPasswordComposable from "~/composables/auth/use.auth.password.comp
 const dialogStore = useDialogStore();
 const { isDialogOpen } = storeToRefs(dialogStore);
 const useAuthPassword = useAuthPasswordComposable();
+const loading = ref<boolean>(false)
 
 const confirmButtonDisabled = computed(() => {
   const disabled = useAuthPassword.status.value === "pending" ? true : false;
@@ -119,7 +120,9 @@ const confirmButtonDisabled = computed(() => {
 });
 
 const handleConfirmClick = async () => {
+  loading.value = true
   await useAuthPassword.reset();
+  loading.value = false
 };
 
 const handleCancelClick = () => {
