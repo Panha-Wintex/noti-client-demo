@@ -69,7 +69,7 @@
       </template>
       <template #default="scope">
         <div class="flex items-center gap-5 py-2">
-          <IconsEyeOpen class="transition-all hover:scale-125 cursor-pointer" @click="emit('edit', scope.row)" />
+          <IconsEyeOpen class="transition-all hover:scale-125 cursor-pointer" @click="emit('preview', scope.row)" />
           <IconsTrash class="transition-all hover:scale-125 cursor-pointer" @click="emit('delete', scope.row.uid)" />
         </div>
       </template>
@@ -93,6 +93,7 @@ interface Props {
 
 interface EmitEvents {
   (e: "edit", data: SenderDTO): void;
+  (e: "preview", data: SenderDTO): void;
   (e: "delete", uid: string): void;
   (e: "sortChange", value: SortValue): void;
 }

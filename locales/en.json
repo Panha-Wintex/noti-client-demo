@@ -38,6 +38,10 @@
   "phone_number": "Phone Number",
   "email_address": "Email Address",
   "member_type": "Member Type",
+  "member_types": {
+    "people": "PERSONAL",
+    "company" : "COMPANY"
+  },
   "confirm_password": "Confirm Password",
   "referral_code": "Referral Code (Optional)",
   "register": "Register",
