@@ -143,9 +143,11 @@ if (data) {
 }
 
 const handleConfirmClick = async () => {
+  loading.value = true
   data?.uid
     ? await useSending.update(data?.uid, () => emit("success"))
     : await useSending.create(() => emit("success"));
+  loading.value = false
 };
 
 const handleCancelClick = () => {
