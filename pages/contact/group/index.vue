@@ -107,10 +107,8 @@ const router = useRouter();
 await useContactGroup.get();
 
 const handleSubmitSuccess = async () => {
-  
-  await useContactGroup.get();
   isDialogOpen.value = false;
-  
+  await useContactGroup.get();
 };
 
 const handleSortChange = (value: SortValue) => {
