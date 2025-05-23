@@ -74,18 +74,16 @@ const requestData = {
   type: 'contact' as DocumentUploadType
 }
 
-const swiperRef = ref<SwiperClass>()
-
-const onSwiper = (swiperInstance: SwiperClass) => {
-  swiperRef.value = swiperInstance
-}
-
 const handleNextClick = useDebounceFn(async () => {
+  loading.value = true
   await verifyUploadFile(async () => { swiperForm.next() })
+  loading.value = false
 }, DEFAULT_DEBOUNCE_MS)
 
 const handleConfirmClick = async () => {
+  loading.value = true
   await uploadFile(groupUid, () => emit('success'))
+  loading.value = false
 }
 
 const handleBackClick = useDebounceFn(async () => {

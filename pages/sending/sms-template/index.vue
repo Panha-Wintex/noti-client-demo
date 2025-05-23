@@ -58,36 +58,64 @@ const {
   isDialogOpen,
   header,
   body,
+  loading,
+  height,
+  componentProps
 } = storeToRefs(DialogStore)
 
 await useTemplate.get()
 
 const handleSubmitSuccess = async () => {
-  await useTemplate.get()
   isDialogOpen.value = false
+  await useTemplate.get()
 }
+  
+  
 
 const handleSortChange = (value: SortValue) => {
   useTemplate.query.value.order = value.prop
   useTemplate.query.value.sort = value.order === 'descending' ? 'desc' : 'asc'
 }
 
-const handleAddClick = () => {
+const handleAddClick = async() => {
+  loading.value = true
+  height.value = '361px'
+  isDialogOpen.value = true
+
   header.value.icon = Template
   header.value.title = t('add_new_template')
   header.value.color = 'success'
 
-  body.value = h(TemplateForm, {onSuccess: handleSubmitSuccess})
-  isDialogOpen.value = true
+  const module = await import("~/components/sending/template/TemplateForm.vue");
+
+  componentProps.value = {
+    onSuccess: handleSubmitSuccess,
+  };
+
+  body.value = module.default
+  
+  loading.value = false
 }
 
 const handleEditClick = async (data: TemplateDTO) => {
+  loading.value = true
+  height.value = '361px'
+  isDialogOpen.value = true
+
   header.value.title = t('edit_template')
   header.value.icon = Template
   header.value.color = 'warning'
 
-  body.value = h(TemplateForm, {data, onSuccess: handleSubmitSuccess})
-  isDialogOpen.value = true
+  const module = await import("~/components/sending/template/TemplateForm.vue");
+
+  componentProps.value = {
+    data,
+    onSuccess: handleSubmitSuccess,
+  };
+
+  body.value = module.default
+
+  loading.value = false
 }
 
 const handleStatusChange = useDebounceFn((uid: string, status: boolean) => {

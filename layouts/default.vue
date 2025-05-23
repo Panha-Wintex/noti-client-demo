@@ -48,7 +48,7 @@
             <div>
               <LoaderRing class="text-primary-300 w-[40px] md:w-[80px] h-auto"/>
             </div>
-              <SharedTypography tag="h1" variant="headline-1" label="Almost there!"/>
+              <SharedTypography tag="h1" variant="headline-1" label="Loading..."/>
           </div>
           
           <div v-show="!isLoading">
@@ -68,6 +68,7 @@ import { BREAKPOINT } from '~/utils/constants/screen.constant';
 import { getRouteNameFromPath } from '~/helpers/menu';
 import { MENU_ROUTES } from '~/utils/constants/menu-route.constant';
 import useUserComposable from '~/composables/user/use.user.composable';
+import usePlanRedeemComposable from '~/composables/plan-redeem/use.plan-redeem.composable';
 
 const router = useRouter();
 const route = useRoute();
@@ -77,16 +78,19 @@ const { title } = storeToRefs(pageStore);
 const { isOpen } = storeToRefs(sidebarStore)
 const { width } = useWindowSize()
 const profileStore = useProfileStore()
-const { profile } = storeToRefs(profileStore)
+const { profile, isPlanActive } = storeToRefs(profileStore)
 const { get: getUser, user } = await useUserComposable()
 const { t } = useI18n()
 const localePath = useLocalePath();
 const {isLoading} = useLoadingIndicator()
+const { isActive, getCurrentPlanStatus } = usePlanRedeemComposable()
 
 await getUser()
+await getCurrentPlanStatus()
 
 if (user) {
   profile.value = user.value
+  isPlanActive.value = isActive.value
 }
 
 const rightSideContent = ref<HTMLElement | null>(null);
@@ -120,23 +124,15 @@ watch(
     title.value = getRouteNameFromPath(newPath) ?? '';
     //nextTick here ensures t() runs after the component and i18n are fully initialized.
     nextTick(() => {
-      useHead({
-        title: t(getRouteNameFromPath(newPath) as string)
-      });
+      if(title.value){
+        useHead({
+          title: t(getRouteNameFromPath(newPath) as string)
+        });
+      }
     });
   },
   { immediate: true }
 );
-
-// watch(isLoading, () => {
-//   if (isLoading.value)
-//     ElLoading.service({
-//       fullscreen: true,
-//       lock: true,
-//       text: t("loading"),
-//     });
-//   else ElLoading.service().close();
-// });
 
 // Ensure width is set correctly after mount
 onMounted(() => {

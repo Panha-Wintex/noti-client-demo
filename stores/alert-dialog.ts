@@ -6,7 +6,7 @@ interface Header {
   icon: Component |  null
 }
 
-type AlertDialogVariant = 'success-view' | 'unsaved-changes' | 'delete' | null
+type AlertDialogVariant = 'success-view' | 'unsaved-changes' | 'delete' | 'no-cancel' | null
 
 export const useAlertDialogStore = defineStore('alert-dialog', () => {
   const isAlertDialogOpen = ref<boolean>(false)
