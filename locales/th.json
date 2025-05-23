@@ -257,7 +257,7 @@
   "import_contact": "นำเข้าผู้ติดต่อ",
   "marketing": "การตลาด",
   "remaining": "คงเหลือ",
-  "select_subaccount": "เลือกบัญชีย่อย",
+  "select_subaccount": "เลือกบัญชี่ย่อย",
   "delete_otp_project_confirmation": "คุณแน่ใจหรือไม่ว่าต้องการลบโปรเจกต์ OTP นี้?",
   "year_ago": "ปีที่แล้ว",
   "month_ago": "เดือนที่แล้ว",
@@ -276,6 +276,24 @@
   "max_contacts": "จำนวนผู้ติดต่อสูงสุด",
   "unlimited": "ไม่จำกัด",
   "price_per_sms": "ราคาต่อ SMS",
+
+  "invoice": "ใบแจ้งหนี้",
+  "tax": "ภาษี",
+  "bill_to": "ออกใบแจ้งหนี้ให้",
+  "invoice_number": "หมายเลขใบแจ้งหนี้",
+  "issue_date": "วันที่ออก",
+  "due_date": "วันครบกำหนด",
+  "list": "รายการ",
+  "add_payment_method": "เพิ่มวิธีการชำระเงิน",
+  "total_before_vat": "ยอดรวม",
+  "discount_before_vat": "ส่วนลด",
+  "sm_vat": "ภาษีมูลค่าเพิ่ม",
+  "net_amount": "ยอดสุทธิ",
+  "select_payment_method": "เลือกวิธีการชำระเงิน",
+  "preferred_method_secure": "วิธีที่ต้องการด้วยธุรกรรมที่ปลอดภัย",
+  "click_to_upload": "คลิกเพื่ออัปโหลด",
+  "or_drag_and_drop": "หรือลากและวาง",
+  "import_instruction": "สำหรับการนำเข้าไฟล์ที่รองรับได้สำเร็จ:",
 
   "profile": {
     "password_rules": "กฎรหัสผ่าน",
@@ -344,7 +362,6 @@
     "sent": "ส่งแล้ว",
     "fail": "ล้มเหลว",
     "cash_back": "เงินคืน",
-
     "current_plan": "แผนปัจจุบัน",
     "you_don`t_have_any_plan_yet": "คุณยังไม่มีแผนใดๆ"
   },
@@ -378,18 +395,15 @@
     "select_sender": "เลือกผู้ส่ง",
     "enter_a_message": "ป้อนข้อความ...",
     "select_contact_group": "เลือกกลุ่มผู้ติดต่อ",
-
     "characters": "ตัวอักษร",
     "total": "ยอดรวม",
     "total_number_of_recipients": "จำนวนผู้รับทั้งหมด",
     "send_now": "ส่งตอนนี้",
     "example_message": "ข้อความตัวอย่าง",
-
     "name_campaign": "ชื่อแคมเปญ",
     "name": "ชื่อ",
     "contact_group": "กลุ่มผู้ติดต่อ",
     "set_schedule": "กำหนดตาราง",
-
     "otp_listing": "รายการ OTP",
     "project_id": "รหัสโปรเจกต์",
     "enter_message": "ป้อนข้อความ"
@@ -399,7 +413,6 @@
     "campaign_name": "ชื่อแคมเปญ",
     "upload_type": "ประเภทการอัปโหลด",
     "success_rate": "อัตราความสำเร็จ",
-
     "number_of_all_contact": "จำนวนผู้ติดต่อทั้งหมด",
     "dr_status": "สถานะ DR",
     "refund": "คืนเงิน",
@@ -448,20 +461,17 @@
     "reference_number_length_exceed_15_digit": "ความยาวรหัสอ้างอิงเกิน 15 หลัก",
     "invalid_encoding": "การเข้ารหัสไม่ถูกต้อง",
     "invalid_userheader": "ส่วนหัวผู้ใช้ไม่ถูกต้อง",
-
     "eng_message_than_160_characters": "ข้อความภาษาอังกฤษยาวเกิน 160 ตัวอักษร",
     "thai_message_than_70_characters": "ข้อความภาษาไทยยาวเกิน 70 ตัวอักษร",
     "hexadecimal_message_than_280_characters": "ข้อความเลขฐานสิบหกยาวเกิน 280 ตัวอักษร",
     "eng_message_than_153_characters": "ข้อความภาษาอังกฤษยาวเกิน 153 ตัวอักษร",
     "thai_message_than_67_characters": "ข้อความภาษาไทยยาวเกิน 67 ตัวอักษร",
     "hexadecimal_message_than_268_characters": "ข้อความเลขฐานสิบหกยาวเกิน 268 ตัวอักษร",
-
     "invalid_timeStamp": "เวลาไม่ถูกต้อง",
     "invalid_validperiod": "ระยะเวลาที่ใช้ได้ไม่ถูกต้อง",
     "invalid_msg_type": "ประเภทข้อความไม่ถูกต้อง",
     "maximum_valid_period_is_12_hrs": "ระยะเวลาที่ใช้ได้สูงสุดคือ 12 ชั่วโมง หรือ 43200 วินาที",
     "maximum_valid_period_is_10_hrs": "ระยะเวลาที่ใช้ได้ขั้นต่ำคือ 10 นาที หรือ 600 วินาที",
-
     "user_is_null": "ผู้ใช้ว่างเปล่า",
     "password_is_null": "รหัสผ่านว่างเปล่า",
     "sno_is_not_number": "Sno ไม่ใช่ตัวเลข",
@@ -476,7 +486,6 @@
     "fullname_is_required": "ต้องกรอกชื่อเต็ม",
     "phone_is_required": "ต้องกรอกหมายเลขโทรศัพท์",
     "member_type_is_required": "ต้องเลือกประเภทสมาชิก",
-
     "address_required": "ต้องกรอกที่อยู่",
     "district_required": "ต้องกรอกอำเภอ",
     "province_required": "ต้องกรอกจังหวัด",
@@ -485,25 +494,21 @@
     "tax_number_required": "ต้องกรอกหมายเลขภาษี",
     "business_type_required": "ต้องกรอกประเภทธุรกิจ",
     "company_required": "ต้องกรอกชื่อบริษัท",
-
     "email_required": "กรุณากรอกอีเมลที่ถูกต้อง",
     "password_min_length": "รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร",
     "username_required": "กรุณากรอกชื่อผู้ใช้",
     "phone_required": "กรุณากรอกหมายเลขโทรศัพท์",
     "type_required": "กรุณาเลือกประเภท",
-
     "sender_required": "ต้องเลือกผู้ส่ง",
     "company_name_is_required": "ต้องกรอกชื่อบริษัท",
     "category_required": "ต้องเลือกหมวดหมู่",
     "document_required": "ต้องมีเอกสาร",
     "company_link_required": "ต้องกรอกลิงก์บริษัท",
-
     "name_required": "ต้องกรอกชื่อ",
     "message_required": "ต้องกรอกข้อความ",
     "message_length": "ข้อความควรมีระหว่าง 1 ถึง 160 ตัวอักษร",
     "contact_group_name_required": "ต้องกรอกชื่อกลุ่มผู้ติดต่อ",
     "code_required": "ต้องกรอกรหัส",
-
     "receiver_required": "กรุณากรอกหมายเลขโทรศัพท์อย่างน้อยหนึ่งหมายเลข",
     "sender_id_required": "ต้องกรอกรหัสผู้ส่ง",
     "country_code_required": "ต้องกรอกรหัสประเทศ",
@@ -511,7 +516,6 @@
     "schedule_time_required": "ต้องกรอกเวลากำหนด",
     "timezone_required": "ต้องกรอกโซนเวลา",
     "file_required": "ต้องมีไฟล์",
-
     "description_required": "ต้องกรอกคำอธิบาย",
     "otp_length_required": "ต้องกรอกความยาวของ OTP",
     "expiration_period_required": "ต้องกรอกระยะเวลาหมดอายุ",
@@ -526,28 +530,24 @@
     "updated_successfully": "อัปเดตสำเร็จ",
     "password_reset_success": "รีเซ็ตรหัสผ่านสำเร็จ!",
     "profile_updated": "อัปเดตโปรไฟล์สำเร็จ!",
-
     "address_updated": "อัปเดตที่อยู่สำเร็จ!",
     "created_successfully": "สร้างสำเร็จ",
     "sender_created": "สร้างผู้ส่งสำเร็จ!",
     "sender_updated": "อัปเดตผู้ส่งสำเร็จ!",
     "deleted_successfully": "ลบสำเร็จ",
     "sender_deleted": "ถูกลบ",
-
     "quick_send_created": "สร้างการส่งด่วนสำเร็จ!",
     "campaign_created": "สร้างแคมเปญสำเร็จ!",
     "otp_project_created": "สร้างโปรเจกต์ OTP สำเร็จ!",
     "otp_project_updated": "อัปเดตโปรเจกต์ OTP สำเร็จ!",
     "file_not_found": "ไม่พบไฟล์!",
     "profile_not_found": "ไม่พบโปรไฟล์!",
-
     "invalid_phone_number": "หมายเลขโทรศัพท์ไม่ถูกต้อง",
     "group_uid_not_found": "ไม่พบรหัสกลุ่ม!",
     "created_contact_message": "สร้างผู้ติดต่อใหม่สำเร็จ!",
     "updated_contact_message": "อัปเดตผู้ติดต่อสำเร็จ!",
     "status_updated_successfully": "อัปเดตสถานะสำเร็จ!",
     "deleted_contact_message": "ลบผู้ติดต่อสำเร็จ",
-
     "template_created": "สร้างเทมเพลตสำเร็จ!",
     "template_updated": "อัปเดตเทมเพลตสำเร็จ!",
     "template_deleted": "ลบเทมเพลตสำเร็จ",
@@ -587,7 +587,7 @@
     "China_Standard_Time": "(GMT+08:00) เวลามาตรฐานจีน",
     "Japan_Standard_Time": "(GMT+09:00) เวลามาตรฐานญี่ปุ่น",
     "Korea_Standard_Time": "(GMT+09:00) เวลามาตรฐานเกาหลี",
-    "Australian_Eastern_Standard_Time": "(GMT+10:00) เวลามาตรฐานต illegals ออสเตรเลีย",
+    "Australian_Eastern_Standard_Time": "(GMT+10:00) เวลามาตรฐานตะวันออกออสเตรเลีย",
     "Solomon_Standard_Time": "(GMT+11:00) เวลามาตรฐานหมู่เกาะโซโลมอน",
     "New_Zealand_Standard_Time": "(GMT+12:00) เวลามาตรฐานนิวซีแลนด์",
     "Samoa_Standard_Time_GMT13": "(GMT+13:00) เวลามาตรฐานซามัว"

@@ -1,22 +1,29 @@
 <template>
   <component :is="tag" :class="[variant, `font-${weight}`]" class="break-words">
-    {{ label.toString() }}
+    {{ label }}
   </component>
 </template>
 
 <script setup lang="ts">
-
 interface Props {
-  tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span",
-  variant: "headline-6" | "headline-4" | "headline-2" | "headline-1" | "body-extra-medium" | "body-medium" | "body-small" | "body-extra-small" | "mini"
-  weight?: "normal" | "medium" | "semibold" | "bold",
-  label: string | number
+  tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span";
+  variant:
+    | "headline-6"
+    | "headline-4"
+    | "headline-2"
+    | "headline-1"
+    | "body-extra-medium"
+    | "body-medium"
+    | "body-small"
+    | "body-extra-small"
+    | "mini";
+  weight?: "normal" | "medium" | "semibold" | "bold";
+  label: string | number;
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  weight: 'normal'
-})
-
+  weight: "normal",
+});
 </script>
 
 <style scoped>
