@@ -1,7 +1,7 @@
 <template>
   <div>
           <div class="flex justify-between">
-            <SharedTypography tag="p" variant="body-small" :label="'Message'" />
+            <SharedTypography tag="p" variant="body-small" :label="$t('sending.message')" />
             <SharedTypography
               tag="p"
               variant="body-small"

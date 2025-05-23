@@ -55,7 +55,7 @@
             variant="body-extra-small"
             weight="medium"
             class="text-secondary-800 text-nowrap"
-            :label="'Delivered at'"
+            :label="$t('delivered_at')"
           />
         </div>
       </template>
@@ -68,19 +68,19 @@
     <el-table-column min-width="150">
       <template #header>
         <div class="w-full text-center">
-          <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="'Status'" />
+          <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="$t('status')" />
         </div>
       </template>
       <template #default="scope">
         <div class="w-full flex justify-center">
-          <SharedTagsSuccessTag v-if="scope.row.status.toLocaleLowerCase() === 'delivered'" :text="scope.row.status.toLocaleLowerCase()" />
-          <SharedTagsDangerTag v-else-if="scope.row.status.toLocaleLowerCase() === 'failed'" :text="scope.row.status.toLocaleLowerCase()" />
-          <SharedTagsDangerTag v-else-if="scope.row.status.toLocaleLowerCase() === 'cancelled'" :text="scope.row.status.toLocaleLowerCase()" />
+          <SharedTagsSuccessTag v-if="scope.row.status.toLocaleLowerCase() === 'delivered'" :text="'report.status.delivered'" />
+          <SharedTagsDangerTag v-else-if="scope.row.status.toLocaleLowerCase() === 'failed'" :text="'report.status.fail'" />
+          <SharedTagsDangerTag v-else-if="scope.row.status.toLocaleLowerCase() === 'cancelled'" :text="'data_status.cancelled'" />
           <SharedTagsProcessingTag
             v-else-if="scope.row.status.toLocaleLowerCase() === 'processing'"
-            :text="scope.row.status.toLocaleLowerCase()"
+            :text="'report.status.processing'"
           />
-          <SharedTagsPendingTag v-else-if="scope.row.status.toLocaleLowerCase() === 'scheduled'" :text="scope.row.status.toLocaleLowerCase()" />
+          <SharedTagsPendingTag v-else-if="scope.row.status.toLocaleLowerCase() === 'scheduled'" :text="'report.status.scheduled'" />
         </div>
       </template>
     </el-table-column>
@@ -125,7 +125,7 @@
             variant="body-extra-small"
             weight="medium"
             class="text-secondary-800 dark:text-secondary-250"
-            :label="'Actions'"
+            :label="$t('order.action')"
           />
         </div>
       </template>

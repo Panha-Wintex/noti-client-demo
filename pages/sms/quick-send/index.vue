@@ -19,7 +19,7 @@
               v-model:select="useQuickSend.form.value.countryCode"
               v-model="useQuickSend.form.value.receiver"
               :label="$t('sms.receiver')"
-              placeholder="0XXXXXXXXXX, 855XXXXXXXX"
+              :placeholder="receiverPlaceHolder"
               @keydown="handlePhoneKeydown"
             />
           </ElFormItem>
@@ -53,7 +53,7 @@
           <SharedSelect
             v-model="useQuickSend.form.value.senderId"
             :items="senderOptions"
-            :label="$t('sms.sender_id')"
+            :label="$t('menu.sender_id')"
             :placeholder="$t('sms.select_sender')"
           />
         </ElFormItem>
@@ -107,6 +107,7 @@ const useSenderId = useSendingComposable();
 const alertDialogStore = useAlertDialogStore();
 const { count } = SmsCounter;
 const router = useRouter();
+const { t } = useI18n();
 
 const messageCount = computed(() => count(useQuickSend.form.value.message));
 
@@ -116,6 +117,10 @@ const senderOptions = computed(() =>
     value: sender.sender_id,
   }))
 );
+
+const receiverPlaceHolder = computed(() => {
+  return`${useQuickSend.form.value.countryCode.dialing_code ?? '00'}XXXXXXXXXX, ${useQuickSend.form.value.countryCode.dialing_code ?? '00'}XXXXXXXX`
+})
 
 const receiverCount = computed(() => {
   // Split by delimiters: comma, dot, pipe, space
@@ -156,10 +161,9 @@ const handleSendClick = async () => {
 
     alertDialogStore.isAlertDialogOpen = true;
     alertDialogStore.confirmBtnLabel = "Send";
-    alertDialogStore.header.title = "Quick Send";
+    alertDialogStore.header.title = t('menu.quick_send');
     alertDialogStore.header.icon = PaperAirplane;
-    alertDialogStore.description =
-      "Are you sure to send quick send now? This action cannot be undone, so please confirm your decision.";
+    alertDialogStore.description = t('confirm_quick_send');
     alertDialogStore.onConfirm = async () => {
       await useQuickSend.create();
       router.push("/reports/quick");

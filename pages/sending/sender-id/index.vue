@@ -4,7 +4,7 @@
       class="flex flex-col md:flex-row md:justify-between md:items-center pb-4"
     >
       <SharedTypography
-        label="Sender ID"
+        :label="$t('menu.sender_id')"
         weight="bold"
         tag="h1"
         variant="body-extra-medium"
@@ -23,7 +23,7 @@
                 <IconsPlus />
               </div>
               <SharedTypography
-                label="Add new"
+                :label="$t('add_new')"
                 weight="medium"
                 tag="p"
                 variant="body-small"
@@ -33,13 +33,15 @@
         </div>
       </div>
     </div>
+
     <SendingSenderTable
       :loading="useSenderId.status.value"
       :data="useSenderId.senders.value.items"
-      @edit="handleEditClick"
+      @preview="handlePreviewClick"
       @delete="handleDeleteClick"
       @sortChange="handleSortChange"
     />
+
     <SharedPagination
       v-show="useSenderId.senders.value.items.length > 0"
       v-model:currentPage="useSenderId.query.value.page"
@@ -47,6 +49,7 @@
       :pageSize="useSenderId.query.value.limit"
       :total="useSenderId.senders.value.total"
     />
+
   </SharedPanel>
 </template>
 
@@ -59,10 +62,9 @@ import type { SenderDTO } from "~/types/dto/sending/sender.dto";
 import { useDebounceFn } from "@vueuse/core";
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import Trash from "~/components/icons/Trash.vue";
-
-const SenderForm = defineAsyncComponent(
-  () => import("~/components/sending/sender/SenderForm.vue")
-);
+import usePlanRedeemComposable from "~/composables/plan-redeem/use.plan-redeem.composable";
+import Cart from "~/components/icons/Cart.vue";
+import ShoppingCart from "~/components/icons/ShoppingCart.vue";
 
 const { t } = useI18n();
 const useSenderId = useSendingComposable();
@@ -74,15 +76,18 @@ const {
   header: AlertDialogHeader,
   description,
   onConfirm,
+  confirmBtnLabel,
 } = storeToRefs(alertDialogStore);
+const { isActive } = usePlanRedeemComposable()
+const { isDialogOpen, header, body, componentProps, loading, height } = storeToRefs(DialogStore);
+const router = useRouter()
+const localPath = useLocalePath()
 
 await useSenderId.get();
 
-const { isDialogOpen, header, body } = storeToRefs(DialogStore);
-
 const handleSubmitSuccess = async () => {
-  await useSenderId.get();
   isDialogOpen.value = false;
+  await useSenderId.get();
 };
 
 const handleSortChange = (value: SortValue) => {
@@ -90,22 +95,62 @@ const handleSortChange = (value: SortValue) => {
   useSenderId.query.value.sort = value.order === "descending" ? "desc" : "asc";
 };
 
-const handleAddClick = () => {
+const showWarning = () => {
+  isAlertDialogOpen.value = true;
+  variants.value = "no-cancel";
+
+  AlertDialogHeader.value.title = 'Plan Inactive';
+  AlertDialogHeader.value.icon = ShoppingCart
+
+  description.value = 'Please subscribe to a plan before proceed to next step';
+  confirmBtnLabel.value = 'Okay'
+  onConfirm.value = async() => { router.push(localPath('/subscriptions')) }
+} 
+
+const handleAddClick = async() => {
+  if(!isActive.value){
+    showWarning()
+    return
+  }
+  loading.value = true
+  height.value = '796px'
+  isDialogOpen.value = true;
+
   header.value.icon = Template;
   header.value.title = t("add_new_sender");
   header.value.color = "success";
 
-  body.value = h(SenderForm, { onSuccess: handleSubmitSuccess });
-  isDialogOpen.value = true;
+  const module = await import("~/components/sending/sender/SenderForm.vue");
+
+  componentProps.value = {
+    onSuccess: handleSubmitSuccess,
+  };
+
+  body.value = module.default
+  
+  loading.value = false
 };
 
-const handleEditClick = async (data: SenderDTO) => {
+const handlePreviewClick = async (data: SenderDTO) => {
+  loading.value = true
+  height.value = '666px'
+  isDialogOpen.value = true;
+
   header.value.title = t("preview_senderId");
   header.value.icon = Template;
   header.value.color = "info";
 
-  body.value = h(SenderForm, { data, onSuccess: handleSubmitSuccess });
-  isDialogOpen.value = true;
+  const module = await import("~/components/sending/sender/SenderForm.vue")
+
+  componentProps.value = {
+    data,
+    onSuccess: handleSubmitSuccess,
+    preview: true,
+  };
+
+  body.value = module.default
+
+  loading.value = false
 };
 
 const handleDeleteClick = async (uid: string) => {
@@ -127,6 +172,7 @@ watch(
   useDebounceFn(async () => await useSenderId.get(), DEFAULT_DEBOUNCE_MS),
   { deep: true }
 );
+
 </script>
 
 <style scoped></style>

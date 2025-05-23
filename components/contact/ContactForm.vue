@@ -10,7 +10,7 @@
         <SharedInput
           v-model="useContact.form.value.phone"
           :label="t('phone')"
-          placeholder="Phone number"
+          :placeholder="t('phone_number')"
         />
       </ElFormItem>
 
@@ -92,11 +92,11 @@ if (data?.uid) {
 }
 
 const handleConfirmClick = async () => {
-  loading.value = false;
+  loading.value = true
   data?.uid
     ? await useContact.update(data.uid, groupUid, () => emit("success"))
     : await useContact.create(groupUid, () => emit("success"));
-  loading.value = true;
+  loading.value = false
 };
 
 const handleCancelClick = () => {

@@ -1,13 +1,12 @@
 <template>
   <div>
-    <swiper @swiper="onSwiper" :allow-touch-move="false">
-      <!-- Step 1 -->
-      <swiper-slide>
-       <div class="mb-4">
-        <SharedUpload v-model:file-list="document" :request-data="requestData" :limit="1"
-          :remarks="$t('for_successful_import_of_supported_files') + ': .xlsx, .csv, .txt'" class="w-full"
-          accept=".xlsx,.csv,.txt" />
-       </div>
+    <swiper-container ref="swiperBasicRef" :allow-touch-move="false">
+      <swiper-slide :key="`slide-basic-1`">
+        <div class="mb-4">
+          <SharedUpload v-model:file-list="document" :request-data="requestData" :limit="1"
+            :remarks="$t('for_successful_import_of_supported_files') + ': .xlsx, .csv, .txt'" class="w-full"
+            accept=".xlsx,.csv,.txt" />
+        </div>
 
         <div class="flex flex-col-reverse sm:flex-row gap-2">
           <div class="w-full">
@@ -23,16 +22,14 @@
           </div>
         </div>
       </swiper-slide>
-
-      <!-- Step 2 -->
-      <swiper-slide>
+      <swiper-slide :key="`slide-basic-2`">
         <div v-show="verifiedResults" class="h-full">
-          <SharedContactVerification :verified-results="verifiedResults"/>
+          <SharedContactVerification :verified-results="verifiedResults" />
           <div class="flex flex-col-reverse sm:flex-row gap-2 py-4">
             <div class="w-full">
               <SharedButton @click="handleBackClick" variants="outline"
                 class="!text-secondary-600 !border-secondary-600">
-                <SharedTypography tag="p" variant="body-small" :label="$t('back')"/>
+                <SharedTypography tag="p" variant="body-small" :label="$t('back')" />
               </SharedButton>
             </div>
             <div class="w-full">
@@ -43,12 +40,11 @@
           </div>
         </div>
       </swiper-slide>
-    </swiper>
+    </swiper-container>
   </div>
 </template>
 
 <script setup lang="ts">
-import { Swiper, SwiperSlide } from 'swiper/vue';
 import 'swiper/swiper-bundle.css';
 import { useDebounceFn } from '@vueuse/core';
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
@@ -67,24 +63,20 @@ interface EmitEvents {
 const emit = defineEmits<EmitEvents>()
 const { groupUid } = defineProps<Props>()
 
-const {document, verifiedResults, verifyUploadFile, uploadFile } = useContactUploadComposable()
+const { document, verifiedResults, verifyUploadFile, uploadFile } = useContactUploadComposable()
 const dialogStore = useDialogStore()
-const { isDialogOpen  } = storeToRefs(dialogStore)
+const { isDialogOpen } = storeToRefs(dialogStore)
 const loading = ref<boolean>(false)
+const swiperBasicRef = ref(null)
+const swiperForm = useSwiper(swiperBasicRef)
 
 const requestData = {
   type: 'contact' as DocumentUploadType
 }
 
-const swiperRef = ref<SwiperClass>()
-
-const onSwiper = (swiperInstance: SwiperClass) => {
-  swiperRef.value = swiperInstance
-}
-
 const handleNextClick = useDebounceFn(async () => {
   loading.value = true
-  await verifyUploadFile(async () => { swiperRef.value?.slideNext() })
+  await verifyUploadFile(async () => { swiperForm.next() })
   loading.value = false
 }, DEFAULT_DEBOUNCE_MS)
 
@@ -95,7 +87,7 @@ const handleConfirmClick = async () => {
 }
 
 const handleBackClick = useDebounceFn(async () => {
-  swiperRef.value?.slidePrev()
+  swiperForm.prev()
 }, DEFAULT_DEBOUNCE_MS)
 
 const handleCancelClick = () => {

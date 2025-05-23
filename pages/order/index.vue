@@ -35,8 +35,6 @@ const router = useRouter()
 const useAlertDialog = useAlertDialogStore()
 const { variants, header: alertDialogHeader, onConfirm, isAlertDialogOpen, confirmBtnLabel } = storeToRefs(useAlertDialog)
 
-await useOrder.get()
-
 const handleViewClick = (uid: string) => {
   router.push(localePath(`/order/${uid}`))
 }
@@ -45,10 +43,17 @@ const handleCancelClick = (uid: string) => {
   variants.value = 'delete'
   alertDialogHeader.value.title = t('notification.cancel_order')
   alertDialogHeader.value.icon = No
-  onConfirm.value = async () => await useOrder.cancel(uid, async () => await useOrder.get())
+  onConfirm.value = async () => await useOrder.cancel(uid, async () => {
+  
+    await useOrder.get()
+    
+  })
   confirmBtnLabel.value = 'Cancel'
   isAlertDialogOpen.value = true
 }
+
+await useOrder.get()
+
 
 watch(
   () => useOrder.query,

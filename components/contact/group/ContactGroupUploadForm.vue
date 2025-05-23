@@ -107,8 +107,8 @@ const requestData = {
 }
 
 const handleNextClick = useDebounceFn(async () => {
-  if (!useContactGroup.formRef.value) return
   loading.value = true
+  if (!useContactGroup.formRef.value) return
   await useContactGroup.formRef.value.validate(async (valid, fields) => {
     if (!valid) return;
 

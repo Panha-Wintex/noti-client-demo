@@ -85,20 +85,15 @@ import { useDebounceFn } from "@vueuse/core";
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import type { SortValue } from "~/types/common/table.common";
 import UploadFile from "~/components/icons/UploadFile.vue";
+import ShoppingCart from "~/components/icons/ShoppingCart.vue";
+import usePlanRedeemComposable from "~/composables/plan-redeem/use.plan-redeem.composable";
 
 const { t } = useI18n();
-
-const ContactGroupForm = defineAsyncComponent(
-  () => import("~/components/contact/group/ContactGroupForm.vue")
-);
-const ContactGroupUploadForm = defineAsyncComponent(
-  () => import("~/components/contact/group/ContactGroupUploadForm.vue")
-);
 
 const useContactGroup = useContactGroupComposable();
 const DialogStore = useDialogStore();
 
-const { isDialogOpen, header, body, isEdit } = storeToRefs(DialogStore);
+const { isDialogOpen, header, body, loading, componentProps, height } = storeToRefs(DialogStore);
 
 const alertDialogStore = useAlertDialogStore();
 const {
@@ -107,14 +102,30 @@ const {
   header: AlertDialogHeader,
   description,
   onConfirm,
+  confirmBtnLabel
 } = storeToRefs(alertDialogStore);
 const router = useRouter();
+const usePlanRedeem = usePlanRedeemComposable()
+const localPath = useLocalePath()
+
 
 await useContactGroup.get();
 
+const showWarning = () => {
+  isAlertDialogOpen.value = true;
+  variants.value = "no-cancel";
+
+  AlertDialogHeader.value.title = 'Plan Inactive';
+  AlertDialogHeader.value.icon = ShoppingCart
+
+  description.value = 'Please subscribe to a plan before proceed to next step';
+  confirmBtnLabel.value = 'Okay'
+  onConfirm.value = async() => { router.push(localPath('/subscriptions')) }
+} 
+
 const handleSubmitSuccess = async () => {
-  await useContactGroup.get();
   isDialogOpen.value = false;
+  await useContactGroup.get();
 };
 
 const handleSortChange = (value: SortValue) => {
@@ -128,17 +139,27 @@ const handleViewClick = (uid: string) => {
 };
 
 const handleEditClick = async (data: ContactGroupDTO) => {
-  body.value = h(ContactGroupForm, {
-    data: data,
-    onSuccess: handleSubmitSuccess,
-  });
+  height.value = '313px'
+  loading.value = true
+  isDialogOpen.value = true;
 
   header.value.title = t("edit_contact_group");
   header.value.icon = Group3;
   header.value.color = "warning";
 
-  isDialogOpen.value = true;
-  isEdit.value = true;
+  const module = await import("~/components/contact/group/ContactGroupForm.vue");
+
+  componentProps.value = {
+    onSuccess: handleSubmitSuccess
+  }
+  
+  componentProps.value = {
+    data: data,
+    onSuccess: handleSubmitSuccess,
+  }
+
+  body.value = module.default
+  loading.value = false
 };
 
 const handleDeleteClick = async (uid: string) => {
@@ -153,8 +174,10 @@ const handleDeleteClick = async (uid: string) => {
   description.value = t("notification.delete_contact_group_confirmation");
 
   onConfirm.value = async () => {
+    
     await useContactGroup.deleteById(uid);
     await useContactGroup.get();
+    
   };
 };
 
@@ -162,20 +185,49 @@ const handleStatusChange = useDebounceFn((uid: string, status: boolean) => {
   useContactGroup.updateStatus(uid, status, handleSubmitSuccess);
 }, DEFAULT_DEBOUNCE_MS);
 
-const handleAddClick = () => {
+const handleAddClick = async() => {
+  if(!usePlanRedeem.isActive.value){
+    showWarning()
+    return
+  }
+  height.value = '313px'
+  loading.value = true
+  isDialogOpen.value = true;
   header.value.icon = Group3;
   header.value.title = t("add_new_contact_group");
   header.value.color = "success";
-  body.value = h(ContactGroupForm, { onSuccess: handleSubmitSuccess });
-  isDialogOpen.value = true;
+
+  const module = await import("~/components/contact/group/ContactGroupForm.vue");
+
+  componentProps.value = {
+    onSuccess: handleSubmitSuccess
+  }
+
+  body.value = module.default;
+  loading.value = false
 };
 
-const handleImportClick = () => {
+const handleImportClick = async() => {
+  if(!usePlanRedeem.isActive.value){
+    showWarning()
+    return
+  }
+  height.value = '559px'
+  loading.value = true
+  isDialogOpen.value = true;
+
   header.value.icon = UploadFile;
   header.value.title = t("import_contact_group");
   header.value.color = "info";
-  body.value = h(ContactGroupUploadForm, { onSuccess: handleSubmitSuccess });
-  isDialogOpen.value = true;
+
+  const module = await import("~/components/contact/group/ContactGroupUploadForm.vue");
+
+  componentProps.value = {
+    onSuccess: handleSubmitSuccess
+  }
+
+  body.value = module.default;
+  loading.value = false
 };
 
 watch(

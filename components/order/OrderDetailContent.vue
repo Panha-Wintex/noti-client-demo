@@ -1,163 +1,475 @@
 <template>
-  <div :class="`grid bg-white ${print ? ' sm:grid-cols-5 sm:gap-4' : 'lg:grid-cols-5 lg:gap-4'}`">
-    <div :class="`col-span-1 ${print && 'sm:col-span-2'}`">
-      <CartSelectedPlan :plan="plan!" :sub-total="order.amount" :vat="order.vat" :grand-total="order.actual_price" />
-    </div>
-    <div :class="`col-span-1 space-y-4 ${print ? 'sm:col-span-3' : 'lg:col-span-4'}`">
-      <div>
-        <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="$t('buyer_information')" />
-        <hr class="my-4" />
-        <div class="bg-secondary-150 p-3 rounded-lg">
-          <SharedTypography tag="p" variant="body-small" :label="`Name: ${order.customer_name}`" />
-          <SharedTypography tag="p" variant="body-small"
-            :label="`Tax Number: ${order.customer_tax_number as string}`" />
-          <SharedTypography tag="p" variant="body-small" :label="`Address: ${order.customer_address.line_1}`" />
-          <SharedTypography tag="p" variant="body-small" :label="`Phone: ${order.customer_phone}`" />
+  <div :class="` bg-white space-y-6`">
+    <div
+      :class="[
+        !print ? 'max-md:flex-col md:items-start' : 'items-start',
+        'flex justify-between',
+      ]"
+    >
+      <SharedSms2fly :size="'invoice'" class="bg-white text-black" />
+      <div :class="[!print && 'max-md:items-end', 'flex flex-col']">
+        <SharedTypography
+          tag="h1"
+          variant="headline-1"
+          weight="bold"
+          class="!text-[40px]"
+          :label="`INVOICE`"
+        />
+        <div>
+          <SharedTypography
+            tag="h1"
+            variant="headline-1"
+            weight="bold"
+            class="!text-[20px] text-right"
+            :label="`${order?.company_name ?? '--'}`"
+          />
+          <SharedTypography
+            tag="p"
+            variant="body-small"
+            weight="medium"
+            class="text-right"
+            :label="`${order?.company_address?.line_1 ?? '--'}`"
+          />
+          <SharedTypography
+            tag="p"
+            variant="body-small"
+            weight="medium"
+            class="text-right"
+            :label="`${order?.company_email ?? '--'}`"
+          />
+          <SharedTypography
+            tag="p"
+            variant="body-small"
+            weight="medium"
+            class="text-right"
+            :label="`${order?.company_phone ?? '--'}`"
+          />
+          <SharedTypography
+            tag="p"
+            variant="body-small"
+            class="text-right"
+            :label="`Tax ${order?.company_tax_number as string ?? '--'}`"
+          />
         </div>
       </div>
-
+    </div>
+    <hr />
+    <div class="flex justify-between">
       <div>
-        <SharedTypography tag="p" variant="body-extra-medium" weight="medium" :label="$t('invoice_slip')" />
-        <hr class="my-4" />
-        <div class="flex flex-col justify-center items-center space-y-4 py-4">
-          <div class="flex text-left">
-            <SharedTypography v-if="print || !allowUpdate" tag="p" variant="body-small" class=""
-              :label="`Payment via: ${paymentMethod}`"/>
-            <SharedSelect v-else :label="$t('payment_method')" v-model="paymentMethodUid"
-              :items="usePaymentMethod.paymentMethods.value.items.map((item) => { return { value: item.uid, label: item.name } })"
-              class="!w-[250px] sm:!w-[350px] transition-all" 
-            />
+        <SharedTypography
+          tag="h1"
+          variant="headline-1"
+          weight="bold"
+          class="!text-[20px] text-secondary-600"
+          :label="`Bill to:`"
+        />
+        <SharedTypography
+          tag="h1"
+          variant="headline-1"
+          weight="bold"
+          class="!text-[20px]"
+          :label="`${order?.customer_name ?? '--'}`"
+        />
+        <SharedTypography
+          tag="p"
+          variant="body-small"
+          weight="medium"
+          :label="`${order?.customer_address?.line_1 ?? '--'}`"
+        />
+        <SharedTypography
+          tag="p"
+          variant="body-small"
+          weight="medium"
+          :label="`${order?.customer_email ?? '--'}`"
+        />
+        <SharedTypography
+          tag="p"
+          variant="body-small"
+          weight="medium"
+          :label="`${order?.customer_phone ?? '--'}`"
+        />
+        <SharedTypography
+          tag="p"
+          variant="body-small"
+          :label="`Tax ${order?.customer_tax_number as string ?? '--'}`"
+        />
+      </div>
+      <div class="flex flex-col gap-y-5">
+        <div class="flex flex-col">
+          <shared-typography
+            tag="h1"
+            variant="headline-1"
+            weight="bold"
+            class="!text-[15px] text-right"
+            :label="`Invoice Number`"
+          />
+          <SharedTypography
+            tag="p"
+            variant="body-extra-medium"
+            weight="normal"
+            class="text-secondary-700 !text-[15px] text-right"
+            :label="`#${order.invoice_key}`"
+          />
+        </div>
+        <div class="flex flex-col">
+          <shared-typography
+            tag="h1"
+            variant="headline-1"
+            weight="bold"
+            class="!text-[15px] text-right"
+            :label="`Issue Date`"
+          />
+          <shared-typography
+            tag="span"
+            weight="medium"
+            variant="body-extra-small"
+            class="text-secondary-700 !text-[15px] text-right"
+            :label="dateAsFormat(order.issue_at)"
+          />
+        </div>
+        <div class="flex flex-col">
+          <shared-typography
+            tag="h1"
+            variant="headline-1"
+            weight="bold"
+            class="!text-[15px] text-right"
+            :label="`Due Date`"
+          />
+          <shared-typography
+            tag="span"
+            weight="medium"
+            variant="body-extra-small"
+            class="text-secondary-700 !text-[15px] text-right"
+            :label="dateAsFormat(order.due_date)"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="border border-secondary-200 dark:border-slate-200 rounded-lg overflow-hidden"
+    >
+      <div
+        class="bg-secondary-200 dark:bg-slate-700 px-4 py-1 grid grid-cols-6"
+      >
+        <shared-typography
+          tag="span"
+          weight="semibold"
+          variant="body-extra-small"
+          class="text-slate-600/90 dark:text-white col-span-2"
+          :label="'List'"
+        />
+        <shared-typography
+          tag="span"
+          weight="semibold"
+          variant="body-extra-small"
+          class="text-slate-600/90 dark:text-white"
+          :label="'Credits'"
+        />
+        <shared-typography
+          tag="span"
+          weight="semibold"
+          variant="body-extra-small"
+          class="text-slate-600/90 dark:text-white"
+          :label="'Status'"
+        />
+        <shared-typography
+          tag="span"
+          weight="semibold"
+          variant="body-extra-small"
+          class="text-slate-600/90 dark:text-white"
+          :label="$t('type')"
+        />
+        <shared-typography
+          tag="span"
+          weight="semibold"
+          variant="body-extra-small"
+          class="text-slate-600/90 dark:text-white flex justify-end"
+          :label="'Amount'"
+        />
+      </div>
+      <div v-for="item in order.list_items" class="px-4 py-1 grid grid-cols-6">
+        <shared-typography
+          tag="span"
+          weight="semibold"
+          variant="body-extra-small"
+          class="text-slate-600 dark:text-white col-span-2"
+          :label="item.name"
+        />
+        <shared-typography
+          tag="span"
+          weight="semibold"
+          variant="body-extra-small"
+          class="text-slate-600 dark:text-white"
+          :label="item.credit"
+        />
+        <shared-typography
+          tag="span"
+          weight="semibold"
+          variant="body-extra-small"
+          class="text-slate-600 dark:text-white"
+          :label="item.type === 'DISCOUNT' ? '' : order.status"
+        />
+        <shared-typography
+          tag="span"
+          weight="semibold"
+          variant="body-extra-small"
+          class="text-slate-600 dark:text-white"
+          :label="item.type"
+        />
+        <shared-typography
+          tag="span"
+          weight="semibold"
+          variant="body-extra-small"
+          class="text-slate-600 dark:text-white flex justify-end"
+          :label="`${item.price}`"
+        />
+      </div>
+    </div>
+    <div class="flex justify-between gap-6">
+      <div
+        v-if="order.slip_image"
+        class="w-full h-full flex flex-col items-center gap-2 border border-dashed p-4"
+      >
+        <shared-typography
+          tag="span"
+          variant="body-medium"
+          weight="semibold"
+          class="text-slate-600"
+          :label="'Slip'"
+        />
+        <el-image
+          style="width: 300px; height: 300px"
+          :src="order.slip_image"
+          :preview-src-list="[order.slip_image]"
+          fit="cover"
+          class="rounded"
+        />
+      </div>
+
+      <OrderDialogPaymentDialog
+        :banks="useBanks.paymentMethods.value.items"
+        :order="order"
+        v-else-if="order.status === 'PENDING' && !order.payment_method?.uid"
+        @update="onSuccess"
+      >
+        <div
+          :class="[
+            !print && ' border-2 border-dashed',
+            'w-full h-full flex flex-col items-center justify-center cursor-pointer',
+          ]"
+        >
+          <img
+            v-if="!print"
+            :src="'/images/payment-method.png'"
+            alt="payment-method"
+            class="w-[250px] h-[100px] object-contain"
+          />
+          <SharedTypography
+            v-if="!print"
+            tag="p"
+            variant="body-small"
+            weight="semibold"
+            :label="'Add Payment Method'"
+          />
+        </div>
+      </OrderDialogPaymentDialog>
+      <div class="w-full flex justify-end">
+        <div>
+          <div
+            class="lg:w-[300px] border border-secondary-200 dark:border-slate-200 rounded-lg px-4 py-3 space-y-3"
+          >
+            <div class="flex justify-between gap-20">
+              <shared-typography
+                tag="span"
+                variant="body-extra-small"
+                class="text-slate-600 dark:text-white flex justify-end"
+                :label="`Total before VAT`"
+              />
+              <shared-typography
+                tag="span"
+                weight="bold"
+                variant="body-extra-small"
+                class="text-slate-600 dark:text-white flex justify-end"
+                :label="`${order.amount}`"
+              />
+            </div>
+
+            <div class="flex justify-between gap-20">
+              <shared-typography
+                tag="span"
+                variant="body-extra-small"
+                class="text-slate-600 dark:text-white"
+                :label="`Discount before VAT`"
+              />
+              <shared-typography
+                tag="span"
+                weight="bold"
+                variant="body-extra-small"
+                class="text-slate-600 dark:text-white"
+                :label="`${order.discount}`"
+              />
+            </div>
+
+            <div class="flex justify-between gap-20">
+              <shared-typography
+                tag="span"
+                variant="body-extra-small"
+                class="text-slate-600 dark:text-white flex justify-end"
+                :label="`Vat ${config.vat.display}`"
+              />
+              <shared-typography
+                tag="span"
+                weight="bold"
+                variant="body-extra-small"
+                class="text-slate-600 dark:text-white"
+                :label="`${order.vat}`"
+              />
+            </div>
+
+            <div class="bg-primary-400 text-white -mx-2 p-3 rounded-lg">
+              <div class="flex justify-between gap-20">
+                <shared-typography
+                  tag="span"
+                  variant="body-extra-small"
+                  class=""
+                  :label="'Net Amount'"
+                />
+                <shared-typography
+                  tag="span"
+                  weight="bold"
+                  variant="body-extra-small"
+                  class=""
+                  :label="`${order.actual_price}`"
+                />
+              </div>
+            </div>
           </div>
-
-          <img :src="order.slip_image || '/images/no-data.png'" alt="no_data"
-            class="w-[250px] h-[360px] object-contain">
-
-          <SharedTypography v-show="!order.slip_image" tag="p" variant="body-small" :label="$t('no_invoice_slip')" class="text-gray-400 pb-2" />
         </div>
-
-        <div v-if="!print" class="flex flex-col items-center justify-center gap-4">
-          <SharedUpload v-model:file-list="document" :request-data="requestData" variant="custom" :limit="1"
-            :show-file-list="false" :before-upload="beforeUploadImage" accept=".jpg,.png,.jpeg" list-type="picture"
-            button-width="200px">
-            <SharedButton :disabled="!allowUpdate" :class="`!w-[250px] sm:!w-[350px] transition-all ${!allowUpdate && '!bg-secondary-500 !border-secondary-500'}`">
-              <SharedTypography tag="p" variant="body-small" :label="`${order.slip_image ? 'Re-upload' : 'Upload'}`" />
-            </SharedButton>
-          </SharedUpload>
-
-          <SharedButton v-if="order.status.toLowerCase() === 'pending'" variants="outline" @click="handleCancelClick" class="!w-[250px] sm:!w-[350px] transition-all">
-            <SharedTypography tag="p" variant="body-small" :label="$t('cancel')" />
-          </SharedButton>
-        </div>
+      </div>
+    </div>
+    <div v-if="order.payment_method?.type" class="flex justify-between">
+      <div
+        class="flex flex-col"
+        v-if="order.payment_method?.type == 'BANK_TRANSFERS'"
+      >
+        <shared-typography
+          tag="span"
+          weight="bold"
+          variant="body-extra-small"
+          class="text-slate-600 !text-[16px]"
+          :label="'Payment method'"
+        />
+        <shared-typography
+          tag="span"
+          weight="semibold"
+          variant="body-extra-small"
+          class="text-slate-600"
+          :label="order.payment_method.options.fullname"
+        />
+        <shared-typography
+          tag="span"
+          weight="semibold"
+          variant="body-extra-small"
+          class="text-slate-600"
+          :label="order.payment_method.options.provider"
+        />
+        <shared-typography
+          tag="span"
+          weight="semibold"
+          variant="body-extra-small"
+          class="text-slate-600"
+          :label="order.payment_method.options.provider_detail"
+        />
+        <shared-typography
+          tag="span"
+          weight="semibold"
+          variant="body-extra-small"
+          class="text-slate-600"
+          :label="order.payment_method.options.key"
+        />
+      </div>
+      <div class="flex flex-col" v-else-if="order.payment_method?.type">
+        <shared-typography
+          tag="span"
+          weight="bold"
+          variant="body-extra-small"
+          class="text-slate-600 !text-[16px]"
+          :label="'Payment method'"
+        />
+        <shared-typography
+          tag="span"
+          weight="semibold"
+          variant="body-extra-small"
+          class="text-slate-600"
+          :label="`${order.payment_method.name}`"
+        />
+      </div>
+      <div v-if="!print && order.status == 'PENDING'">
+        <OrderDialogPaymentDialog
+          :banks="useBanks.paymentMethods.value.items"
+          :order="order"
+          @update="onSuccess"
+        >
+          <ElButton class="!bg-[#ebf5ff] !border-[#c5e1ff] !text-[#409eff]">
+            <div class="flex items-center gap-2">
+              <img
+                :src="'/images/payment-method.png'"
+                alt="payment-method"
+                class="w-[30px] h-[30px] object-contain"
+              />
+              <SharedTypography
+                tag="p"
+                variant="body-small"
+                :label="'Change payment method'"
+              />
+            </div>
+          </ElButton>
+        </OrderDialogPaymentDialog>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-// @ts-nocheck
-import useOrderComposable from '~/composables/order/use.order.composable';
-import usePaymentMethodComposable from '~/composables/payment/use.payment.method.composable';
-import type { DocumentUploadType } from '~/types/common/document.common';
-import type { PlanDTO } from '~/types/dto/plan/plan.dto';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
-import { useDebounceFn } from '@vueuse/core';
-import { beforeUploadImage } from '~/helpers/upload';
-import { errorNotification } from '~/helpers/notification';
-import No from '../icons/No.vue';
+import useOrderComposable from "~/composables/order/use.order.composable";
+import useBanksComposable from "~/composables/payment/use.payment.method.composable";
+
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
+import { useDebounceFn } from "@vueuse/core";
+import { dateAsFormat } from "~/helpers/time";
+import type { ConfigDTO } from "~/types/dto/default/config.dto";
 
 interface Props {
-  print?: boolean
+  print?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  print: false
-})
+withDefaults(defineProps<Props>(), {
+  print: false,
+});
+const emit = defineEmits(["orderInfo"]);
 
-const requestData = {
-  type: 'invoice' as DocumentUploadType
-}
+const { order, getById, document, updateOrderSlip, reset } =
+  useOrderComposable();
+const useBanks = useBanksComposable();
+const route = useRoute();
+const config = useNuxtApp().$webConfig as ConfigDTO;
+const uid = route.params.slug as string;
 
-const { order, getById, document, paymentMethodUid, updateOrderSlip, reset, uid, cancel } = useOrderComposable()
-const useAlertDialog = useAlertDialogStore()
-const { variants, header: alertDialogHeader, onConfirm, isAlertDialogOpen, confirmBtnLabel } = storeToRefs(useAlertDialog)
-const usePaymentMethod = usePaymentMethodComposable()
-const plan = ref<PlanDTO>()
-const router = useRouter()
-const route = useRoute()
-const { t } = useI18n();
-
-if (route.params.slug) {
-  uid.value = route.params.slug
-} else {
-  errorNotification('Order not Found!')
-}
-
-await getById()
-
-const allowUpdate = computed(() => {
-  const allow = order.value.status === 'PENDING' || order.value.status === 'REJECTED'
-  return allow
-})
-
-const paymentMethod = computed<string>(() => {
-  const { paymentMethods } = usePaymentMethod
-  const { items } = paymentMethods.value
-  const method = items.find((item) => item.uid === order.value.payment_method_uid)?.name
-  return method ? method : ''
-})
-
-const onSuccess = async () => await getById()
-
-const handleReuploadClick = () => {
-  reupload.value = true
-}
-
-const handleCancelClick = () => {
-  variants.value = 'delete'
-  alertDialogHeader.value.title = t('notification.cancel_order')
-  alertDialogHeader.value.icon = No
-  onConfirm.value = async () => await cancel(uid.value, onSuccess)
-  confirmBtnLabel.value = 'Cancel'
-  isAlertDialogOpen.value = true
-}
-
-const initializePlan = async () => {
-  await getById()
-  plan.value = {
-    uid: order.value.uid,
-    currency: {
-      uid: order.value.list_items[0].currency.uid,
-      format: order.value.list_items[0].currency.format,
-      code: order.value.list_items[0].currency.code,
-      name: order.value.list_items[0].currency.name,
-    },
-    currency_uid: '',
-    current_price: Number(order.value.actual_price),
-    name: order.value.list_items[0].name,
-    description: order.value.list_items[0].description,
-    is_popular: false,
-    options: {
-      api_access: true,
-      maximum_sender: order.value.list_items[0].options.maximum_sender,
-      per_unit_price: order.value.list_items[0].options.per_unit_price,
-      sms_max: Number(order.value.list_items[0].credit),
-      expired_in: order.value.list_items[0].options.expired_in,
-      expired_in_unit: order.value.list_items[0].options.expired_in_unit
-    }
-  }
-}
-
-await usePaymentMethod.get()
-await initializePlan()
+const onSuccess = async () => await getById(uid);
+await getById(uid);
+await useBanks.get();
 
 watch(
-  [
-    () => document,
-    () => paymentMethodUid
-  ],
-  useDebounceFn(async () => {
-    await updateOrderSlip(uid.value, onSuccess)
-  }, DEFAULT_DEBOUNCE_MS),
+  () => document,
+  useDebounceFn(
+    async () => await updateOrderSlip(uid, onSuccess),
+    DEFAULT_DEBOUNCE_MS
+  ),
   { deep: true }
-)
+);
+
+onMounted(() => {
+  emit("orderInfo", order.value);
+});
 </script>

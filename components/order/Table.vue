@@ -25,7 +25,7 @@
         />
       </template>
     </el-table-column>
-    <el-table-column label="Name" width="240">
+    <el-table-column :label="$t('sms.name')" width="240">
       <template #header>
         <shared-typography
           tag="span"
@@ -75,15 +75,24 @@
       </template>
       <template #default="scope">
         <div class="flex items-center gap-2">
-          <div v-if="scope.row?.payment_method?.type">
-            <component :is="getPaymentIcon(scope.row?.payment_method?.type)" />
-          </div>
           <shared-typography
             tag="p"
             variant="body-small"
             class="text-slate-600 dark:text-white text-nowrap"
-            :label="scope.row.payment_method?.type ?? 'Unverified'"
+            :label="scope.row.payment_method?.type ?? $t('unverified')"
           />
+          <!-- Payment Method 
+          BANK_TRANSFERS
+          CASHES
+          CHEQUES
+          CREDIT_CARDS
+          DEBIT_CARDS
+          MOBILE_PAYMENTS
+          BILL_PAYS
+          AUTOMATIC_PAYMENTS
+          ONLINE_PAYMENT
+          OFFLINE_PAYMENT
+          ETC -->
         </div>
       </template>
     </el-table-column>
@@ -100,19 +109,19 @@
       <template #default="scope">
         <SharedTagsSuccessTag
           v-if="scope.row.status.toLocaleLowerCase() === 'approved'"
-          :text="scope.row.status.toLocaleLowerCase()"
+          :text="'data_status.approved'"
         />
         <SharedTagsDangerTag
           v-else-if="scope.row.status.toLocaleLowerCase() === 'rejected'"
-          :text="scope.row.status.toLocaleLowerCase()"
+          :text="'data_status.rejected'"
         />
         <SharedTagsDangerTag
           v-else-if="scope.row.status.toLocaleLowerCase() === 'cancelled'"
-          :text="scope.row.status.toLocaleLowerCase()"
+          :text="'data_status.cancelled'"
         />
         <SharedTagsPendingTag
           v-else-if="scope.row.status.toLocaleLowerCase() === 'pending'"
-          :text="scope.row.status.toLocaleLowerCase()"
+          :text="'data_status.pending'"
         />
       </template>
     </el-table-column>

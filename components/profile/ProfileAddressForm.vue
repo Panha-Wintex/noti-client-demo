@@ -57,8 +57,8 @@
       <ElFormItem prop="province">
         <SharedInput
           v-model="useUserAddress.form.value.province"
-          :label="'Province'"
-          :placeholder="'province'"
+          :label="$t('province')"
+          :placeholder="$t('province')"
         />
       </ElFormItem>
 
@@ -70,9 +70,9 @@
               value: country.name,
             }))
           "
-          label="Country"
+          :label="$t('country')"
           v-model="useUserAddress.form.value.country"
-          placeholder="Country"
+          :placeholder="$t('country')"
         />
       </ElFormItem>
 
@@ -147,9 +147,9 @@ const loading = ref<boolean>(false);
 useUserAddress.setForm(props.data);
 
 const handleConfirmClick = async () => {
-  loading.value = true;
+  loading.value = true
   await useUserAddress.update(() => emit("success"));
-  loading.value = false;
+  loading.value = false
 };
 
 const handleCancelClick = () => {

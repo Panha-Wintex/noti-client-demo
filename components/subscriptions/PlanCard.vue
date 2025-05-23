@@ -31,7 +31,7 @@
         <SharedTypography
           tag="p"
           variant="body-medium"
-          :label="`${formatNumberWithCommas(plan!.options.sms_max)} Credits`"
+          :label="`${formatNumberWithCommas(plan!.options.sms_max)}`+ $t('credits')"
         />
       </div>
       <div class="flex items-start gap-3">
@@ -41,8 +41,7 @@
         <SharedTypography
           tag="p"
           variant="body-medium"
-          :label="`
-          ${applyCurrencyFormat(plan?.currency.format as string, plan?.options.per_unit_price as number)} Credit / SMS`"
+          :label="`${applyCurrencyFormat(plan?.currency.format as string, plan?.options.per_unit_price as number)} ${$t('credit_sms')}` "
         />
       </div>
       <div
@@ -55,7 +54,7 @@
         <SharedTypography
           tag="p"
           variant="body-medium"
-          :label="`Expired in ${plan!.options.expired_in} ${plan?.options.expired_in_unit}`"
+          :label="$t('expired_in') + `${plan!.options.expired_in} ${plan?.options.expired_in_unit}`"
         />
       </div>
       <div class="flex items-start gap-3">
@@ -65,7 +64,7 @@
         <SharedTypography
           tag="p"
           variant="body-medium"
-          :label="'Valid for 1 Year'"
+          :label="$t('valid_1_year')"
         />
       </div>
       <div class="flex items-start gap-3">
@@ -77,8 +76,8 @@
           variant="body-medium"
           :label="`${
             plan?.options?.maximum_sender
-              ? `${plan?.options?.maximum_sender} Maximum sender`
-              : 'Unlimited sender'
+              ? `${plan?.options?.maximum_sender}`+ $t('maximum_sender')
+              : $t('unlimited_sender')
           }`"
         />
       </div>

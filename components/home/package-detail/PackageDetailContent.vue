@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-2">
-    <ElButton
+    <!-- <ElButton
       type="primary"
       class="!bg-primary-400 !h-10"
       @click="handleUpgradeClick"
@@ -15,7 +15,7 @@
           :label="$t('upgrade_package')"
         />
       </div>
-    </ElButton>
+    </ElButton> -->
 
     <div>
       <SharedCurrentPlan :current-plan="currentPlan" />
@@ -31,25 +31,25 @@
       <hr class="my-8" />
       <div class="grid grid-cols-2 border border-secondary-200 rounded-lg">
         <div class="bg-secondary-150 text-center py-4 border-r border-b">
-          Plan
+          {{ $t('plan') }}
         </div>
         <div class="text-center py-4 border-b">
           {{ currentPlan?.plan_name }}
         </div>
         <div class="bg-secondary-150 text-center py-4 border-r border-b">
-          Amount
+          {{ $t('amount') }}
         </div>
         <div class="text-center py-4 border-b">
           {{ formatNumberWithCommas(currentPlan?.credit_current as number) }}
         </div>
         <div class="bg-secondary-150 text-center py-4 border-r border-b">
-          Unit SMS
+          {{ $t('unit_sms') }}
         </div>
         <div class="text-center py-4 border-b">
           {{ formatNumberWithCommas(currentPlan?.plan?.options?.sms_max || 0) }}
         </div>
         <div class="bg-secondary-150 text-center py-4 border-r border-b">
-          Create your own sending server
+          {{ $t('create_own_sending_server') }}
         </div>
         <div class="text-center py-4 border-b flex justify-center">
           <IconsGreenCheck
@@ -58,7 +58,7 @@
           <IconsNo v-else class="text-error" />
         </div>
         <div class="bg-secondary-150 text-center py-4 border-r border-b">
-          Create subordinate account
+          {{ $t('create_subordinate_account') }}
         </div>
         <div class="text-center py-4 border-b flex justify-center">
           <IconsGreenCheck
@@ -67,13 +67,13 @@
           <IconsNo v-else class="text-error" />
         </div>
         <div class="bg-secondary-150 text-center py-4 border-r border-b">
-          Confirming the sender name account
+          {{ $t('confirm_sender_name_account') }}
         </div>
         <div class="text-center flex justify-center py-4 border-b">
           <IconsGreenCheck />
         </div>
         <div class="bg-secondary-150 text-center py-4 border-r border-b">
-          API Access
+          {{ $t('api_access') }}
         </div>
         <div class="text-center py-4 border-b flex justify-center">
           <IconsGreenCheck
@@ -82,7 +82,7 @@
           <IconsNo v-else class="text-error" />
         </div>
         <div class="bg-secondary-150 text-center py-4 border-r border-b">
-          Maximum activate sender
+          {{ $t('max_activate_sender') }}
         </div>
         <div class="text-center py-4 border-b">
           {{
@@ -92,19 +92,19 @@
           }}
         </div>
         <div class="bg-secondary-150 text-center py-4 border-r border-b">
-          Maximum contact groups
+          {{ $t('max_contact_groups') }}
         </div>
         <div class="text-center py-4 border-b">
-          {{ currentPlan?.plan?.options?.maximum_contact_group || "Unlimited" }}
+          {{ currentPlan?.plan?.options?.maximum_contact_group || $t('unlimited') }}
         </div>
         <div class="bg-secondary-150 text-center py-4 border-r border-b">
-          Maximum contacts
+          {{ $t('max_contacts') }}
         </div>
         <div class="text-center py-4 border-b">
-          {{ currentPlan?.plan?.options?.maximum_contact || "Unlimited" }}
+          {{ currentPlan?.plan?.options?.maximum_contact || $t('unlimited') }}
         </div>
         <div class="bg-secondary-150 text-center py-4 border-r border-b">
-          Price per SMS
+          {{ $t('price_per_sms') }}
         </div>
         <div class="text-center py-4">
           {{
@@ -119,16 +119,17 @@
 </template>
 
 <script setup lang="ts">
-import ShoppingCart from "~/components/icons/ShoppingCart.vue";
+// import ShoppingCart from "~/components/icons/ShoppingCart.vue";
 import usePlanRedeemComposable from "~/composables/plan-redeem/use.plan-redeem.composable";
 import { formatNumberWithCommas } from "~/helpers/number";
-const localePath = useLocalePath();
-const router = useRouter();
+// const localePath = useLocalePath();
+// const router = useRouter();
 const { getCurrentPlanRedeem, currentPlan } = usePlanRedeemComposable();
 
-const handleUpgradeClick = () => {
-  router.push(localePath("/subscriptions"));
-};
+// const handleUpgradeClick = () => {
+//   router.push(localePath("/subscriptions"));
+// };
 
 await getCurrentPlanRedeem();
+
 </script>

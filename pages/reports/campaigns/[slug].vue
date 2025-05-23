@@ -1,13 +1,13 @@
 <template>
   <div class="grid grid-cols-1 md:grid-cols-9 lg:grid-cols-9 gap-2">
-    <div class="flex flex-col md:col-span-5 lg:col-span-3 xl:col-span-4 gap-2">
+    <div class="flex flex-col md:col-span-5 lg:col-span-4 gap-2">
       <!-- Campaign Information -->
       <SharedPanel class="row-span-2 space-y-2">
         <shared-typography
           tag="h1"
           variant="headline-6"
           weight="semibold"
-          :label="'Campaign Information'"
+          :label="$t('campaign_information')"
         />
         <div class="h-[205px] flex flex-col md:gap-2 justify-between">
           <div class="flex gap-x-2">
@@ -15,7 +15,7 @@
               tag="p"
               variant="body-medium"
               weight="bold"
-              :label="'campaign name :'"
+              :label="$t('report.campaign_name') + ':'"
             />
             <shared-typography
               tag="p"
@@ -29,7 +29,7 @@
               tag="p"
               variant="body-medium"
               weight="bold"
-              :label="'Campaign ID :'"
+              :label="$t('campaign_id') + ':'"
             />
 
             <shared-typography
@@ -44,7 +44,7 @@
               tag="p"
               variant="body-medium"
               weight="bold"
-              :label="'email :'"
+              :label="$t('email') + ':'"
             />
 
             <shared-typography
@@ -59,7 +59,7 @@
               tag="p"
               variant="body-medium"
               weight="bold"
-              :label="'delivery at :'"
+              :label="$t('delivery_at') + ':'"
             />
 
             <shared-typography
@@ -74,7 +74,7 @@
               tag="p"
               variant="body-medium"
               weight="bold"
-              :label="'Campaign type :'"
+              :label="$t('campaign_type') + ':'"
             />
             <div class="max-h-[33px]">
               <SharedTagsProcessingTag
@@ -94,7 +94,7 @@
               tag="p"
               variant="body-medium"
               weight="bold"
-              :label="'status :'"
+              :label="$t('status') + ':'"
             />
             <div class="max-h-[33px]">
               <SharedTagsProcessingTag
@@ -137,7 +137,7 @@
             tag="h1"
             variant="headline-6"
             weight="semibold"
-            :label="'Success SMS'"
+            :label="$t('success_sms')"
           />
           <div class="mt-5">
             <shared-typography
@@ -158,14 +158,14 @@
         </div>
       </SharedPanel>
     </div>
-    <div class="flex flex-col gap-2 md:col-span-4 lg:col-span-2 xl:col-span-5">
+    <div class="flex flex-col gap-2 md:col-span-4 lg:col-span-5">
       <!-- Recipient -->
       <SharedPanel class="flex flex-col space-y-2">
         <shared-typography
           tag="h1"
           variant="headline-6"
           weight="semibold"
-          :label="'Recipient'"
+          :label="$t('recipient')"
         />
         <div class="flex items-end gap-x-1">
           <shared-typography
@@ -179,20 +179,16 @@
             tag="p"
             variant="body-medium"
             class="text-secondary-700"
-            :label="'Contact count'"
+            :label="$t('contact_count')"
           />
         </div>
         <div class="flex justify-end">
           <ReportsCampaignsDialogSMSDetails @status="(s:any)=> loadingSMS = s">
-            <SharedButton
-              variants="outline"
-              class="max-w-[150px]"
-              :loading="loadingSMS == 'loading'"
-            >
+            <SharedButton variants="outline" :loading="loadingSMS == 'loading'">
               <div class="flex gap-2 items-center">
                 <el-icon><DataBoard /></el-icon>
                 <SharedTypography
-                  label="SMS Details"
+                  :label="$t('sms_details')"
                   weight="medium"
                   tag="p"
                   variant="body-small"
@@ -211,7 +207,7 @@
           tag="h1"
           variant="headline-6"
           weight="semibold"
-          :label="'Failed SMS'"
+          :label="$t('failed_sms')"
         />
         <div class="2xl:pt-5">
           <SharedCashback
@@ -261,7 +257,7 @@
       tag="h1"
       variant="headline-6"
       weight="semibold"
-      :label="'Remark'"
+      :label="$t('remark')"
     />
     <div class="bg-secondary-150 rounded-lg">
       <div class="p-4">
@@ -269,7 +265,7 @@
           tag="span"
           variant="body-small"
           weight="medium"
-          :label="'To be eligible for credit refund, it must be credits that have been sent to your customers but were blocked or failed to reach your customers via SMS2Fly. Only SMS2Fly will process the refund for these credits. Refunds for cases not meeting these conditions will not be possible. If you have any inquiries, please contact Support administrators 24/7. Credit refunds can be claimed within 30 days after the campaign is sent out. If this deadline is exceeded, credits cannot be refunded.'"
+          :label="$t('credit_refund_policy')"
           class="text-gray-600"
         />
       </div>
@@ -282,7 +278,7 @@
               tag="span"
               variant="body-extra-small"
               weight="medium"
-              :label="'You will be able to receive credit refunds after the completion of the campaign delivery process for 2 hours.'"
+              :label="$t('credit_refund_timing')"
               class="text-gray-600"
             />
           </li>
@@ -291,7 +287,7 @@
               tag="span"
               variant="body-extra-small"
               weight="medium"
-              :label="'You can only request a credit refund once per campaign.'"
+              :label="$t('credit_refund_limit')"
               class="text-gray-600"
             />
           </li>
@@ -300,7 +296,7 @@
               tag="span"
               variant="body-extra-small"
               weight="medium"
-              :label="'The amount of credit refunded will remain constant within 24 hours. This is because in cases where the destination number is turned off or has no signal, causing the network service provider to resend the message again within 12-24 hours. This may result in additional credit refunds later on.'"
+              :label="$t('credit_refund_delay_info')"
               class="text-gray-600"
             />
           </li>
@@ -319,6 +315,7 @@ import { dateAsFormat } from "~/helpers/time";
 const slug = route.params.slug as string;
 const loadingSMS = ref<"pending" | "loading" | "completed">("pending");
 const useGetOvervew = useGetOvervewComposable();
+
 useGetOvervew.uid.value = slug;
 await useGetOvervew.getData();
 

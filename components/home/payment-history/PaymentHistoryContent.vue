@@ -20,6 +20,7 @@ import { useDebounceFn } from '@vueuse/core';
 import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 
 const { status, creditLogs, query, get } = useCreditLogComposable()
+
 await get()
 
 watch(

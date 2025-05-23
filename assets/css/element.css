@@ -88,5 +88,14 @@
 
 /* Progress Bar */
 .el-progress-bar__inner {
-  background-color: rgb(var(--primary-300)) !important;
+  background-color: rgba(var(--primary-400)) !important;
+}
+
+.el-button,
+.el-button.is-round {
+  padding: 20px 20px !important;
+}
+
+.el-dialog__header.show-close {
+  padding-right: 0px !important;
 }

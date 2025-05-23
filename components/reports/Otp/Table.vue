@@ -111,33 +111,34 @@
         />
       </template>
       <template #default="scope">
-        <shared-typography
-          v-if="scope.row.status_otp === 'NON_VERIFY'"
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="$t('unverified')"
+        <SharedTagsPendingTag 
+          v-if="scope.row.status_otp === 'NON_VERIFY' && scope.row.status_dr === 'WAITING_DR'" 
+          text="sending"
         />
-        <shared-typography
-          v-else-if="scope.row.status_otp === 'EXPIRED'"
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="$t('expored')"
+
+        <SharedTagsDangerTag
+          v-else-if="scope.row.status_otp=== 'NON_VERIFY' && scope.row.status_dr !== 'DELIVERED'" 
+          text="failed"
         />
-        <shared-typography
-          v-else-if="scope.row.status_otp === 'VERIFIED'"
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="$t('verified')"
+
+        <SharedTagsDangerTag
+          v-else-if="scope.row.status_otp=== 'VERIFIED'" 
+          text="verified OTP"
         />
-        <shared-typography
-          v-else-if="scope.row.status_otp === 'FAILED'"
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="$t('send_fail_dr')"
+
+        <SharedTagsProcessingTag
+          v-else-if="scope.row.status_otp=== 'NON_VERIFY'" 
+          text="verifying OTP" 
+        />
+
+        <SharedTagsDangerTag
+          v-else-if="scope.row.status_otp=== 'EXPIRED'" 
+          text="OTP expired"
+        />
+
+        <SharedTagsDangerTag
+          v-else 
+          text="verification failed"
         />
       </template>
     </el-table-column>

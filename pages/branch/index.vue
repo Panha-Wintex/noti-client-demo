@@ -19,7 +19,7 @@
               <SharedTypography
                 tag="p"
                 variant="body-small"
-                :label="'Phone : '"
+                :label="$t('profile.phone_num')"
               />
               <SharedTypography
                 tag="p"
@@ -34,7 +34,7 @@
             tag="p"
             class="text-secondary-650"
             variant="body-medium"
-            :label="'Credit Balance'"
+            :label="$t('credit_balance')"
           />
           <div class="flex gap-x-2 items-center">
             <img
@@ -70,7 +70,7 @@
               <div class="flex gap-2 items-center">
                 <IconsPlus />
                 <SharedTypography
-                  label="Add new"
+                  :label="$t('add_new')"
                   weight="medium"
                   tag="p"
                   variant="body-small"
@@ -110,6 +110,7 @@ import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
 const profileStore = useProfileStore();
 const { profile } = storeToRefs(profileStore);
+const { t } = useI18n();
 
 useHead({ title: "Branch" });
 
@@ -124,23 +125,24 @@ const {
 
 const useDelete = useDeleteComposable();
 const useSubaccount = useSubaccountComposable();
+
 await useSubaccount.getData();
 
 const handleDeleteClick = async (uid: string) => {
   isAlertDialogOpen.value = true;
   variants.value = "delete";
 
-  AlertDialogHeader.value.title = "Delete this template forever?";
+  AlertDialogHeader.value.title = t('delete_template_forever');
   AlertDialogHeader.value.icon = Trash;
 
-  description.value =
-    "Are you sure to delete this template? This action cannot be undone, so please confirm your decision.";
+  description.value = t('delete_template_confirmation');
   onConfirm.value = async () => {
     useDelete.uid.value = uid;
     await useDelete.deleteSub();
     await useSubaccount.getData();
   };
 };
+
 watch(
   () => useSubaccount.query,
   useDebounceFn(async () => await useSubaccount.getData(), DEFAULT_DEBOUNCE_MS),
