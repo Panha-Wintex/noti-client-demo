@@ -5,37 +5,24 @@
 </template>
 
 <script setup lang="ts">
-import type { PropType } from "vue";
+interface Props {
+  tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span";
+  variant:
+    | "headline-6"
+    | "headline-4"
+    | "headline-2"
+    | "headline-1"
+    | "body-extra-medium"
+    | "body-medium"
+    | "body-small"
+    | "body-extra-small"
+    | "mini";
+  weight?: "normal" | "medium" | "semibold" | "bold";
+  label: string | number;
+}
 
-defineProps({
-  tag: {
-    type: String as PropType<
-      "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span"
-    >,
-    required: true,
-  },
-  variant: {
-    type: String as PropType<
-      | "headline-6"
-      | "headline-4"
-      | "headline-2"
-      | "headline-1"
-      | "body-extra-medium"
-      | "body-medium"
-      | "body-small"
-      | "body-extra-small"
-      | "mini"
-    >,
-    required: true,
-  },
-  weight: {
-    type: String as PropType<"normal" | "medium" | "semibold" | "bold">,
-    default: "normal",
-  },
-  label: {
-    type: String,
-    required: true,
-  },
+const props = withDefaults(defineProps<Props>(), {
+  weight: "normal",
 });
 </script>
 

@@ -124,9 +124,11 @@ watch(
     title.value = getRouteNameFromPath(newPath) ?? '';
     //nextTick here ensures t() runs after the component and i18n are fully initialized.
     nextTick(() => {
-      useHead({
-        title: t(getRouteNameFromPath(newPath) as string)
-      });
+      if(title.value){
+        useHead({
+          title: t(getRouteNameFromPath(newPath) as string)
+        });
+      }
     });
   },
   { immediate: true }

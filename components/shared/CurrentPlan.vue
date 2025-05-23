@@ -104,7 +104,6 @@
 
 <script setup lang="ts">
 import { formatNumberWithCommas } from "~/helpers/number";
-import OrderDetailDialogContent from "../order/OrderDetailContent.vue";
 import useOrderComposable from "~/composables/order/use.order.composable";
 import dayjs from "dayjs";
 import type { CurrentPlanRedeemDTO } from "~/types/dto/plan-redeem/plan-redeem.dto";

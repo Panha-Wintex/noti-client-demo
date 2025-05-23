@@ -33,14 +33,14 @@
           tag="span"
           variant="body-small"
           weight="semibold"
-          :label="'Click to upload'"
+          :label="$t('click_to_upload')"
           class="whitespace-nowrap text-primary-500 dark:text-white font-semibold"
         />
         <shared-typography
           tag="span"
           variant="body-small"
           weight="normal"
-          :label="'or drag and drop'"
+          :label="$t('or_drag_and_drop')"
           class="text-secondary-800 dark:text-secondary-600 font-normal"
         />
       </div>
@@ -57,7 +57,7 @@
           tag="span"
           variant="body-extra-small"
           weight="normal"
-          :label="`For successful import of supported files: ${accept}`"
+          :label="$t('import_instruction') + `${accept}`"
           class="text-secondary-800 dark:text-secondary-600"
         />
       </div>

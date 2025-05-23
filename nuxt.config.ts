@@ -15,7 +15,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       api: process.env.NUXT_PUBLIC_API_URL,
-      domain: process.env.NUXT_PUBLIC_DOMAIN
+      domain: process.env.NUXT_PUBLIC_DOMAIN,
     },
   },
   i18n: {
@@ -29,6 +29,11 @@ export default defineNuxtConfig({
         code: "km",
         file: "locales/km.json",
         name: "ភាសាខ្មែរ",
+      },
+      {
+        code: "th",
+        file: "locales/th.json",
+        name: "ภาษษไทย",
       },
     ],
     defaultLocale: "en",
