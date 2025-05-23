@@ -29,9 +29,17 @@
           />
         </div>
 
-        <div v-if="locale == 'km'">
+        <div v-else-if="locale == 'km'">
           <img
             src="https://flagcdn.com/kh.svg"
+            alt="ភាសាខ្មែរ"
+            class="w-[28px] h-[28px] object-cover rounded-full"
+          />
+        </div>
+
+        <div v-else-if="locale == 'th'">
+          <img
+            src="https://flagcdn.com/th.svg"
             alt="ភាសាខ្មែរ"
             class="w-[28px] h-[28px] object-cover rounded-full"
           />
@@ -86,8 +94,7 @@ const handleSidebarToggle = () => {
   isOpen.value = !isOpen.value;
 };
 
-import { useI18n } from 'vue-i18n';
+import { useI18n } from "vue-i18n";
 
 const { t } = useI18n();
-
 </script>
