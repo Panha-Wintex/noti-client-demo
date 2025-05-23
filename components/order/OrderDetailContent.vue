@@ -13,7 +13,7 @@
           variant="headline-1"
           weight="bold"
           class="!text-[40px]"
-          :label="`INVOICE`"
+          :label="$t('invoice')"
         />
         <div>
           <SharedTypography
@@ -48,7 +48,7 @@
             tag="p"
             variant="body-small"
             class="text-right"
-            :label="`Tax ${order?.company_tax_number as string ?? '--'}`"
+            :label="$t('tax') + ` ${order?.company_tax_number as string ?? '--'}`"
           />
         </div>
       </div>
@@ -61,7 +61,7 @@
           variant="headline-1"
           weight="bold"
           class="!text-[20px] text-secondary-600"
-          :label="`Bill to:`"
+          :label="$t('bill_to') + `:`"
         />
         <SharedTypography
           tag="h1"
@@ -91,7 +91,7 @@
         <SharedTypography
           tag="p"
           variant="body-small"
-          :label="`Tax ${order?.customer_tax_number as string ?? '--'}`"
+          :label="$t('tax') + ` ${order?.customer_tax_number as string ?? '--'}`"
         />
       </div>
       <div class="flex flex-col gap-y-5">
@@ -101,7 +101,7 @@
             variant="headline-1"
             weight="bold"
             class="!text-[15px] text-right"
-            :label="`Invoice Number`"
+            :label="$t('invoice_number')"
           />
           <SharedTypography
             tag="p"
@@ -117,7 +117,7 @@
             variant="headline-1"
             weight="bold"
             class="!text-[15px] text-right"
-            :label="`Issue Date`"
+            :label="$t('issue_date')"
           />
           <shared-typography
             tag="span"
@@ -133,7 +133,7 @@
             variant="headline-1"
             weight="bold"
             class="!text-[15px] text-right"
-            :label="`Due Date`"
+            :label="$t('due_date')"
           />
           <shared-typography
             tag="span"
@@ -157,21 +157,21 @@
           weight="semibold"
           variant="body-extra-small"
           class="text-slate-600/90 dark:text-white col-span-2"
-          :label="'List'"
+          :label="$t('list')"
         />
         <shared-typography
           tag="span"
           weight="semibold"
           variant="body-extra-small"
           class="text-slate-600/90 dark:text-white"
-          :label="'Credits'"
+          :label="$t('credits')"
         />
         <shared-typography
           tag="span"
           weight="semibold"
           variant="body-extra-small"
           class="text-slate-600/90 dark:text-white"
-          :label="'Status'"
+          :label="$t('status')"
         />
         <shared-typography
           tag="span"
@@ -185,7 +185,7 @@
           weight="semibold"
           variant="body-extra-small"
           class="text-slate-600/90 dark:text-white flex justify-end"
-          :label="'Amount'"
+          :label="$t('amount')"
         />
       </div>
       <div v-for="item in order.list_items" class="px-4 py-1 grid grid-cols-6">
@@ -270,7 +270,7 @@
             tag="p"
             variant="body-small"
             weight="semibold"
-            :label="'Add Payment Method'"
+            :label="$t('add_payment_method')"  
           />
         </div>
       </OrderDialogPaymentDialog>
@@ -284,7 +284,7 @@
                 tag="span"
                 variant="body-extra-small"
                 class="text-slate-600 dark:text-white flex justify-end"
-                :label="`Total before VAT`"
+                :label="$t('total_before_vat')"
               />
               <shared-typography
                 tag="span"
@@ -300,7 +300,7 @@
                 tag="span"
                 variant="body-extra-small"
                 class="text-slate-600 dark:text-white"
-                :label="`Discount before VAT`"
+                :label="$t('discount_before_vat')"
               />
               <shared-typography
                 tag="span"
@@ -316,7 +316,7 @@
                 tag="span"
                 variant="body-extra-small"
                 class="text-slate-600 dark:text-white flex justify-end"
-                :label="`Vat ${config.vat.display}`"
+                :label="$t('sm_vat') + ` ${config.vat.display}`"
               />
               <shared-typography
                 tag="span"
@@ -333,7 +333,7 @@
                   tag="span"
                   variant="body-extra-small"
                   class=""
-                  :label="'Net Amount'"
+                  :label="$t('net_amount')"
                 />
                 <shared-typography
                   tag="span"

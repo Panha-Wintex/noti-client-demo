@@ -13,14 +13,14 @@
           tag="span"
           variant="body-extra-medium"
           weight="semibold"
-          :label="'Select payment method'"
+          :label="$t('select_payment_method')"
           class="text-slate-600"
         />
         <shared-typography
           tag="span"
           variant="body-small"
           weight="normal"
-          :label="'Preferred method with secure transactions.'"
+          :label="$t('preferred_method_secure')"
           class="text-secondary-800"
         />
       </div>

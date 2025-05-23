@@ -38,7 +38,7 @@
         >
           <div class="flex items-center gap-2 text-white">
             <IconsNo />
-            <SharedTypography tag="p" variant="body-small" :label="'Cancle'" />
+            <SharedTypography tag="p" variant="body-small" :label="$t('cancel')" />
           </div>
         </ElButton>
       </div>
