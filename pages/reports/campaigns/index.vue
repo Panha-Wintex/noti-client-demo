@@ -46,6 +46,7 @@
       <ReportsCampaignsTable
         :loading="useCampaign.status.value"
         :data="useCampaign.campaigns.value.items"
+        @cancel="handleCancelClick"
       />
       <SharedPagination
         v-show="useCampaign.campaigns.value.items.length > 0"
@@ -65,8 +66,18 @@ import type { SelectedRange } from "~/components/shared/Calender.vue";
 import useCampaignComposable from "~/composables/campaign/use.campaign.composable";
 import { useDebounceFn } from "@vueuse/core";
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
+import No from "~/components/icons/No.vue";
 
 const useCampaign = useCampaignComposable();
+const alertDialogStore = useAlertDialogStore();
+const {
+  isAlertDialogOpen,
+  header,
+  description,
+  onConfirm,
+  variants,
+  confirmBtnLabel,
+} = storeToRefs(alertDialogStore);
 const selectedDate = ref<Date>();
 const selectedRange = ref<SelectedRange>({
   from: null,
@@ -74,6 +85,24 @@ const selectedRange = ref<SelectedRange>({
 });
 
 const handleExportClick = async () => {};
+
+const handleCancelClick = async (uid: string) => {
+   variants.value = 'delete'
+
+  header.value.title = 'Cancel Campaign'
+  header.value.icon = No
+
+  description.value = 'Are you sure to Cancel this contact group? This action cannot be undone, so please confirm your decision.'
+
+  onConfirm.value = async() => {
+    await useCampaign.cancel(uid)
+    await useCampaign.get()
+  }
+
+  confirmBtnLabel.value = 'Cancel'
+
+  isAlertDialogOpen.value = true
+}
 
 await useCampaign.get();
 
