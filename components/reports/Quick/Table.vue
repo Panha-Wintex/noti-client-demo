@@ -73,8 +73,9 @@
         />
       </template>
       <template #default="scope">
-        <SharedTagsNullTag v-if="scope.row.status_dr === null" />
-        <SharedTagsPendingTag v-else-if="scope.row.status_dr.toLocalLowerCase() === 'waiting_dr'" :text="$t('report.status.waiting_dr')" />
+        <!-- {{ scope.row.status_dr === null ? "null" : scope.row.status_dr }} -->
+        <SharedTagsNullTag v-if="scope.row.status_dr === null"/>
+        <SharedTagsPendingTag v-else-if="scope.row.status_dr.toLocaleLowerCase() === 'waiting_dr'" :text="$t('report.status.waiting_dr')" />
         <SharedTagsSuccessTag
           v-else-if="scope.row.status_dr.toLocaleLowerCase() === 'delivered'"
           :text="$t('report.status.' + scope.row.status_dr.toLocaleLowerCase())"
