@@ -75,6 +75,7 @@
         type="primary"
         class="!bg-primary-300 w-full !h-[48px]"
         @click="useSignup.signUp"
+        :loading="useSignup.status.value == 'loading'"
       >
         <shared-typography
           tag="p"
