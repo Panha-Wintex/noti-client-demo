@@ -7,40 +7,18 @@
   >
     <el-table-column min-width="200">
       <template #header>
-        <shared-typography
-          tag="span"
-          variant="body-extra-small"
-          weight="medium"
-          class="text-secondary-800"
-          :label="$t('created_at')"
-        />
+        <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="$t('created_at')" />
       </template>
       <template #default="scope">
-        <shared-typography
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="timeAsFormat(scope.row.created_at)"
-        />
+        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white" :label="timeAsFormat(scope.row.created_at)" />
       </template>
     </el-table-column>
     <el-table-column min-width="130">
       <template #header>
-        <shared-typography
-          tag="span"
-          variant="body-extra-small"
-          weight="medium"
-          class="text-secondary-800 text-nowrap"
-          :label="$t('sender')"
-        />
+        <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800 text-nowrap" :label="$t('sender')" />
       </template>
       <template #default="scope">
-        <shared-typography
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="scope.row.from"
-        />
+        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white" :label="scope.row.from" />
       </template>
     </el-table-column>
     <el-table-column min-width="130">
@@ -54,12 +32,7 @@
         />
       </template>
       <template #default="scope">
-        <shared-typography
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="scope.row.to"
-        />
+        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white" :label="scope.row.to" />
       </template>
     </el-table-column>
     <el-table-column min-width="100">
@@ -73,12 +46,7 @@
         />
       </template>
       <template #default="scope">
-        <shared-typography
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="scope.row.otp"
-        />
+        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white" :label="scope.row.otp" />
       </template>
     </el-table-column>
     <el-table-column min-width="120px">
@@ -92,12 +60,7 @@
         />
       </template>
       <template #default="scope">
-        <shared-typography
-          tag="span"
-          variant="body-small"
-          class="text-slate-600 dark:text-white"
-          :label="scope.row.ref_code"
-        />
+        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white" :label="scope.row.ref_code" />
       </template>
     </el-table-column>
     <el-table-column min-width="120px">
@@ -111,46 +74,17 @@
         />
       </template>
       <template #default="scope">
-        <SharedTagsPendingTag 
-          v-if="scope.row.status_otp === 'NON_VERIFY' && scope.row.status_dr === 'WAITING_DR'" 
-          text="sending"
-        />
-
-        <SharedTagsDangerTag
-          v-else-if="scope.row.status_otp=== 'NON_VERIFY' && scope.row.status_dr !== 'DELIVERED'" 
-          text="failed"
-        />
-
-        <SharedTagsDangerTag
-          v-else-if="scope.row.status_otp=== 'VERIFIED'" 
-          text="verified OTP"
-        />
-
-        <SharedTagsProcessingTag
-          v-else-if="scope.row.status_otp=== 'NON_VERIFY'" 
-          text="verifying OTP" 
-        />
-
-        <SharedTagsDangerTag
-          v-else-if="scope.row.status_otp=== 'EXPIRED'" 
-          text="OTP expired"
-        />
-
-        <SharedTagsDangerTag
-          v-else 
-          text="verification failed"
-        />
+        <SharedTagsPendingTag v-if="scope.row.status_otp === 'NON_VERIFY' && scope.row.status_dr === 'WAITING_DR'" text="sending" />
+        <SharedTagsDangerTag v-else-if="scope.row.status_otp === 'NON_VERIFY' && scope.row.status_dr !== 'DELIVERED'" text="failed" />
+        <SharedTagsDangerTag v-else-if="scope.row.status_otp === 'VERIFIED'" text="verified OTP" />
+        <SharedTagsProcessingTag v-else-if="scope.row.status_otp === 'NON_VERIFY'" text="verifying OTP" />
+        <SharedTagsDangerTag v-else-if="scope.row.status_otp === 'EXPIRED'" text="OTP expired" />
+        <SharedTagsDangerTag v-else text="verification failed" />
       </template>
     </el-table-column>
     <el-table-column min-width="200">
       <template #header>
-        <shared-typography
-          tag="span"
-          variant="body-extra-small"
-          weight="medium"
-          class="text-secondary-800"
-          :label="$t('expired_at')"
-        />
+        <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800" :label="$t('expired_at')" />
       </template>
       <template #default="scope">
         <shared-typography
@@ -175,7 +109,7 @@ import type { OTPReportDTO } from "~/types/dto/report";
 
 interface Props {
   data: OTPReportDTO[];
-  loading: 'pending' | 'loading' | 'completed'
+  loading: "pending" | "loading" | "completed";
 }
 
 const props = defineProps<Props>();

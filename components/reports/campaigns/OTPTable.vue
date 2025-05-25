@@ -42,13 +42,7 @@
         />
       </template>
       <template #default="scope">
-        <shared-typography
-          tag="span"
-          variant="body-small"
-          weight="medium"
-          class="text-slate-600 dark:text-white"
-          :label="scope.row.to"
-        />
+        <shared-typography tag="span" variant="body-small" weight="medium" class="text-slate-600 dark:text-white" :label="scope.row.to" />
       </template>
     </el-table-column>
     <el-table-column min-width="130px">
@@ -65,13 +59,7 @@
       </template>
       <template #default="scope">
         <div class="w-full text-center">
-          <shared-typography
-            tag="span"
-            variant="body-small"
-            weight="medium"
-            class="text-slate-600 dark:text-white"
-            :label="scope.row.from"
-          />
+          <shared-typography tag="span" variant="body-small" weight="medium" class="text-slate-600 dark:text-white" :label="scope.row.from" />
         </div>
       </template>
     </el-table-column>
@@ -113,23 +101,12 @@
       </template>
       <template #default="scope">
         <div class="w-full flex items-center justify-center">
-          <shared-pending-tag v-if="!scope.row.status" :text="'Sending'" />
-          <SharedTagsSuccessTag
-            v-else-if="scope.row.status === 'SEND_SUCCESS'"
-            :text="'Sent to network'"
-          />
-          <SharedTagsSuccessTag
-            v-else-if="scope.row.status === 'DR_SUCCESS'"
-            :text="'DR Success'"
-          />
+          <SharedTagsPendingTag v-if="scope.row.status === null" :text="$t('report.status.sending')" />
           <SharedTagsDangerTag
-            v-else-if="scope.row.status === 'DR_FAIL'"
-            :text="'Failed to network'"
+            v-else-if="scope.row.status.toLocaleLowerCase() === 'send_fail'"
+            :text="$t('report.status.' + scope.row.status.toLocaleLowerCase())"
           />
-          <SharedTagsDangerTag
-            v-else-if="scope.row.status === 'SEND_FAIL'"
-            :text="'DR Failed'"
-          />
+          <SharedTagsSuccessTag v-else :text="$t('report.status.' + scope.row.status.toLocaleLowerCase())" />
         </div>
       </template>
     </el-table-column>
@@ -147,33 +124,13 @@
       </template>
       <template #default="scope">
         <div class="w-full flex items-center justify-center">
-          <SharedTagsProcessingTag
-            v-if="
-              !scope.row.status_dr ||
-              scope.row.status_dr.toUpperCase() === 'PROCESS'
-            "
-            :text="'Sending'"
-          />
+          <SharedTagsNullTag v-if="scope.row.status_dr === null" />
+          <SharedTagsPendingTag v-else-if="scope.row.status_dr.toLocalLowerCase() === 'waiting_dr'" :text="$t('report.status.waiting_dr')" />
           <SharedTagsSuccessTag
-            v-else-if="scope.row.status_dr.toUpperCase() === 'DELIVERED'"
-            :text="'Delivered'"
+            v-else-if="scope.row.status_dr.toLocaleLowerCase() === 'delivered'"
+            :text="$t('report.status.' + scope.row.status_dr.toLocaleLowerCase())"
           />
-          <SharedTagsSuccessTag
-            v-else-if="scope.row.status_dr.toUpperCase() === 'DR_SUCCESS'"
-            :text="'DR Success'"
-          />
-          <SharedTagsDangerTag
-            v-else-if="scope.row.status_dr.toUpperCase() === 'FAIL'"
-            :text="'Failed'"
-          />
-          <SharedTagsDangerTag
-            v-else-if="scope.row.status_dr.toUpperCase() === 'BLOCK'"
-            :text="'Blocked'"
-          />
-          <SharedTagsDangerTag
-            v-else-if="scope.row.status_dr.toUpperCase() === 'INVALIDMSN'"
-            :text="'invalid Number'"
-          />
+          <SharedTagsDangerTag v-else :text="$t('report.status.' + scope.row.status_dr.toLocaleLowerCase())" />
         </div>
       </template>
     </el-table-column>
