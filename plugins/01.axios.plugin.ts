@@ -17,7 +17,7 @@ export default defineNuxtPlugin((nuxtApp) => {
         config.headers.Authorization = `Bearer ${accessToken.value}`;
       }
 
-      // config.headers["X-Domain"] = "smst2fly-frontend.pages.dev";
+      //config.headers["X-Domain"] = "smst2fly-frontend.pages.dev";
       config.headers["Accept-Language"] = $i18n?.locale?.value || "en";
 
       return config;
