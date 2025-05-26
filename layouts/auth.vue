@@ -69,7 +69,6 @@
 </template>
 
 <script setup lang="ts">
-
 const banner = ref<boolean>(false);
 
 onMounted(() => {

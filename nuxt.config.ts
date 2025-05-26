@@ -14,7 +14,7 @@ export default defineNuxtConfig({
   modules: ["@nuxtjs/i18n", "@element-plus/nuxt", "@pinia/nuxt", "nuxt-swiper"],
   runtimeConfig: {
     public: {
-      api: process.env.NUXT_PUBLIC_API_URL,
+      api: "https://api.dev.sms.onesiamsoft.com/customer",
       domain: process.env.NUXT_PUBLIC_DOMAIN,
     },
   },
@@ -33,7 +33,7 @@ export default defineNuxtConfig({
       {
         code: "th",
         file: "locales/th.json",
-        name: "ภาษษไทย",
+        name: "ภาษาไทย",
       },
     ],
     defaultLocale: "en",
