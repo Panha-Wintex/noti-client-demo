@@ -131,4 +131,4 @@ The container exposes **port 3000** and serves the built application.
 
 ## 📝 License
 
-This project is licensed under the **© 2024 SMS Global**.
+This project is licensed under the **© 2024 SMS2Fly**.
