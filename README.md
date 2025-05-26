@@ -1,75 +1,57 @@
-# Nuxt Minimal Starter
+# SMS2FLY Front-End (Nuxt 3)
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+This repository contains the Single-Page Application (SPA) for **SMS2FLY** – an SMS Marketing / OTP platform that lets users  
+• create campaigns, • manage contacts, • track delivery reports and • handle payments, all from one web interface.  
+The application is built with Nuxt 3, Vue 3 and TypeScript and is pre-configured for deployment on **Cloudflare Pages**.
 
-## Setup
+---
 
-Make sure to install dependencies:
+## 1 Features
 
-```bash
-# npm
-npm install
+• Multi-language UI (English, Khmer, Thai)  
+• Dashboard & usage statistics (ApexCharts)  
+• Contact & blacklist management  
+• Template-based message composer  
+• Real-time delivery reports  
+• API key generation for third-party integration  
+• Tailwind-powered dark & light themes
 
-# pnpm
-pnpm install
+---
 
-# yarn
-yarn install
+## 2 Tech Stack
 
-# bun
-bun install
-```
+- Nuxt 3 (SPA mode, SSR disabled)
+- Vue 3 – Composition API with `<script setup>`
+- TypeScript
+- Tailwind CSS + PostCSS
+- Element-Plus UI library
+- Pinia for state management
+- @nuxtjs/i18n (vue-i18n v9)
+- Axios (REST API client)
+- ApexCharts / vue3-apexcharts
+- Nitro preset `cloudflare-pages`
 
-## Development Server
+---
 
-Start the development server on `http://localhost:3000`:
+## 3 Getting Started
 
-```bash
-# npm
-npm run dev
+### 3.1 Prerequisites
 
-# pnpm
-pnpm dev
+- **Node.js ≥ 18**
+- A package manager – we use **pnpm** but npm / yarn / bun work as well.
 
-# yarn
-yarn dev
+### 3.2 Environment Variables
 
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
+Copy the sample file and adjust the values:
 
 ```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
+cp .env.example .env
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+```dotenv
+# Base URL of the backend API (trailing slash optional)
+NUXT_PUBLIC_API_URL=https://api.sms2fly.com/
+
+# Public domain used in certain headers
+NUXT_PUBLIC_DOMAIN=sms2fly.com
+```
