@@ -9,6 +9,7 @@ export default defineNuxtConfig({
   ssr: false,
   nitro: {
     preset: "cloudflare-pages",
+    compressPublicAssets: false,
   },
 
   modules: ["@nuxtjs/i18n", "@element-plus/nuxt", "@pinia/nuxt", "nuxt-swiper"],
