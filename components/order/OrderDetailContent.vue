@@ -458,12 +458,12 @@ const route = useRoute();
 const config = useNuxtApp().$webConfig as ConfigDTO;
 const uid = route.params.slug as string;
 
-// สถานะสำหรับติดตามการโหลดรูปภาพ
+// State for tracking image loading
 const isImageLoaded = ref(false);
 const isDataReady = ref(false);
 
 /**
- * ฟังก์ชันสำหรับจัดการเมื่อรูปภาพโหลดเสร็จ
+ * Function to handle when image is loaded
  */
 const handleImageLoad = () => {
   isImageLoaded.value = true;
@@ -471,20 +471,20 @@ const handleImageLoad = () => {
 };
 
 /**
- * ฟังก์ชันสำหรับจัดการเมื่อรูปภาพโหลดไม่สำเร็จ
+ * Function to handle when image fails to load
  */
 const handleImageError = () => {
   console.warn("Slip image failed to load");
-  isImageLoaded.value = true; // ให้ print ต่อไปแม้รูปจะโหลดไม่สำเร็จ
+  isImageLoaded.value = true; // Continue printing even if image fails to load
   checkAndPrint();
 };
 
 /**
- * ตรวจสอบและทำการ print เมื่อทุกอย่างพร้อม
+ * Check and print when everything is ready
  */
 const checkAndPrint = () => {
   if (props.print && isDataReady.value) {
-    // ถ้าไม่มีรูป slip หรือรูปโหลดเสร็จแล้ว ให้ print
+    // If there's no slip image or image is loaded, proceed to print
     if (!order.value?.slip_image || isImageLoaded.value) {
       nextTick(() => {
         window.print();
@@ -495,16 +495,15 @@ const checkAndPrint = () => {
 
 const onSuccess = async () => await getById(uid);
 
-// โหลดข้อมูลเริ่มต้น
+// Load initial data
 const loadInitialData = async () => {
   try {
     await Promise.all([getById(uid), useBanks.get()]);
     isDataReady.value = true;
-    checkAndPrint();
   } catch (error) {
     console.error("Failed to load initial data:", error);
     isDataReady.value = true;
-    checkAndPrint(); // ให้ print ต่อไปแม้จะมี error
+    checkAndPrint(); // Continue printing even if there's an error
   }
 };
 
@@ -522,7 +521,7 @@ watch(
 onMounted(() => {
   emit("orderInfo", order.value);
 
-  // ถ้าข้อมูลพร้อมแล้ว ให้ตรวจสอบการ print
+  // If data is ready, check for printing
   if (isDataReady.value) {
     checkAndPrint();
   }
