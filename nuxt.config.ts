@@ -3,18 +3,24 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: "SMS2FLY",
+      charset: "utf-8",
+      meta: [
+        { charset: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+      ],
     },
   },
   devtools: { enabled: true },
   ssr: false,
   nitro: {
     preset: "cloudflare-pages",
+    compressPublicAssets: false,
   },
 
   modules: ["@nuxtjs/i18n", "@element-plus/nuxt", "@pinia/nuxt", "nuxt-swiper"],
   runtimeConfig: {
     public: {
-      api: "https://api.dev.sms.onesiamsoft.com/customer",
+      api: process.env.NUXT_PUBLIC_API_URL,
       domain: process.env.NUXT_PUBLIC_DOMAIN,
     },
   },
@@ -28,12 +34,12 @@ export default defineNuxtConfig({
       {
         code: "km",
         file: "locales/km.json",
-        name: "ភាសាខ្មែរ",
+        name: "Khmer",
       },
       {
         code: "th",
         file: "locales/th.json",
-        name: "ภาษาไทย",
+        name: "Thai",
       },
     ],
     defaultLocale: "en",

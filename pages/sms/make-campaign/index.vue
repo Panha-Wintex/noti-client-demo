@@ -1,17 +1,20 @@
 <template>
   <div class="flex flex-col md:flex-row gap-4">
     <SharedPanel class="w-full">
-      <SharedTypography
-        tag="p"
-        variant="body-extra-medium"
-        weight="bold"
-        :label="$t('menu.make_campaign')"
-      />
+      <button class="cursor-default" id="campaign">
+        <SharedTypography
+          tag="p"
+          variant="body-extra-medium"
+          weight="bold"
+          :label="$t('menu.make_campaign')"
+        />
+      </button>
+
       <ElForm
         :ref="useCampaign.formRef"
         :model="useCampaign.form"
         :rules="useCampaign.formRules.value"
-        class="space-y-4 pt-4"
+        class="pt-4"
       >
         <ElFormItem prop="name">
           <SharedInput
@@ -21,30 +24,62 @@
           />
         </ElFormItem>
 
-        <ElFormItem prop="senderId">
-          <SharedSelect
-            v-model="useCampaign.form.value.senderId"
-            :items="senderOptions"
-            :label="$t('menu.sender_id')"
-            :placeholder="$t('sms.select_sender')"
-          />
-        </ElFormItem>
-
-        <ElFormItem prop="contactGroup">
-          <SharedSelect
-            v-model="useCampaign.form.value.contactGroup"
-            :items="contactGroupOptions"
-            :label="$t('sms.contact_group')"
-            multiple
-            :placeholder="$t('sms.select_contact_group')"
-            clearable
-          />
-        </ElFormItem>
+        <div class="grid grid-cols-2 gap-4">
+          <ElFormItem prop="senderId">
+            <SharedSelect
+              v-model="useCampaign.form.value.senderId"
+              :items="senderOptions"
+              :label="$t('menu.sender_id')"
+              :placeholder="$t('sms.select_sender')"
+            />
+          </ElFormItem>
+          <div class="flex flex-col w-full mt-2 gap-y-1.5">
+            <SharedTypography
+              tag="span"
+              variant="body-small"
+              weight="normal"
+              :label="$t('sms.contact_group')"
+            />
+            <ElFormItem class="w-full">
+              <el-autocomplete
+                ref="autocompleteRef"
+                v-model="useContactGroup.query.value.q"
+                :fetch-suggestions="(value: string, cb: any) => {                
+                useContactGroup.get(cb);
+              }"
+                :trigger-on-focus="true"
+                size="large"
+                class="w-full"
+                :placeholder="$t('sms.select_contact_group')"
+                @select="(item: any) => { 
+                useCampaign.form.value.contactGroup = [item.uid];
+                useContactGroup.query.value.q = item.name;
+                nextTick(() => {
+                  blurInput();
+                });
+              }"
+              >
+                <template #default="{ item }">
+                  <div class="flex items-center gap-2">
+                    <SharedTypography
+                      tag="span"
+                      variant="body-small"
+                      weight="semibold"
+                      class="text-secondary-900 dark:text-secondary-450"
+                      :label="item.name"
+                    />
+                  </div>
+                </template>
+              </el-autocomplete>
+            </ElFormItem>
+          </div>
+        </div>
 
         <SmsMessage
           :messageCount="messageCount"
           v-model="useCampaign.form.value.message"
-          :placeholder="$t('sms.enter_message')"/>
+          :placeholder="$t('sms.enter_message')"
+        />
 
         <div class="flex flex-col">
           <ElFormItem prop="schedule">
@@ -115,7 +150,11 @@
               <div>
                 <IconsPaperAirplane class="text-white" />
               </div>
-              <SharedTypography tag="p" variant="body-small" :label="$t('start')" />
+              <SharedTypography
+                tag="p"
+                variant="body-small"
+                :label="$t('start')"
+              />
             </div>
           </ElButton>
         </div>
@@ -141,19 +180,32 @@ const useContactGroup = useContactGroupComposable();
 const { count } = SmsCounter;
 const { t } = useI18n();
 
+const docInput1 = ref();
+const autocompleteRef = ref();
+
+// helper to blur current focused element
+const blurInput = () => {
+  if (typeof document !== "undefined") {
+    (document.activeElement as HTMLElement | null)?.blur();
+  }
+};
+
 useContactGroup.query.value.limit = 0;
 useContactGroup.query.value.isEnable = true;
 
 //count based on selected group contacts
 const messageCount = computed(() => count(useCampaign.form.value.message));
 const totalRecipients = computed(() => {
-  return (useCampaign.form.value.contactGroup || []).reduce((acc: number, groupUid) => {
-    const group: any = useContactGroup.contactGroups.value.items.find(
-      (g) => g.uid === group.uid
-    );
-    const recipientCount = group?.contact_amount ?? 0;
-    return acc + recipientCount;
-  }, 0);
+  return (useCampaign.form.value.contactGroup || []).reduce(
+    (acc: number, groupUid) => {
+      // const group: any = useContactGroup.contactGroups.value.items.find(
+      //   (g) => g.uid === group.uid
+      // );
+      // const recipientCount = group?.contact_amount ?? 0;
+      return acc;
+    },
+    0
+  );
 });
 
 const senderOptions = computed(() =>
@@ -164,7 +216,7 @@ const senderOptions = computed(() =>
 );
 
 const contactGroupOptions = computed(() =>
-(useContactGroup.contactGroups.value.items || []).map((group) => ({
+  (useContactGroup.contactGroups.value.items || []).map((group) => ({
     label: group.name,
     value: group.uid,
   }))
@@ -182,7 +234,7 @@ const handleSendClick = async () => {
     alertDialogStore.confirmBtnLabel = "Start";
     alertDialogStore.header.title = t("sms.make_campaign");
     alertDialogStore.header.icon = PaperAirplane;
-    alertDialogStore.description = t('menu.confirmation_make_campaign');
+    alertDialogStore.description = t("menu.confirmation_make_campaign");
     alertDialogStore.onConfirm = async () => {
       await useCampaign.create();
     };
@@ -196,9 +248,7 @@ const getSenderIds = async () => {
   await useSenderId.get();
 };
 
-onMounted(async() => {
+onMounted(async () => {
   await getSenderIds();
-  await useContactGroup.get();
-})
-
+});
 </script>

@@ -3,13 +3,13 @@ import { getNormalizedPath } from "~/helpers/locale";
 export default defineNuxtRouteMiddleware((to) => {
   const nuxtApp = useNuxtApp();
 
-  nuxtApp.hook("app:error", async (err) => {
-    // log เว็บ analytics ฯลฯ
-    console.error(err);
+  // nuxtApp.hook("app:error", async (err) => {
+  //   // log เว็บ analytics ฯลฯ
+  //   console.error(err);
 
-    // redirect ไป /oops หรือหน้าอื่น
-    await navigateTo("/oops");
-  });
+  //   // redirect ไป /oops หรือหน้าอื่น
+  //   await navigateTo("/oops");
+  // });
 
   const accessToken = useCookie("$auth");
   const localPath = useLocalePath();
