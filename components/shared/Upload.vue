@@ -4,14 +4,13 @@
     v-bind="$attrs"
     ref="upload"
     :on-exceed="handleExceed"
-    :action="uploadEndpoint"
     :auto-upload="true"
-    :headers="header"
     :data="requestData"
     multiple
     :drag="variant === 'Drag'"
     :before-upload="handleBeforeUpload"
     :show-file-list="false"
+    :http-request="(options) => useCustomUpload.upload(options)"
   >
     <div v-if="variant === 'Drag'">
       <div class="flex justify-center pb-4">
@@ -146,6 +145,7 @@ import {
   type UploadRawFile,
 } from "element-plus";
 import { genFileId } from "element-plus";
+import useCustomUploadComposable from "~/composables/upload/use.custom.upload.composable";
 import { formatFileSize } from "~/helpers/file";
 import type { DocumentUploadType } from "~/types/common/document.common";
 
@@ -173,18 +173,9 @@ const props = withDefaults(defineProps<Props>(), {
   buttonLabel: "Click to upload",
 });
 
-const token = useCookie("$auth");
-const { locale } = useI18n();
-const runtimeConfig = useRuntimeConfig();
-const uploadEndpoint = `${runtimeConfig.public.api}/upload`;
-
-const header = {
-  Authorization: `Bearer ${token.value}`,
-  "Accept-Language": locale.value,
-};
+const useCustomUpload = useCustomUploadComposable()
 
 const upload = ref<UploadInstance>();
-
 const file = ref<UploadRawFile | null>(null);
 const hasUrl = ref<boolean>(!!props.fileUrl);
 const hasUploaded = ref<boolean>(!!props.fileUrl);
