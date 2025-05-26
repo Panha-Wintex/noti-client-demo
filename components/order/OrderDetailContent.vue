@@ -244,6 +244,8 @@
           :preview-src-list="[order.slip_image]"
           fit="cover"
           class="rounded"
+          @load="handleImageLoad"
+          @error="handleImageError"
         />
       </div>
 
@@ -270,7 +272,7 @@
             tag="p"
             variant="body-small"
             weight="semibold"
-            :label="$t('add_payment_method')"  
+            :label="$t('add_payment_method')"
           />
         </div>
       </OrderDialogPaymentDialog>
@@ -444,7 +446,7 @@ interface Props {
   print?: boolean;
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   print: false,
 });
 const emit = defineEmits(["orderInfo"]);
@@ -456,9 +458,57 @@ const route = useRoute();
 const config = useNuxtApp().$webConfig as ConfigDTO;
 const uid = route.params.slug as string;
 
+// สถานะสำหรับติดตามการโหลดรูปภาพ
+const isImageLoaded = ref(false);
+const isDataReady = ref(false);
+
+/**
+ * ฟังก์ชันสำหรับจัดการเมื่อรูปภาพโหลดเสร็จ
+ */
+const handleImageLoad = () => {
+  isImageLoaded.value = true;
+  checkAndPrint();
+};
+
+/**
+ * ฟังก์ชันสำหรับจัดการเมื่อรูปภาพโหลดไม่สำเร็จ
+ */
+const handleImageError = () => {
+  console.warn("Slip image failed to load");
+  isImageLoaded.value = true; // ให้ print ต่อไปแม้รูปจะโหลดไม่สำเร็จ
+  checkAndPrint();
+};
+
+/**
+ * ตรวจสอบและทำการ print เมื่อทุกอย่างพร้อม
+ */
+const checkAndPrint = () => {
+  if (props.print && isDataReady.value) {
+    // ถ้าไม่มีรูป slip หรือรูปโหลดเสร็จแล้ว ให้ print
+    if (!order.value?.slip_image || isImageLoaded.value) {
+      nextTick(() => {
+        window.print();
+      });
+    }
+  }
+};
+
 const onSuccess = async () => await getById(uid);
-await getById(uid);
-await useBanks.get();
+
+// โหลดข้อมูลเริ่มต้น
+const loadInitialData = async () => {
+  try {
+    await Promise.all([getById(uid), useBanks.get()]);
+    isDataReady.value = true;
+    checkAndPrint();
+  } catch (error) {
+    console.error("Failed to load initial data:", error);
+    isDataReady.value = true;
+    checkAndPrint(); // ให้ print ต่อไปแม้จะมี error
+  }
+};
+
+await loadInitialData();
 
 watch(
   () => document,
@@ -471,5 +521,10 @@ watch(
 
 onMounted(() => {
   emit("orderInfo", order.value);
+
+  // ถ้าข้อมูลพร้อมแล้ว ให้ตรวจสอบการ print
+  if (isDataReady.value) {
+    checkAndPrint();
+  }
 });
 </script>
