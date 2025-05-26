@@ -13,8 +13,7 @@ The application is built with Nuxt 3, Vue 3 and TypeScript and is pre-configured
 • Contact & blacklist management  
 • Template-based message composer  
 • Real-time delivery reports  
-• API key generation for third-party integration  
-• Tailwind-powered dark & light themes
+• API key generation for third-party integration
 
 ---
 
