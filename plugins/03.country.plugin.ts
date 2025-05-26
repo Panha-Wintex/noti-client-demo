@@ -1,19 +1,35 @@
-import { getCountryService } from "~/services/country/get.country.service"
+import { getCountryService } from "~/services/country/get.country.service";
 
 export default defineNuxtPlugin(async (nuxtApp) => {
-  const { $webConfig } = useNuxtApp()
+  try {
+    const { $webConfig } = useNuxtApp();
 
-  const { data } = await getCountryService({
-    query: {
-      brand_key: $webConfig?.brand_key as string,
-      order: 'name',
-      sort: 'asc',
-      limit: 400,
-      page: 1
+    const response = await getCountryService({
+      query: {
+        brand_key: $webConfig?.brand_key as string,
+        order: "name",
+        sort: "asc",
+        limit: 400,
+        page: 1,
+      },
+    });
+
+    // Check if the response is successful
+    if (response.status === "success" && response.data) {
+      return {
+        provide: { countries: response.data.items },
+      };
+    } else {
+      console.warn("Failed to load countries:", response.message);
+      return {
+        provide: { countries: [] },
+      };
     }
-  })
-
-  return {
-    provide: { countries: data?.items }
+  } catch (error) {
+    console.error("Country plugin error:", error);
+    // Provide empty array as fallback to prevent app crash
+    return {
+      provide: { countries: [] },
+    };
   }
-})
+});
