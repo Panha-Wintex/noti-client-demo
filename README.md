@@ -1,56 +1,134 @@
-# SMS2FLY Front-End (Nuxt 3)
+# SMS Global Front-End Client
 
-This repository contains the Single-Page Application (SPA) for **SMS2FLY** – an SMS Marketing / OTP platform that lets users  
-• create campaigns, • manage contacts, • track delivery reports and • handle payments, all from one web interface.  
-The application is built with Nuxt 3, Vue 3 and TypeScript and is pre-configured for deployment on **Cloudflare Pages**.
-
----
-
-## 1 Features
-
-• Multi-language UI (English, Khmer, Thai)  
-• Dashboard & usage statistics (ApexCharts)  
-• Contact & blacklist management  
-• Template-based message composer  
-• Real-time delivery reports  
-• API key generation for third-party integration
+A **Nuxt 3** (Vue 3) single-page application for the SMS Global platform.  
+The project delivers the customer-facing web interface used to manage invoices, view account statistics, upload payment slips, and perform day-to-day operations.
 
 ---
 
-## 2 Tech Stack
+## ✨ Features
 
-- Nuxt 3 (SPA mode, SSR disabled)
-- Vue 3 – Composition API with `<script setup>`
-- TypeScript
-- Tailwind CSS + PostCSS
-- Element-Plus UI library
-- Pinia for state management
-- @nuxtjs/i18n (vue-i18n v9)
-- Axios (REST API client)
-- ApexCharts / vue3-apexcharts
-- Nitro preset `cloudflare-pages`
+• **Nuxt 3 + Vue 3** with the latest Composition-API syntax (`<script setup>`).  
+• **Client-Side Rendering (CSR)** ‑ SSR disabled for optimal static hosting.  
+• **Pinia** for state management.  
+• **Element Plus** UI library + **Tailwind CSS** utility classes.  
+• **i18n** – English & Thai translations with automatic browser-language detection.  
+• **ApexCharts** integration for analytics dashboards.  
+• **Auto-Animate** (FormKit) for smooth UI transitions.
 
 ---
 
-## 3 Getting Started
+## 📂 Project structure (high-level)
 
-### 3.1 Prerequisites
+```
+├── components/         # Re-usable UI components
+├── composables/        # Re-usable composition functions (API calls, helpers)
+├── pages/              # Nuxt page routes
+├── services/           # API service wrappers (Axios)
+├── stores/             # Pinia stores
+├── assets/             # Static assets & Tailwind styles
+├── nuxt.config.ts      # Nuxt configuration
+```
 
-- **Node.js ≥ 18**
-- A package manager – we use **pnpm** but npm / yarn / bun work as well.
+---
 
-### 3.2 Environment Variables
+## ⚙️ Requirements
 
-Copy the sample file and adjust the values:
+• **Node.js ≥18**  
+• **npm ≥9** (or **yarn** / **pnpm**)
+
+---
+
+## 🚀 Getting started
+
+1. **Clone the repository**
 
 ```bash
-cp .env.example .env
+$ git clone https://github.com/<your-org>/sms-global-frontend-client.git
+$ cd sms-global-frontend-client
 ```
 
-```dotenv
-# Base URL of the backend API (trailing slash optional)
-NUXT_PUBLIC_API_URL=https://api.sms2fly.com/
+2. **Install dependencies**
 
-# Public domain used in certain headers
-NUXT_PUBLIC_DOMAIN=sms2fly.com
+```bash
+# npm
+npm install
+
+# yarn
+yarn install
 ```
+
+3. **Environment variables**  
+   Create a `.env` or export the following variables (values below are examples):
+
+```bash
+NUXT_PUBLIC_API_URL=https://api.example.com
+```
+
+4. **Run the development server** (port **3001** by default)
+
+```bash
+npm run dev
+# -> http://localhost:3001
+```
+
+---
+
+## 🏗️ Production build
+
+```bash
+# Generate .output directory
+npm run build
+
+# Preview locally (port 3000)
+npm run preview
+```
+
+### Using Docker
+
+```bash
+# Build image
+docker build -t sms-global-client .
+
+# Run container
+docker run -p 3000:3000 --env-file .env sms-global-client
+```
+
+The container exposes **port 3000** and serves the built application.
+
+---
+
+## 📜 Scripts
+
+| Script             | Purpose                             |
+| ------------------ | ----------------------------------- |
+| `npm run dev`      | Dev server (port 3001)              |
+| `npm run build`    | Production build (in `.output/`)    |
+| `npm run preview`  | Preview production build locally    |
+| `npm run generate` | Generate static site if SSR enabled |
+
+---
+
+## 🔧 Technologies & Libraries
+
+• Nuxt 3 `^3.16`  
+• Vue 3  
+• Tailwind CSS  
+• Element Plus  
+• Pinia  
+• Axios  
+• Nuxt i18n  
+• ApexCharts
+
+---
+
+## 🤝 Contributing
+
+1. Fork the repo & create a feature branch.
+2. Commit with [Conventional Commits](https://www.conventionalcommits.org/).
+3. Submit a pull request.
+
+---
+
+## 📝 License
+
+This project is licensed under the **© 2024 SMS Global**.

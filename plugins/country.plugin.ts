@@ -6,7 +6,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
 
     const response = await getCountryService({
       query: {
-        brand_key: $webConfig?.brand_key as string,
+        brand_key: ($webConfig as any)?.brand_key as string,
         order: "name",
         sort: "asc",
         limit: 400,
