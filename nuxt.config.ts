@@ -33,7 +33,7 @@ export default defineNuxtConfig({
       {
         code: "th",
         file: "locales/th.json",
-        name: "ภาษษไทย",
+        name: "ภาษาไทย",
       },
     ],
     defaultLocale: "en",
