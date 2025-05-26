@@ -106,8 +106,8 @@ await useContact.get();
 
 
 const handleSubmitSuccess = async () => {
-  await useContact.get();
   isDialogOpen.value = false;
+  await useContact.get();
 };
 
 const handleEditClick = async (data: ContactDTO) => {

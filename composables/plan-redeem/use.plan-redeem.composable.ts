@@ -1,6 +1,7 @@
 import { errorNotification, successNotification } from "~/helpers/notification";
 import { createCurrentPlanRedeemPurchase } from "~/services/plan-redeem/create.current.plan.redeem.purchase.service";
 import { getCurrentPlanRedeemService } from "~/services/plan-redeem/get.current.plan-redeem.service";
+import { getCurrentPlanStatusService } from "~/services/plan-redeem/get.current.plan.status.service";
 import type { Status } from "~/types/common/state.common";
 import type {
   CreatePlanRedeemPurchaseDTO,
@@ -10,12 +11,14 @@ import type {
 interface State extends Status {
   currentPlan: CurrentPlanRedeemDTO | null;
   uid: string;
+  isActive: boolean;
 }
 
 const state = reactive<State>({
   status: "pending",
   currentPlan: null,
   uid: "",
+  isActive: false,
 });
 
 export default function () {
@@ -35,6 +38,27 @@ export default function () {
     }
     state.status = "completed";
   };
+
+  const getCurrentPlanStatus = async (
+    onSuccess?: () => Promise<void> | void,
+    onError?: () => Promise<void> | void
+  ) => {
+    const { data, status, message } = await getCurrentPlanStatusService();
+
+    if (status === "success") {
+      state.isActive = data as boolean;
+    } else if (status === "error") {
+      onError?.()
+      ElNotification({
+        title: "Something went wrong",
+        message: message,
+        type: "error",
+      });
+    }
+
+    onSuccess?.()
+    state.status = "completed";
+  }
 
   const create = async (
     onSuccess?: (invoiceId: string) => Promise<void> | void,
@@ -71,6 +95,7 @@ export default function () {
 
   return {
     ...toRefs(state),
+    getCurrentPlanStatus,
     getCurrentPlanRedeem,
     create,
   };
