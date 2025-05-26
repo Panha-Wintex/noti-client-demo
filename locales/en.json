@@ -158,7 +158,7 @@
   "mobile_no": "Mobile No",
   "address": "Address",
   "tax_number": "Tax Number",
-  "district": "district",
+  "district": "District",
   "post_code": "Post Code",
   "website": "Website",
   "business": "Business",
@@ -438,7 +438,11 @@
       "fail": "Failed",
       "waiting_dr": "Waiting DR",
       "processing": "Processing",
-      "scheduled": "Scheduled"
+      "scheduled": "Scheduled",
+      "verified_otp": "Verified OTP",
+      "verifying_otp": "Verifying OTP",
+      "otp_expired": "OTP Expired",
+      "verification_failed": "Verification failed"
     }
   },
 

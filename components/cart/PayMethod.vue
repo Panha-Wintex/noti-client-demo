@@ -23,7 +23,7 @@
         <SharedTypography
           tag="p"
           variant="body-small"
-          :label="`VAT ${config.vat.display}`"
+          :label="`${config.vat.display}`"
         />
         <SharedTypography tag="p" variant="body-small" :label="`${vat}`" />
       </div>

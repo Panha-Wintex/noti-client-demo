@@ -31,7 +31,7 @@
         <SharedTypography
           tag="p"
           variant="body-medium"
-          :label="`${formatNumberWithCommas(plan!.options.sms_max)}`+ $t('credits')"
+          :label="`${formatNumberWithCommas(plan!.options.sms_max)}` + ' ' + $t('credits')"
         />
       </div>
       <div class="flex items-start gap-3">
@@ -76,7 +76,7 @@
           variant="body-medium"
           :label="`${
             plan?.options?.maximum_sender
-              ? `${plan?.options?.maximum_sender}`+ $t('maximum_sender')
+              ? `${plan?.options?.maximum_sender} `+ $t('maximum_sender')
               : $t('unlimited_sender')
           }`"
         />

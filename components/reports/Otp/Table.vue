@@ -113,32 +113,32 @@
       <template #default="scope">
         <SharedTagsPendingTag 
           v-if="scope.row.status_otp === 'NON_VERIFY' && scope.row.status_dr === 'WAITING_DR'" 
-          text="sending"
+          :text="$t('report.status.sending')"
         />
 
         <SharedTagsDangerTag
           v-else-if="scope.row.status_otp=== 'NON_VERIFY' && scope.row.status_dr !== 'DELIVERED'" 
-          text="failed"
+          :text="$t('report.status.fail')"
         />
 
         <SharedTagsDangerTag
           v-else-if="scope.row.status_otp=== 'VERIFIED'" 
-          text="verified OTP"
+          :text="$t('report.status.verified_otp')"
         />
 
         <SharedTagsProcessingTag
           v-else-if="scope.row.status_otp=== 'NON_VERIFY'" 
-          text="verifying OTP" 
+          :text="$t('report.status.verifying_otp')" 
         />
 
         <SharedTagsDangerTag
           v-else-if="scope.row.status_otp=== 'EXPIRED'" 
-          text="OTP expired"
+          :text="$t('report.status.otp_expired')"
         />
 
         <SharedTagsDangerTag
           v-else 
-          text="verification failed"
+          :text="$t('report.status.verification_failed')"
         />
       </template>
     </el-table-column>

@@ -61,7 +61,7 @@
               weight="medium"
               :label="
                 $t('active_since') +
-                '' +
+                ' ' +
                 `${dayjs(currentPlan.created_at).format('MMM D, YYYY h:mm A')}`
               "
             />
