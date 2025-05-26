@@ -54,6 +54,7 @@
                 @select="(item: any) => { 
                 useCampaign.form.value.contactGroup = [item.uid];
                 useContactGroup.query.value.q = item.name;
+                recipientCount = item.contact_amount;
                 nextTick(() => {
                   blurInput();
                 });
@@ -123,7 +124,7 @@
         <SharedSMSSummary
           :characters="messageCount.length"
           :total="messageCount.messages"
-          :recipients="totalRecipients"
+          :recipients="recipientCount"
           :creditUse="messageCount.messages"
         />
 
@@ -180,9 +181,9 @@ const useContactGroup = useContactGroupComposable();
 const { count } = SmsCounter;
 const { t } = useI18n();
 
-const docInput1 = ref();
+const recipientCount = ref<number>(0);
 const autocompleteRef = ref();
-
+const router = useRouter();
 // helper to blur current focused element
 const blurInput = () => {
   if (typeof document !== "undefined") {
@@ -195,18 +196,6 @@ useContactGroup.query.value.isEnable = true;
 
 //count based on selected group contacts
 const messageCount = computed(() => count(useCampaign.form.value.message));
-const totalRecipients = computed(() => {
-  return (useCampaign.form.value.contactGroup || []).reduce(
-    (acc: number, groupUid) => {
-      // const group: any = useContactGroup.contactGroups.value.items.find(
-      //   (g) => g.uid === group.uid
-      // );
-      // const recipientCount = group?.contact_amount ?? 0;
-      return acc;
-    },
-    0
-  );
-});
 
 const senderOptions = computed(() =>
   (useSenderId.senders.value.items || []).map((sender) => ({
@@ -236,7 +225,9 @@ const handleSendClick = async () => {
     alertDialogStore.header.icon = PaperAirplane;
     alertDialogStore.description = t("menu.confirmation_make_campaign");
     alertDialogStore.onConfirm = async () => {
-      await useCampaign.create();
+      await useCampaign.create(async () => {
+        router.push("/reports/campaigns");
+      });
     };
   });
 };
