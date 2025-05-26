@@ -1,4 +1,4 @@
-# SMS Global Front-End Client
+# SMS2Fly Front-End Client
 
 A **Nuxt 3** (Vue 3) single-page application for the SMS Global platform.  
 The project delivers the customer-facing web interface used to manage invoices, view account statistics, upload payment slips, and perform day-to-day operations.
