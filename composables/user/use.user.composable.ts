@@ -106,7 +106,7 @@ export default async function () {
     state.form.phone = data?.phone ?? "";
     state.form.type = (data?.type as Member) ?? "PEOPLE";
     state.form.country =
-      countries?.find((country) => country.uid === data?.country_code_uid) ||
+      countries?.value.find((country) => country.uid === data?.country_code_uid) ||
       ({} as CountryDTO);
   };
 

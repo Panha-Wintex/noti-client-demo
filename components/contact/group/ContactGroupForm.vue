@@ -62,17 +62,20 @@ const emit = defineEmits<EmitEvents>()
 
 const { data } = defineProps<Props>()
 const useContactGroup = useContactGroupComposable()
-const { countryCodeOptions, countries } = await useCountryComposable()
+const { countryCodeOptions, countries, get } = useCountryComposable()
+const { config } = useWebConfigStore()
 const dialogStore = useDialogStore()
 const { isDialogOpen } = storeToRefs(dialogStore)
 const loading = ref<boolean>(false)
+
+await get(config?.brand_key as string)
 
 if(data){
   useContactGroup.setForm(data)
 }
 
 if(!useContactGroup.form.value.countryCodeUid){
-  useContactGroup.form.value.countryCodeUid = countries?.find((country) => country.name.toLowerCase() === 'cambodia')?.uid || ''
+  useContactGroup.form.value.countryCodeUid = countries.value?.find((country) => country.name.toLowerCase() === 'cambodia')?.uid || ''
 }
 
 const handleConfirmClick = async () => {

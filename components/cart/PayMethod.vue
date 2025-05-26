@@ -23,7 +23,7 @@
         <SharedTypography
           tag="p"
           variant="body-small"
-          :label="`VAT ${config.vat.display}`"
+          :label="`VAT ${config?.vat?.display}`"
         />
         <SharedTypography tag="p" variant="body-small" :label="`${vat}`" />
       </div>
@@ -43,7 +43,6 @@
 </template>
 
 <script setup lang="ts">
-import { useWebConfigComposable } from "~/composables/web-config/use.web.config.composable";
 import { applyCurrencyFormat } from "~/helpers/currency";
 import type { PlanDTO } from "~/types/dto/plan/plan.dto";
 
@@ -55,7 +54,7 @@ interface Props {
 }
 
 const { plan } = defineProps<Props>();
-const { config } = await useWebConfigComposable();
+const { config } = useWebConfigStore();
 
 const { t } = useI18n();
 </script>

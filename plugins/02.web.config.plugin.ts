@@ -1,9 +1,9 @@
-import { getConfigService } from "~/services/default/get.config.service"
+//import { getConfigService } from "~/services/default/get.config.service"
 
-export default defineNuxtPlugin(async (nuxtApp) => {
-  const config = await getConfigService()
+// export default defineNuxtPlugin(async (nuxtApp) => {
+//   const {data, ero} = await getConfigService()
   
-  return {
-    provide: { webConfig: config.data }
-  }
-})
+//   return {
+//     provide: { webConfig: config }
+//   }
+// })

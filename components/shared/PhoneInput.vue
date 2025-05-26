@@ -68,7 +68,9 @@ defineProps({
   },
 });
 
-const { countries } = await useCountryComposable();
+const { countries, get } = useCountryComposable();
+const { config } = useWebConfigStore()
+
 const selectCountry = ref<CountryDTO>();
 
 const select = defineModel<CountryDTO>("select", {
@@ -78,6 +80,8 @@ const uid = defineModel<string>("uid", {
   required: false,
 });
 
+await get(config?.brand_key as string)
+
 watch(selectCountry, () => {
   select.value = selectCountry.value;
   uid.value = selectCountry.value?.uid;
@@ -85,7 +89,7 @@ watch(selectCountry, () => {
 
 if (!selectCountry.value?.uid) {
   selectCountry.value =
-    countries?.find((country) => country.name.toLowerCase() === "cambodia") ||
+    countries.value?.find((country) => country.name.toLowerCase() === "cambodia") ||
     undefined;
 }
 
