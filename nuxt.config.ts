@@ -3,6 +3,11 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: "SMS2FLY",
+      charset: "utf-8",
+      meta: [
+        { charset: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+      ],
     },
   },
   devtools: { enabled: true },
@@ -29,12 +34,12 @@ export default defineNuxtConfig({
       {
         code: "km",
         file: "locales/km.json",
-        name: "ភាសាខ្មែរ",
+        name: "Khmer",
       },
       {
         code: "th",
         file: "locales/th.json",
-        name: "ภาษาไทย",
+        name: "Thai",
       },
     ],
     defaultLocale: "en",

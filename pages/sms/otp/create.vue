@@ -233,15 +233,14 @@ const templateOptions = [
   },
   {
     label:
-      "លេខកូដផ្ទៀងផ្ទាត់របស់អ្នកគឺ {otp} (លេខយោង: {ref}) មានសុពលភាព {valid} នាទី។",
-    value:
-      "លេខកូដផ្ទៀងផ្ទាត់របស់អ្នកគឺ {otp} (លេខយោង: {ref}) មានសុពលភាព {valid} នាទី។",
+      "Your OTP code is {otp} (Ref: {ref}) valid for {valid} minutes. (Khmer)",
+    value: "Your OTP code is {otp} (Ref: {ref}) valid for {valid} minutes.",
   },
   {
     label:
-      "លេខកូដផ្ទៀងផ្ទាត់របស់អ្នក (OTP) គឺ {otp}។ លេខយោង ({ref}) ប្រើវាដើម្បីបញ្ចប់ប្រតិបត្តិការរបស់អ្នកក្នុងរយៈពេល {valid} នាទី។ សូមអរគុណ។",
+      "Your One Time Password (OTP) is {otp}. Reference ({ref}) Use it to complete your transaction in {valid} minutes. Thank you. (Khmer)",
     value:
-      "លេខកូដផ្ទៀងផ្ទាត់របស់អ្នក (OTP) គឺ {otp}។ លេខយោង ({ref}) ប្រើវាដើម្បីបញ្ចប់ប្រតិបត្តិការរបស់អ្នកក្នុងរយៈពេល {valid} នាទី។ សូមអរគុណ។",
+      "Your One Time Password (OTP) is {otp}. Reference ({ref}) Use it to complete your transaction in {valid} minutes. Thank you.",
   },
 ];
 
