@@ -57,16 +57,17 @@ export default function () {
         { required: true, min: 1, message: t('validate.name_required'), trigger: 'blur' }
       ],
       senderId: [
-        { required: true, min: 1, message: t('validate.sender_id_required'), trigger: 'blur' }
+        { required: true, min: 1, message: t('validate.sender_id_required'), trigger: 'change' }
       ],
       document: [
         {
           validator: (rule, value, callback) => {
-            Array.isArray(value) && value.length === 0
+            //@ts-ignore
+            state.form.document.length === 0
               ? callback(new Error(t('validate.file_required')))
               : callback();
           },
-          trigger: 'blur'
+          trigger: 'change'
         }
       ],
       scheduleDate: [
@@ -76,7 +77,7 @@ export default function () {
               ? callback(new Error(t('validate.schedule_date_required')))
               : callback();
           },
-          trigger: 'blur'
+          trigger: 'change'
         }
       ],
       scheduleTime: [
@@ -86,7 +87,7 @@ export default function () {
               ? callback(new Error(t('validate.schedule_time_required')))
               : callback();
           },
-          trigger: 'blur'
+          trigger: 'change'
         }
       ],
       timezone: [
@@ -96,7 +97,7 @@ export default function () {
               ? callback(new Error(t('validate.timezone_required')))
               : callback();
           },
-          trigger: 'blur'
+          trigger: 'change'
         }
       ]
     },
@@ -149,6 +150,25 @@ export default function () {
       successNotification({ title: t('notification.created_successfully'), message: t('notification.campaign_created') })
     });
   };
+
+   // --- Workaround for el-upload validation ---
+  // Call this after file upload success or remove event
+  const validateDocumentField = () => {
+    if (state.formRef) {
+      // Validate only the document field
+      state.formRef.validateField && state.formRef.validateField('document');
+    }
+  };
+
+  // Use flush: 'post' and immediate: false to minimize duplicate triggers
+  // force validation on document change 
+  watch(
+    () => state.form.document,
+    () => {
+      validateDocumentField()
+    },
+    { flush: 'post'}
+  )
 
   return {
     ...toRefs(state),
