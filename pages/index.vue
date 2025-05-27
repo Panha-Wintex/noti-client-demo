@@ -12,6 +12,13 @@
       :label="$t('welcome_please_enter_details')"
       class="text-secondary-500"
     />
+    <shared-typography
+      tag="h1"
+      variant="headline-6"
+      weight="semibold"
+      :label="'Test New web'"
+      class="text-red-500"
+    />
   </div>
 
   <AuthSignInForm />
