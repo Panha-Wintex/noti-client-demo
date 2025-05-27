@@ -40,7 +40,7 @@
         <SharedTypography
           tag="p"
           variant="body-small"
-          :label="$t('vat')+ ' ' + `${config.vat.display}`"
+          :label="`VAT ${config?.vat?.display}`"
         />
         <SharedTypography tag="p" variant="body-small" :label="`${vat}`" />
       </div>
@@ -99,7 +99,7 @@ interface Props {
 }
 
 const { plan } = defineProps<Props>();
-const { config } = await useWebConfigComposable()
+const { config } = useWebConfigComposable();
 
 const { t } = useI18n();
 </script>

@@ -16,20 +16,19 @@
 <script setup lang="ts">
 import OrderDetailForm from '~/components/order/OrderDetailForm.vue';
 import usePlanComposable from '~/composables/plan/use.plan.composable';
-import { useWebConfigComposable } from '~/composables/web-config/use.web.config.composable';
 import type { PlanDTO } from '~/types/dto/plan/plan.dto';
 
 const route = useRoute()
 const router = useRouter()
 const { plans, getPlans, query } = usePlanComposable()
-const { config } = await useWebConfigComposable()
+const { config } = useWebConfigStore()
 
 const planUid = route.query['plan-uid'];
 const plan = computed<PlanDTO | undefined>(() => (plans || []).value.find((plan) => plan.uid === planUid));
 
 const calculatedVAT = computed(() => {
   if (!plan) { return 0 }
-  const vat = config.vat.value * (plan.value?.current_price ?? 0)
+  const vat = (config?.vat?.value ?? 0) * (plan.value?.current_price ?? 0)
   return vat
 })
 

@@ -18,7 +18,7 @@
       <SharedPhoneInput
         :label="t('phone_number')"
         v-model="useGoogleSignup.form.value.fields.phone"
-        v-model:select="useGoogleSignup.form.value.fields.country!"
+        v-model:selectCountryUid="useGoogleSignup.form.value.fields.countryUid!"
       />
     </el-form-item>
 
@@ -42,17 +42,16 @@
 import useGoogleClientComposable from "~/composables/auth/use.google.client.composable";
 import useGoogleSignupComposable from "~/composables/auth/use.google.register.composable";
 import { MEMBER_TYPE } from "~/utils/constants/member-type.constant";
+import { useI18n } from "vue-i18n";
+
 const route = useRoute();
 const useGoogleSignup = useGoogleSignupComposable();
-const { config } = await useWebConfigComposable();
-
+const { config } = useWebConfigStore()
 const useGoogleClient = useGoogleClientComposable();
-import { useI18n } from "vue-i18n";
-import { useWebConfigComposable } from "~/composables/web-config/use.web.config.composable";
-
 const { t } = useI18n();
+
 useGoogleClient.googleAccessToken.value = route.query.client_id as string;
 useGoogleSignup.clientId.value = route.query.client_id as string;
-useGoogleSignup.brandKey.value = config.brand_key;
+useGoogleSignup.brandKey.value = config?.brand_key as string;
 // await useGoogleClient.getGoogleClient();
 </script>

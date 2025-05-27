@@ -32,7 +32,7 @@
     <el-form-item prop="phone">
       <SharedPhoneInput
         v-model="useSignup.form.value.fields.phone"
-        v-model:select="useSignup.form.value.fields.country"
+        v-model:selectCountryUid="useSignup.form.value.fields.countryUid"
         :label="t('phone_number')"
       />
     </el-form-item>
@@ -98,10 +98,9 @@ import GiftBox from "~/components/icons/GiftBox.vue";
 import Mail from "~/components/icons/Mail.vue";
 import { MEMBER_TYPE } from "~/utils/constants/member-type.constant";
 import { useI18n } from "vue-i18n";
-import { useWebConfigComposable } from "~/composables/web-config/use.web.config.composable";
 
 const { t } = useI18n();
-const { config } = await useWebConfigComposable();
+const { config } = useWebConfigStore();
 const route = useRoute();
 const localePath = useLocalePath();
 
@@ -112,7 +111,7 @@ if (!route.query.email || !route.query.fullname) {
 }
 
 const useSignup = useSignupComposable();
-useSignup.brand_key.value = config.brand_key;
+useSignup.brand_key.value = config?.brand_key as string;
 useSignup.form.value.fields.email = route.query.email as string;
 useSignup.form.value.fields.username = route.query.fullname as string;
 </script>

@@ -72,7 +72,7 @@ export default function () {
           required: true,
           min: 1,
           message: t("validate.sender_id_required"),
-          trigger: "blur",
+          trigger: "change",
         },
       ],
       description: [
@@ -88,7 +88,7 @@ export default function () {
           required: true,
           min: 1,
           message: t("validate.otp_length_required"),
-          trigger: "blur",
+          trigger: "change",
         },
       ],
       expirationPeriod: [
@@ -96,7 +96,7 @@ export default function () {
           required: true,
           min: 1,
           message: t("validate.expiration_period_required"),
-          trigger: "blur",
+          trigger: "change",
         },
       ],
       refCodeLength: [
@@ -104,7 +104,7 @@ export default function () {
           required: true,
           min: 1,
           message: t("validate.ref_code_length_required"),
-          trigger: "blur",
+          trigger: "change",
         },
       ],
       message: [
@@ -112,7 +112,7 @@ export default function () {
           required: true,
           min: 1,
           message: t("validate.message_required"),
-          trigger: "blur",
+          trigger: "change",
         },
       ],
       countryCodeUid: [
@@ -120,7 +120,7 @@ export default function () {
           required: true,
           min: 1,
           message: t("validate.country_code_required"),
-          trigger: "blur",
+          trigger: "change",
         },
       ],
     },

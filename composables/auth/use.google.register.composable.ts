@@ -5,7 +5,7 @@ import type { Status } from "~/types/common/state.common";
 import type { CountryDTO } from "~/types/dto/country/country.dto";
 
 interface IGoogleSignUpFields {
-  country: CountryDTO | null;
+  countryUid: string | null;
   phone: string;
   type: "PEOPLE" | "COMPANY";
 }
@@ -27,7 +27,7 @@ export default function () {
     formRef: {} as FormInstance,
     form: {
       fields: {
-        country: null,
+        countryUid: null,
         phone: "",
         type: "PEOPLE",
       },
@@ -58,7 +58,7 @@ export default function () {
         payload: {
           brandKey: state.brandKey,
           clientId: state.clientId,
-          country_code_uid: state.form.fields.country?.uid as string,
+          country_code_uid: state.form.fields.countryUid as string,
           phone: state.form.fields.phone,
           type: state.form.fields.type,
         },
@@ -84,7 +84,7 @@ export default function () {
   async function resetForm() {
     state.clientId = "";
     state.form.fields = {
-      country: null,
+      countryUid: null,
       phone: "",
       type: "PEOPLE",
     };
