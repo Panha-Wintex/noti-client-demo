@@ -203,7 +203,7 @@ import { errorNotification } from "~/helpers/notification";
 
 const profileStore = useProfileStore();
 const { profile } = storeToRefs(profileStore);
-const { user, get } = await useUserComposable();
+const { user, get } = useUserComposable();
 const { getCurrentPlanRedeem, currentPlan } = usePlanRedeemComposable();
 const dialogStore = useDialogStore();
 const { isDialogOpen, header, isEdit, body, width, height, componentProps, loading } = storeToRefs(dialogStore);

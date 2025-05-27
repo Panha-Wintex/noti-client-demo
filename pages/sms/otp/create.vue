@@ -30,6 +30,11 @@
           <SharedSelect
             v-model="useOTPProject.form.value.senderId"
             :items="senderOptions"
+            filterable
+            remote
+            reserve-keyword
+            :remote-method="senderIdSelectRemoteMethod"
+            :loading="selectLoading"
             :label="$t('menu.sender_id')"
             :placeholder="$t('sms.select_sender')"
           />
@@ -37,8 +42,13 @@
 
         <ElFormItem prop="countryCodeUid">
           <SharedSelect
-            :items="countryCodeOptions"
+            :items="useCountry.countryCodeOptions.value"
             v-model="useOTPProject.form.value.countryCodeUid"
+            filterable
+            remote
+            reserve-keyword
+            :remote-method="countrySelectRemoteMethod"
+            :loading="selectLoading"
             :label="$t('country_code')"
             :placeholder="$t('select_country_code')"
           />
@@ -207,10 +217,13 @@ import { SmsCounter } from "~/helpers/sms";
 const alertDialogStore = useAlertDialogStore();
 const useOTPProject = useOtpProjectComposable();
 const useSenderId = useSendingComposable();
-const { countryCodeOptions } = await useCountryComposable();
+const useCountry = useCountryComposable();
+const { config } = useWebConfigStore()
 const { count } = SmsCounter;
 const router = useRouter();
 const route = useRoute();
+const localePath = useLocalePath();
+const selectLoading = ref(false);
 
 const uid = route.query.uid as string;
 const isUpdate = uid ? true : false;
@@ -260,10 +273,27 @@ const autoFills = [
   },
 ];
 
+const countrySelectRemoteMethod = async (query: string) => {
+  selectLoading.value = true;
+  useCountry.query.value.q = query
+  await useCountry.get(config?.brand_key as string);
+  selectLoading.value = false;
+};
+
+const senderIdSelectRemoteMethod = async (query: string) => {
+  selectLoading.value = true;
+  useSenderId.query.value.q = query
+  useSenderId.query.value.limit = 0;
+  useSenderId.query.value.category = ["MKT"];
+  useSenderId.query.value.status = ["ACTIVE"];
+  await useSenderId.get();
+  selectLoading.value = false;
+};
+
 const generateOptions = (start: number, end: number) => {
   const options = [];
   for (let i = start; i <= end; i++) {
-    options.push({ label: i.toString(), value: i });
+    options.push({ label: i.toString(), value: i.toString() });
   }
   return options;
 };
@@ -275,7 +305,7 @@ const refCodeLengthOptions = generateOptions(4, 6);
 const messageCount = computed(() => count(useOTPProject.form.value.message));
 
 const senderOptions = computed(() =>
-  useSenderId.senders.value.items.map((sender) => ({
+  (useSenderId.senders.value.items || []).map((sender) => ({
     label: sender.sender_id,
     value: sender.sender_id,
   }))
@@ -287,7 +317,7 @@ const handleAutoFillClick = (value: string) => {
     value
   );
 };
-const localePath = useLocalePath();
+
 const handleSaveClick = async () => {
   if (!useOTPProject.formRef.value) return;
 
@@ -313,11 +343,6 @@ const handleSaveClick = async () => {
 const handleBackClick = () => {
   router.push(localePath("/sms/otp"));
 };
-
-useSenderId.query.value.limit = 0;
-useSenderId.query.value.category = ["MKT"];
-useSenderId.query.value.status = ["ACTIVE"];
-await useSenderId.get();
 
 watch(
   () => useOTPProject.form.value.isDefault,

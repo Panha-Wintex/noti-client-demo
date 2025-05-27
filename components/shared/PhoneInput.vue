@@ -4,50 +4,29 @@
 
     <el-input v-bind="$attrs" class="rounded-md el-input">
       <template #prepend>
-        <el-select
-          :disabled="disabledCountrySelection"
-          v-model="selectCountry"
+        <el-select 
+          :disabled="disabledCountrySelection" 
+          v-model="selectedCountryUid" 
           class="!w-[70px]"
         >
           <template #label="{ value }">
             <div v-if="value" class="flex gap-2 items-center">
-              <img
-                :src="`https://flagcdn.com/w40/${selectCountry?.alpha2.toLowerCase()}.png`"
-                :alt="value.name"
-                class="w-6 h-6 object-cover rounded-full"
-              />
+              <img :src="`https://flagcdn.com/w40/${selectedCountry?.alpha2.toLowerCase()}.png`" :alt="value.name"
+                class="w-6 h-6 object-cover rounded-full" />
             </div>
           </template>
-          <el-option
-            v-for="country in countries"
-            :key="country.name"
-            :label="country.name"
-            :value="country"
-          >
+          <el-option v-for="country in countries" :key="country.name" :label="country.name" :value="country.uid">
             <div class="flex gap-2 items-center">
-              <img
-                :src="`https://flagcdn.com/w40/${country?.alpha2.toLowerCase()}.png`"
-                :alt="country.alpha2"
-                class="w-6 h-6 object-cover rounded-full"
-              />
-              <shared-typography
-                tag="p"
-                variant="body-small"
-                class="text-secondary-800"
-                :label="country.name"
-              />
+              <img :src="`https://flagcdn.com/w40/${country?.alpha2.toLowerCase()}.png`" :alt="country.alpha2"
+                class="w-6 h-6 object-cover rounded-full" />
+              <shared-typography tag="p" variant="body-small" class="text-secondary-800" :label="country.name" />
             </div>
           </el-option>
         </el-select>
       </template>
       <template #prefix>
-        <shared-typography
-          tag="p"
-          variant="body-small"
-          class="pt-[2px] text-black"
-          weight="semibold"
-          :label="`(${selectCountry?.dialing_code! ?? '00'})`"
-        />
+        <shared-typography tag="p" variant="body-small" class="pt-[2px] text-black" weight="semibold"
+          :label="`(${selectedCountry?.dialing_code! ?? '00'})`" />
       </template>
     </el-input>
   </div>
@@ -57,41 +36,55 @@
 import { useCountryComposable } from "~/composables/country/use.country.composable";
 import type { CountryDTO } from "~/types/dto/country/country.dto";
 
-defineProps({
-  label: {
-    type: String,
-    required: true,
-  },
-  disabledCountrySelection: {
-    type: Boolean,
-    required: false,
-  },
-});
-
-const { countries } = await useCountryComposable();
-const selectCountry = ref<CountryDTO>();
-
-const select = defineModel<CountryDTO>("select", {
-  required: false,
-});
-const uid = defineModel<string>("uid", {
-  required: false,
-});
-
-watch(selectCountry, () => {
-  select.value = selectCountry.value;
-  uid.value = selectCountry.value?.uid;
-});
-
-if (!selectCountry.value?.uid) {
-  selectCountry.value =
-    countries?.find((country) => country.name.toLowerCase() === "cambodia") ||
-    undefined;
+interface Props {
+  label: string;
+  disabledCountrySelection?: boolean;
 }
+
+interface EmitEvents {
+  (e: "countryChange", value: CountryDTO): void;
+}
+
+const props = defineProps<Props>();
+const emit = defineEmits<EmitEvents>();
+
+const { countries, get } = useCountryComposable();
+const { config } = useWebConfigStore()
+
+const selectedCountryUid = defineModel<string>("selectCountryUid", {
+  required: false,
+});
+
+const selectedCountry = computed<CountryDTO | undefined>(() => {
+  if (selectedCountryUid.value) {
+    return countries.value?.find((country) => country.uid === selectedCountryUid.value);
+  }
+
+  const defaultCountry = countries.value?.find((country) => country.name.toLowerCase() === "cambodia") || undefined;
+  if (defaultCountry?.uid) {
+    selectedCountryUid.value = defaultCountry.uid;
+    return defaultCountry;
+  }
+
+  // fallback: pick the first country if available
+  if (countries.value && countries.value.length > 0) {
+    selectedCountryUid.value = countries.value[0].uid;
+    return countries.value[0];
+  }
+
+  return undefined;
+})
+
+await get(config?.brand_key as string)
+
+watch(selectedCountry, () => {
+  emit("countryChange", selectedCountry.value!);
+}, { immediate: true });
 
 defineOptions({
   inheritAttrs: false,
 });
+
 </script>
 
 <style scoped>

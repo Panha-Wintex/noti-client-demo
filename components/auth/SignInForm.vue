@@ -51,11 +51,10 @@
 import Lock from "~/components/icons/Lock.vue";
 import User from "~/components/icons/User.vue";
 import useSigninComposable from "~/composables/auth/use.signin.composable";
-import { useWebConfigComposable } from "~/composables/web-config/use.web.config.composable";
 
-const { config } = await useWebConfigComposable();
+const { config } = useWebConfigStore()
 const useSignin = useSigninComposable();
 const { t } = useI18n();
 
-useSignin.brand_key.value = config.brand_key;
+useSignin.brand_key.value = config?.brand_key ?? "";
 </script>

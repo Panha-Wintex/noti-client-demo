@@ -3,14 +3,13 @@ import type { Status } from "~/types/common/state.common";
 import { errorNotification, successNotification } from "~/helpers/notification";
 import type { CreateQuickSendDTO } from "~/types/dto/quick-send/quick.send.dto";
 import { createQuickSendService } from "~/services/quick-send/create.quick.send.service";
-import type { CountryDTO } from "~/types/dto/country/country.dto";
 import { MAXIMUM_RECEIVER } from "~/utils/constants/sms.constant";
 
 interface FormFields {
   receiver: string;
   senderId: string;
   message: string;
-  countryCode: CountryDTO;
+  countryUid: string;
 }
 
 interface State extends Status {
@@ -59,7 +58,7 @@ export default function () {
       receiver: "",
       senderId: "",
       message: "",
-      countryCode: {} as CountryDTO,
+      countryUid: "",
     },
 
     formRules: {
@@ -69,14 +68,14 @@ export default function () {
           message: t("validate.receiver_required"),
           trigger: "blur",
         },
-        { validator: receiverValidator, trigger: ["blue", "change"] },
+        { validator: receiverValidator, trigger: ["blur", "change"] },
       ],
       senderId: [
         {
           required: true,
           min: 1,
           message: t("validate.sender_id_required"),
-          trigger: "blur",
+          trigger: "change",
         },
       ],
       message: [
@@ -87,12 +86,12 @@ export default function () {
           trigger: "blur",
         },
       ],
-      countryCode: [
+      countryUid: [
         {
           required: true,
           min: 1,
           message: t("validate.country_code_required"),
-          trigger: "blur",
+          trigger: "change",
         },
       ],
     },
@@ -107,7 +106,7 @@ export default function () {
         recipient: state.form.receiver,
         sender_id: state.form.senderId,
         message: state.form.message,
-        country_code_uid: state.form.countryCode.uid
+        country_code_uid: state.form.countryUid
       }
 
     const { data, status, message } = await createQuickSendService({ payload });
@@ -130,7 +129,7 @@ export default function () {
     state.form.receiver = "";
     state.form.senderId = "";
     state.form.message = "";
-    state.form.countryCode = {} as CountryDTO;
+    state.form.countryUid = "";
   };
 
   return {

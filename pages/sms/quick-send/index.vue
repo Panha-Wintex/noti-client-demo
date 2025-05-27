@@ -16,11 +16,12 @@
         <div class="space-y-1">
           <ElFormItem prop="receiver">
             <SharedPhoneInput
-              v-model:select="useQuickSend.form.value.countryCode"
+              v-model:selectCountryUid="useQuickSend.form.value.countryUid"
               v-model="useQuickSend.form.value.receiver"
               :label="$t('sms.receiver')"
               :placeholder="receiverPlaceHolder"
               @keydown="handlePhoneKeydown"
+              @countryChange="handleCountryChange"
             />
           </ElFormItem>
 
@@ -99,6 +100,7 @@ import PaperAirplane from "~/components/icons/PaperAirplane.vue";
 import useQuickSendComposable from "~/composables/quick-send/use.quick.send.composable";
 import useSendingComposable from "~/composables/sending/use.sending.composable";
 import { SmsCounter } from "~/helpers/sms";
+import type { CountryDTO } from "~/types/dto/country/country.dto";
 import { MAXIMUM_RECEIVER } from "~/utils/constants/sms.constant";
 
 const delimiterPattern = /[,|. ]/;
@@ -108,6 +110,7 @@ const alertDialogStore = useAlertDialogStore();
 const { count } = SmsCounter;
 const router = useRouter();
 const { t } = useI18n();
+const receiverPlaceHolder = ref<string>("");
 
 const messageCount = computed(() => count(useQuickSend.form.value.message));
 
@@ -118,9 +121,9 @@ const senderOptions = computed(() =>
   }))
 );
 
-const receiverPlaceHolder = computed(() => {
-  return`${useQuickSend.form.value.countryCode.dialing_code ?? '00'}XXXXXXXXXX, ${useQuickSend.form.value.countryCode.dialing_code ?? '00'}XXXXXXXX`
-})
+const handleCountryChange = (value: CountryDTO) => {
+  receiverPlaceHolder.value = `${value.dialing_code ?? '00'}XXXXXXXXXX, ${value.dialing_code ?? '00'}XXXXXXXX`
+}
 
 const receiverCount = computed(() => {
   // Split by delimiters: comma, dot, pipe, space

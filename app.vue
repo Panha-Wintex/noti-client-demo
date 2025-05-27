@@ -16,7 +16,14 @@ import thLocale from "element-plus/es/locale/lang/th";
 import kmLocale from "element-plus/es/locale/lang/km";
 import { ref, watch } from "vue";
 
-const { config } = await useWebConfigComposable();
+const { config, get } = useWebConfigComposable()
+const webConfigStore = useWebConfigStore()
+const { config: configStore } = storeToRefs(webConfigStore)
+
+await get()
+configStore.value = config.value
+
+const favicon = config.value?.favicon || '/favicon.ico'
 
 const { locale } = useI18n();
 const epLocale = ref(enLocale);
@@ -41,34 +48,34 @@ useHead({
       rel: "icon",
       type: "image/png",
       sizes: "16x16",
-      href: config.favicon,
+      href: favicon,
     },
     {
       rel: "icon",
       type: "image/png",
       sizes: "32x32",
-      href: config.favicon,
+      href: favicon,
     },
     {
       rel: "icon",
       type: "image/png",
       sizes: "48x48",
-      href: config.favicon,
+      href: favicon,
     },
     {
       rel: "icon",
       type: "image/x-icon",
-      href: config.favicon,
+      href: favicon,
     },
     {
       rel: "icon",
       type: "image/svg+xml",
-      href: config.favicon,
+      href: favicon,
     },
     {
       rel: "apple-touch-icon",
       sizes: "180x180",
-      href: config.favicon,
+      href: favicon,
     },
   ],
 });

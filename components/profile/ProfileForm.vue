@@ -11,7 +11,7 @@
 
       <ElFormItem prop="phone">
         <SharedPhoneInput 
-          v-model:select="useUser.form.value.country" 
+          v-model:selectCountryUid="useUser.form.value.countryUid" 
           v-model="useUser.form.value.phone"
           :label="$t('phone')" 
         />
@@ -81,7 +81,7 @@ interface EmitEvents {
 
 const emit = defineEmits<EmitEvents>()
 
-const useUser = await useUserComposable()
+const useUser = useUserComposable()
 const props = defineProps<Props>()
 const dialogStore = useDialogStore() 
 const { isDialogOpen } = storeToRefs(dialogStore)

@@ -14,6 +14,11 @@
         :label="$t(item.label)"
         :value="item.value"
       />
+      <template #loading>
+         <div class="flex justify-center items-center w-full h-full">
+           <LoaderRing class="text-primary-400"/>
+         </div>
+       </template>
     </el-select>
   </div>
 </template>

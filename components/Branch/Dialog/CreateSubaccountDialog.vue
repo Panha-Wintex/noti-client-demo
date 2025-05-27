@@ -80,7 +80,7 @@
       <!-- Phone Number -->
       <ElFormItem prop="receiver">
         <SharedPhoneInput
-          v-model:uid="useCreateSubaccount.form.value.country_code_uid"
+          v-model:select-country-uid="useCreateSubaccount.form.value.country_code_uid"
           v-model="useCreateSubaccount.form.value.phone"
           :label="$t('receiver')"
           placeholder="0XXXXXXXXXX, 855XXXXXXXX"

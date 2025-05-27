@@ -64,12 +64,7 @@
 
       <ElFormItem prop="country">
         <SharedSelect
-          :items="
-            useCountry.items.value.map((country) => ({
-              label: country.name,
-              value: country.name,
-            }))
-          "
+          :items="COUNTRIES"
           :label="$t('country')"
           v-model="useUserAddress.form.value.country"
           :placeholder="$t('country')"
@@ -125,7 +120,7 @@
 <script setup lang="ts">
 import useUserAddressComposable from "~/composables/user/use.user.address.composable";
 import type { UserDTO } from "~/types/dto/user/user.dto";
-import useCountryComposable from "~/composables/shared/use-country";
+import { COUNTRIES } from "~/utils/constants/country.constant";
 
 interface Props {
   data: UserDTO | null;
@@ -141,7 +136,7 @@ const props = defineProps<Props>();
 const dialogStore = useDialogStore();
 const { isDialogOpen } = storeToRefs(dialogStore);
 const useUserAddress = useUserAddressComposable();
-const useCountry = useCountryComposable();
+
 const loading = ref<boolean>(false);
 
 useUserAddress.setForm(props.data);
