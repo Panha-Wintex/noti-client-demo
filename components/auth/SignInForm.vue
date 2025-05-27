@@ -53,7 +53,7 @@ import User from "~/components/icons/User.vue";
 import useSigninComposable from "~/composables/auth/use.signin.composable";
 import { useWebConfigComposable } from "~/composables/web-config/use.web.config.composable";
 
-const { config } = await useWebConfigComposable()
+const { config } = await useWebConfigComposable();
 const useSignin = useSigninComposable();
 const { t } = useI18n();
 

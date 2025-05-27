@@ -70,11 +70,13 @@ export default function () {
   });
 
   const get = async (
-    onSuccess?: () => Promise<void>,
+    onSuccess: Function = () => {},
     onError?: () => Promise<void>
   ) => {
-    state.status = 'loading'
-    const { data, status, message } = await getContactGroupService({ query: state.query })
+    state.status = "loading";
+    const { data, status, message } = await getContactGroupService({
+      query: state.query,
+    });
     state.status = "completed";
 
     if (status === "error") {
@@ -84,7 +86,7 @@ export default function () {
     }
 
     state.contactGroups = data as PaginatedResult<ContactGroupDTO>;
-    await onSuccess?.();
+    await onSuccess(state.contactGroups.items);
   };
 
   const getById = async (
@@ -92,8 +94,10 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = 'loading'
-    const { data, status, message } = await getContactGroupByIdService({ path: { uid } })
+    state.status = "loading";
+    const { data, status, message } = await getContactGroupByIdService({
+      path: { uid },
+    });
     state.status = "completed";
 
     if (status === "error") {
@@ -115,7 +119,7 @@ export default function () {
     await state.formRef.validate(async (valid, fields) => {
       if (!valid) return;
 
-      state.status = 'loading'
+      state.status = "loading";
       const payload: CreateContactGroupDTO = {
         name: state.form.name,
         country_code_uid: state.form.countryCodeUid,
@@ -155,7 +159,7 @@ export default function () {
     await state.formRef.validate(async (valid, fields) => {
       if (!valid) return;
 
-      state.status = 'loading'
+      state.status = "loading";
       const payload: CreateContactGroupDTO = {
         name: state.form.name,
         country_code_uid: state.form.countryCodeUid,
@@ -191,11 +195,12 @@ export default function () {
     onSuccess?: () => Promise<void>,
     onError?: () => Promise<void>
   ) => {
-    state.status = 'loading'
-    const { status: updateError, message } = await updateContactGroupStatusService({
-      query: { status },
-      path: { uid }
-    })
+    state.status = "loading";
+    const { status: updateError, message } =
+      await updateContactGroupStatusService({
+        query: { status },
+        path: { uid },
+      });
 
     if (updateError === "error") {
       errorNotification({
@@ -219,7 +224,9 @@ export default function () {
     onError?: () => Promise<void>
   ) => {
     state.status = "loading";
-    const { status, message } = await deleteContactGroupByIdService({ path: { uid } })
+    const { status, message } = await deleteContactGroupByIdService({
+      path: { uid },
+    });
     state.status = "completed";
 
     if (status === "error") {

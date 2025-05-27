@@ -1,75 +1,134 @@
-# Nuxt Minimal Starter
+# SMS2Fly Front-End Client
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+A **Nuxt 3** (Vue 3) single-page application for the SMS2Fly platform.  
+The project delivers the customer-facing web interface used to manage invoices, view account statistics, upload payment slips, and perform day-to-day operations.
 
-## Setup
+---
 
-Make sure to install dependencies:
+## ✨ Features
+
+• **Nuxt 3 + Vue 3** with the latest Composition-API syntax (`<script setup>`).  
+• **Client-Side Rendering (CSR)** ‑ SSR disabled for optimal static hosting.  
+• **Pinia** for state management.  
+• **Element Plus** UI library + **Tailwind CSS** utility classes.  
+• **i18n** – English & Thai translations with automatic browser-language detection.  
+• **ApexCharts** integration for analytics dashboards.  
+• **Auto-Animate** (FormKit) for smooth UI transitions.
+
+---
+
+## 📂 Project structure (high-level)
+
+```
+├── components/         # Re-usable UI components
+├── composables/        # Re-usable composition functions (API calls, helpers)
+├── pages/              # Nuxt page routes
+├── services/           # API service wrappers (Axios)
+├── stores/             # Pinia stores
+├── assets/             # Static assets & Tailwind styles
+├── nuxt.config.ts      # Nuxt configuration
+```
+
+---
+
+## ⚙️ Requirements
+
+• **Node.js ≥18**  
+• **npm ≥9** (or **yarn** / **pnpm**)
+
+---
+
+## 🚀 Getting started
+
+1. **Clone the repository**
+
+```bash
+$ git clone https://github.com/<your-org>/sms-global-frontend-client.git
+$ cd sms-global-frontend-client
+```
+
+2. **Install dependencies**
 
 ```bash
 # npm
 npm install
 
-# pnpm
-pnpm install
-
 # yarn
 yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+3. **Environment variables**  
+   Create a `.env` or export the following variables (values below are examples):
 
 ```bash
-# npm
+NUXT_PUBLIC_API_URL=https://api.example.com
+```
+
+4. **Run the development server** (port **3001** by default)
+
+```bash
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+# -> http://localhost:3001
 ```
 
-## Production
+---
 
-Build the application for production:
+## 🏗️ Production build
 
 ```bash
-# npm
+# Generate .output directory
 npm run build
 
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+# Preview locally (port 3000)
+npm run preview
 ```
 
-Locally preview production build:
+### Using Docker
 
 ```bash
-# npm
-npm run preview
+# Build image
+docker build -t sms-global-client .
 
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
+# Run container
+docker run -p 3000:3000 --env-file .env sms-global-client
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+The container exposes **port 3000** and serves the built application.
+
+---
+
+## 📜 Scripts
+
+| Script             | Purpose                             |
+| ------------------ | ----------------------------------- |
+| `npm run dev`      | Dev server (port 3001)              |
+| `npm run build`    | Production build (in `.output/`)    |
+| `npm run preview`  | Preview production build locally    |
+| `npm run generate` | Generate static site if SSR enabled |
+
+---
+
+## 🔧 Technologies & Libraries
+
+• Nuxt 3 `^3.16`  
+• Vue 3  
+• Tailwind CSS  
+• Element Plus  
+• Pinia  
+• Axios  
+• Nuxt i18n  
+• ApexCharts
+
+---
+
+## 🤝 Contributing
+
+1. Fork the repo & create a feature branch.
+2. Commit with [Conventional Commits](https://www.conventionalcommits.org/).
+3. Submit a pull request.
+
+---
+
+## 📝 License
+
+This project is licensed under the **© 2024 SMS2Fly**.

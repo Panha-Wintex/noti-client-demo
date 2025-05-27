@@ -132,14 +132,18 @@
       <template #default="scope">
         <div class="w-full flex items-center justify-center gap-4 py-2">
           <nuxt-link :to="localPath(`/reports/campaigns/${scope.row.uid}`)">
-            <IconsEyeOpen class="transition-all hover:scale-125 cursor-pointer" />
+            <div>
+              <IconsEyeOpen class="transition-all hover:scale-125 cursor-pointer" />
+            </div>
           </nuxt-link>
 
-          <IconsNo
-            v-if="scope.row.status.toLocaleLowerCase() === 'scheduled'"
-            @click="emit('cancel', scope.row.uid)"
-            class="w-[18px] h-[18px] transition-all hover:scale-125 cursor-pointer text-error"
-          />
+          <div>
+            <IconsNo
+              v-if="scope.row.status.toLocaleLowerCase() === 'scheduled'"
+              @click="emit('cancel', scope.row.uid)"
+              class="w-[18px] h-[18px] transition-all hover:scale-125 cursor-pointer text-error"
+            />
+          </div>
         </div>
       </template>
     </el-table-column>

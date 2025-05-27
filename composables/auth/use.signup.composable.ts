@@ -10,7 +10,6 @@ import {
   validateConfirmPassword,
   validateNewPassword,
 } from "~/helpers/el.form.validator";
-import { useWebConfigComposable } from "../web-config/use.web.config.composable";
 
 interface FormFields {
   username: string;
@@ -26,7 +25,7 @@ interface FormFields {
 interface State extends Status {
   formRef: FormInstance | null;
   form: IForm<FormFields>;
-  brand_key: string
+  brand_key: string;
 }
 
 export default function () {
@@ -36,7 +35,7 @@ export default function () {
   const state = reactive<State>({
     status: "pending",
 
-    brand_key: '',
+    brand_key: "",
 
     formRef: null,
 
