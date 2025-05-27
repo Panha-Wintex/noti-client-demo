@@ -30,14 +30,14 @@ export default defineNuxtConfig({
   nitro: {
     preset: "cloudflare-pages",
     compressPublicAssets: false,
-    routeRules: {
-      "/**": {
-        headers: {
-          "Content-Type": "text/html; charset=utf-8",
-          "X-Content-Type-Options": "nosniff",
-        },
-      },
-    },
+    // routeRules: {
+    //   "/**": {
+    //     headers: {
+    //       "Content-Type": "text/html; charset=utf-8",
+    //       "X-Content-Type-Options": "nosniff",
+    //     },
+    //   },
+    // },
   },
 
   modules: ["@nuxtjs/i18n", "@element-plus/nuxt", "@pinia/nuxt", "nuxt-swiper"],
