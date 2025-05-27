@@ -14,6 +14,14 @@ export default defineNuxtConfig({
   },
   devtools: { enabled: true },
   ssr: false,
+  vite: {
+    server: {
+      allowedHosts: ["all"],
+      hmr: {
+        port: 3000,
+      },
+    },
+  },
   nitro: {
     preset: "cloudflare-pages",
     compressPublicAssets: false,
