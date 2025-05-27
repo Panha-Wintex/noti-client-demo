@@ -1,57 +1,75 @@
 <template>
-  <!-- <NuxtLoadingIndicator
-    color="linear-gradient(to right, rgba(var(--primary-300)),rgba(var(--primary-400)))"
-  /> -->
-  <NuxtLayout>
-    <SharedDialog />
-    <SharedAlertDialog />
-    <NuxtPage />
-  </NuxtLayout>
+  <ElConfigProvider :locale="epLocale">
+    <NuxtLayout>
+      <SharedDialog />
+      <SharedAlertDialog />
+      <NuxtPage />
+    </NuxtLayout>
+  </ElConfigProvider>
 </template>
 
 <script lang="ts" setup>
-import { useWebConfigComposable } from './composables/web-config/use.web.config.composable';
+import { useWebConfigComposable } from "./composables/web-config/use.web.config.composable";
+import { ElConfigProvider } from "element-plus";
+import enLocale from "element-plus/es/locale/lang/en";
+import thLocale from "element-plus/es/locale/lang/th";
+import kmLocale from "element-plus/es/locale/lang/km";
+import { ref, watch } from "vue";
 
-const { config } = await useWebConfigComposable()
-const { isLoading } = useLoadingIndicator()
+const { config } = await useWebConfigComposable();
+
+const { locale } = useI18n();
+const epLocale = ref(enLocale);
+
+const localeMap: Record<string, any> = {
+  en: enLocale,
+  th: thLocale,
+  km: kmLocale,
+};
+
+watch(
+  locale,
+  (newVal) => {
+    epLocale.value = localeMap[newVal] || enLocale;
+  },
+  { immediate: true }
+);
 
 useHead({
   link: [
     {
-      rel: 'icon',
-      type: 'image/png',
-      sizes: '16x16',
-      href: config.favicon
+      rel: "icon",
+      type: "image/png",
+      sizes: "16x16",
+      href: config.favicon,
     },
     {
-      rel: 'icon',
-      type: 'image/png',
-      sizes: '32x32',
-      href: config.favicon
+      rel: "icon",
+      type: "image/png",
+      sizes: "32x32",
+      href: config.favicon,
     },
     {
-      rel: 'icon',
-      type: 'image/png',
-      sizes: '48x48',
-      href: config.favicon
+      rel: "icon",
+      type: "image/png",
+      sizes: "48x48",
+      href: config.favicon,
     },
     {
-      rel: 'icon',
-      type: 'image/x-icon',
-      href: config.favicon
+      rel: "icon",
+      type: "image/x-icon",
+      href: config.favicon,
     },
     {
-      rel: 'icon',
-      type: 'image/svg+xml',
-      href: config.favicon
+      rel: "icon",
+      type: "image/svg+xml",
+      href: config.favicon,
     },
     {
-      rel: 'apple-touch-icon',
-      sizes: '180x180',
-      href: config.favicon
-    }
-  ]
-})
-
-
+      rel: "apple-touch-icon",
+      sizes: "180x180",
+      href: config.favicon,
+    },
+  ],
+});
 </script>

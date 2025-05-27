@@ -11,10 +11,10 @@ import { useWebConfigComposable } from "~/composables/web-config/use.web.config.
 definePageMeta({ layout: "auth" });
 
 const route = useRoute();
-const { config } = await useWebConfigComposable()
+const { config } = await useWebConfigComposable();
 const useGoogleSignIn = useGoogleSignInComposable();
 
-useGoogleSignIn.clientId.value = route.query.client_id as string;
+useGoogleSignIn.store_token.value = route.query.store_token as string;
 useGoogleSignIn.brand_key.value = config.brand_key as string;
 await useGoogleSignIn.signIn();
 </script>

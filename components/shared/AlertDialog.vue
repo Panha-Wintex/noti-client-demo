@@ -55,7 +55,7 @@
             tag="p"
             variant="body-small"
             class="text-black"
-            :label="$t('colse')"
+            :label="$t('close')"
           />
         </ElButton>
         <ElButton

@@ -244,6 +244,8 @@
           :preview-src-list="[order.slip_image]"
           fit="cover"
           class="rounded"
+          @load="handleImageLoad"
+          @error="handleImageError"
         />
       </div>
 
@@ -270,7 +272,7 @@
             tag="p"
             variant="body-small"
             weight="semibold"
-            :label="$t('add_payment_method')"  
+            :label="$t('add_payment_method')"
           />
         </div>
       </OrderDialogPaymentDialog>
@@ -444,7 +446,7 @@ interface Props {
   print?: boolean;
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   print: false,
 });
 const emit = defineEmits(["orderInfo"]);
@@ -456,9 +458,56 @@ const route = useRoute();
 const config = useNuxtApp().$webConfig as ConfigDTO;
 const uid = route.params.slug as string;
 
+// State for tracking image loading
+const isImageLoaded = ref(false);
+const isDataReady = ref(false);
+
+/**
+ * Function to handle when image is loaded
+ */
+const handleImageLoad = () => {
+  isImageLoaded.value = true;
+  checkAndPrint();
+};
+
+/**
+ * Function to handle when image fails to load
+ */
+const handleImageError = () => {
+  console.warn("Slip image failed to load");
+  isImageLoaded.value = true; // Continue printing even if image fails to load
+  checkAndPrint();
+};
+
+/**
+ * Check and print when everything is ready
+ */
+const checkAndPrint = () => {
+  if (props.print && isDataReady.value) {
+    // If there's no slip image or image is loaded, proceed to print
+    if (!order.value?.slip_image || isImageLoaded.value) {
+      nextTick(() => {
+        window.print();
+      });
+    }
+  }
+};
+
 const onSuccess = async () => await getById(uid);
-await getById(uid);
-await useBanks.get();
+
+// Load initial data
+const loadInitialData = async () => {
+  try {
+    await Promise.all([getById(uid), useBanks.get()]);
+    isDataReady.value = true;
+  } catch (error) {
+    console.error("Failed to load initial data:", error);
+    isDataReady.value = true;
+    checkAndPrint(); // Continue printing even if there's an error
+  }
+};
+
+await loadInitialData();
 
 watch(
   () => document,
@@ -471,5 +520,10 @@ watch(
 
 onMounted(() => {
   emit("orderInfo", order.value);
+
+  // If data is ready, check for printing
+  if (isDataReady.value) {
+    checkAndPrint();
+  }
 });
 </script>

@@ -111,33 +111,39 @@
         />
       </template>
       <template #default="scope">
-        <SharedTagsPendingTag 
-          v-if="scope.row.status_otp === 'NON_VERIFY' && scope.row.status_dr === 'WAITING_DR'" 
+        <SharedTagsPendingTag
+          v-if="
+            scope.row.status_otp === 'NON_VERIFY' &&
+            scope.row.status_dr === 'WAITING_DR'
+          "
           :text="$t('report.status.sending')"
         />
 
         <SharedTagsDangerTag
-          v-else-if="scope.row.status_otp=== 'NON_VERIFY' && scope.row.status_dr !== 'DELIVERED'" 
+          v-else-if="
+            scope.row.status_otp === 'NON_VERIFY' &&
+            scope.row.status_dr !== 'DELIVERED'
+          "
           :text="$t('report.status.fail')"
         />
 
         <SharedTagsDangerTag
-          v-else-if="scope.row.status_otp=== 'VERIFIED'" 
+          v-else-if="scope.row.status_otp === 'VERIFIED'"
           :text="$t('report.status.verified_otp')"
         />
 
         <SharedTagsProcessingTag
-          v-else-if="scope.row.status_otp=== 'NON_VERIFY'" 
-          :text="$t('report.status.verifying_otp')" 
+          v-else-if="scope.row.status_otp === 'NON_VERIFY'"
+          :text="$t('report.status.verifying_otp')"
         />
 
         <SharedTagsDangerTag
-          v-else-if="scope.row.status_otp=== 'EXPIRED'" 
+          v-else-if="scope.row.status_otp === 'EXPIRED'"
           :text="$t('report.status.otp_expired')"
         />
 
         <SharedTagsDangerTag
-          v-else 
+          v-else
           :text="$t('report.status.verification_failed')"
         />
       </template>
@@ -175,7 +181,7 @@ import type { OTPReportDTO } from "~/types/dto/report";
 
 interface Props {
   data: OTPReportDTO[];
-  loading: 'pending' | 'loading' | 'completed'
+  loading: "pending" | "loading" | "completed";
 }
 
 const props = defineProps<Props>();

@@ -12,7 +12,7 @@ const state = ref<State>({
 });
 
 export default function () {
-  const { t } = useI18n();
+  useI18n();
 
   const cashBack = async (
     onSuccess?: () => Promise<void>,

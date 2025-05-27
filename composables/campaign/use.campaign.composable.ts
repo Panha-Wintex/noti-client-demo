@@ -16,6 +16,7 @@ import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
 import { DEFAULT_LIMIT, DEFAULT_PAGE } from "~/utils/constants/page.constant";
+import { cancelCampaignService } from "~/services/campaign/cancel.campaign.service";
 dayjs.extend(utc);
 dayjs.extend(timezone);
 dayjs.extend(utc);
@@ -166,6 +167,7 @@ export default function () {
     onError?: () => Promise<void>
   ) => {
     state.status = "loading";
+
     const payload: CreateCampaignDTO = {
       campaign_name: state.form.name,
       sender_id: state.form.senderId,
@@ -200,9 +202,37 @@ export default function () {
     });
   };
 
+  const cancel = async (
+    uid: string,
+    onSuccess?: () => Promise<void>,
+    onError?: () => Promise<void>
+  ) => {
+    state.status = "loading";
+
+    const { status, message } = await cancelCampaignService({ path: { uid } });
+
+    state.status = "completed";
+
+    if (status === "error") {
+      errorNotification({
+        title: "Something went wrong",
+        message: message as string,
+      });
+      await onError?.();
+      return;
+    }
+
+    await onSuccess?.();
+    successNotification({
+      title: "Canceled Successfully",
+      message: "Campaign has been canceled!",
+    });
+  };
+
   return {
     ...toRefs(state),
     get,
     create,
+    cancel
   };
 }

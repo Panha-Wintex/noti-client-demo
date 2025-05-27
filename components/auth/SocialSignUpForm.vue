@@ -44,7 +44,7 @@ import useGoogleSignupComposable from "~/composables/auth/use.google.register.co
 import { MEMBER_TYPE } from "~/utils/constants/member-type.constant";
 const route = useRoute();
 const useGoogleSignup = useGoogleSignupComposable();
-const { config } = await useWebConfigComposable()
+const { config } = await useWebConfigComposable();
 
 const useGoogleClient = useGoogleClientComposable();
 import { useI18n } from "vue-i18n";
@@ -54,5 +54,5 @@ const { t } = useI18n();
 useGoogleClient.googleAccessToken.value = route.query.client_id as string;
 useGoogleSignup.clientId.value = route.query.client_id as string;
 useGoogleSignup.brandKey.value = config.brand_key;
-await useGoogleClient.getGoogleClient();
+// await useGoogleClient.getGoogleClient();
 </script>

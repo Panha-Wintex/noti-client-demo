@@ -86,7 +86,6 @@ import { useWebConfigComposable } from "~/composables/web-config/use.web.config.
 
 const { t } = useI18n();
 const useSignup = useSignupComposable();
-const { config } = await useWebConfigComposable()
-useSignup.brand_key.value = config.brand_key
-
+const { config } = await useWebConfigComposable();
+useSignup.brand_key.value = config.brand_key;
 </script>
