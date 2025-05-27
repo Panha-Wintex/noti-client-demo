@@ -122,7 +122,7 @@
                   ? `${useGetToken.items.value.user_api_key.slice(
                       0,
                       4
-                    )}...•••${useGetToken.items.value.user_api_key.slice(
+                    )}...***${useGetToken.items.value.user_api_key.slice(
                       useGetToken.items.value.user_api_key.length - 4,
                       useGetToken.items.value.user_api_key.length
                     )}`
