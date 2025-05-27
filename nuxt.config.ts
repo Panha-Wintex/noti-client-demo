@@ -30,15 +30,24 @@ export default defineNuxtConfig({
   nitro: {
     preset: "cloudflare-pages",
     compressPublicAssets: false,
+
     routeRules: {
-      "/**/*.css": {
+      "/_nuxt/**/*.css": {
         headers: {
           "Content-Type": "text/css; charset=utf-8",
+          "Cache-Control": "public, max-age=31536000, immutable",
         },
       },
-      "/**/*.js": {
+      "/_nuxt/**/*.js": {
         headers: {
           "Content-Type": "application/javascript; charset=utf-8",
+          "Cache-Control": "public, max-age=31536000, immutable",
+        },
+      },
+      "/_nuxt/**/*.mjs": {
+        headers: {
+          "Content-Type": "application/javascript; charset=utf-8",
+          "Cache-Control": "public, max-age=31536000, immutable",
         },
       },
       "/**": {
