@@ -232,7 +232,7 @@ const handlePasswordChangeClick = async() => {
   isEdit.value = true;
   isDialogOpen.value = true;
 
-  header.value.title = t('change_password');
+  header.value.title = t("change_password");
   header.value.icon = Lock;
   header.value.color = "warning";
 
@@ -254,7 +254,7 @@ const handleEditClick = async() => {
   isDialogOpen.value = true;
   isEdit.value = true;
 
-  header.value.title = t('profile.edit_profile');
+  header.value.title = t("profile.edit_profile");
   header.value.icon = Profile;
   header.value.color = "warning";
 
@@ -275,7 +275,7 @@ const handleAddressEditClick = async() => {
   height.value = '564px'
   isDialogOpen.value = true;
 
-  header.value.title = t('edit_address');
+  header.value.title = t("edit_address");
   header.value.icon = Profile;
   header.value.color = "warning";
 

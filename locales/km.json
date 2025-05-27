@@ -296,10 +296,6 @@
   "or_drag_and_drop": "ឬ អូស និងទម្លាក់",
   "import_instruction": "សម្រាប់ការនាំចូលឯកសារដែលគាំទ្រដោយជោគជ័យ :",
 
-  "confirm_save": "តើអ្នកចង់រក្សាទុកគម្រោង OTP នេះឬ?",
-  "make_otp_project": "បង្កើតគម្រោង OTP",
-  "normal": "ធម្មតា",
-
   "profile": {
     "password_rules": "ច្បាប់ពាក្យសម្ងាត់",
     "make_sure_these_requirements_are_met": "ធានាថាបានបំពេញតម្រូវការទាំងនេះ",
@@ -440,8 +436,7 @@
       "verified_otp": "OTP បានផ្ទៀងផ្ទាត់",
       "verifying_otp": "កំពុងផ្ទៀងផ្ទាត់ OTP",
       "otp)expired": "OTP ផុតកំណត់",
-      "verification_failed": "ការផ្ទៀងផ្ទាត់បរាជ័យ",
-      "schedule": "កាលវិភាគ"
+      "verification_failed": "ការផ្ទៀងផ្ទាត់បរាជ័យ"
     }
   },
 
@@ -522,8 +517,8 @@
     "receiver_required": "សូមបញ្ចូលលេខទូរស័ព្ទយ៉ាងហោចណាស់មួយ",
     "sender_id_required": "តម្រូវឲ្យមានលេខសម្គាល់អ្នកផ្ញើ",
     "country_code_required": "តម្រូវឲ្យមានលេខកូដប្រទេស",
-    "schedule_date_required": "តម្រូវឲ្យមានកាលបរិច្ឆេទ",
-    "schedule_time_required": "តម្រូវឲ្យមានពេលវេលា",
+    "schedule_date_required": "តម្រូវឲ្យមានកាលបរិច្ឆេទផែនការ",
+    "schedule_time_required": "តម្រូវឲ្យមានពេលវេលាផែនការ",
     "timezone_required": "តម្រូវឲ្យមានតំបន់ពេលវេលា",
     "file_required": "តម្រូវឲ្យមានឯកសារ",
     "description_required": "តម្រូវឲ្យមានការពិពណ៌នា",
@@ -629,14 +624,6 @@
     "approved": "អនុម័ត",
     "rejected": "បដិសេធ",
     "cancelled": "បោះបង់"
-  },
-
-  "series": {
-    "total_failed": "ចំនួនបរាជ័យសរុប",
-    "total_blocked": "ចំនួនបានទប់ស្កាត់សរុប",
-    "total_expired": "ចំនួនផុតកំណត់សរុប",
-    "total_invalid_sms": "ចំនួនសារ SMS មិនត្រឹមត្រូវសរុប",
-    "total_waiting_dr": "ចំនួនកំពុងរង់ចាំ DR សរុប"
   },
 
   "10": "10",

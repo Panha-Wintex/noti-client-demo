@@ -295,10 +295,6 @@
   "or_drag_and_drop": "or drag and drop",
   "import_instruction": "For successful import of supported files :",
 
-  "confirm_save": "Are you to save this OTP project?",
-  "make_otp_project": "Make OTP Project",
-  "normal": "Normal",
-
   "profile":{
     "password_rules": "Password Rules",
     "make_sure_these_requirements_are_met": "Make sure these requirements are met",
@@ -446,8 +442,7 @@
       "verified_otp": "Verified OTP",
       "verifying_otp": "Verifying OTP",
       "otp_expired": "OTP Expired",
-      "verification_failed": "Verification failed",
-      "schedule": "Schedule"
+      "verification_failed": "Verification failed"
     }
   },
 
@@ -648,14 +643,6 @@
     "approved": "Approved",
     "rejected": "Rejected",
     "cancelled": "Cancelled"
-  },
-
-  "series": {
-    "total_failed": "Total Failed",
-    "total_blocked": "Total Blocked",
-    "total_expired": "Total Expired",
-    "total_invalid_sms": "Total Invalid SMS",
-    "total_waiting_dr": "Total Waiting DR"
   },
 
   "10": "10",

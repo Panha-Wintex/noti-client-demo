@@ -269,7 +269,7 @@ export default function () {
 
     await onSuccess?.();
     successNotification({
-      title: t("notification.deleted_successfully"),
+      title: t("deleted_successfully"),
       message: `${data?.sender_id} has been deleted`,
     });
   };

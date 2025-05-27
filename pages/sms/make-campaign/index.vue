@@ -221,7 +221,7 @@ const handleSendClick = async () => {
 
     alertDialogStore.isAlertDialogOpen = true;
     alertDialogStore.confirmBtnLabel = "Start";
-    alertDialogStore.header.title = t('menu.make_campaign');
+    alertDialogStore.header.title = t("sms.make_campaign");
     alertDialogStore.header.icon = PaperAirplane;
     alertDialogStore.description = t("menu.confirmation_make_campaign");
     alertDialogStore.onConfirm = async () => {

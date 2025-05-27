@@ -80,12 +80,12 @@
               <SharedTagsProcessingTag
                 v-if="useGetOvervew.item.value.upload_type == 'NORMAL'"
                 :icon="false"
-                :text="$t('normal')"
+                :text="'Normal'"
               />
               <SharedTagsPendingTag
                 v-else-if="useGetOvervew.item.value.upload_type == 'FILE'"
                 :icon="false"
-                :text="$t('file')"
+                :text="'File'"
               />
             </div>
           </div>
@@ -102,28 +102,28 @@
                   handleStatus(useGetOvervew.item.value.status) == 'Sending'
                 "
                 :icon="false"
-                :text="$t('report.status.sending')"
+                :text="'Sending'"
               />
               <SharedTagsSuccessTag
                 v-else-if="
                   handleStatus(useGetOvervew.item.value.status) == 'Success'
                 "
                 :icon="false"
-                :text="$t('sms_api.success')"
+                :text="'Success'"
               />
               <SharedTagsDangerTag
                 v-else-if="
                   handleStatus(useGetOvervew.item.value.status) == 'Failed'
                 "
                 :icon="false"
-                :text="$t('report.status.fail')"
+                :text="'Failed'"
               />
               <SharedTagsPendingTag
                 v-else-if="
                   handleStatus(useGetOvervew.item.value.status) == 'Schedule'
                 "
                 :icon="false"
-                :text="$t('report.status.schedule')"
+                :text="'Schedule'"
               />
             </div>
           </div>
@@ -231,11 +231,11 @@
                   useGetOvervew.item.value.cache.dr_invalid_msn_count),
             ]"
             :labels="[
-              $t('series.total_failed') + ` : ${useGetOvervew.item.value.cache.dr_fail_count}`,
-              $t('series.total_blocked') + ` : ${useGetOvervew.item.value.cache.dr_blocklist_count}`,
-              $t('series.total_expired') + ` : ${useGetOvervew.item.value.cache.dr_expired_count}`,
-              $t('series.total_invalid_sms') + ` : ${useGetOvervew.item.value.cache.dr_invalid_msn_count}`,
-              $t('series.total_waiting_dr') + ` : ${
+              `Total Failed : ${useGetOvervew.item.value.cache.dr_fail_count}`,
+              `Total Blocked : ${useGetOvervew.item.value.cache.dr_blocklist_count}`,
+              `Total Expired : ${useGetOvervew.item.value.cache.dr_expired_count}`,
+              `Total Invalid SMS : ${useGetOvervew.item.value.cache.dr_invalid_msn_count}`,
+              `Total Waiting DR : ${
                 useGetOvervew.item.value.cache.delivered_count -
                 (useGetOvervew.item.value.cache.dr_delivered_count +
                   useGetOvervew.item.value.cache.dr_blocklist_count +
