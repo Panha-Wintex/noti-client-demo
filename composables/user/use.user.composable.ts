@@ -11,7 +11,7 @@ import { useCountryComposable } from "../country/use.country.composable";
 interface FormFields {
   email: string;
   fullname: string;
-  country: CountryDTO;
+  countryUid: string;
   phone: string;
   type: Member;
   document?: UploadUserFile[] | null;
@@ -24,9 +24,10 @@ interface State extends Status {
   user: UserDTO;
 }
 
-export default async function () {
+export default function () {
   const { t } = useI18n();
-  const { countries } = await useCountryComposable();
+  const { countries, get: getCountries } = useCountryComposable();
+  const { config } = useWebConfigStore()
 
   const state = reactive<State>({
     status: "pending",
@@ -34,7 +35,7 @@ export default async function () {
     form: {
       email: "",
       fullname: "",
-      country: {} as CountryDTO,
+      countryUid: "",
       phone: "",
       type: "PEOPLE",
       document: [],
@@ -100,14 +101,12 @@ export default async function () {
     await onSuccess?.();
   };
 
-  const setForm = (data: UserDTO | null) => {
+  const setForm = async(data: UserDTO | null) => {
     state.form.fullname = data?.fullname ?? "";
     state.form.email = data?.email ?? "";
     state.form.phone = data?.phone ?? "";
     state.form.type = (data?.type as Member) ?? "PEOPLE";
-    state.form.country =
-      countries?.value.find((country) => country.uid === data?.country_code_uid) ||
-      ({} as CountryDTO);
+    state.form.countryUid = data?.country_code_uid ?? "";
   };
 
   const update = async (
@@ -123,7 +122,7 @@ export default async function () {
       const payload: UpdateUserDTO = {
         email: state.form.email,
         fullname: state.form.fullname,
-        country_code_uid: state.form.country.uid,
+        country_code_uid: state.form.countryUid,
         phone: state.form.phone,
         type: state.form.type,
       };

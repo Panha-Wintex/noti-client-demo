@@ -32,7 +32,7 @@
     <el-form-item prop="phone">
       <SharedPhoneInput
         v-model="useSignup.form.value.fields.phone"
-        v-model:select="useSignup.form.value.fields.country"
+        v-model:selectCountryUid="useSignup.form.value.fields.countryUid"
         :label="t('phone_number')"
       />
     </el-form-item>

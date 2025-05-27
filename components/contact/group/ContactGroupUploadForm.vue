@@ -93,7 +93,8 @@ interface EmitEvents {
 const emit = defineEmits<EmitEvents>()
 
 const useContactGroup = useContactGroupComposable()
-const { countryCodeOptions } = await useCountryComposable()
+const { countryCodeOptions, get } = useCountryComposable()
+const { config } = useWebConfigStore()
 const { document, verifiedResults, verifyUploadFile, uploadFile } = useContactUploadComposable()
 const dialogStore = useDialogStore()
 const { isDialogOpen } = storeToRefs(dialogStore)
@@ -105,6 +106,8 @@ const loading = ref<boolean>(false)
 const requestData = {
   type: 'contact' as DocumentUploadType
 }
+
+await get(config?.brand_key as string)
 
 const handleNextClick = useDebounceFn(async () => {
   loading.value = true

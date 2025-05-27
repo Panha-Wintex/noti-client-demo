@@ -18,7 +18,7 @@
       <SharedPhoneInput
         :label="t('phone_number')"
         v-model="useGoogleSignup.form.value.fields.phone"
-        v-model:select="useGoogleSignup.form.value.fields.country!"
+        v-model:selectCountryUid="useGoogleSignup.form.value.fields.countryUid!"
       />
     </el-form-item>
 

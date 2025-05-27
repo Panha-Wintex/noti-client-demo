@@ -49,6 +49,7 @@
           <SharedPhoneInput
             readonly
             :disabled-country-selection="true"
+            v-model:select-country-uid="countryUid"
             :value="profile?.phone"
             :label="$t('phone')"
             :placeholder="$t('phone')"
@@ -136,12 +137,9 @@ import ShoppingCart from "../icons/ShoppingCart.vue";
 import useUserComposable from "~/composables/user/use.user.composable";
 import Profile from "../icons/Profile.vue";
 
-const ProfileAddressForm = defineAsyncComponent(
-  () => import("~/components/profile/ProfileAddressForm.vue")
-);
-
 const profileStore = useProfileStore();
 const { profile } = storeToRefs(profileStore);
+const countryUid = ref<string>(profile.value?.country_code_uid as string)
 const usePlanRedeem = usePlanRedeemComposable();
 const alertDialogStore = useAlertDialogStore();
 const {
