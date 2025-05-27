@@ -43,8 +43,8 @@ The project delivers the customer-facing web interface used to manage invoices, 
 1. **Clone the repository**
 
 ```bash
-$ git clone https://github.com/<your-org>/sms-global-frontend-client.git
-$ cd sms-global-frontend-client
+$ git clone https://github.com/<your-org>/smst2fly-frontend.git
+$ cd smst2fly-frontend
 ```
 
 2. **Install dependencies**
@@ -64,11 +64,11 @@ yarn install
 NUXT_PUBLIC_API_URL=https://api.example.com
 ```
 
-4. **Run the development server** (port **3001** by default)
+4. **Run the development server** (port **3000** by default)
 
 ```bash
 npm run dev
-# -> http://localhost:3001
+# -> http://localhost:3000
 ```
 
 ---
@@ -87,10 +87,10 @@ npm run preview
 
 ```bash
 # Build image
-docker build -t sms-global-client .
+docker build -t smst2fly-frontend .
 
 # Run container
-docker run -p 3000:3000 --env-file .env sms-global-client
+docker run -p 3000:3000 --env-file .env smst2fly-frontend
 ```
 
 The container exposes **port 3000** and serves the built application.
@@ -101,7 +101,7 @@ The container exposes **port 3000** and serves the built application.
 
 | Script             | Purpose                             |
 | ------------------ | ----------------------------------- |
-| `npm run dev`      | Dev server (port 3001)              |
+| `npm run dev`      | Dev server (port 3000)              |
 | `npm run build`    | Production build (in `.output/`)    |
 | `npm run preview`  | Preview production build locally    |
 | `npm run generate` | Generate static site if SSR enabled |
