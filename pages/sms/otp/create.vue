@@ -213,17 +213,19 @@ import { useCountryComposable } from "~/composables/country/use.country.composab
 import useOtpProjectComposable from "~/composables/otp-project/use.otp.project.composable";
 import useSendingComposable from "~/composables/sending/use.sending.composable";
 import { SmsCounter } from "~/helpers/sms";
+import { useWebConfigStore } from "~/stores/web-config";
 
 const alertDialogStore = useAlertDialogStore();
 const useOTPProject = useOtpProjectComposable();
 const useSenderId = useSendingComposable();
 const useCountry = useCountryComposable();
-const { config } = useWebConfigStore()
+const { config } = useWebConfigStore();
 const { count } = SmsCounter;
 const router = useRouter();
 const route = useRoute();
 const localePath = useLocalePath();
 const selectLoading = ref(false);
+const { t } = useI18n();
 
 const uid = route.query.uid as string;
 const isUpdate = uid ? true : false;
@@ -275,14 +277,14 @@ const autoFills = [
 
 const countrySelectRemoteMethod = async (query: string) => {
   selectLoading.value = true;
-  useCountry.query.value.q = query
+  useCountry.query.value.q = query;
   await useCountry.get(config?.brand_key as string);
   selectLoading.value = false;
 };
 
 const senderIdSelectRemoteMethod = async (query: string) => {
   selectLoading.value = true;
-  useSenderId.query.value.q = query
+  useSenderId.query.value.q = query;
   useSenderId.query.value.limit = 0;
   useSenderId.query.value.category = ["MKT"];
   useSenderId.query.value.status = ["ACTIVE"];
@@ -329,9 +331,9 @@ const handleSaveClick = async () => {
     alertDialogStore.variants = "unsaved-changes";
     alertDialogStore.isAlertDialogOpen = true;
     alertDialogStore.confirmBtnLabel = "Save";
-    alertDialogStore.header.title = "Make OTP Project";
+    alertDialogStore.header.title = t("make_otp_project");
     alertDialogStore.header.icon = PaperAirplane;
-    alertDialogStore.description = "Are you to save this OTP project?";
+    alertDialogStore.description = t("confirm_save");
 
     alertDialogStore.onConfirm = async () => {
       isUpdate ? await useOTPProject.update(uid) : await useOTPProject.create();

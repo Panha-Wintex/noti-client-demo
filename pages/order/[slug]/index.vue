@@ -79,7 +79,7 @@ const order = ref<OrderDetailDTO>();
 
 const handleCancelClick = () => {
   variants.value = "delete";
-  alertDialogHeader.value.title = t("notification.cancel_order");
+  alertDialogHeader.value.title = t('notification.cancel_order');
   alertDialogHeader.value.icon = No;
   onConfirm.value = async () =>
     await cancel(uid, async () => {
