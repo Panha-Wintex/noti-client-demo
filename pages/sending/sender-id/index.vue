@@ -117,7 +117,7 @@ const handleAddClick = async() => {
   isDialogOpen.value = true;
 
   header.value.icon = Template;
-  header.value.title = t("add_new_sender");
+  header.value.title = t('add_new_sender');
   header.value.color = "success";
 
   const module = await import("~/components/sending/sender/SenderForm.vue");
@@ -136,7 +136,7 @@ const handlePreviewClick = async (data: SenderDTO) => {
   height.value = '666px'
   isDialogOpen.value = true;
 
-  header.value.title = t("preview_senderId");
+  header.value.title = t('preview_senderId');
   header.value.icon = Template;
   header.value.color = "info";
 
@@ -157,10 +157,10 @@ const handleDeleteClick = async (uid: string) => {
   isAlertDialogOpen.value = true;
   variants.value = "delete";
 
-  AlertDialogHeader.value.title = t("delete_template_forever");
+  AlertDialogHeader.value.title = t('delete_template_forever');
   AlertDialogHeader.value.icon = Trash;
 
-  description.value = t("delete_template_confirmation");
+  description.value = t('delete_template_confirmation');
   onConfirm.value = async () => {
     await useSenderId.deleteById(uid);
     await useSenderId.get();

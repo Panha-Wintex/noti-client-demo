@@ -115,7 +115,7 @@ const handleEditClick = async (data: ContactDTO) => {
   loading.value = true
   isDialogOpen.value = true;
 
-  header.value.title = t("edit_contact");
+  header.value.title = t('edit_contact');
   header.value.icon = Phone;
   header.value.color = "warning";
 
@@ -136,10 +136,10 @@ const handleDeleteClick = async (uid: string) => {
   isAlertDialogOpen.value = true;
   variants.value = "delete";
 
-  AlertDialogHeader.value.title = t("delete_contact_forever");
+  AlertDialogHeader.value.title = t('delete_contact_forever');
   AlertDialogHeader.value.icon = Trash;
 
-  description.value = t("delete_contact_confirmation");
+  description.value = t('delete_contact_confirmation');
   onConfirm.value = async () => {
     await useContact.deleteById(uid);
     await useContact.get();
@@ -161,7 +161,7 @@ const handleAddClick = async() => {
   isDialogOpen.value = true;
 
   header.value.icon = Phone;
-  header.value.title = t("add_new_contact");
+  header.value.title = t('add_new_contact');
   header.value.color = "success";
 
   const module = await import("~/components/contact/ContactForm.vue");
@@ -182,7 +182,7 @@ const handleImportFile = async() => {
   isDialogOpen.value = true;
 
   header.value.icon = UploadFile;
-  header.value.title = t("import_contact");
+  header.value.title = t('import_contact');
   header.value.color = "info";
 
   const module = await import("~/components/contact/ContactUploadForm.vue");

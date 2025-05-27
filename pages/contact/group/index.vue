@@ -143,7 +143,7 @@ const handleEditClick = async (data: ContactGroupDTO) => {
   loading.value = true
   isDialogOpen.value = true;
 
-  header.value.title = t("edit_contact_group");
+  header.value.title = t('edit_contact_group');
   header.value.icon = Group3;
   header.value.color = "warning";
 
@@ -171,7 +171,7 @@ const handleDeleteClick = async (uid: string) => {
   );
   AlertDialogHeader.value.icon = Trash;
 
-  description.value = t("notification.delete_contact_group_confirmation");
+  description.value = t('notification.delete_contact_group_confirmation');
 
   onConfirm.value = async () => {
     
@@ -194,7 +194,7 @@ const handleAddClick = async() => {
   loading.value = true
   isDialogOpen.value = true;
   header.value.icon = Group3;
-  header.value.title = t("add_new_contact_group");
+  header.value.title = t('add_new_contact_group');
   header.value.color = "success";
 
   const module = await import("~/components/contact/group/ContactGroupForm.vue");
@@ -217,7 +217,7 @@ const handleImportClick = async() => {
   isDialogOpen.value = true;
 
   header.value.icon = UploadFile;
-  header.value.title = t("import_contact_group");
+  header.value.title = t('import_contact_group');
   header.value.color = "info";
 
   const module = await import("~/components/contact/group/ContactGroupUploadForm.vue");

@@ -116,19 +116,19 @@
           <shared-pending-tag v-if="!scope.row.status" :text="'Sending'" />
           <SharedTagsSuccessTag
             v-else-if="scope.row.status === 'SEND_SUCCESS'"
-            :text="'Sent to network'"
+            :text="$t('network_success')"
           />
           <SharedTagsSuccessTag
             v-else-if="scope.row.status === 'DR_SUCCESS'"
-            :text="'DR Success'"
+            :text="$t('send_success_dr')"
           />
           <SharedTagsDangerTag
             v-else-if="scope.row.status === 'DR_FAIL'"
-            :text="'Failed to network'"
+            :text="$t('network_fail')"
           />
           <SharedTagsDangerTag
             v-else-if="scope.row.status === 'SEND_FAIL'"
-            :text="'DR Failed'"
+            :text="$t('send_fail_dr')"
           />
         </div>
       </template>
@@ -152,27 +152,27 @@
               !scope.row.status_dr ||
               scope.row.status_dr.toUpperCase() === 'PROCESS'
             "
-            :text="'Sending'"
+            :text="$t('report.status.sending')"
           />
           <SharedTagsSuccessTag
             v-else-if="scope.row.status_dr.toUpperCase() === 'DELIVERED'"
-            :text="'Delivered'"
+            :text="$t('report.status.delivered')"
           />
           <SharedTagsSuccessTag
             v-else-if="scope.row.status_dr.toUpperCase() === 'DR_SUCCESS'"
-            :text="'DR Success'"
+            :text="$t('send_success_dr')"
           />
           <SharedTagsDangerTag
             v-else-if="scope.row.status_dr.toUpperCase() === 'FAIL'"
-            :text="'Failed'"
+            :text="$t('report.status.fail')"
           />
           <SharedTagsDangerTag
             v-else-if="scope.row.status_dr.toUpperCase() === 'BLOCK'"
-            :text="'Blocked'"
+            :text="$t('report.status.blocklist')"
           />
           <SharedTagsDangerTag
             v-else-if="scope.row.status_dr.toUpperCase() === 'INVALIDMSN'"
-            :text="'invalid Number'"
+            :text="$t('report.status.invalid_msn')"
           />
         </div>
       </template>

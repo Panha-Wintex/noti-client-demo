@@ -200,8 +200,8 @@ if (
 
 const handlePurchaseClick = async () => {
   header.value.icon = ShoppingCart;
-  header.value.title = t("purchase");
-  description.value = t("notification.are_you_sure_to_purchase_this_plan");
+  header.value.title = t('purchase');
+  description.value = t('notification.are_you_sure_to_purchase_this_plan');
 
   isAlertDialogOpen.value = true;
   confirmBtnLabel.value = "Confirm";

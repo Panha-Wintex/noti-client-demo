@@ -211,6 +211,7 @@ const { countryCodeOptions } = await useCountryComposable();
 const { count } = SmsCounter;
 const router = useRouter();
 const route = useRoute();
+const { t } = useI18n();
 
 const uid = route.query.uid as string;
 const isUpdate = uid ? true : false;
@@ -299,9 +300,9 @@ const handleSaveClick = async () => {
     alertDialogStore.variants = "unsaved-changes";
     alertDialogStore.isAlertDialogOpen = true;
     alertDialogStore.confirmBtnLabel = "Save";
-    alertDialogStore.header.title = "Make OTP Project";
+    alertDialogStore.header.title = t('make_otp_project');
     alertDialogStore.header.icon = PaperAirplane;
-    alertDialogStore.description = "Are you to save this OTP project?";
+    alertDialogStore.description = t('confirm_save');
 
     alertDialogStore.onConfirm = async () => {
       isUpdate ? await useOTPProject.update(uid) : await useOTPProject.create();
