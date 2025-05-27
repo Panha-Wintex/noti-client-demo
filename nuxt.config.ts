@@ -7,8 +7,8 @@ export default defineNuxtConfig({
       meta: [
         { charset: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        { "http-equiv": "Content-Type", content: "text/html; charset=utf-8" },
-        { "http-equiv": "X-UA-Compatible", content: "IE=edge" },
+        // { "http-equiv": "Content-Type", content: "text/html; charset=utf-8" },
+        // { "http-equiv": "X-UA-Compatible", content: "IE=edge" },
       ],
     },
   },
@@ -16,9 +16,14 @@ export default defineNuxtConfig({
   ssr: false,
   vite: {
     server: {
-      allowedHosts: ["all"],
+      allowedHosts: [
+        "all",
+        "header-duo-operating-alabama.trycloudflare.com",
+        "localhost",
+        "127.0.0.1",
+      ],
       hmr: {
-        port: 3000,
+        port: 443,
       },
     },
   },
