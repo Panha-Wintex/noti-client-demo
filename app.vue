@@ -14,16 +14,16 @@ import { ElConfigProvider } from "element-plus";
 import enLocale from "element-plus/es/locale/lang/en";
 import thLocale from "element-plus/es/locale/lang/th";
 import kmLocale from "element-plus/es/locale/lang/km";
-import { ref, watch } from "vue";
+import { useWebConfigStore } from "~/stores/web-config";
 
-const { config, get } = useWebConfigComposable()
-const webConfigStore = useWebConfigStore()
-const { config: configStore } = storeToRefs(webConfigStore)
+const { config, get } = useWebConfigComposable();
+const webConfigStore = useWebConfigStore();
+const { config: configStore } = storeToRefs(webConfigStore);
 
-await get()
-configStore.value = config.value
+await get();
+configStore.value = config.value;
 
-const favicon = config.value?.favicon || '/favicon.ico'
+const favicon = config.value?.favicon || "/favicon.ico";
 
 const { locale } = useI18n();
 const epLocale = ref(enLocale);
