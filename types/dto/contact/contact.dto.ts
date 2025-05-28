@@ -7,6 +7,7 @@ export type ContactDTO = {
   phone: string;
   is_enabled: boolean;
   created_at: string;
+  country_code_uid: string;
 };
 
 export interface CreateContactDTO {
@@ -18,9 +19,10 @@ export interface UploadContactDTO {
   filePath: string;
 }
 
-export interface VerifyFileDTO {
+export interface CreateVerifyFileDTO {
   filePath: string;
   type: DocumentUploadType
+  country_code_uid: string
 }
 
 export interface ContactPath extends DefaultRequestPath {

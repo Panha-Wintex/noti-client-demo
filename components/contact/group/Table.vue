@@ -87,7 +87,7 @@
       </template>
       <template #default="scope">
         <div class="flex items-center gap-5 py-2">
-          <IconsEyeOpen @click="emit('view', scope.row.uid)" class="transition-all hover:scale-125 cursor-pointer" />
+          <IconsEyeOpen @click="emit('view', scope.row.uid, scope.row.country_code_uid)" class="transition-all hover:scale-125 cursor-pointer" />
           <IconsPencil class="transition-all hover:scale-125 cursor-pointer" @click="emit('edit', scope.row)" />
           <IconsTrash class="transition-all hover:scale-125 cursor-pointer" @click="emit('delete', scope.row.uid)" />
         </div>
@@ -112,7 +112,7 @@ interface Props {
 }
 
 interface EmitEvents {
-  (e: "view", uid: string): void;
+  (e: "view", uid: string, countryCodeUid: string): void;
   (e: "contactGroupClick", uid: string): void;
   (e: "edit", data: ContactGroupDTO): void;
   (e: "statusChange", uid: string, value: boolean): void;

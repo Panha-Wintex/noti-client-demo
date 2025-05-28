@@ -134,8 +134,8 @@ const handleSortChange = (value: SortValue) => {
     value.order === "descending" ? "desc" : "asc";
 };
 const localePath = useLocalePath();
-const handleViewClick = (uid: string) => {
-  router.push(localePath(`/contact/group/${uid}`));
+const handleViewClick = (uid: string, countryCodeUid: string) => {
+  router.push(localePath(`/contact/group/${uid}?ccuid=${countryCodeUid}`));
 };
 
 const handleEditClick = async (data: ContactGroupDTO) => {

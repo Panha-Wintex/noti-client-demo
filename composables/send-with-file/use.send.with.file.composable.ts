@@ -16,6 +16,7 @@ dayjs.extend(utc);
 interface FormFields {
   name: string
   senderId: string
+  countryUid: string | null
   document?: UploadUserFile[] | null
   schedule: boolean
   scheduleDate: string
@@ -45,6 +46,7 @@ export default function () {
     form: {
       name: '',
       senderId: "",
+      countryUid: "",
       document: [],
       schedule: false,
       scheduleDate: "",
@@ -58,6 +60,9 @@ export default function () {
       ],
       senderId: [
         { required: true, min: 1, message: t('validate.sender_id_required'), trigger: 'change' }
+      ],
+      countryUid: [
+        { required: true, min: 1, message: t('validate.country_required'), trigger: 'change' }
       ],
       document: [
         {

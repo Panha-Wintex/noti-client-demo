@@ -12,8 +12,16 @@
       </ElFormItem>
 
       <ElFormItem prop="countryCodeUid">
-        <SharedSelect :items="countryCodeOptions" v-model="useContactGroup.form.value.countryCodeUid"  :label="$t('country_code')"
-          :placeholder="$t('code')"  />
+        <SharedSelect
+          v-model="useContactGroup.form.value.countryCodeUid"
+          :items="useCountry.countryCodeOptions.value"
+          filterable
+          remote
+          reserve-keyword
+          :remote-method="countrySelectRemoteMethod"
+          :label="$t('Country Code')"
+          :placeholder="$t('Select country code')"
+          />
       </ElFormItem>
 
       <ElFormItem prop="status">
@@ -67,8 +75,8 @@ const { config } = useWebConfigStore()
 const dialogStore = useDialogStore()
 const { isDialogOpen } = storeToRefs(dialogStore)
 const loading = ref<boolean>(false)
-
-await get(config?.brand_key as string)
+const useCountry = useCountryComposable();
+const selectLoading = ref<boolean>(false)
 
 if(data){
   useContactGroup.setForm(data)
@@ -77,6 +85,13 @@ if(data){
 if(!useContactGroup.form.value.countryCodeUid){
   useContactGroup.form.value.countryCodeUid = countries.value?.find((country) => country.name.toLowerCase() === 'cambodia')?.uid || ''
 }
+
+const countrySelectRemoteMethod = async (query: string) => {
+  selectLoading.value = true;
+  useCountry.query.value.q = query
+  await useCountry.get(config?.brand_key as string);
+  selectLoading.value = false;
+};
 
 const handleConfirmClick = async () => {
   loading.value = true

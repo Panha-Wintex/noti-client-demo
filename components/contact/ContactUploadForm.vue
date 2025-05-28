@@ -3,9 +3,15 @@
     <swiper-container ref="swiperBasicRef" :allow-touch-move="false">
       <swiper-slide :key="`slide-basic-1`">
         <div class="mb-4">
-          <SharedUpload v-model:file-list="document" :request-data="requestData" :limit="1"
-            :remarks="$t('for_successful_import_of_supported_files') + ': .xlsx, .csv, .txt'" class="w-full"
-            accept=".xlsx,.csv,.txt" />
+
+          <ElForm :ref="useContactUpload.formRef" :model="useContactUpload.form" :rules="useContactUpload.formRules.value"
+            class="space-y-4 mb-4">
+            <ElFormItem prop="document">
+              <SharedUpload v-model:file-list="useContactUpload.form.value.document" :request-data="requestData"
+                :limit="1" :remarks="$t('for_successful_import_of_supported_files') + ': .xlsx, .csv, .txt'"
+                class="w-full" accept=".xlsx,.csv,.txt" />
+            </ElFormItem>
+          </ElForm>
         </div>
 
         <div class="flex flex-col-reverse sm:flex-row gap-2">
@@ -48,12 +54,14 @@
 import 'swiper/swiper-bundle.css';
 import { useDebounceFn } from '@vueuse/core';
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
-import type { SwiperClass } from 'swiper/react';
 import type { DocumentUploadType } from '~/types/common/document.common';
 import useContactUploadComposable from '~/composables/contact/use.contact.upload.composable';
+import useUploadVerifyComposable from "~/composables/upload/use.upload.verify.composable";
+import type { CreateVerifyFileDTO } from '~/types/dto/contact/contact.dto';
 
 interface Props {
   groupUid: string
+  countryCodeUid: string
 }
 
 interface EmitEvents {
@@ -61,9 +69,10 @@ interface EmitEvents {
 }
 
 const emit = defineEmits<EmitEvents>()
-const { groupUid } = defineProps<Props>()
+const { groupUid, countryCodeUid } = defineProps<Props>()
 
-const { document, verifiedResults, verifyUploadFile, uploadFile } = useContactUploadComposable()
+const useContactUpload = useContactUploadComposable()
+const { verifyUploadFile, verifiedResults } = useUploadVerifyComposable();
 const dialogStore = useDialogStore()
 const { isDialogOpen } = storeToRefs(dialogStore)
 const loading = ref<boolean>(false)
@@ -75,14 +84,31 @@ const requestData = {
 }
 
 const handleNextClick = useDebounceFn(async () => {
-  loading.value = true
-  await verifyUploadFile(async () => { swiperForm.next() })
-  loading.value = false
+  if (!useContactUpload.formRef.value) return;
+
+  await useContactUpload.formRef.value.validate(async (valid, fields) => {
+    if (!valid) {
+      return;
+    }
+
+    loading.value = true
+    const payload: CreateVerifyFileDTO = {
+      //@ts-ignore
+      filePath: useContactUpload.form.value.document[0].response.data[0].filePath as string,
+      type: 'contact',
+      country_code_uid: countryCodeUid
+    }
+
+    await verifyUploadFile(payload, async () => { swiperForm.next() })
+    loading.value = false
+  })
+  
 }, DEFAULT_DEBOUNCE_MS)
 
 const handleConfirmClick = async () => {
   loading.value = true
-  await uploadFile(groupUid, () => emit('success'))
+  useContactUpload.contactGroup.value.uid = groupUid
+  await useContactUpload.uploadFile(() => emit('success'))
   loading.value = false
 }
 

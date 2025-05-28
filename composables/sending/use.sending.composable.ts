@@ -102,6 +102,14 @@ export default function () {
           trigger: "blur",
         },
       ],
+      example: [
+        {
+          required: true,
+          min: 1,
+          message: t("validate.example_required"),
+          trigger: "blur",
+        },
+      ]
     },
     sender: {} as SenderDTO,
     senders: {} as PaginatedResult<SenderDTO>,
