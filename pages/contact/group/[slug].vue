@@ -99,11 +99,14 @@ const {
   description,
   onConfirm,
 } = storeToRefs(alertDialogStore);
+
 const groupUid = route.params.slug;
+const ccuid = route.query.ccuid
+
 useContact.groupUid.value = groupUid as string;
+useContact.contact.value.country_code_uid = ccuid as string
 
 await useContact.get();
-
 
 const handleSubmitSuccess = async () => {
   isDialogOpen.value = false;
@@ -189,6 +192,7 @@ const handleImportFile = async() => {
 
   componentProps.value = {
     groupUid: groupUid as string,
+    countryCodeUid: useContact.contact.value.country_code_uid,
     onSuccess: handleSubmitSuccess,
   }
 

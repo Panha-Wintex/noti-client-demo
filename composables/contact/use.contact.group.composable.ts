@@ -1,4 +1,4 @@
-import type { FormInstance, FormRules } from "element-plus";
+import type { FormInstance, FormRules, UploadRawFile, UploadUserFile } from "element-plus";
 import type { Status } from "~/types/common/state.common";
 import type { PaginatedResult } from "~/types/dto/pagination.dto";
 import { errorNotification, successNotification } from "~/helpers/notification";

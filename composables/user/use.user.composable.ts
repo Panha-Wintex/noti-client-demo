@@ -4,9 +4,7 @@ import { getUserService } from "~/services/user/get.user.service";
 import { updateUserService } from "~/services/user/update.user.service";
 import type { Member } from "~/types/common/member.common";
 import type { Status } from "~/types/common/state.common";
-import type { CountryDTO } from "~/types/dto/country/country.dto";
 import type { UpdateUserDTO, UserDTO } from "~/types/dto/user/user.dto";
-import { useCountryComposable } from "../country/use.country.composable";
 
 interface FormFields {
   email: string;
@@ -25,9 +23,7 @@ interface State extends Status {
 }
 
 export default function () {
-  const { t } = useI18n();
-  const { countries, get: getCountries } = useCountryComposable();
-  const { config } = useWebConfigStore()
+  const { t } = useI18n()
 
   const state = reactive<State>({
     status: "pending",

@@ -2,30 +2,42 @@
   <ClientOnly>
     <swiper-container ref="swiperBasicRef" :allow-touch-move="false">
       <swiper-slide :key="`slide-basic-1`">
-        <ElForm :ref="useContactGroup.formRef" :model="useContactGroup.form" :rules="useContactGroup.formRules.value">
+        <ElForm :ref="useContactUpload.formRef" :model="useContactUpload.form" :rules="useContactUpload.formRules.value">
           <div class="grid grid-rows-[auto_auto_auto_auto_auto] gap-y-2">
             <ElFormItem prop="name">
-              <SharedInput v-model="useContactGroup.form.value.name" :label="$t('group_contact_name')"
+              <SharedInput v-model="useContactUpload.form.value.name" :label="$t('group_contact_name')"
                 :placeholder="$t('enter_your_group_contact_name')" />
             </ElFormItem>
             <ElFormItem prop="countryCodeUid">
-              <SharedSelect :items="countryCodeOptions" v-model="useContactGroup.form.value.countryCodeUid"
-                :label="$t('country_code')" />
+              <SharedSelect
+                v-model="useContactUpload.form.value.countryCodeUid"
+                :items="useCountry.countryCodeOptions.value"
+                filterable
+                remote
+                reserve-keyword
+                :remote-method="countrySelectRemoteMethod"
+                :label="$t('Country Code')"
+                :placeholder="$t('Select country code')"
+              />
             </ElFormItem>
             <ElFormItem prop="status">
               <div class="flex gap-2 items-center">
-                <el-switch v-model="useContactGroup.form.value.isActive" />
+                <el-switch v-model="useContactUpload.form.value.isActive" />
                 <div>
                   <shared-typography tag="span" variant="body-small" class="text-slate-600"
-                    :label="useContactGroup.form.value.isActive ? $t('active') : $t('inactive')" />
+                    :label="useContactUpload.form.value.isActive ? $t('active') : $t('inactive')" />
                 </div>
               </div>
             </ElFormItem>
 
             <ElFormItem prop="document" class="h-[202px]">
-              <SharedUpload v-model:file-list="document" :request-data="requestData" :limit="1"
+              <SharedUpload 
+                v-model:file-list="useContactUpload.form.value.document" 
+                :request-data="requestData" 
+                :limit="1"
                 :remarks="$t('for_successful_import_of_supported_files') + ': .xlsx, .csv, .txt'" class="w-full"
-                accept=".xlsx,.csv,.txt" />
+                accept=".xlsx,.csv,.txt" 
+              />
             </ElFormItem>
 
             <div class="flex flex-col-reverse md:flex-row gap-2">
@@ -47,10 +59,10 @@
         </ElForm>
       </swiper-slide>
       <swiper-slide :key="`slide-basic-2`">
-        <div v-show="verifiedResults" class="grid grid-rows-[auto_auto] gap-y-2">
+        <div v-show="useUploadVerify.verifiedResults.value" class="grid grid-rows-[auto_auto] gap-y-2">
           <div class="h-[472px]">
             <div class="bg-secondary-150 rounded-md p-4 space-y-4">
-            <div v-for="(result, index) in verifiedResults" :key="index" class="flex justify-between">
+            <div v-for="(result, index) in useUploadVerify.verifiedResults.value" :key="index" class="flex justify-between">
               <SharedTypography tag="p" variant="body-small" :label="result.label" />
               <SharedTypography tag="p" variant="body-small" :label="String(result.value)" />
             </div>
@@ -79,12 +91,13 @@
 </template>
 
 <script setup lang="ts">
-import useContactGroupComposable from '~/composables/contact/use.contact.group.composable'
 import { useDebounceFn } from '@vueuse/core';
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import type { DocumentUploadType } from '~/types/common/document.common';
 import useContactUploadComposable from '~/composables/contact/use.contact.upload.composable';
 import { useCountryComposable } from '~/composables/country/use.country.composable';
+import useUploadVerifyComposable from '~/composables/upload/use.upload.verify.composable';
+import type { CreateVerifyFileDTO } from '~/types/dto/contact/contact.dto';
 
 interface EmitEvents {
   (e: 'success'): void
@@ -92,14 +105,15 @@ interface EmitEvents {
 
 const emit = defineEmits<EmitEvents>()
 
-const useContactGroup = useContactGroupComposable()
-const { countryCodeOptions, get } = useCountryComposable()
+const useUploadVerify = useUploadVerifyComposable()
 const { config } = useWebConfigStore()
-const { document, verifiedResults, verifyUploadFile, uploadFile } = useContactUploadComposable()
+const useContactUpload = useContactUploadComposable()
 const dialogStore = useDialogStore()
 const { isDialogOpen } = storeToRefs(dialogStore)
 const swiperBasicRef = ref(null)
 const swiperForm = useSwiper(swiperBasicRef)
+const useCountry = useCountryComposable();
+const selectLoading = ref<boolean>(false)
 
 const loading = ref<boolean>(false)
 
@@ -107,23 +121,35 @@ const requestData = {
   type: 'contact' as DocumentUploadType
 }
 
-await get(config?.brand_key as string)
+const countrySelectRemoteMethod = async (query: string) => {
+  selectLoading.value = true;
+  useCountry.query.value.q = query
+  await useCountry.get(config?.brand_key as string);
+  selectLoading.value = false;
+};
 
 const handleNextClick = useDebounceFn(async () => {
   loading.value = true
-  if (!useContactGroup.formRef.value) return
-  await useContactGroup.formRef.value.validate(async (valid, fields) => {
+  if (!useContactUpload.formRef.value) return
+  await useContactUpload.formRef.value.validate(async (valid, fields) => {
     if (!valid) return;
 
-    verifyUploadFile(async () => { swiperForm.next() })
+    const payload: CreateVerifyFileDTO = {
+      //@ts-ignore
+      filePath: useContactUpload.form.value.document[0].response.data[0].filePath,
+      country_code_uid: useContactUpload.form.value.countryCodeUid,
+      type: 'contact',
+    }
+
+    await useUploadVerify.verifyUploadFile(payload, async () => { swiperForm.next() })
   });
   loading.value = false
 }, DEFAULT_DEBOUNCE_MS)
 
 const handleConfirmClick = async () => {
   loading.value = true
-  await useContactGroup.create()
-  await uploadFile(useContactGroup.contactGroup.value.uid, () => emit('success'))
+  await useContactUpload.create()
+  await useContactUpload.uploadFile(() => emit('success'))
   loading.value = false
 }
 

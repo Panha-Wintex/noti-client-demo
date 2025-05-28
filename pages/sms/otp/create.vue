@@ -223,7 +223,7 @@ const { count } = SmsCounter;
 const router = useRouter();
 const route = useRoute();
 const localePath = useLocalePath();
-const selectLoading = ref(false);
+const selectLoading = ref<boolean>(false);
 
 const uid = route.query.uid as string;
 const isUpdate = uid ? true : false;

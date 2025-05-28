@@ -318,7 +318,7 @@
                 tag="span"
                 variant="body-extra-small"
                 class="text-slate-600 dark:text-white flex justify-end"
-                :label="$t('sm_vat') + ` ${config.vat.display}`"
+                :label="$t('sm_vat') + ` ${config?.vat?.display || ''}`"
               />
               <shared-typography
                 tag="span"
@@ -455,7 +455,7 @@ const { order, getById, document, updateOrderSlip, reset } =
   useOrderComposable();
 const useBanks = useBanksComposable();
 const route = useRoute();
-const config = useNuxtApp().$webConfig as ConfigDTO;
+const { config } = useWebConfigStore()
 const uid = route.params.slug as string;
 
 // State for tracking image loading

@@ -25,8 +25,25 @@
           <SharedSelect
             v-model="useSendWithFile.form.value.senderId"
             :items="senderOptions"
+            filterable
+            remote
+            reserve-keyword
+            :remote-method="senderIdSelectRemoteMethod"
             :label="$t('menu.sender_id')"
             :placeholder="$t('sms.select_sender')"
+          />
+        </ElFormItem>
+
+        <ElFormItem prop="countryUid">
+          <SharedSelect
+            v-model="useSendWithFile.form.value.countryUid"
+            :items="useCountry.countryCodeOptions.value"
+            filterable
+            remote
+            reserve-keyword
+            :remote-method="countrySelectRemoteMethod"
+            :label="$t('Country Code')"
+            :placeholder="$t('Select country code')"
           />
         </ElFormItem>
 
@@ -119,7 +136,7 @@
 
         <div v-show="verified">
           <SharedContactVerification
-            :verified-results="useSendWithFile.verifiedResults.value"
+            :verified-results="verifiedResults"
           />
         </div>
 
@@ -172,19 +189,24 @@
 import CSV from "~/components/icons/CSV.vue";
 import PaperAirplane from "~/components/icons/PaperAirplane.vue";
 import XLS from "~/components/icons/XLS.vue";
+import { useCountryComposable } from "~/composables/country/use.country.composable";
 import useSendWithFileComposable from "~/composables/send-with-file/use.send.with.file.composable";
 import useSendingComposable from "~/composables/sending/use.sending.composable";
 import useUploadVerifyComposable from "~/composables/upload/use.upload.verify.composable";
 import { exportData } from "~/helpers/file";
 import type { DocumentUploadType } from "~/types/common/document.common";
+import type { CreateVerifyFileDTO } from "~/types/dto/contact/contact.dto";
 import { TIME_ZONES } from "~/utils/constants/timezone.constant";
 
 const useSendWithFile = useSendWithFileComposable();
 const useSenderId = useSendingComposable();
 const alertDialogStore = useAlertDialogStore();
-const { verifyUploadFile } = useUploadVerifyComposable();
+const { verifyUploadFile, verifiedResults } = useUploadVerifyComposable();
+const useCountry = useCountryComposable();
+const { config } = useWebConfigStore()
 const verified = ref<boolean>(false);
 const router = useRouter();
+const selectLoading = ref<boolean>(false);
 const { t } = useI18n();
 
 const exampleMessages = [
@@ -198,12 +220,23 @@ const exampleMessages = [
   },
 ];
 
-const getSenderId = async () => {
+const countrySelectRemoteMethod = async (query: string) => {
+  selectLoading.value = true;
+  useCountry.query.value.q = query
+  await useCountry.get(config?.brand_key as string);
+  selectLoading.value = false;
+};
+
+const senderIdSelectRemoteMethod = async (query: string) => {
+  selectLoading.value = true;
+  useSenderId.query.value.q = query
   useSenderId.query.value.limit = 0;
   useSenderId.query.value.category = ["MKT"];
   useSenderId.query.value.status = ["ACTIVE"];
   await useSenderId.get();
+  selectLoading.value = false;
 };
+
 
 const requestData = {
   type: "campaign" as DocumentUploadType,
@@ -227,12 +260,15 @@ const handleVerifyClick = async () => {
     if (!valid) {
       return;
     }
-    useSendWithFile.verifiedResults.value = await verifyUploadFile(
-      useSendWithFile.form.value.document || null,
-      () => {
-        verified.value = true;
-      }
-    );
+
+    const payload: CreateVerifyFileDTO = {
+      //@ts-ignore
+      filePath: useSendWithFile.form.value.document[0].response.data[0].filePath,
+      type: 'campaign',
+      country_code_uid: useSendWithFile.form.value.countryUid as string,
+    }
+
+    await verifyUploadFile( payload, () => { verified.value = true});
   });
 };
 
@@ -241,13 +277,6 @@ const handleSendClick = async () => {
 
   await useSendWithFile.formRef.value.validate(async (valid, fields) => {
     if (!valid) {
-      return;
-    }
-
-    if (!verified) {
-      useSendWithFile.verifiedResults.value = await verifyUploadFile(
-        useSendWithFile.form.value.document || null
-      );
       return;
     }
 
@@ -262,8 +291,6 @@ const handleSendClick = async () => {
     };
   });
 };
-
-await getSenderId();
 
 watch(
   () => useSendWithFile.form.value.document,

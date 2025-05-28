@@ -83,7 +83,7 @@
             :label="$t('example')"
           />
         </label>
-        <ElFormItem prop="snippet">
+        <ElFormItem prop="example">
           <ElInput
             :readonly="preview"
             v-model="useSending.form.value.example"
