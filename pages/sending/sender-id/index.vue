@@ -63,7 +63,6 @@ import { useDebounceFn } from "@vueuse/core";
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import Trash from "~/components/icons/Trash.vue";
 import usePlanRedeemComposable from "~/composables/plan-redeem/use.plan-redeem.composable";
-import Cart from "~/components/icons/Cart.vue";
 import ShoppingCart from "~/components/icons/ShoppingCart.vue";
 
 const { t } = useI18n();
@@ -78,11 +77,12 @@ const {
   onConfirm,
   confirmBtnLabel,
 } = storeToRefs(alertDialogStore);
-const { isActive } = usePlanRedeemComposable()
 const { isDialogOpen, header, body, componentProps, loading, height } = storeToRefs(DialogStore);
+const usePlanRedeem = usePlanRedeemComposable()
 const router = useRouter()
 const localPath = useLocalePath()
 
+await usePlanRedeem.getCurrentPlanStatus()
 await useSenderId.get();
 
 const handleSubmitSuccess = async () => {
@@ -108,7 +108,7 @@ const showWarning = () => {
 } 
 
 const handleAddClick = async() => {
-  if(!isActive.value){
+  if(!usePlanRedeem.isActive.value){
     showWarning()
     return
   }

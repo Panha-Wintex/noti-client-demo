@@ -105,10 +105,10 @@ const {
   confirmBtnLabel
 } = storeToRefs(alertDialogStore);
 const router = useRouter();
-const usePlanRedeem = usePlanRedeemComposable()
 const localPath = useLocalePath()
+const usePlanRedeem = usePlanRedeemComposable()
 
-
+await usePlanRedeem.getCurrentPlanStatus()
 await useContactGroup.get();
 
 const showWarning = () => {

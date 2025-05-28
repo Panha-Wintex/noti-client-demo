@@ -14,15 +14,15 @@ interface State extends Status {
   isActive: boolean;
 }
 
-const state = reactive<State>({
-  status: "pending",
-  currentPlan: null,
-  uid: "",
-  isActive: false,
-});
-
 export default function () {
   const { t } = useI18n();
+
+  const state = reactive<State>({
+    status: "pending",
+    currentPlan: null,
+    uid: "",
+    isActive: false,
+  });
 
   const getCurrentPlanRedeem = async () => {
     const { data, status, message } = await getCurrentPlanRedeemService();
