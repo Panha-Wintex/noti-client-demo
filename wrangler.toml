@@ -1,3 +1,0 @@
-name = "frontend-customer" # <--- อาจจะต้องเปลี่ยนเป็นชื่อโปรเจกต์ของคุณบน Cloudflare
-compatibility_date = "2025-05-28" # <--- ใส่วันปัจจุบันหรือใหม่กว่า
-compatibility_flags = ["nodejs_compat"]
