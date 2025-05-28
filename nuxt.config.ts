@@ -7,6 +7,8 @@ export default defineNuxtConfig({
       meta: [
         { charset: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
+        // { "http-equiv": "Content-Type", content: "text/html; charset=utf-8" },
+        // { "http-equiv": "X-UA-Compatible", content: "IE=edge" },
       ],
     },
   },
@@ -15,6 +17,33 @@ export default defineNuxtConfig({
 
   nitro: {
     preset: "cloudflare-pages",
+
+    routeRules: {
+      "/_nuxt/**/*.css": {
+        headers: {
+          "Content-Type": "text/css; charset=utf-8",
+          "Cache-Control": "public, max-age=31536000, immutable",
+        },
+      },
+      "/_nuxt/**/*.js": {
+        headers: {
+          "Content-Type": "application/javascript; charset=utf-8",
+          "Cache-Control": "public, max-age=31536000, immutable",
+        },
+      },
+      "/_nuxt/**/*.mjs": {
+        headers: {
+          "Content-Type": "application/javascript; charset=utf-8",
+          "Cache-Control": "public, max-age=31536000, immutable",
+        },
+      },
+      "/**": {
+        headers: {
+          "Content-Type": "text/html; charset=utf-8",
+          "X-Content-Type-Options": "nosniff",
+        },
+      },
+    },
   },
 
   modules: ["@nuxtjs/i18n", "@element-plus/nuxt", "@pinia/nuxt", "nuxt-swiper"],
