@@ -69,6 +69,7 @@ import { getRouteNameFromPath } from '~/helpers/menu';
 import { MENU_ROUTES } from '~/utils/constants/menu-route.constant';
 import useUserComposable from '~/composables/user/use.user.composable';
 import usePlanRedeemComposable from '~/composables/plan-redeem/use.plan-redeem.composable';
+import { useProfileMeComposable } from '~/composables/profile/use.profile.composable';
 
 const router = useRouter();
 const route = useRoute();
@@ -84,9 +85,18 @@ const { t } = useI18n()
 const localePath = useLocalePath();
 const {isLoading} = useLoadingIndicator()
 const { isActive, getCurrentPlanStatus } = usePlanRedeemComposable()
+const webConfigStore = useWebConfigStore()
+const { profileMe } = storeToRefs(webConfigStore)
+const useProfileMe = useProfileMeComposable()
 
 await getUser()
+
 await getCurrentPlanStatus()
+
+await useProfileMe.get(() => {
+  profileMe.value = useProfileMe.profile.value
+})
+
 
 if (user) {
   profile.value = user.value

@@ -16,17 +16,19 @@
           />
         </div>
         <div>
-          <ElButton class="!h-[52px] !border-primary-400 !border-2">
-            <div class="flex items-center text-primary-400 gap-2">
-              <IconsHeadphones class="text-primary-400" />
-              <shared-typography
-                tag="p"
-                variant="body-small"
-                weight="medium"
-                :label="$t('sale_contact')"
-              />
-            </div>
-          </ElButton>
+          <NuxtLink :to="profileMe?.web_config.contact.contact_site" target="_blank">
+            <ElButton class="!h-[52px] !border-primary-400 !border-2">
+              <div class="flex items-center text-primary-400 gap-2">
+                <IconsHeadphones class="text-primary-400" />
+                <shared-typography
+                  tag="p"
+                  variant="body-small"
+                  weight="medium"
+                  :label="$t('sale_contact')"
+                />
+              </div>
+            </ElButton>
+          </NuxtLink>
         </div>
       </div>
 
@@ -46,6 +48,7 @@
 import usePlanComposable from "~/composables/plan/use.plan.composable";
 
 const { plans, getPlans, query } = usePlanComposable();
+const { profileMe } = useWebConfigStore()
 
 query.value.limit = 0;
 query.value.sort = "asc";
