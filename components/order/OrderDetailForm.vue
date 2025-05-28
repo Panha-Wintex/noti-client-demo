@@ -154,7 +154,7 @@ const dialogStore = useDialogStore();
 const dialog = storeToRefs(dialogStore);
 const route = useRoute();
 const router = useRouter();
-const { get, user } = await useUserComposable();
+const { get, user } = useUserComposable();
 const localePath = useLocalePath();
 usePlanRedeem.uid.value = route.query["plan-uid"] as string;
 

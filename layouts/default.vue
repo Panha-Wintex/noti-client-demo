@@ -79,28 +79,23 @@ const { title } = storeToRefs(pageStore);
 const { isOpen } = storeToRefs(sidebarStore)
 const { width } = useWindowSize()
 const profileStore = useProfileStore()
-const { profile, isPlanActive } = storeToRefs(profileStore)
-const { get: getUser, user } = await useUserComposable()
+const { profile } = storeToRefs(profileStore)
+const { get: getUser, user } = useUserComposable()
 const { t } = useI18n()
 const localePath = useLocalePath();
 const {isLoading} = useLoadingIndicator()
-const { isActive, getCurrentPlanStatus } = usePlanRedeemComposable()
 const webConfigStore = useWebConfigStore()
 const { profileMe } = storeToRefs(webConfigStore)
 const useProfileMe = useProfileMeComposable()
 
 await getUser()
 
-await getCurrentPlanStatus()
-
 await useProfileMe.get(() => {
   profileMe.value = useProfileMe.profile.value
 })
 
-
 if (user) {
   profile.value = user.value
-  isPlanActive.value = isActive.value
 }
 
 const rightSideContent = ref<HTMLElement | null>(null);
