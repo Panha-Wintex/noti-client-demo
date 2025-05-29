@@ -53,7 +53,7 @@
       <div
         class="grid grid-cols-12 max-xl:gap-x-6 gap-y-2 md:gap-y-6 mt-2 p-4 rounded-lg"
       >
-        <div class="col-span-12 md:col-span-2 2xl:col-span-1 flex">
+        <div class="col-span-12 md:col-span-3 xl:col-span-2 flex">
           <el-icon :size="20"><Link /></el-icon>
           <shared-typography
             tag="span"
@@ -63,7 +63,7 @@
             :label="$t('sms_api.api_endpoint')"
           />
         </div>
-        <div class="col-span-12 md:col-span-10 2xl:col-span-11 flex">
+        <div class="col-span-12 md:col-span-9 xl:col-span-10 flex">
           <shared-typography
             tag="span"
             variant="body-medium"
@@ -74,7 +74,7 @@
         </div>
         <hr class="col-span-12 md:hidden" />
 
-        <div class="col-span-12 md:col-span-2 2xl:col-span-1 flex">
+        <div class="col-span-12 md:col-span-3 xl:col-span-2 flex">
           <el-icon :size="20"><Key /></el-icon>
           <shared-typography
             tag="span"
@@ -84,7 +84,7 @@
             :label="$t('sms_api.api_key')"
           />
         </div>
-        <div class="col-span-7 md:col-span-8">
+        <div class="col-span-12 md:col-span-9 xl:col-span-10">
           <div
             v-if="useGenerateToken.status.value == 'loading'"
             class="rounded-md p-4 w-full"
@@ -138,7 +138,7 @@
           </div>
         </div>
         <div
-          class="col-span-5 md:col-span-2 flex justify-end items-start gap-x-4"
+          class="col-span-12 md:col-span-12 2xl:col-span-2 flex justify-end items-start gap-x-4"
         >
           <shared-typography
             tag="span"
