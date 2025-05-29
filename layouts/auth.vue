@@ -69,6 +69,8 @@
 </template>
 
 <script setup lang="ts">
+import { useSecureCookie } from "~/helpers/cookies";
+
 const banner = ref<boolean>(false);
 
 onMounted(() => {
@@ -76,7 +78,7 @@ onMounted(() => {
   const config = useRuntimeConfig();
   const domain = config.public.domain;
 
-  const origin = useCookie("origin");
+  const origin = useSecureCookie<string | null>("origin", null);
 
   origin.value = domain;
 });

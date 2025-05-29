@@ -1,4 +1,5 @@
 import { convertUCT } from "~/helpers/time";
+import { useSecureCookie } from "~/helpers/cookies";
 
 const reqSingle = ["page", "limit", "q", "range", "action", "sort"];
 const reqVarious = ["status", "category"];
@@ -7,7 +8,7 @@ const reqDate = ["startDate", "endDate"];
 const reqEconomics = ["status", false, true];
 
 export function queryParams(url: string, query?: Object) {
-  const locale = useCookie("lang");
+  const locale = useSecureCookie<string | null>("lang", null);
   const params = new URLSearchParams();
 
   params.append("lang", `${locale.value}`);

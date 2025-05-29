@@ -4,6 +4,7 @@ import useAuthGoogleComposable from "./use.auth.google.composable";
 import { signInService } from "~/services/auth/signin.service";
 import type { Status } from "~/types/common/state.common";
 import type { CreateSignInDTO } from "~/types/dto/auth/signin.dto";
+import { useSecureAuthCookie } from "~/helpers/cookies";
 
 interface FormFields {
   email: string;
@@ -79,8 +80,8 @@ export default function () {
       const { data, status, message } = await signInService({ payload });
 
       if (status === "success") {
-        const accessToken = useCookie("$auth");
-        accessToken.value = data?.access_token;
+        const accessToken = useSecureAuthCookie();
+        accessToken.value = data?.access_token || null;
         await navigateTo(localePath(`/home/dashboard`), {
           external: true,
         });

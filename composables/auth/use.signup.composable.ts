@@ -9,6 +9,7 @@ import {
   validateConfirmPassword,
   validateNewPassword,
 } from "~/helpers/el.form.validator";
+import { useSecureAuthCookie } from "~/helpers/cookies";
 
 interface FormFields {
   username: string;
@@ -153,7 +154,7 @@ export default function () {
       }
 
       if (SignInStatus === "success" && SignInData?.access_token) {
-        const accessToken = useCookie("$auth");
+        const accessToken = useSecureAuthCookie();
         const localePath = useLocalePath();
         accessToken.value = SignInData?.access_token;
         await navigateTo(localePath(`/home/dashboard`), {

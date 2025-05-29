@@ -1,7 +1,8 @@
 import { logoutService } from "~/services/auth/logout.service";
 import type { Status } from "~/types/common/state.common";
+import { useSecureAuthCookie, clearSecureCookie } from "~/helpers/cookies";
 
-interface State extends Status { }
+interface State extends Status {}
 
 export default function () {
   const { t } = useI18n();
@@ -15,8 +16,9 @@ export default function () {
     const { status, message } = await logoutService();
 
     if (status === "success") {
-      const $auth = useCookie("$auth");
+      const $auth = useSecureAuthCookie();
       $auth.value = null;
+      clearSecureCookie("$auth");
       navigateTo(localePath(`/`), {
         external: true,
       });

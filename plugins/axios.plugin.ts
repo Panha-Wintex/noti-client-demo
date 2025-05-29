@@ -1,5 +1,6 @@
 import axios from "axios";
 import { isClient } from "@vueuse/core";
+import { getAuthToken, clearSecureCookie } from "~/helpers/cookies";
 
 export default defineNuxtPlugin((nuxtApp) => {
   const runtimeConfig = useRuntimeConfig();
@@ -10,11 +11,11 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   axiosInstance.interceptors.request.use(
     (config) => {
-      const accessToken = isClient ? useCookie("$auth") : { value: null };
+      const accessToken = isClient ? getAuthToken() : null;
       const { $i18n } = useNuxtApp();
 
-      if (accessToken?.value) {
-        config.headers.Authorization = `Bearer ${accessToken.value}`;
+      if (accessToken) {
+        config.headers.Authorization = `Bearer ${accessToken}`;
       }
 
       //config.headers["X-Domain"] = "smst2fly-frontend.pages.dev";
@@ -29,66 +30,19 @@ export default defineNuxtPlugin((nuxtApp) => {
   );
 
   axiosInstance.interceptors.response.use(
-    (response) => response,
-    async (error) => {
-      const accessToken = isClient ? useCookie("$auth") : { value: null };
+    (response) => {
+      return response;
+    },
+    (error) => {
+      const accessToken = getAuthToken();
 
-      console.error("Axios response error:", {
-        status: error.response?.status,
-        message: error.response?.data?.message,
-        url: error.config?.url,
-      });
+      if (error.response?.status === 401 && accessToken) {
+        // Delete token
+        clearSecureCookie("$auth");
 
-      if (error.response?.status === 401) {
-        accessToken.value = null;
-
-        if (isClient) {
-          window.location.href = "/";
-        }
-      } else if (error.response?.status != 500) {
-        console.error("Axios network error:", error);
-
-        // Prevent infinite redirect if already on error page
-        if (isClient && !window.location.pathname.includes("/error")) {
-          // Create error object to pass to error page
-          const errorData = {
-            statusCode: error.response?.status || 500,
-            statusMessage: error.response?.statusText || "Network Error",
-            message:
-              error.response?.data?.message ||
-              error.message ||
-              "An unexpected error occurred",
-            url: error.config?.url,
-          };
-
-          // Store error data in sessionStorage for the error page to access
-          sessionStorage.setItem("errorData", JSON.stringify(errorData));
-
-          // Use window.location for more reliable navigation in error cases
-          window.location.href = "/error";
-        } else if (!isClient) {
-          // For server-side, use navigateTo only if not already on error route
-          const route = useRoute();
-          if (route.path !== "/error") {
-            // Create error object for server-side
-            const errorData = {
-              statusCode: error.response?.status || 500,
-              statusMessage: error.response?.statusText || "Network Error",
-              message:
-                error.response?.data?.message ||
-                error.message ||
-                "An unexpected error occurred",
-            };
-
-            await navigateTo(
-              `/error?statusCode=${
-                errorData.statusCode
-              }&statusMessage=${encodeURIComponent(
-                errorData.statusMessage
-              )}&message=${encodeURIComponent(errorData.message)}`
-            );
-          }
-        }
+        // Redirect to login page
+        const localPath = useLocalePath();
+        navigateTo(localPath("/"), { external: true });
       }
 
       return Promise.reject(error);

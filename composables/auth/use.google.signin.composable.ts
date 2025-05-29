@@ -1,5 +1,6 @@
 import googleSignInService from "~/services/auth/google.signin.service";
 import type { Status } from "~/types/common/state.common";
+import { useSecureAuthCookie } from "~/helpers/cookies";
 
 interface State extends Status {
   store_token: string;
@@ -33,8 +34,8 @@ export default function () {
       return;
     }
 
-    const accessToken = useCookie("$auth");
-    accessToken.value = data?.access_token;
+    const accessToken = useSecureAuthCookie();
+    accessToken.value = data?.access_token || null;
     await navigateTo(localePath(`/home/dashboard`), {
       external: true,
     });

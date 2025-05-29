@@ -3,6 +3,7 @@ import googleRegisterService from "~/services/auth/google.register.service";
 import type { IForm } from "~/types/common/form.common";
 import type { Status } from "~/types/common/state.common";
 import type { CountryDTO } from "~/types/dto/country/country.dto";
+import { useSecureAuthCookie } from "~/helpers/cookies";
 
 interface IGoogleSignUpFields {
   countryUid: string | null;
@@ -65,8 +66,8 @@ export default function () {
       });
 
       if (status === "success") {
-        const accessToken = useCookie("$auth");
-        accessToken.value = data?.accessToken;
+        const accessToken = useSecureAuthCookie();
+        accessToken.value = data?.accessToken || null;
         navigateTo(localePath(`/home/dashboard`), {
           external: true,
         });
