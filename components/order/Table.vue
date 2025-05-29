@@ -44,7 +44,7 @@
         />
       </template>
     </el-table-column>
-    <el-table-column min-width="80">
+    <el-table-column min-width="120">
       <template #header>
         <shared-typography
           tag="span"
@@ -81,48 +81,40 @@
             class="text-slate-600 dark:text-white text-nowrap"
             :label="scope.row.payment_method?.type ?? $t('unverified')"
           />
-          <!-- Payment Method 
-          BANK_TRANSFERS
-          CASHES
-          CHEQUES
-          CREDIT_CARDS
-          DEBIT_CARDS
-          MOBILE_PAYMENTS
-          BILL_PAYS
-          AUTOMATIC_PAYMENTS
-          ONLINE_PAYMENT
-          OFFLINE_PAYMENT
-          ETC -->
         </div>
       </template>
     </el-table-column>
-    <el-table-column min-width="120px">
+    <el-table-column min-width="130px">
       <template #header>
-        <shared-typography
-          tag="span"
-          variant="body-extra-small"
-          weight="medium"
-          class="text-secondary-800 dark:text-secondary-600"
-          :label="$t('status')"
-        />
+        <div class="w-full text-center">
+          <shared-typography
+            tag="span"
+            variant="body-extra-small"
+            weight="medium"
+            class="text-secondary-800 dark:text-secondary-600"
+            :label="$t('status')"
+          />
+        </div>
       </template>
       <template #default="scope">
-        <SharedTagsSuccessTag
-          v-if="scope.row.status.toLocaleLowerCase() === 'approved'"
-          :text="'data_status.approved'"
-        />
-        <SharedTagsDangerTag
-          v-else-if="scope.row.status.toLocaleLowerCase() === 'rejected'"
-          :text="'data_status.rejected'"
-        />
-        <SharedTagsDangerTag
-          v-else-if="scope.row.status.toLocaleLowerCase() === 'cancelled'"
-          :text="'data_status.cancelled'"
-        />
-        <SharedTagsPendingTag
-          v-else-if="scope.row.status.toLocaleLowerCase() === 'pending'"
-          :text="'data_status.pending'"
-        />
+        <div class="w-full flex justify-center">
+          <SharedTagsSuccessTag
+            v-if="scope.row.status.toLocaleLowerCase() === 'approved'"
+            :text="'data_status.approved'"
+          />
+          <SharedTagsDangerTag
+            v-else-if="scope.row.status.toLocaleLowerCase() === 'rejected'"
+            :text="'data_status.rejected'"
+          />
+          <SharedTagsDangerTag
+            v-else-if="scope.row.status.toLocaleLowerCase() === 'cancelled'"
+            :text="'data_status.cancelled'"
+          />
+          <SharedTagsPendingTag
+            v-else-if="scope.row.status.toLocaleLowerCase() === 'pending'"
+            :text="'data_status.pending'"
+          />
+        </div>
       </template>
     </el-table-column>
     <el-table-column min-width="100px">
