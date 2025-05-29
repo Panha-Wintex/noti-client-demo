@@ -54,6 +54,11 @@
           <SharedSelect
             v-model="useQuickSend.form.value.senderId"
             :items="senderOptions"
+            filterable
+            remote
+            reserve-keyword
+            :loading="selectLoading"
+            :remote-method="senderIdSelectRemoteMethod"
             :label="$t('menu.sender_id')"
             :placeholder="$t('sms.select_sender')"
           />
@@ -111,6 +116,7 @@ const { count } = SmsCounter;
 const router = useRouter();
 const { t } = useI18n();
 const receiverPlaceHolder = ref<string>("");
+const selectLoading = ref<boolean>(false);
 
 const messageCount = computed(() => count(useQuickSend.form.value.message));
 
@@ -134,6 +140,16 @@ const receiverCount = computed(() => {
 
   return validPhones.length;
 });
+
+const senderIdSelectRemoteMethod = async (query: string) => {
+  selectLoading.value = true;
+  useSenderId.query.value.q = query
+  useSenderId.query.value.limit = 0;
+  useSenderId.query.value.category = ["MKT"];
+  useSenderId.query.value.status = ["ACTIVE"];
+  await useSenderId.get();
+  selectLoading.value = false;
+};
 
 const getSenderIds = async () => {
   useSenderId.query.value.limit = 0;
