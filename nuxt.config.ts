@@ -12,22 +12,6 @@ export default defineNuxtConfig({
   },
   devtools: { enabled: true },
   ssr: false,
-  vite: {
-    server: {
-      allowedHosts: [
-        "all",
-        "tracks-switches-prospects-disappointed.trycloudflare.com",
-        "localhost",
-        "127.0.0.1",
-      ],
-      hmr: {
-        port: 443,
-      },
-    },
-  },
-  nitro: {
-    preset: "cloudflare-pages-static",
-  },
 
   modules: ["@nuxtjs/i18n", "@element-plus/nuxt", "@pinia/nuxt", "nuxt-swiper"],
   runtimeConfig: {
