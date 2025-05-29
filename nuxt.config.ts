@@ -13,10 +13,6 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   ssr: false,
 
-  nitro: {
-    preset: "cloudflare-pages",
-  },
-
   modules: ["@nuxtjs/i18n", "@element-plus/nuxt", "@pinia/nuxt", "nuxt-swiper"],
   runtimeConfig: {
     public: {
