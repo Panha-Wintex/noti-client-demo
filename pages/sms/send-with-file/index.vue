@@ -28,6 +28,7 @@
             filterable
             remote
             reserve-keyword
+            :loading="selectLoading"
             :remote-method="senderIdSelectRemoteMethod"
             :label="$t('menu.sender_id')"
             :placeholder="$t('sms.select_sender')"
@@ -41,6 +42,7 @@
             filterable
             remote
             reserve-keyword
+            :loading="selectLoading"
             :remote-method="countrySelectRemoteMethod"
             :label="$t('Country Code')"
             :placeholder="$t('Select country code')"
