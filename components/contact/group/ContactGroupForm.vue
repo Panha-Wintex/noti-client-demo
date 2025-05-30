@@ -14,6 +14,7 @@
       <ElFormItem prop="countryCodeUid">
         <SharedSelect
           v-model="useContactGroup.form.value.countryCodeUid"
+          :disabled="data?.uid"
           :items="useCountry.countryCodeOptions.value"
           filterable
           remote
@@ -82,6 +83,7 @@ const selectLoading = ref<boolean>(false)
 
 if(data){
   useContactGroup.setForm(data)
+  useCountry.countries.value.push(data.country_code)
 }
 
 if(!useContactGroup.form.value.countryCodeUid){
