@@ -360,7 +360,7 @@
           weight="bold"
           variant="body-extra-small"
           class="text-slate-600 !text-[16px]"
-          :label="'Payment method'"
+          :label="$t('order_detail.payment_method')"
         />
         <shared-typography
           tag="span"
@@ -397,7 +397,7 @@
           weight="bold"
           variant="body-extra-small"
           class="text-slate-600 !text-[16px]"
-          :label="'Payment method'"
+          :label="$t('order_detail.payment_method')"
         />
         <shared-typography
           tag="span"
@@ -423,7 +423,7 @@
               <SharedTypography
                 tag="p"
                 variant="body-small"
-                :label="'Change payment method'"
+                :label="$t('order_detail.change_payment_method')"
               />
             </div>
           </ElButton>

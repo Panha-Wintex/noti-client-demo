@@ -655,5 +655,10 @@
     "total_quicksend": "Total quick send",
     "total_send_fail": "Total send failed",
     "total_send_success": "Total send success"
+  },
+
+  "order_detail": {
+    "change_payment_method" : "Change payment method",
+    "payment_method" : "Payment method"
   }
 }

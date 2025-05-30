@@ -79,13 +79,13 @@
           <ElButton
             @click="handlePaymentVerify"
             :class="`w-full col-span-2 md:col-span-1 md:w-[300px] !text-white 
-                ${currentPlanStatuses[$t(currentPlan.status) as CurrentPlanStatusKey].style}
+                ${currentPlanStatuses[currentPlan.status as CurrentPlanStatusKey].style}
               `"
           >
             <SharedTypography
               tag="p"
               variant="body-medium"
-              :label="$t(currentPlan.status)"
+              :label="$t(currentPlanStatuses[currentPlan.status as CurrentPlanStatusKey].label)"
             />
           </ElButton>
         </div>
