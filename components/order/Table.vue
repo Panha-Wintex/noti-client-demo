@@ -79,7 +79,7 @@
             tag="p"
             variant="body-small"
             class="text-slate-600 dark:text-white text-nowrap"
-            :label="scope.row.payment_method?.type ?? $t('unverified')"
+            :label="scope.row.payment_method?.type ? $t(paymentMethodName[scope.row.payment_method.type as PaymentMethodType]) : ''"
           />
         </div>
       </template>
@@ -152,11 +152,11 @@
 </template>
 
 <script setup lang="ts">
-import { getPaymentIcon } from "~/helpers/payment";
 import { dateTimeAsFormat } from "~/helpers/time";
 import type { OrderDTO, OrderStatus } from "~/types/dto/order/order.dto";
 import type { SortValue } from "~/types/common/table.common";
 import type { BadgeStatus } from "~/types/common/status.badge.common";
+import type { PaymentMethodType } from "~/types/dto/payment/payment.dto";
 
 interface Props {
   data: OrderDTO[];
@@ -169,15 +169,21 @@ interface EmitEvents {
   (e: "sortChange", value: SortValue): void;
 }
 
-const status: Record<OrderStatus, BadgeStatus> = {
-  APPROVED: "completed",
-  CANCELLED: "cancelled",
-  PENDING: "pending",
-  REFUNDED: "expired",
-  REJECTED: "error",
-};
-
 const emit = defineEmits<EmitEvents>();
 
 const props = defineProps<Props>();
+
+const paymentMethodName: Record<PaymentMethodType, string> = {
+  'BANK_TRANSFERS' : 'payment_methods.bank_transfers',
+  'CASHES' : 'payment_methods.cashes',
+  'CHEQUES' : 'payment_methods.cheques',
+  'CREDIT_CARDS' : 'payment_methods.credit_cards',
+  'DEBIT_CARDS' : 'payment_methods.debit_cards',
+  'MOBILE_PAYMENTS' : 'payment_methods.mobile_payments',
+  'BILL_PAYS' : 'payment_methods.bill_pays',
+  'AUTOMATIC_PAYMENTS' : 'payment_methods.automatic_payments',
+  'ONLINE_PAYMENT' : 'payment_methods.online_payment',
+  'OFFLINE_PAYMENT' : 'payment_methods.offline_payment',
+  'ETC': 'payment_method.etc',
+};
 </script>

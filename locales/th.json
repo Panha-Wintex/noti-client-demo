@@ -142,7 +142,7 @@
   "select_expiration_period": "เลือกระยะเวลาหมดอายุ",
   "length_of_ref_code": "ความยาวของรหัสอ้างอิง",
   "default_template": "เทมเพลตเริ่มต้น",
-  "costomize_template": "ปรับแต่งเทมเพลต",
+  "customize_template": "ปรับแต่งเทมเพลต",
   "template_message": "ข้อความเทมเพลต",
   "select_template": "เลือกเทมเพลต",
   "character": "ตัวอักษร",
@@ -654,5 +654,24 @@
     "total_quicksend": "การส่งด่วนทั้งหมด",
     "total_send_fail": "การส่งล้มเหลวทั้งหมด",
     "total_send_success": "การส่งสำเร็จทั้งหมด"
+  },
+
+  "order_detail": {
+    "change_payment_method" : "Change payment method",
+    "payment_method" : "Payment method"
+  },
+
+  "payment_methods" : {
+    "bank_transfers" : "Bank Transfer",
+    "cashes" : "Cashes",
+    "cheques" : "Cheques",
+    "credit_cards" : "Credit Cards",
+    "debit_cards" : "Debit Cards",
+    "mobile_payments" : "Mobile Payment",
+    "bill_pays" : "Bill Pays",
+    "automatic_payments": "Automatic Payments",
+    "online_payment" : "Online Payment",
+    "offline_payment" : "Offline Payment",
+    "etc" : "ETC"
   }
 }
