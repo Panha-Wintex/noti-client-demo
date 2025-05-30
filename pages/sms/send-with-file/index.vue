@@ -199,6 +199,8 @@ import { exportData } from "~/helpers/file";
 import type { DocumentUploadType } from "~/types/common/document.common";
 import type { CreateVerifyFileDTO } from "~/types/dto/contact/contact.dto";
 import { TIME_ZONES } from "~/utils/constants/timezone.constant";
+import { useDebounceFn } from '@vueuse/core';
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
 const useSendWithFile = useSendWithFileComposable();
 const useSenderId = useSendingComposable();
@@ -222,14 +224,14 @@ const exampleMessages = [
   },
 ];
 
-const countrySelectRemoteMethod = async (query: string) => {
+const countrySelectRemoteMethod = useDebounceFn(async (query: string) => {
   selectLoading.value = true;
   useCountry.query.value.q = query
   await useCountry.get(config?.brand_key as string);
   selectLoading.value = false;
-};
+}, DEFAULT_DEBOUNCE_MS);
 
-const senderIdSelectRemoteMethod = async (query: string) => {
+const senderIdSelectRemoteMethod = useDebounceFn(async (query: string) => {
   selectLoading.value = true;
   useSenderId.query.value.q = query
   useSenderId.query.value.limit = 0;
@@ -237,7 +239,7 @@ const senderIdSelectRemoteMethod = async (query: string) => {
   useSenderId.query.value.status = ["ACTIVE"];
   await useSenderId.get();
   selectLoading.value = false;
-};
+}, DEFAULT_DEBOUNCE_MS);
 
 
 const requestData = {

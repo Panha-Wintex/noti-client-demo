@@ -142,7 +142,7 @@
   "select_expiration_period": "ជ្រើសរើសរយៈពេលផុតកំណត់",
   "length_of_ref_code": "ប្រវែងលេខកូដយោង",
   "default_template": "គំរូលំនាំដើម",
-  "costomize_template": "ប្ដូរគំរូតាមចំណង់ចំណូលចិត្ត",
+  "customize_template": "ប្ដូរគំរូតាមចំណង់ចំណូលចិត្ត",
   "template_message": "សារគំរូ",
   "select_template": "ជ្រើសរើសគំរូ",
   "character": "តួអក្សរ",
@@ -636,5 +636,24 @@
     "total_quicksend": "ការផ្ញើរហ័សសរុប",
     "total_send_fail": "ការផ្ញើបរាជ័យសរុប",
     "total_send_success": "ការផ្ញើជោគជ័យសរុប"
+  },
+
+  "order_detail": {
+    "change_payment_method" : "ផ្លាស់ប្តូរវិធីបង់ប្រាក់",
+    "payment_method" : "វិធីបង់ប្រាក់"
+  },
+
+  "payment_methods": {
+    "bank_transfers": "ផ្ទេរប្រាក់តាមធនាគារ",
+    "cashes": "សាច់ប្រាក់",
+    "cheques": "សែក",
+    "credit_cards": "កាតឥណទាន",
+    "debit_cards": "កាតឥណពន្ធ",
+    "mobile_payments": "ការទូទាត់តាមទូរស័ព្ទ",
+    "bill_pays": "ការទូទាត់វិក័យប័ត្រ",
+    "automatic_payments": "ការទូទាត់ស្វ័យប្រវត្តិ",
+    "online_payment": "ការទូទាត់តាមអ៊ីនធឺណិត",
+    "offline_payment": "ការទូទាត់ក្រៅអ៊ីនធឺណិត",
+    "etc": "ផ្សេងៗ"
   }
 }

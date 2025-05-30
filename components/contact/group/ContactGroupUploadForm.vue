@@ -121,12 +121,12 @@ const requestData = {
   type: 'contact' as DocumentUploadType
 }
 
-const countrySelectRemoteMethod = async (query: string) => {
+const countrySelectRemoteMethod = useDebounceFn(async (query: string) => {
   selectLoading.value = true;
   useCountry.query.value.q = query
   await useCountry.get(config?.brand_key as string);
   selectLoading.value = false;
-};
+}, DEFAULT_DEBOUNCE_MS);
 
 const handleNextClick = useDebounceFn(async () => {
   loading.value = true

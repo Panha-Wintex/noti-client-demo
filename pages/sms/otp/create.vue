@@ -100,7 +100,7 @@
             v-model="useOTPProject.form.value.isDefault"
           >
             <el-radio :value="true" :label="$t('default_template')" />
-            <el-radio :value="false" :label="$t('costomize_template')" />
+            <el-radio :value="false" :label="$t('customize_template')" />
           </el-radio-group>
         </div>
 
@@ -213,6 +213,8 @@ import { useCountryComposable } from "~/composables/country/use.country.composab
 import useOtpProjectComposable from "~/composables/otp-project/use.otp.project.composable";
 import useSendingComposable from "~/composables/sending/use.sending.composable";
 import { SmsCounter } from "~/helpers/sms";
+import { useDebounceFn } from '@vueuse/core';
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
 const alertDialogStore = useAlertDialogStore();
 const useOTPProject = useOtpProjectComposable();
@@ -273,14 +275,14 @@ const autoFills = [
   },
 ];
 
-const countrySelectRemoteMethod = async (query: string) => {
+const countrySelectRemoteMethod = useDebounceFn(async (query: string) => {
   selectLoading.value = true;
   useCountry.query.value.q = query
   await useCountry.get(config?.brand_key as string);
   selectLoading.value = false;
-};
+}, DEFAULT_DEBOUNCE_MS);
 
-const senderIdSelectRemoteMethod = async (query: string) => {
+const senderIdSelectRemoteMethod = useDebounceFn(async (query: string) => {
   selectLoading.value = true;
   useSenderId.query.value.q = query
   useSenderId.query.value.limit = 0;
@@ -288,7 +290,7 @@ const senderIdSelectRemoteMethod = async (query: string) => {
   useSenderId.query.value.status = ["ACTIVE"];
   await useSenderId.get();
   selectLoading.value = false;
-};
+}, DEFAULT_DEBOUNCE_MS)
 
 const generateOptions = (start: number, end: number) => {
   const options = [];
