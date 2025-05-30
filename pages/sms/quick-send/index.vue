@@ -107,6 +107,8 @@ import useSendingComposable from "~/composables/sending/use.sending.composable";
 import { SmsCounter } from "~/helpers/sms";
 import type { CountryDTO } from "~/types/dto/country/country.dto";
 import { MAXIMUM_RECEIVER } from "~/utils/constants/sms.constant";
+import { useDebounceFn } from '@vueuse/core';
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
 const delimiterPattern = /[,|. ]/;
 const useQuickSend = useQuickSendComposable();
@@ -121,7 +123,7 @@ const selectLoading = ref<boolean>(false);
 const messageCount = computed(() => count(useQuickSend.form.value.message));
 
 const senderOptions = computed(() =>
-  useSenderId.senders.value.items.map((sender) => ({
+  (useSenderId.senders.value.items || []).map((sender) => ({
     label: sender.sender_id,
     value: sender.sender_id,
   }))
@@ -141,7 +143,7 @@ const receiverCount = computed(() => {
   return validPhones.length;
 });
 
-const senderIdSelectRemoteMethod = async (query: string) => {
+const senderIdSelectRemoteMethod = useDebounceFn(async (query: string) => {
   selectLoading.value = true;
   useSenderId.query.value.q = query
   useSenderId.query.value.limit = 0;
@@ -149,14 +151,7 @@ const senderIdSelectRemoteMethod = async (query: string) => {
   useSenderId.query.value.status = ["ACTIVE"];
   await useSenderId.get();
   selectLoading.value = false;
-};
-
-const getSenderIds = async () => {
-  useSenderId.query.value.limit = 0;
-  useSenderId.query.value.status = ["ACTIVE"];
-  useSenderId.query.value.category = ["MKT"];
-  await useSenderId.get();
-};
+}, DEFAULT_DEBOUNCE_MS);
 
 //prevent user to input more delimiter if exceeded maximum receiver
 const handlePhoneKeydown = (e: KeyboardEvent) => {
@@ -189,8 +184,6 @@ const handleSendClick = async () => {
     };
   });
 };
-
-await getSenderIds();
 
 watch(
   () => useQuickSend.form.value.receiver,

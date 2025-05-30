@@ -57,6 +57,8 @@
 import useContactGroupComposable from '~/composables/contact/use.contact.group.composable'
 import { useCountryComposable } from '~/composables/country/use.country.composable'
 import type { ContactGroupDTO } from '~/types/dto/contact/contact.group.dto'
+import { useDebounceFn } from '@vueuse/core';
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
 interface Props {
   data?: ContactGroupDTO
@@ -86,12 +88,12 @@ if(!useContactGroup.form.value.countryCodeUid){
   useContactGroup.form.value.countryCodeUid = countries.value?.find((country) => country.name.toLowerCase() === 'cambodia')?.uid || ''
 }
 
-const countrySelectRemoteMethod = async (query: string) => {
+const countrySelectRemoteMethod = useDebounceFn(async (query: string) => {
   selectLoading.value = true;
   useCountry.query.value.q = query
   await useCountry.get(config?.brand_key as string);
   selectLoading.value = false;
-};
+}, DEFAULT_DEBOUNCE_MS);
 
 const handleConfirmClick = async () => {
   loading.value = true
