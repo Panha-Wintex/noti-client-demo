@@ -360,7 +360,7 @@
           weight="bold"
           variant="body-extra-small"
           class="text-slate-600 !text-[16px]"
-          :label="'Payment method'"
+          :label="$t('order_detail.payment_method')"
         />
         <shared-typography
           tag="span"
