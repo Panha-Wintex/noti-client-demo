@@ -100,7 +100,7 @@
             v-model="useOTPProject.form.value.isDefault"
           >
             <el-radio :value="true" :label="$t('default_template')" />
-            <el-radio :value="false" :label="$t('costomize_template')" />
+            <el-radio :value="false" :label="$t('customize_template')" />
           </el-radio-group>
         </div>
 

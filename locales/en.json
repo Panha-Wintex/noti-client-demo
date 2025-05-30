@@ -142,7 +142,7 @@
   "select_expiration_period": "Select expiration period",
   "length_of_ref_code": "Length of Ref Code",
   "default_template": "Default Template",
-  "costomize_template": "Costomize Template",
+  "customize_template": "Customize Template",
   "template_message": "Template Message",
   "select_template": "Select template",
   "character": "Characters",
@@ -660,5 +660,19 @@
   "order_detail": {
     "change_payment_method" : "Change payment method",
     "payment_method" : "Payment method"
+  },
+
+  "payment_methods" : {
+    "bank_transfers" : "Bank Transfer",
+    "cashes" : "Cashes",
+    "cheques" : "Cheques",
+    "credit_cards" : "Credit Cards",
+    "debit_cards" : "Debit Cards",
+    "mobile_payments" : "Mobile Payment",
+    "bill_pays" : "Bill Pays",
+    "automatic_payments": "Automatic Payments",
+    "online_payment" : "Online Payment",
+    "offline_payment" : "Offline Payment",
+    "etc" : "ETC"
   }
 }

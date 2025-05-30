@@ -6,7 +6,18 @@ import type { DateTimeQuery, PaginatedQuery } from "../pagination.dto";
 // 'DIRECTPAYONLINE' | 'SMANAGER' | 'PAYGATEGLOBAL' | 'ORANGEMONEY' | 'CINETPAY' | 'AZAMPAY' | 'VODACOMMPESA' | 
 // 'PAYHERELK' | 'PROMPTPAY' | 'CARD'
 
-export type PaymentMethodType = 'CASH' | 'PAYPAL' | 'CARD' | 'PROMPTPAY'
+export type PaymentMethodType = 
+  'BANK_TRANSFERS' 
+  | 'CASHES' 
+  | 'CHEQUES' 
+  | 'CREDIT_CARDS' 
+  | 'DEBIT_CARDS' 
+  | 'MOBILE_PAYMENTS' 
+  | 'BILL_PAYS' 
+  | 'AUTOMATIC_PAYMENTS' 
+  | 'ONLINE_PAYMENT' 
+  | 'OFFLINE_PAYMENT'
+  | 'ETC'
 
 export interface PaymentMethodDTO {
   uid: string;
