@@ -419,7 +419,10 @@
     "campaign_name": "Campaign name",
     "upload_type": "Upload type",
     "success_rate": "Success rate",
-
+    "success": "Success",
+    "failed": "Fail",
+    "contacts": "Contacts",
+    "failed_messages" : "Failed messages",
     "number_of_all_contact": "Number of all contact",
     "dr_status": "DR Status",
     "refund": "Refund",
