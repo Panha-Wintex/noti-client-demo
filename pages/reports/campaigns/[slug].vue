@@ -309,7 +309,7 @@ onMounted(async () => {
     ],
     fill: {
       colors: ['#D92D20', '#DC6803', '#F79009', '#FEC84B', '#FEDF89'],
-      opacity: 1
+      opacity: 0.8
     },
     stroke: {
       width: 1,
@@ -317,16 +317,6 @@ onMounted(async () => {
     },
     yaxis: { show: false },
     legend: { position: 'bottom' },
-    plotOptions: {
-      polarArea: {
-        rings: {
-          strokeWidth: 0
-        },
-        spokes: {
-          strokeWidth: 0
-        },
-      }
-    }
   }
 
   await initializeOverview()
