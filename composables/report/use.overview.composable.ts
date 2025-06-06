@@ -8,14 +8,14 @@ interface State extends Status {
   uid: string;
 }
 
-const state = reactive<State>({
-  status: "pending",
-  uid: "" as string,
-  item: {} as IGetOverview,
-});
-
 export default function () {
   const { t } = useI18n();
+
+  const state = reactive<State>({
+    status: "pending",
+    uid: "" as string,
+    item: {} as IGetOverview,
+  });
 
   const getData = async (
     onSuccess?: () => Promise<void>,
