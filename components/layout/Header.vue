@@ -50,7 +50,7 @@
               v-for="available in locales"
               :key="available.code"
               class="min-w-[144px]"
-              @click="() => router.push(switchLocalePath(available.code))"
+              @click="() => setLocale(available.code)"
             >
               <shared-typography
                 tag="span"
@@ -82,9 +82,9 @@ const { isOpen } = storeToRefs(sidebarStore);
 
 const localePath = useLocalePath();
 const router = useRouter();
-const { locale, locales } = useI18n();
+const { locale, locales, setLocale } = useI18n();
 
-const switchLocalePath = useSwitchLocalePath();
+// const switchLocalePath = useSwitchLocalePath();
 
 const handleCartClick = () => {
   router.push(localePath("/subscriptions"));

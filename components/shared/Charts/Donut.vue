@@ -1,9 +1,9 @@
 <template>
   <client-only>
-    <div class="donut flex items-center justify-center">
+    <div class="donut flex items-center justify-center ">
       <VueApexCharts
         type="donut"
-        width="340"
+        width="216"
         :options="options"
         :series="isZero() ? [1, ...series] : series"
       />
@@ -35,6 +35,8 @@ const props = defineProps({
 
 const options = ref({
   chart: {
+    width: 200,  // 👈 Custom width (px or string like '100%')
+    height: 200,
     type: "donut",
     toolbar: {
       show: false,
@@ -42,8 +44,10 @@ const options = ref({
   },
   plotOptions: {
     pie: {
+
       donut: {
         size: "70%",
+        
         labels: {
           show: false,
         },
@@ -58,7 +62,7 @@ const options = ref({
     enabled: false,
   },
   legend: {
-    showForSingleSeries: false,
+    show:false
   },
   labels: isZero() ? ["empty", ...props.labels] : props.labels,
   colors: isZero() ? ["#f0f0f0", ...props.colors] : props.colors,
@@ -66,9 +70,6 @@ const options = ref({
     {
       breakpoint: 480,
       options: {
-        chart: {
-          width: "100%",
-        },
         legend: {
           position: "bottom",
         },

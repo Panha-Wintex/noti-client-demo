@@ -418,7 +418,10 @@
     "campaign_name": "ชื่อแคมเปญ",
     "upload_type": "ประเภทการอัปโหลด",
     "success_rate": "อัตราความสำเร็จ",
-
+    "success": "Success",
+    "failed": "Fail",
+    "contacts": "Contacts",
+    "failed_messages" : "Failed messages",
     "number_of_all_contact": "จำนวนผู้ติดต่อทั้งหมด",
     "dr_status": "สถานะ DR",
     "refund": "คืนเงิน",

@@ -13,6 +13,9 @@ module.exports = {
 
   theme: {
     extend: {
+      screens:{
+        'xs': '474px',
+      },
       keyframes: {
         shimmer: {
           "100%": { transform: "translateX(100%)" },
@@ -108,5 +111,7 @@ module.exports = {
     },
   },
   safelist: ["font-normal", "font-medium", "font-semibold", "font-bold"],
-  plugins: [],
+  plugins: [
+    require('@tailwindcss/container-queries')
+  ]
 };
