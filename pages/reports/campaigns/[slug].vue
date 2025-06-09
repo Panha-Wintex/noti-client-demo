@@ -71,6 +71,34 @@
         <SharedCashback :uid="slug" :status="!useGetOverview.item.value.cashback_at" class="mt-3" />
       </CampaignReportPanel>
 
+      <!-- Recipient -->
+      <CampaignReportPanel :title="$t('recipient')" class="xl:hidden">
+        <div class="flex flex-col sm:flex-row gap-4">
+          <div class="flex gap-4 w-full">
+            <div
+              class="text-info bg-info/10 inline-flex justify-center items-center rounded-lg p-3.5 outline outline-1 outline-info/40 w-[68px] h-[68px]">
+              <IconsGroup3 class="w-8 h-8" />
+            </div>
+            <div class="flex flex-col justify-between">
+              <shared-typography tag="p" variant="body-small" class="text-secondary-700" :label="$t('report.contacts')" />
+              <shared-typography tag="h1" variant="headline-1" weight="medium" class="!text-[40px]/[40px]"
+                :label="formatNumberWithCommas(useGetOverview?.item?.value?.cache?.contact_count ?? 0)" />
+            </div>
+          </div>
+
+          <ReportsCampaignsDialogSMSDetails @status="(s: any) => loadingSMS = s">
+            <SharedButton variants="outline" :loading="loadingSMS == 'loading'">
+              <div class="flex gap-2 items-center">
+                <el-icon>
+                  <DataBoard />
+                </el-icon>
+                <SharedTypography :label="$t('sms_details')" weight="medium" tag="p" variant="body-small" />
+              </div>
+            </SharedButton>
+          </ReportsCampaignsDialogSMSDetails>
+        </div>
+      </CampaignReportPanel>
+
       <!-- Success SMS -->
       <CampaignReportPanel :title="$t('success_sms')" class="@container xl:col-span-2 xl:row-span-2 h-auto">
         <div class="flex gap-4 w-full">
@@ -137,7 +165,7 @@
       </SharedPanel>
 
       <!-- Recipient -->
-      <CampaignReportPanel :title="$t('recipient')" class="xl:col-span-4 xl:row-span-2">
+      <CampaignReportPanel :title="$t('recipient')" class="hidden xl:block xl:col-span-4 xl:row-span-2">
         <div class="flex flex-col sm:flex-row gap-4">
           <div class="flex gap-4 w-full">
             <div
