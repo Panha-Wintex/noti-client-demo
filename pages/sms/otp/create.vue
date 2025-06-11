@@ -33,6 +33,7 @@
             filterable
             remote
             reserve-keyword
+            remote-show-suffix
             :remote-method="senderIdSelectRemoteMethod"
             :loading="selectLoading"
             :label="$t('menu.sender_id')"
@@ -47,6 +48,7 @@
             filterable
             remote
             reserve-keyword
+            remote-show-suffix
             :remote-method="countrySelectRemoteMethod"
             :loading="selectLoading"
             :label="$t('country_code')"
@@ -233,6 +235,7 @@ const isUpdate = uid ? true : false;
 if (isUpdate) {
   await useOTPProject.getById(uid as string);
   useOTPProject.setForm(useOTPProject.otpProject.value);
+  useCountry.countries.value.push(useOTPProject.otpProject.value.country_code)
 }
 
 const templateOptions = [

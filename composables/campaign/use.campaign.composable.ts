@@ -77,7 +77,7 @@ export default function () {
           required: true,
           min: 1,
           message: t("validate.sender_id_required"),
-          trigger: "blur",
+          trigger: "change",
         },
       ],
       contactGroup: [
@@ -87,7 +87,7 @@ export default function () {
               ? callback(new Error(t("validate.contact_group_name_required")))
               : callback();
           },
-          trigger: "blur",
+          trigger: "change",
         },
       ],
       message: [
@@ -105,7 +105,7 @@ export default function () {
               ? callback(new Error(t("validate.schedule_date_required")))
               : callback();
           },
-          trigger: "blur",
+          trigger: "change",
         },
       ],
       scheduleTime: [
@@ -115,7 +115,7 @@ export default function () {
               ? callback(new Error(t("validate.schedule_time_required")))
               : callback();
           },
-          trigger: "blur",
+          trigger: "change",
         },
       ],
       timezone: [
@@ -125,7 +125,7 @@ export default function () {
               ? callback(new Error(t("validate.timezone_required")))
               : callback();
           },
-          trigger: "blur",
+          trigger: "change",
         },
       ],
     },

@@ -19,6 +19,7 @@
           filterable
           remote
           reserve-keyword
+          remote-show-suffix
           :remote-method="countrySelectRemoteMethod"
           :label="$t('Country Code')"
           :placeholder="$t('Select country code')"

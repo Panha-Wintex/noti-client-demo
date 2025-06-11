@@ -28,6 +28,7 @@
             filterable
             remote
             reserve-keyword
+            remote-show-suffix
             :loading="selectLoading"
             :remote-method="senderIdSelectRemoteMethod"
             :label="$t('menu.sender_id')"
@@ -42,6 +43,7 @@
             filterable
             remote
             reserve-keyword
+            remote-show-suffix
             :loading="selectLoading"
             :remote-method="countrySelectRemoteMethod"
             :label="$t('Country Code')"
