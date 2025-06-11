@@ -312,7 +312,7 @@ export default function () {
     await onSuccess?.();
     successNotification({
       title: t("notification.deleted_successfully"),
-      message: `${data?.name} has been deleted`,
+      message: `OTP project has been deleted`,
     });
   };
 
