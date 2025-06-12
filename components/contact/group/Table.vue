@@ -38,7 +38,9 @@
         />
       </template>
       <template #default="scope">
-        <shared-typography class="text-slate-600 dark:text-white" tag="span" variant="body-small" weight="semibold" :label="scope.row.name" />
+        <NuxtLink :to="localPath(`/contact/group/${scope.row.uid}`)">
+          <shared-typography class="text-slate-600" tag="span" variant="body-small" weight="semibold" :label="scope.row.name" />
+        </NuxtLink>
       </template>
     </el-table-column>
     <el-table-column prop="contact" min-width="180">
@@ -123,4 +125,5 @@ interface EmitEvents {
 const emit = defineEmits<EmitEvents>();
 
 const props = defineProps<Props>();
+const localPath = useLocalePath();
 </script>

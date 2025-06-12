@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full h-screen">
+  <div class="w-full min-h-screen max-w-screen">
     <div class="grid grid-cols-1 xl:grid-cols-8 xl:grid-rows-14 gap-2 h-full">
       <!-- Campaign Info -->
       <CampaignReportPanel ref="campaignInfoContainerRef" :title="$t('campaign_information')"

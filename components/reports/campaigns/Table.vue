@@ -7,8 +7,10 @@
           class="text-secondary-800 dark:text-secondary-600" :label="$t('report.campaign_name')" />
       </template>
       <template #default="scope">
-        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white"
-          :label="scope.row.campaign_name" />
+        <nuxt-link :to="localPath(`/reports/campaigns/${scope.row.uid}`)">
+          <shared-typography tag="span" variant="body-small" class="text-slate-600" :label="scope.row.campaign_name" />
+        </nuxt-link>
+       
       </template>
     </el-table-column>
     <el-table-column label="Name" min-width="100">
