@@ -39,8 +39,9 @@
         <shared-typography
           tag="span"
           variant="body-small"
-          class="text-slate-600 dark:text-white"
+          class="text-slate-600 dark:text-white cursor-pointer"
           :label="scope.row.invoice_key"
+          @click="emit('view', scope.row.uid)"
         />
       </template>
     </el-table-column>
@@ -153,9 +154,8 @@
 
 <script setup lang="ts">
 import { dateTimeAsFormat } from "~/helpers/time";
-import type { OrderDTO, OrderStatus } from "~/types/dto/order/order.dto";
+import type { OrderDTO } from "~/types/dto/order/order.dto";
 import type { SortValue } from "~/types/common/table.common";
-import type { BadgeStatus } from "~/types/common/status.badge.common";
 import type { PaymentMethodType } from "~/types/dto/payment/payment.dto";
 
 interface Props {

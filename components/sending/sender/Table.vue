@@ -17,7 +17,7 @@
         />
       </template>
       <template #default="scope">
-        <shared-typography tag="span" variant="body-small" class="text-slate-600 dark:text-white" :label="scope.row.sender_id" />
+        <shared-typography tag="span" variant="body-small" class="text-slate-600 cursor-pointer" :label="scope.row.sender_id" @click="emit('preview', scope.row)"/>
       </template>
     </el-table-column>
     <el-table-column prop="usageType" min-width="150px">
