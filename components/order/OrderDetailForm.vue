@@ -30,19 +30,19 @@
         <div class="grid lg:grid-cols-2 gap-5">
           <SharedInput
             readonly
-            :value="profile?.fullname"
+            :value="userInfo?.fullname"
             class="col-span-2"
             :label="$t('first_name')"
             :placeholder="$t('placeholder.first_name')"
           />
           <SharedInput
             readonly
-            :value="profile?.address.tax_id"
+            :value="userInfo?.address.tax_id"
             :label="$t('id_card_no')"
           />
           <SharedInput
             readonly
-            :value="profile?.email"
+            :value="userInfo?.email"
             :label="$t('email')"
             :placeholder="$t('placeholder.email')"
           />
@@ -50,7 +50,7 @@
             readonly
             :disabled-country-selection="true"
             v-model:select-country-uid="countryUid"
-            :value="profile?.phone"
+            :value="userInfo?.phone"
             :label="$t('phone')"
             :placeholder="$t('phone')"
           />
@@ -73,32 +73,32 @@
           <div class="lg:col-span-2">
             <SharedInput
               readonly
-              :value="profile?.address.line_1"
+              :value="userInfo?.address.line_1"
               :label="$t('address')"
               :placeholder="$t('placeholder.address')"
             />
           </div>
           <SharedInput
             readonly
-            :value="profile?.address.province"
+            :value="userInfo?.address.province"
             :label="$t('province')"
             :placeholder="$t('placeholder.select')"
           />
           <SharedInput
             readonly
-            :value="profile?.address.district"
+            :value="userInfo?.address.district"
             :label="$t('district')"
             :placeholder="$t('placeholder.select')"
           />
           <SharedInput
             readonly
-            :value="profile?.address.province"
+            :value="userInfo?.address.province"
             :label="$t('city')"
             :placeholder="$t('placeholder.select')"
           />
           <SharedInput
             readonly
-            :value="profile?.address.postal_code"
+            :value="userInfo?.address.postal_code"
             :label="$t('postal_code')"
             :placeholder="$t('placeholder.select')"
           />
@@ -138,8 +138,8 @@ import useUserComposable from "~/composables/user/use.user.composable";
 import Profile from "../icons/Profile.vue";
 
 const profileStore = useProfileStore();
-const { profile } = storeToRefs(profileStore);
-const countryUid = ref<string>(profile.value?.country_code_uid as string)
+const { userInfo } = storeToRefs(profileStore);
+const countryUid = ref<string>(userInfo.value?.country_code_uid as string)
 const usePlanRedeem = usePlanRedeemComposable();
 const alertDialogStore = useAlertDialogStore();
 const {
@@ -163,13 +163,13 @@ const { t } = useI18n();
 const onUpdateSuccess = async () => {
   dialog.isDialogOpen.value = false;
   await get();
-  profile.value = user.value;
+  userInfo.value = user.value;
   router.push(localePath(`/cart?plan-uid=${usePlanRedeem.uid.value}`));
 };
 
 if (
-  !profile.value?.address ||
-  Object.entries(profile.value.address).some(
+  !userInfo.value?.address ||
+  Object.entries(userInfo.value.address).some(
     ([key, value]) => key !== "website" && !value && key !== "line_2"
   )
 ) {

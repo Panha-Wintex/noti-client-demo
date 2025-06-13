@@ -133,7 +133,7 @@
       <!-- Success Radial stroke chart Graph -->
       <SharedPanel class="flex flex-col justify-center items-center xl:col-span-2 xl:row-span-5">
         <div v-if="isMounted">
-          <SharedChartsDynamic :series="[useGetOverview?.item?.value?.cache?.dr_delivered_count ?? 0]"
+          <SharedChartsDynamic :series="[useGetOverview?.item?.value.percent_success ?? 0]"
             :options="radialChartOptions" :width="300" />
           <div class="flex justify-center gap-[50px]">
             <div class="flex items-center gap-2">
