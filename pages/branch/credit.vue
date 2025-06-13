@@ -4,7 +4,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="flex gap-x-6 max-md:pb-4 max-md:border-b md:border-r">
           <img
-            :src="cacheBustedUrl(profile?.image?.signed_utl as string) || '/images/user.png'"
+            :src="cacheBustedUrl(userInfo?.image?.signed_utl as string) || '/images/user.png'"
             alt="user"
             class="max-w-[64px]"
           />
@@ -13,7 +13,7 @@
               tag="p"
               variant="headline-1"
               :weight="'bold'"
-              :label="`${profile?.fullname}`"
+              :label="`${userInfo?.fullname}`"
             />
             <div class="flex text-secondary-650 gap-x-2">
               <SharedTypography
@@ -24,7 +24,7 @@
               <SharedTypography
                 tag="p"
                 variant="body-small"
-                :label="`${profile?.phone}`"
+                :label="`${userInfo?.phone}`"
               />
             </div>
           </div>
@@ -47,7 +47,7 @@
               class="text-primary-400"
               variant="body-medium"
               :weight="'semibold'"
-              :label="`${profile?.credit}`"
+              :label="`${userInfo?.credit}`"
             />
           </div>
         </div>
@@ -113,7 +113,7 @@
             async () => {
               await useCreditLog.getData();
               await getUser(async () => {
-                profile = user;
+                userInfo = user;
               });
             }
           "
@@ -144,7 +144,7 @@ import { useDebounceFn } from "@vueuse/core";
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
 const profileStore = useProfileStore();
-const { profile } = storeToRefs(profileStore);
+const { userInfo } = storeToRefs(profileStore);
 const { get: getUser, user } = await useUserComposable();
 
 useHead({ title: "Credit" });

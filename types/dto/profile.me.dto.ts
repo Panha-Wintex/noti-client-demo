@@ -6,6 +6,7 @@ export interface ProfileMeDTO {
     type: string;
     brand_uid: string;
     kyc_status: string;
+    avatar: string;
   };
   web_config: {
     brand_key: string;
