@@ -111,7 +111,7 @@ interface Props {
   plan: PlanDTO | null;
   buyButtonVisible?: boolean;
 }
-const runTimeConfig = useRuntimeConfig();
+
 const props = withDefaults(defineProps<Props>(), {
   plan: null,
   buyButtonVisible: true,

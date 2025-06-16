@@ -145,7 +145,7 @@ import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
 const profileStore = useProfileStore();
 const { userInfo } = storeToRefs(profileStore);
-const { get: getUser, user } = await useUserComposable();
+const { get: getUser, user } = useUserComposable();
 
 useHead({ title: "Credit" });
 
