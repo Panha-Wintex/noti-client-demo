@@ -1,12 +1,12 @@
 <template>
   <SharedPanel>
-    <div class="grid lg:grid-cols-5">
-      <div>
+    <div class="grid xl:grid-cols-8">
+      <div class="xl:col-span-2">
         <CartSelectedPlan :plan="plan!" :subTotal="plan?.current_price || 0" :vat="calculatedVAT.toFixed(2)"
           :grandTotal="calculatedTotal.toFixed(2)" />
       </div>
 
-      <div class="lg:col-span-4">
+      <div class="xl:col-span-6">
         <OrderDetailForm />
       </div>
     </div>

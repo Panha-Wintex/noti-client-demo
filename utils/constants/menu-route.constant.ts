@@ -157,6 +157,10 @@ export const OTHER_ACCESSIBLE_ROUTES: Route[] = [
     path: "/reports/campaigns/:slug",
   },
   {
+    name: "sms_details",
+    path: "/reports/campaigns/:slug/sms-detail",
+  },
+  {
     name: "menu.make_otp_project",
     path: "/sms/otp/create",
   },

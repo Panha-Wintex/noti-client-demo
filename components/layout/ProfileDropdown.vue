@@ -4,7 +4,7 @@
       <div class="w-[48px] h-[48px] rounded-full overflow-hidden">
         <img :src="cacheBustedUrl(profileMe?.user.avatar as string) || '/images/user.png'" alt="user">
       </div>
-      <SharedTypography tag="p" variant="body-medium" class="hidden md:block text-white" :label="userInfo?.fullname || ''"/>
+      <SharedTypography tag="p" variant="body-medium" class="hidden md:block text-white" :label="profileMe?.user.fullname || ''"/>
       <IconsArrowDown class="hidden md:block"/>
    </div>
     <template #dropdown class="">
@@ -17,7 +17,7 @@
               </div>
               <div>
                 <SharedTypography tag="p" variant="body-small" :label="$t('home.balance_credit')"/>
-                <SharedTypography tag="p" variant="body-small" :label="userInfo?.credit?.toString() || ''"/>
+                <SharedTypography tag="p" variant="body-small" :label="profileMe?.user.credit.toString() || ''"/>
               </div>
             </div>
           </el-dropdown-item>
@@ -51,8 +51,6 @@ import { cacheBustedUrl } from '~/helpers/image';
 const localePath = useLocalePath();
 const router = useRouter()
 const useAuthLogout = useAuthLogoutComposable()
-const profileStore = useProfileStore()
-const { userInfo } = storeToRefs(profileStore)
 const webConfigStore = useWebConfigStore()
 const { profileMe } = storeToRefs(webConfigStore)
 

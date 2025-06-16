@@ -1,8 +1,8 @@
 <template>
   <div
-    class="border-t-[1px] mt-6 pt-6 lg:mt-0 lg:pt-0 lg:border-t-0 lg:border-l-[1px] lg:ml-6 lg:pl-6 h-full"
+    class="border-t-[1px] mt-6 pt-6 xl:mt-0 xl:pt-0 xl:border-t-0 xl:border-l-[1px] xl:ml-6 xl:pl-6 h-full"
   >
-    <div class="flex flex-col lg:flex-row justify-between lg:gap-0 gap-3">
+    <div class="flex flex-col xl:flex-row justify-between xl:gap-0 gap-3">
       <div>
         <SharedTypography
           tag="p"
@@ -27,7 +27,7 @@
           :label="$t('information')"
           class="py-4"
         />
-        <div class="grid lg:grid-cols-2 gap-5">
+        <div class="grid xl:grid-cols-2 gap-5">
           <SharedInput
             readonly
             :value="userInfo?.fullname"
@@ -69,8 +69,8 @@
           :label="$t('address')"
           class="py-4"
         />
-        <div class="grid lg:grid-cols-2 gap-5">
-          <div class="lg:col-span-2">
+        <div class="grid xl:grid-cols-2 gap-5">
+          <div class="xl:col-span-2">
             <SharedInput
               readonly
               :value="userInfo?.address.line_1"
@@ -147,7 +147,6 @@ const {
   header,
   description,
   onConfirm,
-  variants,
   confirmBtnLabel,
 } = storeToRefs(alertDialogStore);
 const dialogStore = useDialogStore();
