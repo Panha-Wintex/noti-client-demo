@@ -62,10 +62,22 @@
         <div class="flex gap-x-4">
           <SharedInput
             :prefixIcon="Search"
-            v-model="useSubaccount.query.value.q"
+            v-model="useSubAccount.query.value.q"
           />
 
-          <BranchDialogCreateSubaccountDialog>
+          <SharedButton @click="handleAddClick">
+              <div class="flex gap-2 items-center">
+                <IconsPlus />
+                <SharedTypography
+                  :label="$t('add_new')"
+                  weight="medium"
+                  tag="p"
+                  variant="body-small"
+                />
+              </div>
+          </SharedButton>
+
+          <!-- <BranchDialogCreateSubaccountDialog>
             <SharedButton>
               <div class="flex gap-2 items-center">
                 <IconsPlus />
@@ -77,22 +89,22 @@
                 />
               </div>
             </SharedButton>
-          </BranchDialogCreateSubaccountDialog>
+          </BranchDialogCreateSubaccountDialog> -->
         </div>
       </div>
 
       <BranchSubaccountTable
-        :loading="useSubaccount.status.value"
-        :data="useSubaccount.account.value"
-        :query="useSubaccount.query.value"
+        :loading="useSubAccount.status.value"
+        :data="useSubAccount.account.value.items"
+        :query="useSubAccount.query.value"
         @delete="handleDeleteClick"
       />
       <SharedPagination
-        v-show="useSubaccount.account.value.items.length > 0"
-        v-model:currentPage="useSubaccount.query.value.page"
-        v-model:rows="useSubaccount.query.value.limit"
-        :pageSize="useSubaccount.query.value.limit"
-        :total="useSubaccount.account.value.total"
+        v-show="useSubAccount.account.value.items.length > 0"
+        v-model:currentPage="useSubAccount.query.value.page"
+        v-model:rows="useSubAccount.query.value.limit"
+        :pageSize="useSubAccount.query.value.limit"
+        :total="useSubAccount.account.value.total"
       />
     </SharedPanel>
   </div>
@@ -107,12 +119,11 @@ import { BranchSubaccountTable } from "#components";
 import Trash from "~/components/icons/Trash.vue";
 import { useDebounceFn } from "@vueuse/core";
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
+import Group3 from "~/components/icons/Group3.vue";
 
 const profileStore = useProfileStore();
 const { userInfo } = storeToRefs(profileStore);
 const { t } = useI18n();
-
-useHead({ title: "Branch" });
 
 const alertDialogStore = useAlertDialogStore();
 const {
@@ -124,9 +135,12 @@ const {
 } = storeToRefs(alertDialogStore);
 
 const useDelete = useDeleteComposable();
-const useSubaccount = useSubaccountComposable();
+const useSubAccount = useSubaccountComposable();
+const DialogStore = useDialogStore();
 
-await useSubaccount.getData();
+const { isDialogOpen, header, body, loading, componentProps, height } = storeToRefs(DialogStore);
+
+await useSubAccount.getData();
 
 const handleDeleteClick = async (uid: string) => {
   isAlertDialogOpen.value = true;
@@ -139,13 +153,36 @@ const handleDeleteClick = async (uid: string) => {
   onConfirm.value = async () => {
     useDelete.uid.value = uid;
     await useDelete.deleteSub();
-    await useSubaccount.getData();
+    await useSubAccount.getData();
   };
 };
 
+const handleSubmitSuccess = async () => {
+  isDialogOpen.value = false;
+  await useSubAccount.getData();
+};
+
+const handleAddClick = async() => {
+  height.value = '552px'
+  loading.value = true
+  isDialogOpen.value = true;
+  header.value.icon = Group3;
+  header.value.title = t('add_subaccount');
+  header.value.color = "success";
+
+  const module = await import("~/components/Branch/SubAccountForm.vue");
+
+  componentProps.value = {
+    onSuccess: handleSubmitSuccess
+  }
+
+  body.value = module.default;
+  loading.value = false
+};
+
 watch(
-  () => useSubaccount.query,
-  useDebounceFn(async () => await useSubaccount.getData(), DEFAULT_DEBOUNCE_MS),
+  () => useSubAccount.query,
+  useDebounceFn(async () => await useSubAccount.getData(), DEFAULT_DEBOUNCE_MS),
   { deep: true }
 );
 </script>

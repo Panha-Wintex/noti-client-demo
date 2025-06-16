@@ -4,7 +4,7 @@ import type {
   ResponseService,
 } from "~/types/http/service.http";
 
-export const createSubaccount = async (
+export const createSubAccountService = async (
   request: PayloadOnlyRequest<ICreateSubaccount>
 ): Promise<ResponseService<ICreateSubaccount>> => {
   const { $axios } = useNuxtApp();
