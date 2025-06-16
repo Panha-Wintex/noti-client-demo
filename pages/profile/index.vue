@@ -31,7 +31,7 @@
         <div class="flex gap-3">
           <div class="w-[64px] h-[64px] rounded-full overflow-hidden">
             <img
-              :src="cacheBustedUrl(user.image?.signed_utl as string) || '/images/user.png'"
+              :src="cacheBustedUrl(profileMe?.user.avatar as string) || '/images/user.png'"
               alt="user avatar"
               class="w-full h-full object-contain"
             />
@@ -202,16 +202,18 @@ import { cacheBustedUrl } from "~/helpers/image";
 import { errorNotification } from "~/helpers/notification";
 
 const profileStore = useProfileStore();
-const { profile } = storeToRefs(profileStore);
-const { user, get } = useUserComposable();
+const { userInfo } = storeToRefs(profileStore);
+const { user, get: getUser } = useUserComposable();
 const { getCurrentPlanRedeem, currentPlan } = usePlanRedeemComposable();
+const webConfigStore = useWebConfigStore()
+const { profileMe } = storeToRefs(webConfigStore)
 const dialogStore = useDialogStore();
 const { isDialogOpen, header, isEdit, body, width, height, componentProps, loading } = storeToRefs(dialogStore);
 const mounted = ref(false);
 const { t } = useI18n();
 
-if (profile.value) {
-  user.value = profile.value;
+if (userInfo.value) {
+  user.value = userInfo.value;
 } else {
   errorNotification({
     title: "Error",
@@ -220,8 +222,8 @@ if (profile.value) {
 }
 
 const onUpdateSuccess = async () => {
-  await get();
-  profile.value = user.value;
+  await getUser();
+  userInfo.value = user.value;
   isDialogOpen.value = false;
 };
 

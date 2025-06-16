@@ -1,3 +1,4 @@
+import type { CountryDetailDTO } from "./country/country.dto";
 import type { DateTimeQuery, PaginatedQuery } from "./pagination.dto";
 
 export interface OTPProjectDTO {
@@ -22,6 +23,7 @@ export interface OTPProjectDetailDTO {
   ip_whitelist: string[];
   is_enabled: boolean;
   country_code_uid: string
+  country_code: CountryDetailDTO
 }
 
 export interface CreateOTPProjectDTO {

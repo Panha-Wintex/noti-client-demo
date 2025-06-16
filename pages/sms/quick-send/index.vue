@@ -58,6 +58,7 @@
             remote
             reserve-keyword
             :loading="selectLoading"
+            remote-show-suffix
             :remote-method="senderIdSelectRemoteMethod"
             :label="$t('menu.sender_id')"
             :placeholder="$t('sms.select_sender')"

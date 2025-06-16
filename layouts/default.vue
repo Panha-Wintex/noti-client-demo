@@ -68,7 +68,6 @@ import { BREAKPOINT } from '~/utils/constants/screen.constant';
 import { getRouteNameFromPath } from '~/helpers/menu';
 import { MENU_ROUTES } from '~/utils/constants/menu-route.constant';
 import useUserComposable from '~/composables/user/use.user.composable';
-import usePlanRedeemComposable from '~/composables/plan-redeem/use.plan-redeem.composable';
 import { useProfileMeComposable } from '~/composables/profile/use.profile.composable';
 
 const router = useRouter();
@@ -79,7 +78,7 @@ const { title } = storeToRefs(pageStore);
 const { isOpen } = storeToRefs(sidebarStore)
 const { width } = useWindowSize()
 const profileStore = useProfileStore()
-const { profile } = storeToRefs(profileStore)
+const { userInfo } = storeToRefs(profileStore)
 const { get: getUser, user } = useUserComposable()
 const { t } = useI18n()
 const localePath = useLocalePath();
@@ -95,7 +94,7 @@ await useProfileMe.get(() => {
 })
 
 if (user) {
-  profile.value = user.value
+  userInfo.value = user.value
 }
 
 const rightSideContent = ref<HTMLElement | null>(null);

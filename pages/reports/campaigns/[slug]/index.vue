@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full h-screen">
+  <div class="w-full min-h-screen max-w-screen">
     <div class="grid grid-cols-1 xl:grid-cols-8 xl:grid-rows-14 gap-2 h-full">
       <!-- Campaign Info -->
       <CampaignReportPanel ref="campaignInfoContainerRef" :title="$t('campaign_information')"
@@ -80,13 +80,14 @@
               <IconsGroup3 class="w-8 h-8" />
             </div>
             <div class="flex flex-col justify-between">
-              <shared-typography tag="p" variant="body-small" class="text-secondary-700" :label="$t('report.contacts')" />
+              <shared-typography tag="p" variant="body-small" class="text-secondary-700"
+                :label="$t('report.contacts')" />
               <shared-typography tag="h1" variant="headline-1" weight="medium" class="!text-[40px]/[40px]"
                 :label="formatNumberWithCommas(useGetOverview?.item?.value?.cache?.contact_count ?? 0)" />
             </div>
           </div>
 
-          <ReportsCampaignsDialogSMSDetails @status="(s: any) => loadingSMS = s">
+          <NuxtLink :to="`/reports/campaigns/${slug}/sms-detail`">
             <SharedButton variants="outline" :loading="loadingSMS == 'loading'">
               <div class="flex gap-2 items-center">
                 <el-icon>
@@ -95,7 +96,7 @@
                 <SharedTypography :label="$t('sms_details')" weight="medium" tag="p" variant="body-small" />
               </div>
             </SharedButton>
-          </ReportsCampaignsDialogSMSDetails>
+          </NuxtLink>
         </div>
       </CampaignReportPanel>
 
@@ -133,7 +134,7 @@
       <!-- Success Radial stroke chart Graph -->
       <SharedPanel class="flex flex-col justify-center items-center xl:col-span-2 xl:row-span-5">
         <div v-if="isMounted">
-          <SharedChartsDynamic :series="[useGetOverview?.item?.value?.cache?.dr_delivered_count ?? 0]"
+          <SharedChartsDynamic :series="[useGetOverview?.item?.value.percent_success ?? 0]"
             :options="radialChartOptions" :width="300" />
           <div class="flex justify-center gap-[50px]">
             <div class="flex items-center gap-2">
@@ -146,7 +147,7 @@
             </div>
           </div>
         </div>
-        <LoaderRing v-else class="text-primary-300 w-[40px] md:w-[80px] h-auto"/>
+        <LoaderRing v-else class="text-primary-300 w-[40px] md:w-[80px] h-auto" />
 
       </SharedPanel>
 
@@ -160,7 +161,7 @@
             smsStats.totalInvalidSms,
             smsStats.totalWaitingDr
           ]" :options="polarChartOptions" :width="300" />
-          <LoaderRing v-else class="text-primary-300 w-[40px] md:w-[80px] h-auto"/>
+          <LoaderRing v-else class="text-primary-300 w-[40px] md:w-[80px] h-auto" />
         </div>
       </SharedPanel>
 
@@ -173,13 +174,14 @@
               <IconsGroup3 class="w-8 h-8" />
             </div>
             <div class="flex flex-col justify-between">
-              <shared-typography tag="p" variant="body-small" class="text-secondary-700" :label="$t('report.contacts')" />
+              <shared-typography tag="p" variant="body-small" class="text-secondary-700"
+                :label="$t('report.contacts')" />
               <shared-typography tag="h1" variant="headline-1" weight="medium" class="!text-[40px]/[40px]"
                 :label="formatNumberWithCommas(useGetOverview?.item?.value?.cache?.contact_count ?? 0)" />
             </div>
           </div>
 
-          <ReportsCampaignsDialogSMSDetails @status="(s: any) => loadingSMS = s">
+          <NuxtLink :to="`/reports/campaigns/${slug}/sms-detail`">
             <SharedButton variants="outline" :loading="loadingSMS == 'loading'">
               <div class="flex gap-2 items-center">
                 <el-icon>
@@ -188,7 +190,18 @@
                 <SharedTypography :label="$t('sms_details')" weight="medium" tag="p" variant="body-small" />
               </div>
             </SharedButton>
-          </ReportsCampaignsDialogSMSDetails>
+          </NuxtLink>
+
+          <!-- <ReportsCampaignsDialogSMSDetails @status="(s: any) => loadingSMS = s">
+            <SharedButton variants="outline" :loading="loadingSMS == 'loading'">
+              <div class="flex gap-2 items-center">
+                <el-icon>
+                  <DataBoard />
+                </el-icon>
+                <SharedTypography :label="$t('sms_details')" weight="medium" tag="p" variant="body-small" />
+              </div>
+            </SharedButton>
+          </ReportsCampaignsDialogSMSDetails> -->
         </div>
       </CampaignReportPanel>
 

@@ -12,8 +12,8 @@
             class="text-secondary-800" :label="$t('sending.template_name')" />
         </template>
         <template #default="scope">
-          <shared-typography tag="span" variant="body-small" class="text-slate-600"
-            :label="scope.row.name" />
+          <shared-typography tag="span" variant="body-small" class="text-slate-600 cursor-pointer"
+            :label="scope.row.name"  @click="emit('edit', scope.row)" />
         </template>
       </el-table-column>
       <el-table-column prop="message" min-width="180">
