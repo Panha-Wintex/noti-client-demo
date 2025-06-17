@@ -16,7 +16,7 @@
         />
       </template>
       <template #default="scope">
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-4 cursor-pointer" @click="emit('preview', scope.row)">
           <shared-avatar
             :src="scope.row.sub_account.image"
             :firstname="scope.row.sub_account.fullname.split(' ')[0]"
