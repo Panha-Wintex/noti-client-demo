@@ -1,9 +1,9 @@
 <template>
   <el-table
     v-loading="loading === 'loading'"
-    :data="data.items"
+    :data="data"
     header-cell-class-name="table-header"
-    :class="`w-100 ${data.items.length > 0 && '!max-h-[762px] !overflow-auto'}`"
+    :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`"
   >
     <el-table-column min-width="300px">
       <template #header>
@@ -16,7 +16,7 @@
         />
       </template>
       <template #default="scope">
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-4 cursor-pointer" @click="emit('preview', scope.row)">
           <shared-avatar
             :src="scope.row.sub_account.image"
             :firstname="scope.row.sub_account.fullname.split(' ')[0]"
@@ -28,11 +28,7 @@
               variant="body-small"
               weight="medium"
               class="text-slate-600"
-              :label="
-                scope.row.sub_account.fullname.split(' ')[0] +
-                ' ' +
-                scope.row.sub_account.fullname.split(' ')[1]
-              "
+              :label="`${scope.row.sub_account.fullname.split(' ')[0]} ${scope.row?.sub_account?.fullname?.split(' ')[1] ?? ''}`"
             />
             <shared-typography
               tag="span"
@@ -159,10 +155,10 @@
       </template>
       <template #default="scope">
         <div class="w-full flex justify-center py-2">
-          <IconsTrash
-            class="transition-all hover:scale-125 cursor-pointer"
-            @click="emit('delete', scope.row.uid)"
-          />
+          <div class="flex items-center gap-5 py-2">
+            <IconsEyeOpen class="transition-all hover:scale-125 cursor-pointer" @click="emit('preview', scope.row)" />
+            <IconsTrash class="transition-all hover:scale-125 cursor-pointer" @click="emit('delete', scope.row.uid)" />
+          </div>
         </div>
       </template>
     </el-table-column>
@@ -171,30 +167,20 @@
 
 <script setup lang="ts">
 import { timeAgoHelper } from "~/helpers/time";
-import usePagerCountComposable from "~/composables/table/use.pager.count.composable";
 import useUpdateStatusComposable from "~/composables/subaccount/use.update.status.composable";
-import type { IGetSubacount } from "~/types/dto/subaccount";
-import type {
-  PaginatedResult,
-  PaginatedQuery,
-} from "~/types/dto/pagination.dto";
+import type { IGetSubAccount } from "~/types/dto/subaccount";
 
-defineProps({
-  data: {
-    type: Object as PropType<PaginatedResult<IGetSubacount>>,
-    required: true,
-  },
-  query: {
-    type: Object as PropType<PaginatedQuery>,
-    required: true,
-  },
-  loading: {
-    type: String as PropType<"pending" | "loading" | "completed">,
-    default: "loading",
-  },
-});
+interface Props {
+  data: IGetSubAccount[]
+  loading: "pending" | "loading" | "completed";
+}
 
-const emit = defineEmits(["delete"]);
+interface EmitEvents {
+  (e: "preview", data: IGetSubAccount): void;
+  (e: "delete", uid: string): void;
+}
 
+const props = defineProps<Props>();
+const emit = defineEmits<EmitEvents>();
 const useUpdateStatus = useUpdateStatusComposable();
 </script>

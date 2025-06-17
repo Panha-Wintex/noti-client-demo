@@ -176,6 +176,7 @@
   "welcome_please_enter_details": "ยินดีต้อนรับ! กรุณาป้อนรายละเอียดของคุณ",
   "not_selected": "ยังไม่ได้เลือก",
   "preview_senderId": "ดูตัวอย่าง Sender ID",
+  "preview_sub_account": "Preview Subaccount",
   "delete_template_forever": "ลบเทมเพลตนี้ตลอดไป?",
   "delete_template_confirmation": "คุณแน่ใจหรือไม่ที่จะลบเทมเพลตนี้? การดำเนินการนี้ไม่สามารถย้อนกลับได้ โปรดยืนยันการตัดสินใจของคุณ",
   "edit_template": "แก้ไขเทมเพลต",

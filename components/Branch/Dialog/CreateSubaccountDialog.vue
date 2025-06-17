@@ -131,7 +131,7 @@
 
 <script lang="ts" setup>
 import useDialogComposable from "~/composables/shared/use-dialog";
-import useCreateSubaccountComposable from "~/composables/subaccount/use.create.subaccount.composable";
+import useCreateSubaccountComposable from "~/composables/subaccount/use.create.sub.account.composable";
 import { MAXIMUM_RECEIVER } from "~/utils/constants/sms.constant";
 
 defineProps({

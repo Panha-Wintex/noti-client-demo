@@ -32,9 +32,7 @@ interface FormFields {
   timezone: string;
 }
 
-interface CampaignQuery extends PaginatedQuery, DateTimeQuery {
-
-}
+interface CampaignQuery extends PaginatedQuery, DateTimeQuery {}
 
 interface State extends Status {
   formRef: FormInstance | null;
@@ -171,7 +169,7 @@ export default function () {
     const payload: CreateCampaignDTO = {
       campaign_name: state.form.name,
       sender_id: state.form.senderId,
-      contact_groups: state.form.contactGroup,
+      contact_groups: [`${state.form.contactGroup}`],
       message: state.form.message,
     };
 
@@ -233,6 +231,6 @@ export default function () {
     ...toRefs(state),
     get,
     create,
-    cancel
+    cancel,
   };
 }

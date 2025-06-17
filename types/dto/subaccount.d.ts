@@ -1,5 +1,5 @@
 import type { DateTimeQuery, PaginatedQuery } from "../pagination.dto";
-import type { CountryDTO } from "~/types/dto/country/country.dto";
+import type { CountryDetailDTO, CountryDTO } from "~/types/dto/country/country.dto";
 
 export interface SubacountQeury extends PaginatedQuery, DateTimeQuery {
   limit?: number;
@@ -8,7 +8,7 @@ export interface SubacountQeury extends PaginatedQuery, DateTimeQuery {
   action?: "ADD" | "REMOVE";
 }
 
-export interface IGetSubacount {
+export interface IGetSubAccount {
   uid: number;
   parent_uid: number;
   sub_account_uid: number;
@@ -18,6 +18,7 @@ export interface IGetSubacount {
     phone: string;
     email: string;
     credit: number;
+    country_code: CountryDTO;
   };
   group_name: string;
   status: boolean;
