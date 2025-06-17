@@ -2,88 +2,141 @@
   <div class="flex flex-col md:flex-row gap-4">
     <SharedPanel class="w-full">
       <button class="cursor-default" id="campaign">
-        <SharedTypography tag="p" variant="body-extra-medium" weight="bold" :label="$t('menu.make_campaign')" />
+        <SharedTypography
+          tag="p"
+          variant="body-extra-medium"
+          weight="bold"
+          :label="$t('menu.make_campaign')"
+        />
       </button>
 
-      <ElForm :ref="useCampaign.formRef" :model="useCampaign.form" :rules="useCampaign.formRules.value" class="pt-4">
+      <ElForm
+        :ref="useCampaign.formRef"
+        :model="useCampaign.form"
+        :rules="useCampaign.formRules.value"
+        class="pt-4"
+      >
         <ElFormItem prop="name">
-          <SharedInput v-model="useCampaign.form.value.name" :label="$t('sms.name_campaign')"
-            :placeholder="$t('sms.name')" />
+          <SharedInput
+            v-model="useCampaign.form.value.name"
+            :label="$t('sms.name_campaign')"
+            :placeholder="$t('sms.name')"
+          />
         </ElFormItem>
 
         <div class="grid grid-cols-2 gap-4">
           <ElFormItem prop="senderId">
-            <SharedSelect 
-              v-model="useCampaign.form.value.senderId" 
-              :items="senderOptions" 
-              filterable 
+            <SharedSelect
+              v-model="useCampaign.form.value.senderId"
+              :items="senderOptions"
+              filterable
               remote
-              reserve-keyword 
-              remote-show-suffix 
+              reserve-keyword
+              remote-show-suffix
               :loading="selectLoading"
               :remote-method="senderIdSelectRemoteMethod"
               :label="$t('menu.sender_id')"
-              :placeholder="$t('sms.select_sender')" 
+              :placeholder="$t('sms.select_sender')"
             />
           </ElFormItem>
 
           <ElFormItem prop="contactGroup">
-            <SharedSelect 
-              v-model="useCampaign.form.value.contactGroup" 
-              :items="contactGroupOptions" 
-              filterable 
+            <SharedSelect
+              v-model="useCampaign.form.value.contactGroup"
+              :items="contactGroupOptions"
+              filterable
               remote
-              reserve-keyword 
-              remote-show-suffix 
+              reserve-keyword
+              remote-show-suffix
               :loading="selectLoading"
-              :remote-method="groupContactSelectRemoteMethod" 
+              :remote-method="groupContactSelectRemoteMethod"
               :label="$t('sms.contact_group')"
-              :placeholder="$t('sms.select_contact_group')" 
-              @change="handleOnGroupContactSelect" 
+              :placeholder="$t('sms.select_contact_group')"
+              @change="handleOnGroupContactSelect"
             />
           </ElFormItem>
         </div>
 
-        <SmsMessage :messageCount="messageCount" v-model="useCampaign.form.value.message"
-          :placeholder="$t('sms.enter_message')" />
+        <SmsMessage
+          :messageCount="messageCount"
+          v-model="useCampaign.form.value.message"
+          :placeholder="$t('sms.enter_message')"
+        />
 
         <div class="flex flex-col">
           <ElFormItem prop="schedule">
-            <el-checkbox v-model="useCampaign.form.value.schedule" size="large" :label="$t('sms.set_schedule')" />
+            <el-checkbox
+              v-model="useCampaign.form.value.schedule"
+              size="large"
+              :label="$t('sms.set_schedule')"
+            />
           </ElFormItem>
 
-          <div v-show="useCampaign.form.value.schedule"
-            class="grid grid-cols-1 md:grid-cols-2 items-center justify-center md:gap-x-6">
+          <div
+            v-show="useCampaign.form.value.schedule"
+            class="grid grid-cols-1 md:grid-cols-2 items-center justify-center md:gap-x-6"
+          >
             <ElFormItem prop="scheduleDate">
-              <SharedDatePicker v-model="useCampaign.form.value.scheduleDate" :label="$t('date')" class="md:mb-1" />
+              <SharedDatePicker
+                v-model="useCampaign.form.value.scheduleDate"
+                :label="$t('date')"
+                class="md:mb-1"
+              />
             </ElFormItem>
 
             <ElFormItem prop="scheduleTime">
-              <SharedTimeSelect v-model="useCampaign.form.value.scheduleTime" :label="$t('time')" class="!m-0" />
+              <SharedTimeSelect
+                v-model="useCampaign.form.value.scheduleTime"
+                :label="$t('time')"
+                class="!m-0"
+              />
             </ElFormItem>
 
             <ElFormItem prop="timezone" class="md:col-span-2">
-              <SharedSelect v-model="useCampaign.form.value.timezone" :label="$t('time_zone')" :items="TIME_ZONES" />
+              <SharedSelect
+                v-model="useCampaign.form.value.timezone"
+                :label="$t('time_zone')"
+                :items="TIME_ZONES"
+              />
             </ElFormItem>
           </div>
         </div>
 
-        <SharedSMSSummary :characters="messageCount.length" :total="messageCount.messages" :recipients="recipients"
-          :creditUse="messageCount.messages" />
+        <SharedSMSSummary
+          :characters="messageCount.length"
+          :total="messageCount.messages"
+          :recipients="recipients"
+          :creditUse="messageCount.messages"
+        />
 
         <div class="flex justify-end mt-6">
-          <ElButton type="primary" class="!bg-primary-400 !h-[40px]" @click="handleSendClick">
-            <div v-if="useCampaign.form.value.schedule" class="flex items-center gap-2">
+          <ElButton
+            type="primary"
+            class="!bg-primary-400 !h-[40px]"
+            @click="handleSendClick"
+          >
+            <div
+              v-if="useCampaign.form.value.schedule"
+              class="flex items-center gap-2"
+            >
               <div>
                 <IconsSchedule />
               </div>
-              <SharedTypography tag="p" variant="body-small" :label="$t('set_schedule_message')" />
+              <SharedTypography
+                tag="p"
+                variant="body-small"
+                :label="$t('set_schedule_message')"
+              />
             </div>
             <div v-else class="flex items-center gap-2">
               <div>
                 <IconsPaperAirplane class="text-white" />
               </div>
-              <SharedTypography tag="p" variant="body-small" :label="$t('start')" />
+              <SharedTypography
+                tag="p"
+                variant="body-small"
+                :label="$t('start')"
+              />
             </div>
           </ElButton>
         </div>
@@ -101,7 +154,7 @@ import useContactGroupComposable from "~/composables/contact/use.contact.group.c
 import useSendingComposable from "~/composables/sending/use.sending.composable";
 import { SmsCounter } from "~/helpers/sms";
 import { TIME_ZONES } from "~/utils/constants/timezone.constant";
-import { useDebounceFn } from '@vueuse/core';
+import { useDebounceFn } from "@vueuse/core";
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
 const alertDialogStore = useAlertDialogStore();
@@ -111,9 +164,9 @@ const useContactGroup = useContactGroupComposable();
 const { count } = SmsCounter;
 const { t } = useI18n();
 
-const selectLoading = ref<boolean>(false)
+const selectLoading = ref<boolean>(false);
 const router = useRouter();
-const recipients = ref<number>(0)
+const recipients = ref<number>(0);
 // helper to blur current focused element
 
 useContactGroup.query.value.limit = 0;
@@ -137,26 +190,27 @@ const contactGroupOptions = computed(() =>
 );
 
 const handleOnGroupContactSelect = (uid: string) => {
-  recipients.value = useContactGroup.contactGroups.value.items.find((group) => group.uid === uid)?.contact_amount ?? 0
-}
+  recipients.value =
+    useContactGroup.contactGroups.value.items.find((group) => group.uid === uid)
+      ?.contact_amount ?? 0;
+};
 
 const senderIdSelectRemoteMethod = useDebounceFn(async (query: string) => {
   selectLoading.value = true;
-  useSenderId.query.value.q = query
+  useSenderId.query.value.q = query;
   useSenderId.query.value.limit = 0;
   useSenderId.query.value.category = ["MKT"];
   useSenderId.query.value.status = ["ACTIVE"];
   await useSenderId.get();
   selectLoading.value = false;
-}, DEFAULT_DEBOUNCE_MS)
+}, DEFAULT_DEBOUNCE_MS);
 
 const groupContactSelectRemoteMethod = useDebounceFn(async (query: string) => {
   selectLoading.value = true;
-  useSenderId.query.value.q = query
+  useContactGroup.query.value.q = query;
   await useContactGroup.get();
   selectLoading.value = false;
 }, DEFAULT_DEBOUNCE_MS);
-
 
 const handleSendClick = async () => {
   if (!useCampaign.formRef.value) return;
@@ -178,5 +232,4 @@ const handleSendClick = async () => {
     };
   });
 };
-
 </script>
