@@ -24,7 +24,7 @@
       </ElFormItem>
 
         <!-- Password -->
-        <ElFormItem prop="password">
+        <ElFormItem v-if="!data?.uid" prop="password">
           <SharedInput
             v-model="useCreateSubAccount.form.value.password"
             type="password"
@@ -34,7 +34,7 @@
         </ElFormItem>
 
         <!-- confirmPassword -->
-        <ElFormItem prop="confirmPassword">
+        <ElFormItem v-if="!data?.uid" prop="confirmPassword">
           <SharedInput
             v-model="useCreateSubAccount.form.value.confirmPassword"
             type="password"
@@ -63,7 +63,7 @@
         />
       </ElFormItem>
 
-      <div class="flex flex-col-reverse md:flex-row gap-2 pt-2 col-span-2">
+      <div v-if="!data?.uid" class="flex flex-col-reverse md:flex-row gap-2 pt-2 col-span-2">
         <div class="md:w-full">
           <SharedButton
             @click="handleCancelClick"
@@ -102,12 +102,12 @@
 <script setup lang="ts">
 import { useDebounceFn } from "@vueuse/core";
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
-import type { TemplateDTO } from "~/types/dto/template/template.dto";
 import useCreateSubAccountComposable from "~/composables/subaccount/use.create.sub.account.composable";
 import { MAXIMUM_RECEIVER } from "~/utils/constants/sms.constant";
+import type { IGetSubAccount } from "~/types/dto/subaccount";
 
 interface Props {
-  data?: TemplateDTO;
+  data?: IGetSubAccount;
 }
 
 interface EmitEvents {
@@ -123,9 +123,9 @@ const { isDialogOpen } = storeToRefs(dialogStore);
 const delimiterPattern = /[,|. ]/;
 const loading = ref<boolean>(false);
 
-// if (data?.uid) {
-//   useCreateSubAccount.setForm(data);
-// }
+if (data?.uid) {
+  useCreateSubAccount.setForm(data);
+}
 
 const handlePhoneKeydown = (e: KeyboardEvent) => {
   const value = useCreateSubAccount.form.value.phone || "";

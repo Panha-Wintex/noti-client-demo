@@ -76,20 +76,6 @@
                 />
               </div>
           </SharedButton>
-
-          <!-- <BranchDialogCreateSubaccountDialog>
-            <SharedButton>
-              <div class="flex gap-2 items-center">
-                <IconsPlus />
-                <SharedTypography
-                  :label="$t('add_new')"
-                  weight="medium"
-                  tag="p"
-                  variant="body-small"
-                />
-              </div>
-            </SharedButton>
-          </BranchDialogCreateSubaccountDialog> -->
         </div>
       </div>
 
@@ -98,6 +84,7 @@
         :data="useSubAccount.account.value.items"
         :query="useSubAccount.query.value"
         @delete="handleDeleteClick"
+        @preview="handlePreviewClick"
       />
       <SharedPagination
         v-show="useSubAccount.account.value.items.length > 0"
@@ -120,6 +107,7 @@ import Trash from "~/components/icons/Trash.vue";
 import { useDebounceFn } from "@vueuse/core";
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import Group3 from "~/components/icons/Group3.vue";
+import type { IGetSubAccount } from "~/types/dto/subaccount";
 
 const profileStore = useProfileStore();
 const { userInfo } = storeToRefs(profileStore);
@@ -161,6 +149,24 @@ const handleSubmitSuccess = async () => {
   isDialogOpen.value = false;
   await useSubAccount.getData();
 };
+
+const handlePreviewClick = async(data: IGetSubAccount) => {
+  loading.value = true
+  height.value = '384px'
+  isDialogOpen.value = true
+
+  header.value.title = t('preview_sub_account')
+  header.value.icon = Group3
+  header.value.color = 'warning'
+
+  const module = await import("~/components/Branch/SubAccountForm.vue");
+
+  componentProps.value = { data };
+
+  body.value = module.default
+
+  loading.value = false
+}
 
 const handleAddClick = async() => {
   height.value = '552px'

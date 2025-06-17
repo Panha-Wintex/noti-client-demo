@@ -168,15 +168,15 @@
 <script setup lang="ts">
 import { timeAgoHelper } from "~/helpers/time";
 import useUpdateStatusComposable from "~/composables/subaccount/use.update.status.composable";
-import type { IGetSubacount } from "~/types/dto/subaccount";
+import type { IGetSubAccount } from "~/types/dto/subaccount";
 
 interface Props {
-  data: IGetSubacount[]
+  data: IGetSubAccount[]
   loading: "pending" | "loading" | "completed";
 }
 
 interface EmitEvents {
-  (e: "preview", data: any): void;
+  (e: "preview", data: IGetSubAccount): void;
   (e: "delete", uid: string): void;
 }
 

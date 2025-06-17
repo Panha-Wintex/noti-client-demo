@@ -2,6 +2,7 @@ import type { Status } from "~/types/common/state.common";
 import { createSubAccountService } from "~/services/subaccount/create.sub.acount.service";
 import { errorNotification } from "~/helpers/notification";
 import type { FormInstance, FormRules } from "element-plus";
+import type { IGetSubAccount } from "~/types/dto/subaccount";
 
 interface FormFields {
   email: string;
@@ -127,6 +128,14 @@ export default function () {
     
   };
 
+  const setForm = (data: IGetSubAccount) => {
+    state.form.email = data.sub_account.email;
+    state.form.fullName = data.sub_account.fullname;
+    state.form.phone = data.sub_account.phone;
+    state.form.group_name = data.group_name;
+    state.form.country_code_uid = data.sub_account.country_code.uid;
+  };
+
   const resetForm = () => {
     state.form.email = "";
     state.form.password = "";
@@ -142,5 +151,6 @@ export default function () {
     ...toRefs(state),
     create,
     resetForm,
+    setForm
   };
 }
