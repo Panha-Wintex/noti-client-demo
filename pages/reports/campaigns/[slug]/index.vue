@@ -135,7 +135,7 @@
       <SharedPanel class="flex flex-col justify-center items-center xl:col-span-2 xl:row-span-5">
         <div v-if="isMounted">
           <SharedChartsDynamic :series="[useGetOverview?.item?.value.percent_success ?? 0]"
-            :options="radialChartOptions" :width="300" />
+            :options="radialChartOptions" />
           <div class="flex justify-center gap-[50px]">
             <div class="flex items-center gap-2">
               <div class="w-2 h-2 bg-success rounded-full" />
@@ -152,7 +152,7 @@
       </SharedPanel>
 
       <!-- Failed Polar chart Graph -->
-      <SharedPanel class="@container xl:col-span-2 xl:row-span-5">
+       <!-- <SharedPanel class="@container xl:col-span-2 xl:row-span-5">
         <div class="flex justify-center items-center h-full">
           <SharedChartsDynamic v-if="isMounted" :series="[
             smsStats.totalFailed,
@@ -163,6 +163,26 @@
           ]" :options="polarChartOptions" :width="300" />
           <LoaderRing v-else class="text-primary-300 w-[40px] md:w-[80px] h-auto" />
         </div>
+      </SharedPanel> -->
+
+      <SharedPanel class="@container xl:col-span-2 xl:row-span-5">
+        <div class="flex justify-center items-center h-full">
+          <SharedChartsDynamic v-if="isMounted" :series="[21000, 10000, 3000]" :options="polarChartOptions" :width="300" />
+          <LoaderRing v-else class="text-primary-300 w-[40px] md:w-[80px] h-auto" />
+        </div>
+      </SharedPanel>
+
+      <SharedPanel class="flex flex-col justify-center items-center xl:col-span-2 xl:row-span-5">
+        <div v-if="isMounted" class="w-full h-full">
+          <SharedChartsDynamic :series="[{
+            data: [21000, 10000, 3000]
+          }]"
+          :options="columnChartOptions" 
+          :height="'299'"
+          />
+        </div>
+        <LoaderRing v-else class="text-primary-300 w-[40px] md:w-[80px] h-auto" />
+
       </SharedPanel>
 
       <!-- Recipient -->
@@ -260,8 +280,8 @@ const sending = ["NEW", "PROCESSING", "QUEUED", "SENDING"];
 const failed = ["PAUSED", "FAILED", "CANCELLED"];
 
 const radialChartOptions = ref<ApexOptions>();
-
 const polarChartOptions = ref<ApexOptions>()
+const columnChartOptions = ref<ApexOptions>()
 
 const smsStats = computed(() => {
   const cache = useGetOverview?.item?.value?.cache;
@@ -280,6 +300,7 @@ const smsStats = computed(() => {
   const totalExpired = cache.dr_expired_count ?? 0;
   const totalInvalidSms = cache.dr_invalid_msn_count ?? 0;
 
+  const totalFailedSMS = totalFailed + totalBlocked + totalExpired + totalInvalidSms
   const totalWaitingDr = (cache.delivered_count ?? 0) - ((cache.dr_delivered_count ?? 0) + totalBlocked + totalExpired + totalFailed + totalInvalidSms);
 
   return {
@@ -287,7 +308,8 @@ const smsStats = computed(() => {
     totalBlocked,
     totalExpired,
     totalInvalidSms,
-    totalWaitingDr
+    totalWaitingDr,
+    totalFailedSMS
   };
 });
 
@@ -339,25 +361,86 @@ onMounted(async () => {
     labels: [t('report.success_rate')],
   }
 
-  polarChartOptions.value = {
+  // polarChartOptions.value = {
+  //   chart: { type: 'polarArea' },
+  //   labels: [
+  //     t('report.status.fail'),
+  //     t('report.status.blocklist'),
+  //     t('report.status.expired'),
+  //     t('report.status.invalid_msn'),
+  //     t('report.status.waiting_dr')
+  //   ],
+  //   fill: {
+  //     colors: ['#D92D20', '#DC6803', '#F79009', '#FEC84B', '#FEDF89'],
+  //     opacity: 0.8
+  //   },
+  //   stroke: {
+  //     width: 1,
+  //     colors: ['#D92D20', '#DC6803', '#F79009', '#FEC84B', '#FEDF89'],
+  //   },
+  //   yaxis: { show: false },
+  //   legend: { position: 'bottom' },
+  // }
+
+    polarChartOptions.value = {
     chart: { type: 'polarArea' },
     labels: [
-      t('report.status.fail'),
-      t('report.status.blocklist'),
-      t('report.status.expired'),
-      t('report.status.invalid_msn'),
-      t('report.status.waiting_dr')
+      t('success'),
+      t('failed'),
+      t('waiting dr'),
     ],
     fill: {
-      colors: ['#D92D20', '#DC6803', '#F79009', '#FEC84B', '#FEDF89'],
+      colors: ['#22C55E', '#D92D20', '#FEC84B'],
       opacity: 0.8
     },
     stroke: {
       width: 1,
-      colors: ['#D92D20', '#DC6803', '#F79009', '#FEC84B', '#FEDF89'],
+      colors: ['#22C55E', '#D92D20', '#FEC84B'],
     },
     yaxis: { show: false },
     legend: { position: 'bottom' },
+  }
+
+
+  columnChartOptions.value = {
+    chart: {
+      type: 'bar',
+      events: {
+        click: function(chart, w, e) {
+          // console.log(chart, w, e)
+        }
+      }
+    },
+    colors: ['#22C55E', '#D92D20', '#FEC84B'],
+    plotOptions: {
+      bar: {
+        columnWidth: '50%',
+        distributed: true,
+      }
+    },
+    dataLabels: {
+      enabled: true,
+      style: {
+        fontSize: '10'
+      }
+      
+    },
+    legend: {
+      show: true
+    },
+    xaxis: {
+      categories: [
+        ['Success'],
+        ['Failed'], 
+        ['Waiting Dr']
+      ],
+      labels: {
+        style: {
+          colors: ['#22C55E', '#D92D20', '#FEC84B'],
+          fontSize: '12px'
+        }
+      }
+    }
   }
 
   await initializeOverview()
