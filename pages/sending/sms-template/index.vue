@@ -46,8 +46,6 @@ import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
 import type { SortValue } from '~/types/common/table.common';
 import Trash from '~/components/icons/Trash.vue';
 
-const TemplateForm = defineAsyncComponent(() => import('~/components/sending/template/TemplateForm.vue'))
-
 const { t } = useI18n()
 const useTemplate = useTemplateComposable()
 const DialogStore = useDialogStore()
