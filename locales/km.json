@@ -40,7 +40,7 @@
   "member_type": "ប្រភេទសមាជិក",
   "member_types": {
     "people": "ផ្ទាល់ខ្លួន",
-    "company" : "ក្រុមហ៊ុន"
+    "company": "ក្រុមហ៊ុន"
   },
   "confirm_password": "បញ្ជាក់ពាក្យសម្ងាត់",
   "referral_code": "កូដណែនាំ (ស្រេចចិត្ត)",
@@ -418,7 +418,7 @@
     "success": "ជោគជ័យ",
     "failed": "បរាជ័យ",
     "contacts": "ចំនួនទំនាក់ទំនង",
-    "failed_messages" : "ចំនួនសារបរាជ័យ",
+    "failed_messages": "ចំនួនសារបរាជ័យ",
     "number_of_all_contact": "ចំនួនទំនាក់ទំនងសរុប",
     "dr_status": "ស្ថានភាព DR",
     "refund": "សងប្រាក់វិញ",
@@ -644,8 +644,8 @@
   },
 
   "order_detail": {
-    "change_payment_method" : "ផ្លាស់ប្តូរវិធីបង់ប្រាក់",
-    "payment_method" : "វិធីបង់ប្រាក់"
+    "change_payment_method": "ផ្លាស់ប្តូរវិធីបង់ប្រាក់",
+    "payment_method": "វិធីបង់ប្រាក់"
   },
 
   "payment_methods": {
@@ -660,5 +660,7 @@
     "online_payment": "ការទូទាត់តាមអ៊ីនធឺណិត",
     "offline_payment": "ការទូទាត់ក្រៅអ៊ីនធឺណិត",
     "etc": "ផ្សេងៗ"
-  }
+  },
+
+  "graph": "ការបង្ហាញ"
 }

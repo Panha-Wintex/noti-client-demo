@@ -419,10 +419,10 @@
     "campaign_name": "ชื่อแคมเปญ",
     "upload_type": "ประเภทการอัปโหลด",
     "success_rate": "อัตราความสำเร็จ",
-    "success": "Success",
-    "failed": "Fail",
-    "contacts": "Contacts",
-    "failed_messages" : "Failed messages",
+    "success": "สำเร็จ",
+    "failed": "ล้มเหลว",
+    "contacts": "ผู้ติดต่อ",
+    "failed_messages": "ข้อความล้มเหลว",
     "number_of_all_contact": "จำนวนผู้ติดต่อทั้งหมด",
     "dr_status": "สถานะ DR",
     "refund": "คืนเงิน",
@@ -661,21 +661,23 @@
   },
 
   "order_detail": {
-    "change_payment_method" : "Change payment method",
-    "payment_method" : "Payment method"
+    "change_payment_method": "เปลี่ยนวิธีการชำระเงิน",
+    "payment_method": "วิธีการชำระเงิน"
   },
 
-  "payment_methods" : {
-    "bank_transfers" : "Bank Transfer",
-    "cashes" : "Cashes",
-    "cheques" : "Cheques",
-    "credit_cards" : "Credit Cards",
-    "debit_cards" : "Debit Cards",
-    "mobile_payments" : "Mobile Payment",
-    "bill_pays" : "Bill Pays",
-    "automatic_payments": "Automatic Payments",
-    "online_payment" : "Online Payment",
-    "offline_payment" : "Offline Payment",
-    "etc" : "ETC"
-  }
+  "payment_methods": {
+    "bank_transfers": "โอนเงินผ่านธนาคาร",
+    "cashes": "เงินสด",
+    "cheques": "เช็ค",
+    "credit_cards": "บัตรเครดิต",
+    "debit_cards": "บัตรเดบิต",
+    "mobile_payments": "ชำระเงินผ่านธนาคาร",
+    "bill_pays": "ชำระเงินผ่านบิล",
+    "automatic_payments": "ชำระเงินอัตโนมัติ",
+    "online_payment": "ชำระเงินผ่านอินเทอร์เน็ต",
+    "offline_payment": "ชำระเงินผ่านออฟไลน์",
+    "etc": "อื่นๆ"
+  },
+
+  "graph": "กราฟ"
 }

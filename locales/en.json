@@ -40,7 +40,7 @@
   "member_type": "Member Type",
   "member_types": {
     "people": "PERSONAL",
-    "company" : "COMPANY"
+    "company": "COMPANY"
   },
   "confirm_password": "Confirm Password",
   "referral_code": "Referral Code (Optional)",
@@ -296,7 +296,7 @@
   "or_drag_and_drop": "or drag and drop",
   "import_instruction": "For successful import of supported files :",
 
-  "profile":{
+  "profile": {
     "password_rules": "Password Rules",
     "make_sure_these_requirements_are_met": "Make sure these requirements are met",
     "min_8_characters": "Minimum 8 characters",
@@ -423,7 +423,7 @@
     "success": "Success",
     "failed": "Fail",
     "contacts": "Contacts",
-    "failed_messages" : "Failed messages",
+    "failed_messages": "Failed messages",
     "number_of_all_contact": "Number of all contact",
     "dr_status": "DR Status",
     "refund": "Refund",
@@ -662,21 +662,23 @@
   },
 
   "order_detail": {
-    "change_payment_method" : "Change payment method",
-    "payment_method" : "Payment method"
+    "change_payment_method": "Change payment method",
+    "payment_method": "Payment method"
   },
 
-  "payment_methods" : {
-    "bank_transfers" : "Bank Transfer",
-    "cashes" : "Cashes",
-    "cheques" : "Cheques",
-    "credit_cards" : "Credit Cards",
-    "debit_cards" : "Debit Cards",
-    "mobile_payments" : "Mobile Payment",
-    "bill_pays" : "Bill Pays",
+  "payment_methods": {
+    "bank_transfers": "Bank Transfer",
+    "cashes": "Cashes",
+    "cheques": "Cheques",
+    "credit_cards": "Credit Cards",
+    "debit_cards": "Debit Cards",
+    "mobile_payments": "Mobile Payment",
+    "bill_pays": "Bill Pays",
     "automatic_payments": "Automatic Payments",
-    "online_payment" : "Online Payment",
-    "offline_payment" : "Offline Payment",
-    "etc" : "ETC"
-  }
+    "online_payment": "Online Payment",
+    "offline_payment": "Offline Payment",
+    "etc": "ETC"
+  },
+
+  "graph": "Graph"
 }

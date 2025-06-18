@@ -78,7 +78,7 @@ const {
   variants,
   confirmBtnLabel,
 } = storeToRefs(alertDialogStore);
-const selectedDate = ref<Date | null>();
+const selectedDate = ref<Date>();
 const selectedRange = ref<SelectedRange>({
   from: null,
   to: null,
