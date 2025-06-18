@@ -260,11 +260,7 @@
                 variant="headline-1"
                 weight="medium"
                 class="!text-[40px]/[40px]"
-                :label="
-                  formatNumberWithCommas(
-                    useGetOverview?.item?.value?.cache?.dr_fail_count ?? 0
-                  )
-                "
+                :label="formatNumberWithCommas(smsStats.totalFailedSMS ?? 0)"
               />
             </div>
           </div>
