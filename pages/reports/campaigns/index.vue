@@ -78,7 +78,7 @@ const {
   variants,
   confirmBtnLabel,
 } = storeToRefs(alertDialogStore);
-const selectedDate = ref<Date>();
+const selectedDate = ref<Date | null>();
 const selectedRange = ref<SelectedRange>({
   from: null,
   to: null,
@@ -87,22 +87,23 @@ const selectedRange = ref<SelectedRange>({
 const handleExportClick = async () => {};
 
 const handleCancelClick = async (uid: string) => {
-   variants.value = 'delete'
+  variants.value = "delete";
 
-  header.value.title = 'Cancel Campaign'
-  header.value.icon = No
+  header.value.title = "Cancel Campaign";
+  header.value.icon = No;
 
-  description.value = 'Are you sure to Cancel this contact group? This action cannot be undone, so please confirm your decision.'
+  description.value =
+    "Are you sure to Cancel this contact group? This action cannot be undone, so please confirm your decision.";
 
-  onConfirm.value = async() => {
-    await useCampaign.cancel(uid)
-    await useCampaign.get()
-  }
+  onConfirm.value = async () => {
+    await useCampaign.cancel(uid);
+    await useCampaign.get();
+  };
 
-  confirmBtnLabel.value = 'Cancel'
+  confirmBtnLabel.value = "Cancel";
 
-  isAlertDialogOpen.value = true
-}
+  isAlertDialogOpen.value = true;
+};
 
 await useCampaign.get();
 
@@ -110,7 +111,7 @@ watch(
   [selectedRange, selectedDate],
   async () => {
     if (!selectedRange.value.from && !selectedRange.value.to) {
-      useCampaign.query.value.from = selectedDate.value?.toISOString();
+      useCampaign.query.value.from = null;
       useCampaign.query.value.to = null;
       return;
     }
