@@ -29,32 +29,51 @@
             <SharedSelect
               v-model="useCampaign.form.value.senderId"
               :items="senderOptions"
-              filterable
-              remote
-              reserve-keyword
-              remote-show-suffix
-              :loading="selectLoading"
-              :remote-method="senderIdSelectRemoteMethod"
               :label="$t('menu.sender_id')"
               :placeholder="$t('sms.select_sender')"
             />
           </ElFormItem>
-
-          <ElFormItem prop="contactGroup">
-            <SharedSelect
-              v-model="useCampaign.form.value.contactGroup"
-              :items="contactGroupOptions"
-              filterable
-              remote
-              reserve-keyword
-              remote-show-suffix
-              :loading="selectLoading"
-              :remote-method="groupContactSelectRemoteMethod"
+          <div class="flex flex-col w-full mt-2 gap-y-1.5">
+            <SharedTypography
+              tag="span"
+              variant="body-small"
+              weight="normal"
               :label="$t('sms.contact_group')"
-              :placeholder="$t('sms.select_contact_group')"
-              @change="handleOnGroupContactSelect"
             />
-          </ElFormItem>
+            <ElFormItem class="w-full">
+              <el-autocomplete
+                ref="autocompleteRef"
+                v-model="useContactGroup.query.value.q"
+                :fetch-suggestions="(value: string, cb: any) => {                
+                useContactGroup.get(cb);
+              }"
+                :trigger-on-focus="true"
+                size="large"
+                class="w-full"
+                :placeholder="$t('sms.select_contact_group')"
+                @select="(item: any) => { 
+                useCampaign.form.value.contactGroup = [item.uid];
+                useContactGroup.query.value.q = item.name;
+                recipientCount = item.contact_amount;
+                nextTick(() => {
+                  blurInput();
+                });
+              }"
+              >
+                <template #default="{ item }">
+                  <div class="flex items-center gap-2">
+                    <SharedTypography
+                      tag="span"
+                      variant="body-small"
+                      weight="semibold"
+                      class="text-secondary-900 dark:text-secondary-450"
+                      :label="item.name"
+                    />
+                  </div>
+                </template>
+              </el-autocomplete>
+            </ElFormItem>
+          </div>
         </div>
 
         <SmsMessage
@@ -105,7 +124,7 @@
         <SharedSMSSummary
           :characters="messageCount.length"
           :total="messageCount.messages"
-          :recipients="recipients"
+          :recipients="recipientCount"
           :creditUse="messageCount.messages"
         />
 
@@ -154,8 +173,6 @@ import useContactGroupComposable from "~/composables/contact/use.contact.group.c
 import useSendingComposable from "~/composables/sending/use.sending.composable";
 import { SmsCounter } from "~/helpers/sms";
 import { TIME_ZONES } from "~/utils/constants/timezone.constant";
-import { useDebounceFn } from "@vueuse/core";
-import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 
 const alertDialogStore = useAlertDialogStore();
 const useCampaign = useCampaignComposable();
@@ -164,10 +181,15 @@ const useContactGroup = useContactGroupComposable();
 const { count } = SmsCounter;
 const { t } = useI18n();
 
-const selectLoading = ref<boolean>(false);
+const recipientCount = ref<number>(0);
+const autocompleteRef = ref();
 const router = useRouter();
-const recipients = ref<number>(0);
 // helper to blur current focused element
+const blurInput = () => {
+  if (typeof document !== "undefined") {
+    (document.activeElement as HTMLElement | null)?.blur();
+  }
+};
 
 useContactGroup.query.value.limit = 0;
 useContactGroup.query.value.isEnable = true;
@@ -189,29 +211,6 @@ const contactGroupOptions = computed(() =>
   }))
 );
 
-const handleOnGroupContactSelect = (uid: string) => {
-  recipients.value =
-    useContactGroup.contactGroups.value.items.find((group) => group.uid === uid)
-      ?.contact_amount ?? 0;
-};
-
-const senderIdSelectRemoteMethod = useDebounceFn(async (query: string) => {
-  selectLoading.value = true;
-  useSenderId.query.value.q = query;
-  useSenderId.query.value.limit = 0;
-  useSenderId.query.value.category = ["MKT"];
-  useSenderId.query.value.status = ["ACTIVE"];
-  await useSenderId.get();
-  selectLoading.value = false;
-}, DEFAULT_DEBOUNCE_MS);
-
-const groupContactSelectRemoteMethod = useDebounceFn(async (query: string) => {
-  selectLoading.value = true;
-  useContactGroup.query.value.q = query;
-  await useContactGroup.get();
-  selectLoading.value = false;
-}, DEFAULT_DEBOUNCE_MS);
-
 const handleSendClick = async () => {
   if (!useCampaign.formRef.value) return;
 
@@ -232,4 +231,21 @@ const handleSendClick = async () => {
     };
   });
 };
+
+const getSenderIds = async () => {
+  useSenderId.query.value.limit = 0;
+  useSenderId.query.value.status = ["ACTIVE"];
+  useSenderId.query.value.category = ["MKT"];
+  await useSenderId.get();
+};
+
+onMounted(async () => {
+  await getSenderIds();
+});
 </script>
+
+<style scoped>
+:deep(.el-autocomplete .el-input .el-input__wrapper) {
+  @apply !h-[46px] !rounded-[10px];
+}
+</style>
