@@ -62,7 +62,19 @@ export default function () {
         },
       ],
       fullName: [{ required: true, min: 1, message: t('validate.name_required'), trigger: 'blur' }],
-      phone: [{ required: true, min: 1, message: t('validate.phone_required'), trigger: 'blur' }],
+      phone: [
+        { required: true, min: 1, message: t('validate.phone_required'), trigger: 'blur' },
+        {
+          validator: (rule: any, value: string, callback: any) => {
+            if (!state.form.country_code_uid) {
+              callback(new Error(t("Country code is required")));
+            } else {
+              callback();
+            }
+          },
+          trigger: ['change']
+        }
+      ],
       group_name: [{ required: true, min: 1, message: t('validate.contact_group_name_required'), trigger: 'blur' }],
     }
   });

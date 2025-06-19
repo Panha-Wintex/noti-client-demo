@@ -1,5 +1,4 @@
 import type { Status } from "~/types/common/state.common";
-import type { IGetSubacount } from "~/types/dto/subaccount";
 import type {
   PaginatedResult,
   PaginatedQuery,
@@ -8,15 +7,16 @@ import { getSubAccountService } from "~/services/subaccount/get.subaccount.servi
 import { useDebounceFn } from "@vueuse/core";
 import { errorNotification } from "~/helpers/notification";
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
+import type { IGetSubAccount } from "~/types/dto/subaccount";
 
 interface State extends Status {
   query: PaginatedQuery;
-  account: PaginatedResult<IGetSubacount>;
+  account: PaginatedResult<IGetSubAccount>;
 }
 
 const state = reactive<State>({
   status: "pending",
-  account: {} as PaginatedResult<IGetSubacount>,
+  account: {} as PaginatedResult<IGetSubAccount>,
   query: {
     limit: 10,
     page: 1,
@@ -41,7 +41,7 @@ export default function () {
       await onError?.();
       return;
     }
-    state.account = data as PaginatedResult<IGetSubacount>;
+    state.account = data as PaginatedResult<IGetSubAccount>;
     onSuccess(state.account.items);
   };
 

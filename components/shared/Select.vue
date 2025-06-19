@@ -13,6 +13,7 @@
         :key="item.value"
         :label="$t(item.label)"
         :value="item.value"
+        class="font-bold"
       />
       <template #loading>
          <div class="flex justify-center items-center w-full h-full">

@@ -1,11 +1,11 @@
 import type { Status } from "~/types/common/state.common";
-import type { IGetCreditLog, SubacountQeury } from "~/types/dto/subaccount";
+import type { IGetCreditLog, SubAccountQuery } from "~/types/dto/subaccount";
 import type { PaginatedResult } from "~/types/dto/pagination.dto";
 import { getCreditLogService } from "~/services/subaccount/get.creditlog.service";
 import { errorNotification } from "~/helpers/notification";
 
 interface State extends Status {
-  query: SubacountQeury;
+  query: SubAccountQuery;
   credit: PaginatedResult<IGetCreditLog>;
 }
 

@@ -1,12 +1,12 @@
 import type { PaginatedResult } from "~/types/dto/pagination.dto";
-import type { SubacountQeury, IGetCreditLog } from "~/types/dto/subaccount";
+import type { SubAccountQuery, IGetCreditLog } from "~/types/dto/subaccount";
 import type {
   RequestService,
   ResponseService,
 } from "~/types/http/service.http";
 
 export const getCreditLogService = async (
-  request: RequestService<undefined, SubacountQeury>
+  request: RequestService<undefined, SubAccountQuery>
 ): Promise<ResponseService<PaginatedResult<IGetCreditLog>>> => {
   const { $axios } = useNuxtApp();
   const endpoint = "/sub-account/log";

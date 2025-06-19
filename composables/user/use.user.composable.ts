@@ -60,6 +60,16 @@ export default function () {
           message: t("validate.phone_is_required"),
           trigger: "blur",
         },
+        {
+          validator: (rule: any, value: string, callback: any) => {
+            if (!state.form.countryUid) {
+              callback(new Error(t("Country code is required")));
+            } else {
+              callback();
+            }
+          },
+          trigger: ['change']
+        }
       ],
       type: [
         {

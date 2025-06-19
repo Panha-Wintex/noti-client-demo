@@ -161,7 +161,7 @@ const handlePreviewClick = async(data: IGetSubAccount) => {
 
   const module = await import("~/components/Branch/SubAccountForm.vue");
 
-  componentProps.value = { data };
+  componentProps.value = { data }
 
   body.value = module.default
 

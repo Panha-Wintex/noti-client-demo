@@ -69,6 +69,16 @@ export default function () {
           trigger: "blur",
         },
         { validator: receiverValidator, trigger: ["blur", "change"] },
+        {
+          validator: (rule: any, value: string, callback: any) => {
+            if (!state.form.countryUid) {
+              callback(new Error(t("Country code is required")));
+            } else {
+              callback();
+            }
+          },
+          trigger: ['change']
+        }
       ],
       senderId: [
         {
