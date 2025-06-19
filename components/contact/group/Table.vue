@@ -5,6 +5,7 @@
     v-on:sort-change="(value: SortValue) => emit('sortChange', value)"
     header-cell-class-name="table-header"
     :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`"
+    @row-click="handleRowClick"
   >
     <el-table-column prop="created_at" min-width="150px">
       <template #header>
@@ -57,7 +58,7 @@
         <shared-typography tag="span" variant="body-small" class="text-secondary-800 dark:text-white" :label="scope.row.contact_amount" />
       </template>
     </el-table-column>
-    <el-table-column prop="is_enabled" min-width="150px">
+    <el-table-column prop="is_enabled" min-width="150px" column-key="status">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium" class="text-secondary-800 text-nowrap" :label="$t('status')" />
       </template>
@@ -75,7 +76,7 @@
         </div>
       </template>
     </el-table-column>
-    <el-table-column min-width="100px">
+    <el-table-column min-width="100px" column-key="action">
       <template #header>
         <div class="flex items-center">
           <shared-typography
@@ -90,7 +91,7 @@
       <template #default="scope">
         <div class="flex items-center gap-5 py-2">
           <IconsEyeOpen @click="emit('view', scope.row.uid, scope.row.country_code_uid)" class="transition-all hover:scale-125 cursor-pointer" />
-          <IconsPencil class="transition-all hover:scale-125 cursor-pointer" @click="emit('edit', scope.row)" />
+          <IconsPencil class="transition-all hover:scale-125 cursor-pointer z-50" @click="emit('edit', scope.row)" />
           <IconsTrash class="transition-all hover:scale-125 cursor-pointer" @click="emit('delete', scope.row.uid)" />
         </div>
       </template>
@@ -123,7 +124,18 @@ interface EmitEvents {
 }
 
 const emit = defineEmits<EmitEvents>();
-
 const props = defineProps<Props>();
+const router = useRouter()
 const localPath = useLocalePath();
+
+const handleRowClick = (row: any, column: any, event: Event) => {
+  const columnKey = column.columnKey
+  const uid = row.uid
+
+  if(['status', 'action'].includes(columnKey)){
+    return
+  }
+
+  router.push(`/contact/group/${uid}`)
+}
 </script>

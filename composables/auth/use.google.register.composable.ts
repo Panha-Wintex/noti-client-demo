@@ -39,6 +39,16 @@ export default function () {
             message: "Please enter a phone number",
             trigger: "blur",
           },
+          {
+          validator: (rule: any, value: string, callback: any) => {
+            if (!state.form.fields.countryUid) {
+              callback(new Error(t("Country code is required")));
+            } else {
+              callback();
+            }
+          },
+          trigger: ['change']
+        }
         ],
         type: [
           { required: true, message: "Please select a type", trigger: "blur" },

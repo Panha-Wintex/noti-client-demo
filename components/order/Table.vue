@@ -5,6 +5,7 @@
     v-on:sort-change="(value: SortValue) => emit('sortChange', value)"
     header-cell-class-name="table-header"
     :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`"
+    @row-click="handleRowClick"
   >
     <el-table-column width="220">
       <template #header>
@@ -30,7 +31,7 @@
         <shared-typography
           tag="span"
           variant="body-extra-small"
-          weight="medium"
+          weight="semibold"
           class="text-secondary-800 dark:text-secondary-600 text-nowrap"
           :label="$t('order.invoice_key')"
         />
@@ -39,6 +40,7 @@
         <shared-typography
           tag="span"
           variant="body-small"
+          weight="semibold"
           class="text-slate-600 dark:text-white cursor-pointer"
           :label="scope.row.invoice_key"
           @click="emit('view', scope.row.uid)"
@@ -118,7 +120,7 @@
         </div>
       </template>
     </el-table-column>
-    <el-table-column min-width="100px">
+    <el-table-column min-width="100px" column-key="action">
       <template #header>
         <div class="flex items-center justify-end">
           <shared-typography
@@ -172,7 +174,7 @@ interface EmitEvents {
 const emit = defineEmits<EmitEvents>();
 
 const props = defineProps<Props>();
-
+const router = useRouter()
 const paymentMethodName: Record<PaymentMethodType, string> = {
   'BANK_TRANSFERS' : 'payment_methods.bank_transfers',
   'CASHES' : 'payment_methods.cashes',
@@ -186,4 +188,15 @@ const paymentMethodName: Record<PaymentMethodType, string> = {
   'OFFLINE_PAYMENT' : 'payment_methods.offline_payment',
   'ETC': 'payment_method.etc',
 };
+
+const handleRowClick = (row: any, column: any, event: Event) => {
+  const columnKey = column.columnKey
+  const uid = row.uid
+
+  if(['action'].includes(columnKey)){
+    return
+  }
+
+  router.push(`/order/${uid}`)
+}
 </script>
