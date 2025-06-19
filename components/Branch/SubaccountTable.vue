@@ -4,6 +4,7 @@
     :data="data"
     header-cell-class-name="table-header"
     :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`"
+    @row-click="handleRowClick"
   >
     <el-table-column min-width="300px">
       <template #header>
@@ -115,7 +116,7 @@
       </template>
     </el-table-column>
 
-    <el-table-column min-width="180px">
+    <el-table-column min-width="180px" column-key="status">
       <template #header>
         <div class="flex items-center justify-center w-full">
           <shared-typography
@@ -141,7 +142,7 @@
       </template>
     </el-table-column>
 
-    <el-table-column min-width="80px">
+    <el-table-column min-width="80px" column-key="action">
       <template #header>
         <div class="flex items-center justify-center w-full">
           <shared-typography
@@ -183,4 +184,14 @@ interface EmitEvents {
 const props = defineProps<Props>();
 const emit = defineEmits<EmitEvents>();
 const useUpdateStatus = useUpdateStatusComposable();
+
+const handleRowClick = (row: any, column: any, event: Event) => {
+  const columnKey = column.columnKey
+
+  if(['action', 'status'].includes(columnKey)){
+    return
+  }
+
+  emit('preview', row)
+}
 </script>

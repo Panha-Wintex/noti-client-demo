@@ -62,6 +62,11 @@ export default function () {
         },
         {
           validator: (rule: any, value: string, callback: any) => {
+            if (!value) {
+              callback();
+              return;
+            }
+            
             if (!state.form.countryUid) {
               callback(new Error(t("Country code is required")));
             } else {
