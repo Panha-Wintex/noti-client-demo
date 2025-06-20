@@ -5,6 +5,7 @@
     v-on:sort-change="(value: SortValue) => emit('sortChange', value)"  
     header-cell-class-name="table-header"
     :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`"
+    @row-click="handleRowClick"
   >
     <el-table-column prop="phone" min-width="150" sortable>
       <template #header>
@@ -46,7 +47,7 @@
         </div>
       </template>
     </el-table-column>
-    <el-table-column prop="is_enabled" min-width="150px">
+    <el-table-column prop="is_enabled" min-width="150px" column-key="status">
       <template #header>
         <shared-typography
           tag="span"
@@ -73,7 +74,7 @@
         </div>
       </template>
     </el-table-column>
-    <el-table-column min-width="140px">
+    <el-table-column min-width="140px" column-key="action">
       <template #header>
         <div class="flex items-center">
           <shared-typography
@@ -120,5 +121,15 @@ interface EmitEvents {
 const emit = defineEmits<EmitEvents>()
 
 const props = defineProps<Props>()
+const router = useRouter()
 
+const handleRowClick = (row: any, column: any, event: Event) => {
+  const columnKey = column.columnKey
+
+  if(['status', 'action'].includes(columnKey)){
+    return
+  }
+
+  emit('edit', row)
+}
 </script>

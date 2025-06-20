@@ -157,11 +157,11 @@ const handlePreviewClick = async(data: IGetSubAccount) => {
 
   header.value.title = t('preview_sub_account')
   header.value.icon = Group3
-  header.value.color = 'warning'
+  header.value.color = 'info'
 
   const module = await import("~/components/Branch/SubAccountForm.vue");
 
-  componentProps.value = { data };
+  componentProps.value = { data }
 
   body.value = module.default
 

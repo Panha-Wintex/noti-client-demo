@@ -5,6 +5,7 @@
       v-on:sort-change="(value: SortValue) => emit('sortChange', value)"
       header-cell-class-name="table-header"
       :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`"
+      @row-click="handleRowClick"
     >
       <el-table-column prop="created_at" min-width="150">
         <template #header>
@@ -30,7 +31,7 @@
           <shared-typography
             tag="span"
             variant="body-extra-small"
-            weight="medium"
+            weight="bold"
             class="text-secondary-800"
             :label="$t('sms.name')"
           />
@@ -39,6 +40,7 @@
           <shared-typography
             tag="span"
             variant="body-small"
+            weight="bold"
             class="text-slate-600"
             :label="scope.row.name"
           />
@@ -63,7 +65,7 @@
           />
         </template>
       </el-table-column>
-      <el-table-column prop="is_enabled" min-width="120px">
+      <el-table-column prop="is_enabled" min-width="120px" column-key="status">
         <template #header>
           <shared-typography
             tag="span"
@@ -92,7 +94,7 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column min-width="140px">
+      <el-table-column min-width="140px" column-key="action">
         <template #header>
           <div class="flex items-center">
             <shared-typography
@@ -143,6 +145,16 @@ interface EmitEvents {
 }
 
 const emit = defineEmits<EmitEvents>();
-
+const router = useRouter()
 const props = defineProps<Props>();
+
+const handleRowClick = (row: any, column: any, event: Event) => {
+  const columnKey = column.columnKey
+  const uid = row.uid
+  if(['action', 'status'].includes(columnKey)){
+    return
+  }
+
+  router.push(`/sms/otp/create?uid=${uid}`)
+}
 </script>
