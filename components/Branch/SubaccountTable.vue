@@ -17,7 +17,10 @@
         />
       </template>
       <template #default="scope">
-        <div class="flex items-center gap-4 cursor-pointer" @click="emit('preview', scope.row)">
+        <div
+          class="flex items-center gap-4 cursor-pointer"
+          @click="emit('preview', scope.row)"
+        >
           <shared-avatar
             :src="scope.row.sub_account.image"
             :firstname="scope.row.sub_account.fullname.split(' ')[0]"
@@ -29,7 +32,9 @@
               variant="body-small"
               weight="medium"
               class="text-slate-600"
-              :label="`${scope.row.sub_account.fullname.split(' ')[0]} ${scope.row?.sub_account?.fullname?.split(' ')[1] ?? ''}`"
+              :label="`${scope.row.sub_account.fullname.split(' ')[0]} ${
+                scope.row?.sub_account?.fullname?.split(' ')[1] ?? ''
+              }`"
             />
             <shared-typography
               tag="span"
@@ -133,7 +138,7 @@
           <el-switch
             @change="(value: any) => {
               useUpdateStatus.form.value.status = value;
-              useUpdateStatus.uid.value = scope.row.uid;
+              useUpdateStatus.uid.value = scope.row.sub_account_uid;
               useUpdateStatus.update();
             }"
             v-model="scope.row.status"
@@ -157,8 +162,14 @@
       <template #default="scope">
         <div class="w-full flex justify-center py-2">
           <div class="flex items-center gap-5 py-2">
-            <IconsEyeOpen class="transition-all hover:scale-125 cursor-pointer" @click="emit('preview', scope.row)" />
-            <IconsTrash class="transition-all hover:scale-125 cursor-pointer" @click="emit('delete', scope.row.uid)" />
+            <IconsEyeOpen
+              class="transition-all hover:scale-125 cursor-pointer"
+              @click="emit('preview', scope.row)"
+            />
+            <IconsTrash
+              class="transition-all hover:scale-125 cursor-pointer"
+              @click="emit('delete', scope.row.sub_account_uid)"
+            />
           </div>
         </div>
       </template>
@@ -172,7 +183,7 @@ import useUpdateStatusComposable from "~/composables/subaccount/use.update.statu
 import type { IGetSubAccount } from "~/types/dto/subaccount";
 
 interface Props {
-  data: IGetSubAccount[]
+  data: IGetSubAccount[];
   loading: "pending" | "loading" | "completed";
 }
 
