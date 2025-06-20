@@ -64,7 +64,7 @@
         </template>
       </el-dropdown>
 
-      <div class="cursor-pointer" @click="handleCartClick">
+      <div class="cursor-pointer hidden xs:block" @click="handleCartClick">
         <IconsShoppingCart class="text-white" />
       </div>
       <div>

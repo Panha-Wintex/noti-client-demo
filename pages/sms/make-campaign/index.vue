@@ -26,11 +26,17 @@
 
         <div class="grid grid-cols-2 gap-4">
           <ElFormItem prop="senderId">
-            <SharedSelect
-              v-model="useCampaign.form.value.senderId"
-              :items="senderOptions"
+            <SharedSelect 
+              v-model="useCampaign.form.value.senderId" 
+              :items="senderOptions" 
+              filterable 
+              remote
+              reserve-keyword 
+              remote-show-suffix 
+              :loading="selectLoading"
+              :remote-method="senderIdSelectRemoteMethod"
               :label="$t('menu.sender_id')"
-              :placeholder="$t('sms.select_sender')"
+              :placeholder="$t('sms.select_sender')" 
             />
           </ElFormItem>
           <div class="flex flex-col w-full mt-2 gap-y-1.5">
@@ -172,7 +178,9 @@ import useCampaignComposable from "~/composables/campaign/use.campaign.composabl
 import useContactGroupComposable from "~/composables/contact/use.contact.group.composable";
 import useSendingComposable from "~/composables/sending/use.sending.composable";
 import { SmsCounter } from "~/helpers/sms";
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import { TIME_ZONES } from "~/utils/constants/timezone.constant";
+import { useDebounceFn } from '@vueuse/core';
 
 const alertDialogStore = useAlertDialogStore();
 const useCampaign = useCampaignComposable();
@@ -180,6 +188,7 @@ const useSenderId = useSendingComposable();
 const useContactGroup = useContactGroupComposable();
 const { count } = SmsCounter;
 const { t } = useI18n();
+const selectLoading = ref<boolean>(false)
 
 const recipientCount = ref<number>(0);
 const autocompleteRef = ref();
@@ -232,16 +241,16 @@ const handleSendClick = async () => {
   });
 };
 
-const getSenderIds = async () => {
+const senderIdSelectRemoteMethod = useDebounceFn(async (query: string) => {
+  selectLoading.value = true;
+  useSenderId.query.value.q = query
   useSenderId.query.value.limit = 0;
-  useSenderId.query.value.status = ["ACTIVE"];
   useSenderId.query.value.category = ["MKT"];
+  useSenderId.query.value.status = ["ACTIVE"];
   await useSenderId.get();
-};
+  selectLoading.value = false;
+}, DEFAULT_DEBOUNCE_MS)
 
-onMounted(async () => {
-  await getSenderIds();
-});
 </script>
 
 <style scoped>
