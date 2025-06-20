@@ -1,7 +1,7 @@
 import type { Status } from "~/types/common/state.common";
 import type { changeStatus } from "~/types/dto/subaccount";
 import { updateStatus } from "~/services/subaccount/update.status.service";
-import { errorNotification } from "~/helpers/notification";
+import { errorNotification, successNotification } from "~/helpers/notification";
 
 interface State extends Status {
   form: changeStatus;
@@ -36,6 +36,9 @@ export default function () {
     }
 
     await onSuccess?.();
+    successNotification({
+      title: t("notification.updated_successfully"),
+    });
   };
 
   return {
