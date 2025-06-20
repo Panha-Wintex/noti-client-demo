@@ -147,8 +147,6 @@ const profileStore = useProfileStore();
 const { userInfo } = storeToRefs(profileStore);
 const { get: getUser, user } = useUserComposable();
 
-useHead({ title: "Credit" });
-
 const useCreditLog = useCreditLogComposable();
 
 const richmenu = ref<"ADD" | "REMOVE" | "REMOVE ALL">("ADD");

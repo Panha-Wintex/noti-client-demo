@@ -172,4 +172,8 @@ export const OTHER_ACCESSIBLE_ROUTES: Route[] = [
     name: "menu.home",
     path: "/home/payment-history",
   },
+  {
+    name: "menu.credit",
+    path: "/branch/credit"
+  }
 ];
