@@ -5,14 +5,16 @@
       :data="data" 
       v-on:sort-change="(value: SortValue) => emit('sortChange', value)" 
       header-cell-class-name="table-header"
-      :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`">
+      :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`"
+      @row-click="handleRowClick"
+    >
       <el-table-column prop="name" min-width="150" sortable>
         <template #header>
-          <shared-typography tag="span" variant="body-extra-small" weight="medium"
+          <shared-typography tag="span" variant="body-extra-small" weight="bold"
             class="text-secondary-800" :label="$t('sending.template_name')" />
         </template>
         <template #default="scope">
-          <shared-typography tag="span" variant="body-small" class="text-slate-600 cursor-pointer"
+          <shared-typography tag="span" variant="body-small" weight="bold" class="text-slate-600 cursor-pointer"
             :label="scope.row.name"  @click="emit('edit', scope.row)" />
         </template>
       </el-table-column>
@@ -53,7 +55,7 @@
         </div>
       </template>
     </el-table-column>
-      <el-table-column min-width="60px">
+      <el-table-column min-width="60px" column-key="action">
         <template #header>
           <div class="flex items-center">
             <shared-typography tag="span" variant="body-extra-small" weight="medium"
@@ -97,5 +99,15 @@ interface EmitEvents {
 const emit = defineEmits<EmitEvents>()
 
 const props = defineProps<Props>()
+
+const handleRowClick = (row: any, column: any, event: Event) => {
+  const columnKey = column.columnKey
+
+  if(['action'].includes(columnKey)){
+    return
+  }
+
+  emit('edit', row)
+}
 
 </script>

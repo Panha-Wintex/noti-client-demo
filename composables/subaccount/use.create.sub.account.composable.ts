@@ -62,7 +62,24 @@ export default function () {
         },
       ],
       fullName: [{ required: true, min: 1, message: t('validate.name_required'), trigger: 'blur' }],
-      phone: [{ required: true, min: 1, message: t('validate.phone_required'), trigger: 'blur' }],
+      phone: [
+        { required: true, message: t('validate.phone_required'), trigger: 'blur' },
+        {
+          validator: (rule: any, value: string, callback: any) => {
+            if (!value) {
+              callback();
+              return;
+            }
+
+            if (!state.form.country_code_uid) {
+              callback(new Error(t("validate.country_code_required")));
+            } else {
+              callback();
+            }
+          },
+          trigger: ['change']
+        }
+      ],
       group_name: [{ required: true, min: 1, message: t('validate.contact_group_name_required'), trigger: 'blur' }],
     }
   });
@@ -108,7 +125,8 @@ export default function () {
   ) => {
     if (!state.formRef) return;
 
-    await state.formRef.validate(async (valid) => {
+    await state.formRef.validate(async (valid, invalidFields) => {
+
       if(valid){
         state.status = "loading";
         const { status, message } = await createSubAccountService({

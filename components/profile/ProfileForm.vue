@@ -14,6 +14,7 @@
           v-model:selectCountryUid="useUser.form.value.countryUid" 
           v-model="useUser.form.value.phone"
           :label="$t('phone')" 
+          :default-countries="[{...data?.country_code}] as CountryDTO[]"
         />
       </ElFormItem>
 
@@ -68,6 +69,7 @@
 import useUserComposable from '~/composables/user/use.user.composable';
 import { beforeUploadImage } from '~/helpers/upload';
 import type { DocumentUploadType } from '~/types/common/document.common';
+import type { CountryDTO } from '~/types/dto/country/country.dto';
 import type { UserDTO } from '~/types/dto/user/user.dto';
 import { MEMBER_TYPE } from '~/utils/constants/member-type.constant';
 

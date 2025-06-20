@@ -53,6 +53,7 @@
             :value="userInfo?.phone"
             :label="$t('phone')"
             :placeholder="$t('phone')"
+            :default-countries="[{...userInfo?.country_code}] as CountryDTO[]"
           />
           <SharedInput
             readonly
@@ -136,6 +137,7 @@ import usePlanRedeemComposable from "~/composables/plan-redeem/use.plan-redeem.c
 import ShoppingCart from "../icons/ShoppingCart.vue";
 import useUserComposable from "~/composables/user/use.user.composable";
 import Profile from "../icons/Profile.vue";
+import type { CountryDTO } from "~/types/dto/country/country.dto";
 
 const profileStore = useProfileStore();
 const { userInfo } = storeToRefs(profileStore);

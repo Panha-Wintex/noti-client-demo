@@ -1,10 +1,12 @@
 import type { Member } from "~/types/common/member.common";
+import type { CountryDTO } from "../country/country.dto";
 
 export interface UserDTO {
   uid: string;
   email: string;
   fullname: string;
   country_code_uid: string | null;
+  country_code: CountryDTO
   phone: string;
   credit: number;
   address: UserAddressDTO;

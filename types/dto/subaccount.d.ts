@@ -1,10 +1,7 @@
-import type { DateTimeQuery, PaginatedQuery } from "../pagination.dto";
+import type { DateTimeQuery, PaginatedQuery } from "./pagination.dto";
 import type { CountryDetailDTO, CountryDTO } from "~/types/dto/country/country.dto";
 
-export interface SubacountQeury extends PaginatedQuery, DateTimeQuery {
-  limit?: number;
-  page?: number;
-  q?: string;
+export interface SubAccountQuery extends PaginatedQuery, DateTimeQuery {
   action?: "ADD" | "REMOVE";
 }
 

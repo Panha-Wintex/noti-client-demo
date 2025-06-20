@@ -1,14 +1,16 @@
 <template>
   <el-table :data="data" header-cell-class-name="table-header" v-loading="loading === 'loading'"
-    :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`">
+    :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`"
+    @row-click="(data) => { router.push(`/reports/campaigns/${data.uid}`) }"
+    >
     <el-table-column min-width="200">
       <template #header>
-        <shared-typography tag="span" variant="body-extra-small" weight="medium"
+        <shared-typography tag="span" weight="bold" variant="body-extra-small"
           class="text-secondary-800 dark:text-secondary-600" :label="$t('report.campaign_name')" />
       </template>
       <template #default="scope">
         <nuxt-link :to="localPath(`/reports/campaigns/${scope.row.uid}`)">
-          <shared-typography tag="span" variant="body-small" class="text-slate-600" :label="scope.row.campaign_name" />
+          <shared-typography tag="span" variant="body-small" weight="bold" class="text-slate-600" :label="scope.row.campaign_name" />
         </nuxt-link>
        
       </template>
@@ -143,7 +145,7 @@ interface EmitEvents {
 const emit = defineEmits<EmitEvents>();
 
 const props = defineProps<Props>();
-
+const router = useRouter()
 const statusToBadge: Record<CampaignStatus, BadgeStatus> = {
   DELIVERED: "completed",
   CANCELLED: "cancelled",
