@@ -58,21 +58,21 @@ export default function () {
             required: true,
             min: 1,
             message: t("validate.old_password_is_required"),
-            trigger: "blur",
+            trigger: ["change"],
           },
         ],
         newPassword: [
           {
             required: true,
             validator: validateNewPassword,
-            trigger: ["blur", "input"],
+            trigger: ["change"],
           },
         ],
         confirmPassword: [
           {
             required: true,
             validator: validateConfirmPassword,
-            trigger: ["blur", "input"],
+            trigger: ["change"],
           },
         ],
       },

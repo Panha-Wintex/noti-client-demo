@@ -1,41 +1,5 @@
 <template>
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    <div class="flex flex-col justify-start">
-      <SharedTypography
-        tag="h1"
-        variant="body-extra-medium"
-        weight="semibold"
-        :label="$t('profile.password_rules')"
-      />
-      <SharedTypography
-        tag="p"
-        variant="body-medium"
-        weight="medium"
-        :label="$t('profile.make_sure_these_requirements_are_met')"
-        class="mb-3"
-      />
-
-      <div class="space-y-2">
-        <div
-          v-for="rule in useAuthPassword.passwordRules.value"
-          class="flex items-center gap-2"
-        >
-          <div>
-            <IconsCheckMark
-              :class="`${
-                rule.isValid ? 'text-success' : 'text-secondary-500'
-              } w-4 h-4`"
-            />
-          </div>
-          <SharedTypography
-            tag="p"
-            variant="body-small"
-            :label="rule.name"
-            :class="`${rule.isValid ? 'text-success' : 'text-secondary-800'}`"
-          />
-        </div>
-      </div>
-    </div>
     <ElForm
       :ref="useAuthPassword.formRef"
       :model="useAuthPassword.form.value.fields"
@@ -103,6 +67,42 @@
         </div>
       </div>
     </ElForm>
+    <div class="flex flex-col justify-start">
+      <SharedTypography
+        tag="h1"
+        variant="body-extra-medium"
+        weight="semibold"
+        :label="$t('profile.password_rules')"
+      />
+      <SharedTypography
+        tag="p"
+        variant="body-medium"
+        weight="medium"
+        :label="$t('profile.make_sure_these_requirements_are_met')"
+        class="mb-3"
+      />
+
+      <div class="space-y-2">
+        <div
+          v-for="rule in useAuthPassword.passwordRules.value"
+          class="flex items-center gap-2"
+        >
+          <div>
+            <IconsCheckMark
+              :class="`${
+                rule.isValid ? 'text-success' : 'text-secondary-500'
+              } w-4 h-4`"
+            />
+          </div>
+          <SharedTypography
+            tag="p"
+            variant="body-small"
+            :label="rule.name"
+            :class="`${rule.isValid ? 'text-success' : 'text-secondary-800'}`"
+          />
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
