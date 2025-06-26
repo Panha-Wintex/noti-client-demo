@@ -28,7 +28,7 @@
             :label="scope.row.message" />
         </template>
       </el-table-column>
-      <el-table-column min-width="120px">
+      <el-table-column min-width="120px" column-key="status">
       <template #header>
         <shared-typography
           tag="span"
@@ -103,7 +103,7 @@ const props = defineProps<Props>()
 const handleRowClick = (row: any, column: any, event: Event) => {
   const columnKey = column.columnKey
 
-  if(['action'].includes(columnKey)){
+  if(['action','status'].includes(columnKey)){
     return
   }
 
