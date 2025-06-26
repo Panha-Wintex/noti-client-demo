@@ -68,21 +68,29 @@
     </el-table-column>
     <el-table-column min-width="100px">
       <template #header>
-        <shared-typography
-          tag="span"
-          variant="body-extra-small"
-          weight="medium"
-          class="text-secondary-800 text-nowrap"
-          :label="$t('order.payment_method')"
-        />
+        <div class="w-full flex justify-center">
+          <shared-typography
+            tag="span"
+            variant="body-extra-small"
+            weight="medium"
+            class="text-secondary-800 text-nowrap"
+            :label="$t('order.payment_method')"
+         />
+        </div>
       </template>
       <template #default="scope">
-        <div class="flex items-center gap-2">
+        <div class="w-full flex justify-center items-center gap-2">
+          <div v-if="scope.row.payment_method?.type" class="bg-primary-400/80 text-white rounded-full p-1">
+            <component 
+              :is="paymentMethodName[scope.row.payment_method.type as PaymentMethodType]?.icon"
+              class="w-6 h-6"
+            />
+          </div>
           <shared-typography
             tag="p"
             variant="body-small"
             class="text-slate-600 dark:text-white text-nowrap"
-            :label="scope.row.payment_method?.type ? $t(paymentMethodName[scope.row.payment_method.type as PaymentMethodType]) : ''"
+            :label="scope.row.payment_method?.type ? $t(paymentMethodName[scope.row.payment_method.type as PaymentMethodType].method) : '-'"
           />
         </div>
       </template>
@@ -159,6 +167,17 @@ import { dateTimeAsFormat } from "~/helpers/time";
 import type { OrderDTO } from "~/types/dto/order/order.dto";
 import type { SortValue } from "~/types/common/table.common";
 import type { PaymentMethodType } from "~/types/dto/payment/payment.dto";
+import type { Component } from "vue";
+import AutoPay from "../icons/payment/AutoPay.vue";
+import Bank from "../icons/payment/Bank.vue";
+import Cash from "../icons/payment/Cash.vue";
+import Cheque from "../icons/payment/Cheque.vue";
+import CreditCard from "../icons/payment/CreditCard.vue";
+import MobilePay from "../icons/payment/MobilePay.vue";
+import Bill from "../icons/payment/Bill.vue";
+import OnlinePay from "../icons/payment/OnlinePay.vue";
+import OfflinePay from "../icons/payment/OfflinePay.vue";
+import ETC from "../icons/payment/ETC.vue";
 
 interface Props {
   data: OrderDTO[];
@@ -175,20 +194,19 @@ const emit = defineEmits<EmitEvents>();
 
 const props = defineProps<Props>();
 const router = useRouter()
-const paymentMethodName: Record<PaymentMethodType, string> = {
-  'BANK_TRANSFERS' : 'payment_methods.bank_transfers',
-  'CASHES' : 'payment_methods.cashes',
-  'CHEQUES' : 'payment_methods.cheques',
-  'CREDIT_CARDS' : 'payment_methods.credit_cards',
-  'DEBIT_CARDS' : 'payment_methods.debit_cards',
-  'MOBILE_PAYMENTS' : 'payment_methods.mobile_payments',
-  'BILL_PAYS' : 'payment_methods.bill_pays',
-  'AUTOMATIC_PAYMENTS' : 'payment_methods.automatic_payments',
-  'ONLINE_PAYMENT' : 'payment_methods.online_payment',
-  'OFFLINE_PAYMENT' : 'payment_methods.offline_payment',
-  'ETC': 'payment_method.etc',
+const paymentMethodName: Record<PaymentMethodType, { method: string, icon: Component }> = {
+  BANK_TRANSFERS: { method: 'payment_methods.bank_transfers', icon: Bank },
+  CASHES: { method: 'payment_methods.cashes', icon: Cash },
+  CHEQUES: { method: 'payment_methods.cheques', icon: Cheque },
+  CREDIT_CARDS: { method: 'payment_methods.credit_cards', icon: CreditCard },
+  DEBIT_CARDS: { method: 'payment_methods.debit_cards', icon: CreditCard },
+  MOBILE_PAYMENTS: { method: 'payment_methods.mobile_payments', icon: MobilePay },
+  BILL_PAYS: { method: 'payment_methods.bill_pays', icon: Bill },
+  AUTOMATIC_PAYMENTS: { method: 'payment_methods.automatic_payments', icon: AutoPay },
+  ONLINE_PAYMENT: { method: 'payment_methods.online_payment', icon: OnlinePay },
+  OFFLINE_PAYMENT: { method: 'payment_methods.offline_payment', icon: OfflinePay },
+  ETC: { method: 'payment_method.etc', icon: ETC },
 };
-
 const handleRowClick = (row: any, column: any, event: Event) => {
   const columnKey = column.columnKey
   const uid = row.uid
