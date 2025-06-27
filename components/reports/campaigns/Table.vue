@@ -1,7 +1,7 @@
 <template>
   <el-table :data="data" header-cell-class-name="table-header" v-loading="loading === 'loading'"
     :class="`w-100 ${data.length > 0 && '!max-h-[762px] !overflow-auto'}`"
-    @row-click="(data) => { router.push(`/reports/campaigns/${data.uid}`) }"
+    @row-click="handleRowClick"
     >
     <el-table-column min-width="200">
       <template #header>
@@ -85,7 +85,7 @@
         </div>
       </template>
     </el-table-column>
-    <el-table-column min-width="180px">
+    <el-table-column min-width="180px" column-key="refund">
       <template #header>
         <shared-typography tag="span" variant="body-extra-small" weight="medium"
           class="text-secondary-800 dark:text-secondary-600" :label="$t('report.refund')" />
@@ -96,7 +96,7 @@
         </div>
       </template>
     </el-table-column>
-    <el-table-column min-width="140px">
+    <el-table-column min-width="140px" column-key="action">
       <template #header>
         <div class="w-full flex items-center justify-center">
           <shared-typography tag="span" variant="body-extra-small" weight="medium"
@@ -155,6 +155,17 @@ const statusToBadge: Record<CampaignStatus, BadgeStatus> = {
 };
 
 const localPath = useLocalePath();
+
+const handleRowClick = (row: any, column: any, event: Event) => {
+  const columnKey = column.columnKey
+  const uid = row.uid
+
+  if(['action', 'refund'].includes(columnKey)){
+    return
+  }
+
+  router.push(`/reports/campaigns/${uid}`)
+}
 </script>
 
 <style scoped>
