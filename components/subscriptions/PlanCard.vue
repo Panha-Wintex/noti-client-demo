@@ -67,7 +67,7 @@
           :label="$t('valid_1_year')"
         />
       </div>
-      <div class="flex items-start gap-3">
+      <div v-if="plan?.options.maximum_sender" class="flex items-start gap-3">
         <div>
           <IconsGreenCheck />
         </div>
@@ -76,9 +76,22 @@
           variant="body-medium"
           :label="`${
             plan?.options?.maximum_sender
-              ? `${plan?.options?.maximum_sender} `+ $t('maximum_sender')
+              ? `${plan?.options?.maximum_sender} ` + $t('maximum_sender')
               : $t('unlimited_sender')
           }`"
+        />
+      </div>
+      <div
+        v-else-if="plan?.options.maximum_sender == -1"
+        class="flex items-start gap-3"
+      >
+        <div>
+          <IconsGreenCheck />
+        </div>
+        <SharedTypography
+          tag="p"
+          variant="body-medium"
+          :label="$t('unlimited_sender')"
         />
       </div>
     </div>
