@@ -3,9 +3,7 @@
     <div class="p-6 space-y-4">
       <NuxtLink :to="`/reports/campaigns/${slug}`">
         <div class="flex items-center gap-4 cursor-pointer">
-          <IconsLongRightArrow
-            class="rotate-180 text-black "
-          />
+          <IconsLongRightArrow class="rotate-180 text-black" />
           <SharedTypography
             weight="medium"
             tag="h1"
@@ -15,8 +13,32 @@
         </div>
       </NuxtLink>
 
-      <div class="max-w-[250px]">
-        <SharedInput :prefixIcon="Search" v-model="useSMS.query.value.q" />
+      <div class="flex justify-between">
+        <div class="max-w-[250px]">
+          <SharedInput :prefixIcon="Search" v-model="useSMS.query.value.q" />
+        </div>
+        <div class="block">
+          <SharedButton
+            variants="outline"
+            :loading="useExportCampaignID.status.value === 'loading'"
+            @click="useExportCampaignID.exportData()"
+          >
+            <div class="flex gap-2 items-center">
+              <div
+                v-if="useExportCampaignID.status.value != 'loading'"
+                class="pb-1"
+              >
+                <UploadFileNoBg />
+              </div>
+              <SharedTypography
+                :label="$t('export')"
+                weight="medium"
+                tag="p"
+                variant="body-small"
+              />
+            </div>
+          </SharedButton>
+        </div>
       </div>
 
       <ReportsCampaignsOTPTable
@@ -40,6 +62,8 @@ import useSMSComposable from "~/composables/report/use.sms.details.composable";
 import { useDebounceFn } from "@vueuse/core";
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import Search from "~/components/icons/Search.vue";
+import UploadFileNoBg from "~/components/icons/UploadFileNoBg.vue";
+import useExportCampaignIDComposable from "~/composables/export/use.export.campaign.id.composable";
 
 defineProps({
   onCreateSuccess: {
@@ -54,16 +78,17 @@ const emit = defineEmits(["cancel", "status"]);
 const useSMS = useSMSComposable();
 useSMS.uid.value = slug;
 
-
-const initializeSMSDetail = async() => {
+const initializeSMSDetail = async () => {
   useSMS.query.value.q = "";
   useSMS.sms.value.items = [];
   useSMS.query.value.page = 1;
   useSMS.query.value.limit = 10;
   await useSMS.getData();
-}
+};
 
-await initializeSMSDetail()
+await initializeSMSDetail();
+const useExportCampaignID = useExportCampaignIDComposable();
+useExportCampaignID.uid.value = slug;
 
 watch(
   () => useSMS.query,

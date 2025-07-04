@@ -25,21 +25,26 @@
               v-model="useCampaign.query.value.q"
             />
           </div>
-          <div>
-            <SharedButton variants="outline" @click="handleExportClick">
-              <div class="flex gap-2 items-center">
-                <div class="pb-1">
-                  <UploadFileNoBg />
-                </div>
-                <SharedTypography
-                  :label="$t('export')"
-                  weight="medium"
-                  tag="p"
-                  variant="body-small"
-                />
+          <SharedButton
+            variants="outline"
+            :loading="useExportCampaign.status.value === 'loading'"
+            @click="useExportCampaign.exportData()"
+          >
+            <div class="flex gap-2 items-center">
+              <div
+                v-if="useExportCampaign.status.value != 'loading'"
+                class="pb-1"
+              >
+                <UploadFileNoBg />
               </div>
-            </SharedButton>
-          </div>
+              <SharedTypography
+                :label="$t('export')"
+                weight="medium"
+                tag="p"
+                variant="body-small"
+              />
+            </div>
+          </SharedButton>
         </div>
       </div>
 
@@ -67,9 +72,11 @@ import useCampaignComposable from "~/composables/campaign/use.campaign.composabl
 import { useDebounceFn } from "@vueuse/core";
 import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import No from "~/components/icons/No.vue";
+import useExportCampaignComposable from "~/composables/export/use.export.campaign.composable";
 
 const useCampaign = useCampaignComposable();
 const alertDialogStore = useAlertDialogStore();
+const useExportCampaign = useExportCampaignComposable();
 const {
   isAlertDialogOpen,
   header,
@@ -83,8 +90,6 @@ const selectedRange = ref<SelectedRange>({
   from: null,
   to: null,
 });
-
-const handleExportClick = async () => {};
 
 const handleCancelClick = async (uid: string) => {
   variants.value = "delete";
