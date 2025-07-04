@@ -1,0 +1,43 @@
+import { ElNotification } from "element-plus";
+import exportCampaign from "~/services/export/export.campaign.service";
+
+export default function () {
+  const { t } = useI18n();
+
+  const state = reactive({
+    status: "pending" as "pending" | "loading" | "completed",
+  });
+
+  const exportData = async (
+    onSuccess: Function = () => {},
+    onError = () => {}
+  ) => {
+    state.status = "loading";
+
+    const { data, status, message } = await exportCampaign();
+
+    if (status === "success" && data) {
+      const link = document.createElement("a");
+      link.href = data.url;
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      ElNotification({ title: t("success"), type: "success" });
+    } else if (status === "error") {
+      ElNotification({
+        title: t("something_wrong"),
+        message: message,
+        type: "error",
+      });
+
+      onError();
+    }
+    state.status = "completed";
+  };
+
+  return {
+    ...toRefs(state),
+    exportData,
+  };
+}

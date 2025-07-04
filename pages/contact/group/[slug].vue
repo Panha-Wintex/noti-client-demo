@@ -4,10 +4,11 @@
       <div
         class="flex flex-col md:flex-row md:justify-between md:items-center pb-4 gap-4"
       >
-        <div class="flex items-center gap-4 cursor-pointer" @click="handleBackClick">
-          <IconsLongRightArrow
-            class="rotate-180 text-black "
-          />
+        <div
+          class="flex items-center gap-4 cursor-pointer"
+          @click="handleBackClick"
+        >
+          <IconsLongRightArrow class="rotate-180 text-black" />
           <SharedTypography
             weight="medium"
             tag="h1"
@@ -25,6 +26,26 @@
             />
           </div>
           <div class="flex">
+            <SharedButton
+              variants="outline"
+              :loading="useExportContactGroupID.status.value === 'loading'"
+              @click="useExportContactGroupID.exportData()"
+            >
+              <div class="flex gap-2 items-center">
+                <div
+                  v-if="useExportContactGroupID.status.value != 'loading'"
+                  class="pb-1"
+                >
+                  <UploadFileNoBg />
+                </div>
+                <SharedTypography
+                  :label="$t('export')"
+                  weight="medium"
+                  tag="p"
+                  variant="body-small"
+                />
+              </div>
+            </SharedButton>
             <SharedButton variants="outline" @click="handleImportFile">
               <div class="flex gap-2 items-center">
                 <div>
@@ -73,15 +94,17 @@
 </template>
 
 <script setup lang="ts">
-import Phone from '~/components/icons/Phone.vue';
-import Search from '~/components/icons/Search.vue';
-import useContactComposable from '~/composables/contact/use.contact.composable';
-import { useDebounceFn } from '@vueuse/core';
-import { DEFAULT_DEBOUNCE_MS } from '~/utils/constants/debounce.constant';
-import type { SortValue } from '~/types/common/table.common';
-import type { ContactDTO } from '~/types/dto/contact/contact.dto';
-import Trash from '~/components/icons/Trash.vue';
-import UploadFile from '~/components/icons/UploadFile.vue';
+import Phone from "~/components/icons/Phone.vue";
+import Search from "~/components/icons/Search.vue";
+import useContactComposable from "~/composables/contact/use.contact.composable";
+import { useDebounceFn } from "@vueuse/core";
+import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
+import type { SortValue } from "~/types/common/table.common";
+import type { ContactDTO } from "~/types/dto/contact/contact.dto";
+import Trash from "~/components/icons/Trash.vue";
+import UploadFile from "~/components/icons/UploadFile.vue";
+import UploadFileNoBg from "~/components/icons/UploadFileNoBg.vue";
+import useExportContactGroupIDComposable from "~/composables/export/use.export.contact.group.id.composable";
 
 const route = useRoute();
 const router = useRouter();
@@ -90,7 +113,11 @@ const dialogStore = useDialogStore();
 const alertDialogStore = useAlertDialogStore();
 const { t } = useI18n();
 
-const { isDialogOpen, header, body, height, componentProps, loading } = storeToRefs(dialogStore);
+const useExportContactGroupID = useExportContactGroupIDComposable();
+useExportContactGroupID.uid.value = route.params.slug as string;
+
+const { isDialogOpen, header, body, height, componentProps, loading } =
+  storeToRefs(dialogStore);
 
 const {
   variants,
@@ -101,10 +128,10 @@ const {
 } = storeToRefs(alertDialogStore);
 
 const groupUid = route.params.slug;
-const ccuid = route.query.ccuid
+const ccuid = route.query.ccuid;
 
 useContact.groupUid.value = groupUid as string;
-useContact.contact.value.country_code_uid = ccuid as string
+useContact.contact.value.country_code_uid = ccuid as string;
 
 await useContact.get();
 
@@ -114,8 +141,8 @@ const handleSubmitSuccess = async () => {
 };
 
 const handleEditClick = async (data: ContactDTO) => {
-  height.value = '215px'
-  loading.value = true
+  height.value = "215px";
+  loading.value = true;
   isDialogOpen.value = true;
 
   header.value.title = t("edit_contact");
@@ -128,11 +155,11 @@ const handleEditClick = async (data: ContactDTO) => {
     data,
     groupUid: groupUid as string,
     onSuccess: handleSubmitSuccess,
-  }
+  };
 
-  body.value = module.default
+  body.value = module.default;
 
-  loading.value = false
+  loading.value = false;
 };
 
 const handleDeleteClick = async (uid: string) => {
@@ -158,9 +185,9 @@ const handleSortChange = (value: SortValue) => {
   useContact.query.value.sort = value.order === "descending" ? "desc" : "asc";
 };
 
-const handleAddClick = async() => {
-  height.value = '215px'
-  loading.value = true
+const handleAddClick = async () => {
+  height.value = "215px";
+  loading.value = true;
   isDialogOpen.value = true;
 
   header.value.icon = Phone;
@@ -172,16 +199,16 @@ const handleAddClick = async() => {
   componentProps.value = {
     groupUid: groupUid as string,
     onSuccess: handleSubmitSuccess,
-  }
+  };
 
-  body.value = module.default
-  
-  loading.value = false
+  body.value = module.default;
+
+  loading.value = false;
 };
 
-const handleImportFile = async() => {
-  height.value = '241px'
-  loading.value = true
+const handleImportFile = async () => {
+  height.value = "241px";
+  loading.value = true;
   isDialogOpen.value = true;
 
   header.value.icon = UploadFile;
@@ -194,10 +221,10 @@ const handleImportFile = async() => {
     groupUid: groupUid as string,
     countryCodeUid: useContact.contact.value.country_code_uid,
     onSuccess: handleSubmitSuccess,
-  }
+  };
 
-  body.value = module.default
-  loading.value = false
+  body.value = module.default;
+  loading.value = false;
 };
 
 const localePath = useLocalePath();
