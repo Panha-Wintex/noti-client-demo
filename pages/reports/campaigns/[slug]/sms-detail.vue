@@ -26,7 +26,7 @@
             <div class="flex gap-2 items-center">
               <div
                 v-if="useExportCampaignID.status.value != 'loading'"
-                class="pb-1"
+                class="pb-1 rotate-180"
               >
                 <UploadFileNoBg />
               </div>
