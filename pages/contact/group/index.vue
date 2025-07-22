@@ -31,7 +31,12 @@
               :loading="useExportContactGroup.status.value === 'loading'"
               @click="useExportContactGroup.exportData()"
             >
-              <div class="flex gap-2 items-center">
+              <div
+                class="flex gap-2 items-center"
+                v-if="
+                  usePermissions.permission?.indexOf('export_contacts') >= 0
+                "
+              >
                 <div
                   v-if="useExportContactGroup.status.value != 'loading'"
                   class="pb-1 rotate-180"
@@ -111,7 +116,7 @@ import useExportContactGroupComposable from "~/composables/export/use.export.con
 import UploadFileNoBg from "~/components/icons/UploadFileNoBg.vue";
 
 const { t } = useI18n();
-
+const usePermissions = usePermissionsStore();
 const useContactGroup = useContactGroupComposable();
 const DialogStore = useDialogStore();
 const useExportContactGroup = useExportContactGroupComposable();
