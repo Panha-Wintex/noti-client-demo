@@ -1,4 +1,5 @@
 export interface ProfileMeDTO {
+  permissions: string[];
   user: {
     uid: string;
     fullname: string;

@@ -26,6 +26,7 @@
             />
           </div>
           <SharedButton
+            v-if="usePermissions.permission?.indexOf('export_campaigns') >= 0"
             variants="outline"
             :loading="useExportCampaign.status.value === 'loading'"
             @click="useExportCampaign.exportData()"
@@ -74,6 +75,7 @@ import { DEFAULT_DEBOUNCE_MS } from "~/utils/constants/debounce.constant";
 import No from "~/components/icons/No.vue";
 import useExportCampaignComposable from "~/composables/export/use.export.campaign.composable";
 
+const usePermissions = usePermissionsStore();
 const useCampaign = useCampaignComposable();
 const alertDialogStore = useAlertDialogStore();
 const useExportCampaign = useExportCampaignComposable();
