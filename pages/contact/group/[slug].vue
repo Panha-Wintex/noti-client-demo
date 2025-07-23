@@ -27,6 +27,7 @@
           </div>
           <div class="flex">
             <SharedButton
+              v-if="usePermissions.permission?.indexOf('export_contacts') >= 0"
               variants="outline"
               :loading="useExportContactGroupID.status.value === 'loading'"
               @click="useExportContactGroupID.exportData()"
@@ -106,6 +107,7 @@ import UploadFile from "~/components/icons/UploadFile.vue";
 import UploadFileNoBg from "~/components/icons/UploadFileNoBg.vue";
 import useExportContactGroupIDComposable from "~/composables/export/use.export.contact.group.id.composable";
 
+const usePermissions = usePermissionsStore();
 const route = useRoute();
 const router = useRouter();
 const useContact = useContactComposable();
