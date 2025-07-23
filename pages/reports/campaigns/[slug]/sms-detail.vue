@@ -19,6 +19,7 @@
         </div>
         <div class="block">
           <SharedButton
+            v-if="usePermissions.permission?.indexOf('export_reports') >= 0"
             variants="outline"
             :loading="useExportCampaignID.status.value === 'loading'"
             @click="useExportCampaignID.exportData()"
@@ -71,6 +72,8 @@ defineProps({
     default: () => {},
   },
 });
+
+const usePermissions = usePermissionsStore();
 const route = useRoute();
 const slug = route.params.slug as string;
 

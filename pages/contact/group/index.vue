@@ -27,16 +27,14 @@
           </div>
           <div class="flex">
             <SharedButton
+              v-if="
+                usePermissions.permission?.indexOf('export_contactGroups') >= 0
+              "
               variants="outline"
               :loading="useExportContactGroup.status.value === 'loading'"
               @click="useExportContactGroup.exportData()"
             >
-              <div
-                class="flex gap-2 items-center"
-                v-if="
-                  usePermissions.permission?.indexOf('export_contacts') >= 0
-                "
-              >
+              <div class="flex gap-2 items-center">
                 <div
                   v-if="useExportContactGroup.status.value != 'loading'"
                   class="pb-1 rotate-180"
