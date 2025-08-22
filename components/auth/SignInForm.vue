@@ -22,14 +22,14 @@
         showPassword
       />
     </el-form-item>
-    <NuxtLink>
+    <!-- <NuxtLink>
       <shared-typography
         tag="span"
         variant="body-small"
         :label="t('forgot_password')"
         class="text-primary cursor-pointer hover:underline"
       />
-    </NuxtLink>
+    </NuxtLink> -->
     <el-form-item class="pt-2">
       <ElButton
         type="primary"
@@ -52,7 +52,7 @@ import Lock from "~/components/icons/Lock.vue";
 import User from "~/components/icons/User.vue";
 import useSigninComposable from "~/composables/auth/use.signin.composable";
 
-const { config } = useWebConfigStore()
+const { config } = useWebConfigStore();
 const useSignin = useSigninComposable();
 const { t } = useI18n();
 

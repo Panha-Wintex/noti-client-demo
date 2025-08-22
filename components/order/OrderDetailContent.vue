@@ -6,7 +6,13 @@
         'flex justify-between',
       ]"
     >
-      <SharedSms2fly :size="'invoice'" class="bg-white text-black" />
+      <!-- <SharedSms2fly :size="'invoice'" class="bg-white text-black" /> -->
+      <img
+        :src="config?.logo.light"
+        alt="dashboard"
+        class="w-[200px] object-contain"
+      />
+
       <div :class="[!print && 'max-md:items-end', 'flex flex-col']">
         <SharedTypography
           tag="h1"
@@ -455,7 +461,7 @@ const { order, getById, document, updateOrderSlip, reset } =
   useOrderComposable();
 const useBanks = useBanksComposable();
 const route = useRoute();
-const { config } = useWebConfigStore()
+const { config } = useWebConfigStore();
 const uid = route.params.slug as string;
 
 // State for tracking image loading

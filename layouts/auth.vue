@@ -16,24 +16,17 @@
         class="absolute -bottom-[180px] z-10 right-[200px] bg-primary/90 w-[300px] h-[300px] rounded-full blur-2xl"
       />
       <div class="flex flex-col gap-24 h-[700px] z-20 px-6 py-4">
-        <div class="flex gap-2 items-center">
-          <IconsSMS2Fly class="" />
-          <shared-typography
-            tag="h1"
-            variant="headline-6"
-            weight="semibold"
-            class="text-white"
-            :label="'SMS2FLY'"
-          />
-        </div>
-        <div>
-          <img
-            src="/public/images/dashboard.png"
-            alt="dashboard"
-            class="w-[555px] object-contain"
-          />
-        </div>
-        <div>
+        <img
+          :src="config?.logo.light"
+          alt="dashboard"
+          class="w-[250px] object-contain"
+        />
+        <img
+          src="/public/images/dashboard.png"
+          alt="dashboard"
+          class="w-[555px] object-contain"
+        />
+        <div class="block">
           <shared-typography
             tag="h1"
             variant="headline-6"
@@ -70,6 +63,7 @@
 
 <script setup lang="ts">
 import { useSecureCookie } from "~/helpers/cookies";
+const { config } = useWebConfigStore();
 
 const banner = ref<boolean>(false);
 
