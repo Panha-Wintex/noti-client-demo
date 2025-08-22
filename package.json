@@ -19,19 +19,19 @@
     "file-saver": "^2.0.5",
     "nuxt": "~3.17.6",
     "nuxt-swiper": "2.0.0",
-    "path-to-regexp": "8.2.0",
-    "pinia": "2.3.1",
-    "unhead": "1.11.18",
+    "path-to-regexp": "^8.2.0",
+    "pinia": "^2.3.1",
+    "unhead": "^1.11.18",
     "vue": "latest",
     "vue-router": "latest",
-    "vue3-apexcharts": "1.8.0",
-    "xlsx": "0.18.5",
-    "vite": "6.3.5"
+    "vue3-apexcharts": "^1.8.0",
+    "xlsx": "^0.18.5",
+    "vite": "^6.3.5"
   },
   "devDependencies": {
-    "@element-plus/nuxt": "1.0.10",
-    "@nuxtjs/i18n": "8.5.3",
-    "@tailwindcss/container-queries": "0.1.1",
-    "element-plus": "2.8.3"
+    "@element-plus/nuxt": "^1.0.10",
+    "@nuxtjs/i18n": "^8.5.3",
+    "@tailwindcss/container-queries": "^0.1.1",
+    "element-plus": "^2.8.3"
   }
 }
