@@ -18,6 +18,9 @@ export default defineNuxtConfig({
     public: {
       api: process.env.NUXT_PUBLIC_API_URL,
       domain: process.env.NUXT_PUBLIC_DOMAIN,
+      url: process.env.CLOUDFLARE_URL,
+      logoUrl: process.env.LOGO_URL,
+      userUid: process.env.USER_UID
     },
   },
   i18n: {

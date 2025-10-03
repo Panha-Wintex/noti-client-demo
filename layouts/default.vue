@@ -1,4 +1,5 @@
 <template>
+  <SharedHeaderEmbed/>
   <el-container class="relative h-screen">
     <el-aside
       class="absolute bg-white h-full lg:static transition-all duration-500 z-50"
